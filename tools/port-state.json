@@ -512,28 +512,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/Media/HaishinKit/Util/ByteWriter.swift": {
-    "status": "ok",
-    "sha256": "ae666b24308459895e7f2f563d118e311db883e0d1c131c6c045e9f90344ea2d",
+    "status": "error",
+    "error": "Not logged in · Please run /login",
+    "sha256": "e7a318c7bbeef89bb6d3e102b9422dc40b22913769f777780fe1002ddb875a8c",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/util/ByteWriter.kt",
-    "notes": [
-      "Swift Data becomes ByteArray; the private(set) data property stays publicly readable but is mutated through local copies, matching Swift value semantics.",
-      "UInt8/UInt16/UInt32/UInt64 map to UByte/UShort/UInt/ULong because this is wire-format byte handling; Int32 maps to Int.",
-      "The Data.bigEndian.data and Double.data.reversed() extensions from the HaishinKit extensions file are inlined with java.nio.ByteBuffer using BIG_ENDIAN order.",
-      "writeBytes(UnsafeRawBufferPointer) is translated to an overload taking java.nio.ByteBuffer, consuming its remaining bytes via duplicate() so the caller's position is untouched.",
-      "In sequence(_:lambda:) the trailing `data.advanced(by: data.endIndex - r)` is treated as the remainder slice data[count-r ..< count] and wrapped in a new ByteWriter.",
-      "UInt32(data:) used by toUInt32() is reimplemented inline reading 4 bytes big-endian from the region starting at position.",
-      "Both Swift initialisers are kept as Kotlin secondary constructors.",
-      "The subscript is translated to operator get/set with UByte values, writing into the backing signed ByteArray."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 2575,
-    "tokens_out": 9349,
-    "seconds": 35.2,
-    "ported_at": "2026-09-22T12:37:38+00:00",
-    "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
+    "ported_at": "2026-11-28T20:21:06+00:00"
   },
   "Moblin/Media/HaishinKit/Util/ByteReader.swift": {
     "status": "ok",
@@ -3900,29 +3884,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "MoblinTests/Moblin/VideoEffects/EffectUtilsSuite.swift": {
-    "status": "ok",
-    "sha256": "1d5c98f93fc12362f33f19dbede1ecfecb96bd761078304e9bb62a6d0a08d5bd",
-    "moblin_commit": "13df78b9956af458a9396b3a282bf0465dfdcb7a",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 15dc862d-90b1-44f7-a789-baae27b08a4c)'}}",
+    "sha256": "75dfa684bced4323d857bcb47c7dee909d271a35b47373f26c2b934130882e46",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/videoeffects/EffectUtilsSuite.kt",
-    "notes": [
-      "The tested helper was renamed from metalPetalLayerPosition to layoutCenter, matching the current EffectUtils.kt declaration.",
-      "Test methods renamed to layoutCenterCorners, layoutCenterCenters and layoutCenterMatchesCoreImage.",
-      "SettingsWidgetLayout is a data class with val fields in this port, so the Swift `layout.size = 50` writes became `layout = layout.copy(size = 50.0)`.",
-      "The five new tests (layoutScaleFitsInsideLayoutSize, widgetShapePlacement, widgetShapePlacementNoResize, widgetShapePlacementRotatedWithBorder, widgetShapeApplySettings) were added at the end of the class in Swift order.",
-      "WidgetShape and ShapeEffectSettings are called with positional or named arguments exactly as the Kotlin signatures expose them; WidgetShape, ShapeEffectSettings, layoutScale and layoutCenter all live in com.moblin.android.videoeffects, so no new imports were needed.",
-      "The hand-written assertPosition(expected, actual) helper is reused for every CGPoint equality check, including the new placement.center assertions.",
-      "ShapeEffectSettings.cornerRadius is a Float, so the Swift 0.5 literal is written 0.5f.",
-      "The new tests mutate WidgetShape in place (borderWidth, apply), matching the data class with var fields used by the port's shape types."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 51931,
-    "tokens_out": 15194,
-    "seconds": 56.4,
-    "ported_at": "2026-10-02T23:58:05+00:00"
+    "ported_at": "2026-11-28T20:16:38+00:00"
   },
   "MoblinTests/Moblin/Obs/ObsWebSocketServerMock.swift": {
     "status": "ok",
@@ -5129,25 +5096,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/Media/RtspClient/RtspTransport.swift": {
-    "status": "ok",
-    "sha256": "7b42aea92bf268e3bdab892b0e7ea145fec043826158c7789bc788240c2663fd",
-    "moblin_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 2ef4c544-973c-40e5-9a30-047032e9bd76)'}}",
+    "sha256": "0ab926df24c00cf277d36edaa6603bd380578d5bc7c9c9a50604a99abeb2cd2a",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtspclient/RtspTransport.kt",
-    "notes": [
-      "The Swift diff merges two guards in sendRtcp; the existing Kotlin already performs both checks (rtcpChannel null check and 0xFFFF length check) in sequence, so the file stays byte-identical.",
-      "No behavioural change is required: the port keeps java.net Socket/DatagramSocket based transport from earlier hand-written Android work rather than NWConnection.",
-      "All log calls keep using the Android TAG/Log shim.",
-      "Delegate callbacks are dispatched on rtspClientQueue via deliver()."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 46202,
-    "tokens_out": 4138,
-    "seconds": 13.6,
-    "ported_at": "2026-10-22T22:49:29+00:00"
+    "ported_at": "2026-11-28T20:16:34+00:00"
   },
   "Moblin/Integrations/WorkoutDevice/WorkoutDevice.swift": {
     "status": "ok",
@@ -5724,25 +5678,12 @@
     "ported_at": "2026-11-27T02:27:04+00:00"
   },
   "Moblin/Integrations/GoPro/GoProDevice.swift": {
-    "status": "ok",
-    "sha256": "d792e879aba4243a1e66ffd9a4672558648aa0d1ac590cd47de7cbe814d50391",
-    "moblin_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 52e75ac8-d854-4c60-893b-b53534a29d34)'}}",
+    "sha256": "50a4df97cf16379edfdd2282143406142ef6e15b34912b2ba010675a6f8d911e",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/gopro/GoProDevice.kt",
-    "notes": [
-      "Merged the two guards in connectToScannedWifi into a single null/unsupported check, as in the new Swift.",
-      "Merged the decode guard and the state check in processScanningNotification into one early return.",
-      "Merged the decode guard and the state/scanId check in processGetApEntriesResponse into one early return.",
-      "Everything else, including the CBCentralManager holder and the BLE shims, is unchanged."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 59414,
-    "tokens_out": 6578,
-    "seconds": 19.2,
-    "ported_at": "2026-10-22T22:51:15+00:00"
+    "ported_at": "2026-11-28T20:16:38+00:00"
   },
   "Moblin/Various/Model/ModelScoreboard.swift": {
     "status": "ok",
@@ -7618,27 +7559,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Utils/PositionEditView.swift": {
-    "status": "ok",
-    "sha256": "a76396f8b04e96c20dec54ee8274a7045c9795e871da157556678fadd3eaac94",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1cc04f0f-6ed9-409e-b8d6-d5320eeb7a3d)'}}",
+    "sha256": "89c79c72e566cdcb14c0fac37062f3f21b0f84ef88d10f2a3613217a652b177d",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/PositionEditView.kt",
-    "notes": [
-      "PositionEditView becomes a @Composable function; the two @Binding<Double> and @Binding<String> (plus @Binding<Bool>) are modelled as value parameters with matching onChange/onXChange lambdas.",
-      "The nested Swift func submit(value:) stays a local Kotlin function inside the composable and is passed to ValueEditCompactView as a lambda so the signature is inferred correctly whether the callee expects (String) -> Unit or (String) -> String.",
-      "Float(value) is translated with String.toFloatOrNull() to keep Swift's 'return the original text when parsing fails' behaviour.",
-      "value.clamped(to: 0 ... 100) maps to Float.coerceIn(0f, 100f); String(value) keeps the same textual output as Swift's Float description.",
-      "minimum and maximum are passed as Double literals 0.0 and 100.0 since the Swift literals 0 and 100 were accepted for the Double parameters.",
-      "ValueEditCompactView lives in this same package (com.moblin.android.view.utils), so no import is added for it.",
-      "No state holder is required because all state is owned by the caller through the binding-like parameters."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 2218,
-    "tokens_out": 1971,
-    "seconds": 8.4,
-    "ported_at": "2026-09-22T13:20:42+00:00",
-    "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
+    "ported_at": "2026-11-28T20:16:34+00:00"
   },
   "Moblin/View/Utils/HCenter.swift": {
     "status": "ok",
@@ -7685,28 +7611,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Utils/SizeEditView.swift": {
-    "status": "ok",
-    "sha256": "4cd43ea2cd724905820f58cf20b9b897d550b989fec84401fd8d97fc56b9f054",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 09b38eee-1602-44d5-baea-8f045d07297e)'}}",
+    "sha256": "224bd8bb907fc31443363be3e13a2828f4c550b0ea28936e6d28bd4196b959ae",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/SizeEditView.kt",
-    "notes": [
-      "SwiftUI View struct becomes a @Composable function with the same name, taking bindings as value + onChange lambda pairs.",
-      "The @Binding properties number, value and numericInput become (value, onXChange) parameter pairs; onSubmit stays a plain callback.",
-      "The Swift Double.clamped(to:) extension is not part of the given glossary, so it is translated with Kotlin's stdlib coerceIn(1.0, 100.0).",
-      "The `submit` helper is kept as a local function inside the composable so the name and String -> String shape match the Swift source.",
-      "ValueEditCompactView is imported implicitly from the same package com.moblin.android.view.utils; its expected Kotlin signature uses onChange lambdas instead of Swift bindings.",
-      "increment 1 / 15 is written as 1.0 / 15.0 to force Double division.",
-      "No @State, sheets, alerts or navigation are used in this file, so no Compose state or navigation handling is needed.",
-      "submit returns the clamped value as a String exactly like the Swift implementation."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 2195,
-    "tokens_out": 1695,
-    "seconds": 6.7,
-    "ported_at": "2026-09-22T13:20:43+00:00",
-    "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
+    "ported_at": "2026-11-28T20:16:34+00:00"
   },
   "Moblin/View/Stream/StreamView.swift": {
     "status": "ok",
@@ -8865,24 +8775,12 @@
     "ported_at": "2026-10-22T22:50:35+00:00"
   },
   "Moblin/Media/Webrtc/WebrtcIngestClient.swift": {
-    "status": "ok",
-    "sha256": "eadafb882f47d7da56377a8c89943146476dcc7a96d33948201d1460e9d229f6",
-    "moblin_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d3a10977-7d34-4203-b8e2-8c3cc9242af8)'}}",
+    "sha256": "f990dd20d8535af80e15a00d2ab74c520e5b22d354bb44b87806486d5276d866",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/webrtc/WebrtcIngestClient.kt",
-    "notes": [
-      "Only handleAudioMessageInternal changed: the separate timestamp guard and the data.isEmpty/decoder-state checks are merged into one guard, as in the new Swift code.",
-      "The merged check is written as one if (…) return with timestampSeconds == null first, matching the Swift guard order.",
-      "Everything else in the file is byte-identical to the current Kotlin, including the Opus decode path, the MediaSample usage and the platform shims."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 62295,
-    "tokens_out": 5713,
-    "seconds": 19.5,
-    "ported_at": "2026-10-22T22:50:35+00:00"
+    "ported_at": "2026-11-28T20:16:38+00:00"
   },
   "Moblin/Various/Model/ModelSettingsImportExport.swift": {
     "status": "ok",
@@ -9016,23 +8914,12 @@
     "ported_at": "2026-10-22T22:50:28+00:00"
   },
   "Moblin/Media/RtspClient/RtspClient.swift": {
-    "status": "ok",
-    "sha256": "d1afa6ec0bb83fa05b0194dabc7baf76a179bb4536d2a92275e3064cfb613a83",
-    "moblin_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 2c7c7b1f-0116-4f0e-9f81-ff818f5c4177)'}}",
+    "sha256": "166216f9441423955b01119199119545b4808f569b3806d5dbd15876ea5fdc21",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtspclient/RtspClient.kt",
-    "notes": [
-      "Combined the two guard statements in the H.264 and H.265 decodeFrame helpers into a single `if (data.size <= 4 || !isPicture(...))` early return.",
-      "No other line changed; the rest of the file is byte-identical to the previous translation."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 69712,
-    "tokens_out": 8994,
-    "seconds": 25.4,
-    "ported_at": "2026-10-22T22:49:58+00:00"
+    "ported_at": "2026-11-28T20:16:34+00:00"
   },
   "Moblin/VideoEffects/Dewarp360/Dewarp360Effect.swift": {
     "status": "ok",
@@ -10245,28 +10132,12 @@
     "ported_at": "2026-09-29T00:42:50+00:00"
   },
   "Moblin/View/Utils/ValueEditView.swift": {
-    "status": "ok",
-    "sha256": "0940f79ad0727539ff1249f75764f5ded7554f552dee74fdfc92ef1acfd07e2f",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 97e43014-ffcb-45a0-bbcc-bf8b776b9679)'}}",
+    "sha256": "9158da5a677e47014cdcfec1e70b45a89895e31f406333e06b7b661cf2d1c5ad",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ValueEditView.kt",
-    "notes": [
-      "@State number/value become local MutableState seeded from the number/value parameters, named numberState/valueState to avoid clashing with those parameters.",
-      "@Binding parameters became a value parameter plus an onChange lambda: onNumberChange, onValueChange and onNumericInputChange.",
-      "onChange(of: number) is a LaunchedEffect gated by an 'initialised' flag so, unlike LaunchedEffect, it does not run on first composition as SwiftUI's onChange does not either.",
-      "TextField onEditingChanged(false) uses Modifier.onFocusChanged, and onSubmit uses KeyboardOptions/ImeAction.Done plus KeyboardActions(onDone).",
-      "SwiftUI Slider 'step' becomes Compose 'steps', computed as ((maximum - minimum) / step).toInt() - 1 and clamped at 0.",
-      "ValueEditCompactView takes SF Symbol names as runtime Strings, so they are mapped to the closest core Material icons (KeyboardArrowUp/KeyboardArrowDown) and the original name is kept as contentDescription.",
-      ".rotationEffect(.degrees(mirror ? 180 : 0)) becomes Modifier.graphicsLayer { rotationZ = ... }.",
-      "Divider maps to Material 3 HorizontalDivider; the .buttonStyle(.borderless) buttons render as TextButton."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 3384,
-    "tokens_out": 12579,
-    "seconds": 47.0,
-    "ported_at": "2026-09-22T13:30:57+00:00",
-    "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
+    "ported_at": "2026-11-28T20:16:36+00:00"
   },
   "Moblin/Media/Webrtc/WhipServer/WhipServer.swift": {
     "status": "ok",
@@ -11363,25 +11234,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/Various/Settings/SettingsStream.swift": {
-    "status": "ok",
-    "sha256": "05b397d94a2938ae9b30cac91552cb64dfb44e3f629cebbae8b39dacfb09771f",
-    "moblin_commit": "e8bd765e4ae24aa9ae185be826cad79dc6b05fb9",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7e82c269-d8f9-4769-86cd-4a2d20d60e4f)'}}",
+    "sha256": "2d543298552a7c8124476a599009f29ea3ad801ba5139c842f208537fc032d2d",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsStream.kt",
-    "notes": [
-      "Removed the deprecated SRT migration state (mpegtsPacketsPerPacketRemove, bigPacketsMigrated, implemenationMigrated) from SettingsStreamSrt: constructor, encode, decode and clone.",
-      "Kept mpegtsPacketsPerPacket() unchanged; it now derives the packet count only from bigPackets (7 when true, 6 when false).",
-      "Existing JSON keys mpegtsPacketsPerPacket, bigPacketsMigrated and implemenationMigrated are no longer written or read, matching the Swift change.",
-      "All other declarations, including the hand-written Android layout handling in SettingsStreamReplay and the URI/mobcamPort adaptations, are untouched."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 90290,
-    "tokens_out": 23644,
-    "seconds": 56.4,
-    "ported_at": "2026-11-15T23:52:45+00:00"
+    "ported_at": "2026-11-28T20:16:40+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Audio/StreamAudioSettingsView.swift": {
     "status": "ok",
@@ -15319,25 +15177,12 @@
     "ported_at": "2026-11-25T03:14:26+00:00"
   },
   "Moblin/Various/Settings/Settings.swift": {
-    "status": "ok",
-    "sha256": "07107844a160292c950235ab615dc4531785327c8dd16c4c22408f40d1e51e16",
-    "moblin_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: fb89356b-3462-41e6-aa2e-a8da5d088207)'}}",
+    "sha256": "81b32224afd629ce7a0b4faab29792169b74fbc6d2a291b045a3d38d3fc93632",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/Settings.kt",
-    "notes": [
-      "Removed the bundled \"Silence\" sound from allBundledAlertsMediaGallerySounds.",
-      "Added the migration in updateBundledAlertsMediaGallery that clears soundId (widget alerts and pomodoro focus/break sounds) that pointed at the removed Silence sound.",
-      "Added the import for remoteControlAllAlerts from com.moblin.android.remotecontrol.",
-      "Everything else in the file is byte-identical to the previous translation."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 117680,
-    "tokens_out": 29136,
-    "seconds": 74.5,
-    "ported_at": "2026-11-27T02:28:38+00:00"
+    "ported_at": "2026-11-28T20:16:45+00:00"
   },
   "Moblin/View/Settings/Display/QuickButtons/QuickButtonsSettingsView.swift": {
     "status": "ok",
@@ -15487,26 +15332,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/Various/Settings/SettingsScene.swift": {
-    "status": "ok",
-    "sha256": "d13331b01668725e9217e5c08f0055000b4a23bcd5943c6bea455a6f39dbb5e9",
-    "moblin_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1fed9063-a926-45dd-865e-4f4824d9549f)'}}",
+    "sha256": "c495611473255a3ea165f785875632d48c5ee091b1ed108fbe87df808a79de0a",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsScene.kt",
-    "notes": [
-      "SettingsWidgetAlertsAlert.soundId is now a nullable UUID, both in the constructor and the published property.",
-      "Decoding soundId keeps the Swift default of a fresh UUID via container.decode<UUID?>(\"soundId\", UUID.randomUUID()).",
-      "SettingsWidgetWheelOfLuckOption now encodes and decodes the soundId key from its functionData.",
-      "The CodingKeys change for SettingsControllerFunctionData lives in SettingsGameController.kt, not in this file.",
-      "Everything else is untouched, including the AlertMediaType enum raw values that are persisted."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 142409,
-    "tokens_out": 44938,
-    "seconds": 112.0,
-    "ported_at": "2026-11-27T02:29:19+00:00"
+    "ported_at": "2026-11-28T20:16:45+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonLiveView.swift": {
     "status": "ok",
@@ -15708,24 +15539,12 @@
     "ported_at": "2026-11-19T20:55:00+00:00"
   },
   "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift": {
-    "status": "ok",
-    "sha256": "bc346b4d8f0d92c8f3e8834b40477a9d182255e249e3e8299a1342f2748c032f",
-    "moblin_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6113281f-ed06-4c9a-ac3c-bca663511521)'}}",
+    "sha256": "0e42963f1b3ac737f733a023017da7ca39e573e4c430f894358904f4fba86897",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneSettingsView.kt",
-    "notes": [
-      "Only the Swift change is the removal of the SceneShortcutView struct; the matching Kotlin composable SceneShortcutView is deleted and nothing else is touched.",
-      "All imports remain in use (NavigationLink is still used by MicView, SceneWidgetView and VideoSourceView), so the import block is unchanged.",
-      "The rest of the file keeps its existing hand-written Android behaviour: StateFlow collection inside destination lambdas, SceneWidgetView rendering through IconAndTextView, and the popover translated to a Sheet with a scrolling Column."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 62698,
-    "tokens_out": 4347,
-    "seconds": 14.8,
-    "ported_at": "2026-11-07T23:37:58+00:00"
+    "ported_at": "2026-11-28T20:16:41+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsImageSettingsView.swift": {
     "status": "ok",
@@ -16214,24 +16033,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Settings/Streams/Stream/Replay/StreamReplaySettingsView.swift": {
-    "status": "ok",
-    "sha256": "9465d37f7b2473dafbeaf405dc95989486b1b132954f402b3647d9a115ff2ffd",
-    "moblin_commit": "4f25c4c9f9af9144ed6860e8ad58677e376d98b2",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: ebdb814f-4959-4f23-82d7-1f6cab6d31e7)'}}",
+    "sha256": "bb7c8f6d0a9cc9619c3ad52ecebda8c77a0f957f007782efd8810987bf7c8d12",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/replay/StreamReplaySettingsView.kt",
-    "notes": [
-      "Replaced the 3x3 AlignmentOptionView grid with the single AlignmentPickerView call from the widget settings package.",
-      "Swapped the AlignmentOptionView import for AlignmentPickerView; the Arrangement import is now unused but left in place to keep untouched lines byte-identical.",
-      "layout is still the binding(replay.layout) MutableState handed to both SaveLoadLayoutView and AlignmentPickerView."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 57031,
-    "tokens_out": 3927,
-    "seconds": 14.0,
-    "ported_at": "2026-10-31T22:53:40+00:00"
+    "ported_at": "2026-11-28T20:16:44+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift": {
     "status": "ok",
@@ -16797,25 +16604,12 @@
     "ported_at": "2026-11-05T00:36:11+00:00"
   },
   "Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift": {
-    "status": "ok",
-    "sha256": "05fdadd4322934672aa365ed9a22d547f880a2b3d6adb6b36b098a3afa94fa35",
-    "moblin_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 31b8a485-b5cd-4704-acfa-7c8d402eee17)'}}",
+    "sha256": "a5fc5203cf3c641ae03aed8e1c73d0ad85870fda81630698aed97bfde2ab4dd1",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWidgetSettingsView.kt",
-    "notes": [
-      "Replaced the ShortcutSectionView block with a call to WidgetSettingsSectionsView, which now renders the widget and scene shortcuts.",
-      "Removed the now-unused imports of SettingsWidgetType, ShortcutSectionView and WidgetShortcutView, and imported WidgetSettingsSectionsView.",
-      "Swift's new @ObservedObject on widget needs no Kotlin change: widget stays a plain constructor parameter that Compose reads.",
-      "Layout and numericInput bindings are unchanged."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 43678,
-    "tokens_out": 558,
-    "seconds": 3.4,
-    "ported_at": "2026-11-07T23:37:37+00:00"
+    "ported_at": "2026-11-28T20:16:41+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/MyServers/StreamWizardNetworkSetupMyServersSettingsView.swift": {
     "status": "ok",
@@ -17069,26 +16863,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift": {
-    "status": "ok",
-    "sha256": "8b0c2e7efe278258b68c94418edb6103e5d549de304cf4384d695027cf20383c",
-    "moblin_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 8acbc2a3-d4d8-4fdb-89bc-2ed134297e76)'}}",
+    "sha256": "5b90e9a1546bb10cb3939019432c585c8221699252e0080a7446ceead4bdd97f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetSettingsView.kt",
-    "notes": [
-      "Added WidgetSettingsSectionsView holding the name Section and the widget.type switch, placed between WidgetNameView and WidgetSettingsView as in Swift.",
-      "WidgetSettingsView now just wraps WidgetSettingsSectionsView inside Form with the same navigation title.",
-      "The scene branch now passes the whole widget.scene object to WidgetSceneSettingsView (Swift changed selectedSceneId to scene), matching the declared Kotlin signature.",
-      "WidgetSettingsSectionsView takes model as a default parameter of LocalModel.current, like the other settings composables.",
-      "All other composables in the file are unchanged."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 61051,
-    "tokens_out": 4809,
-    "seconds": 17.4,
-    "ported_at": "2026-11-07T23:38:25+00:00"
+    "ported_at": "2026-11-28T20:16:44+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardTwitchSettingsView.swift": {
     "status": "ok",
@@ -17766,89 +17546,36 @@
     "ported_at": "2026-10-26T23:25:39+00:00"
   },
   "Moblin/Various/Model/ModelSceneEditor.swift": {
-    "status": "ok",
-    "sha256": "3014089c2288d705adcbaa759a822c0483738c5e8ff9a11587eb51e6add8be29",
-    "moblin_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 17a50b39-deeb-4d81-9767-308ba20a1433)'}}",
+    "sha256": "8b32954465089ccba6ff696f12945c2590860ed52fac15452d777511a9741ddf",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelSceneEditor.kt",
-    "notes": [
-      "The Swift diff merges the old SceneEditor and SceneEditorWidgetOutlines into a single SceneEditor declared in this file, so WidgetOutline and SceneEditor are now declared here; Model.kt must drop its previous SceneEditor/SceneEditorWidgetOutlines declarations and keep only `val sceneEditor = SceneEditor()`.",
-      "SceneEditor keeps the StateFlow style used elsewhere in the port: sceneId, enabled, outlines and canvasSize are MutableStateFlow read/written with `.value`; imageSizes stays a plain MutableMap because it is not @Published.",
-      "All former `sceneEditorWidgetOutlines.outlines` / `.canvasSize` uses now go through `sceneEditor.outlines.value` / `sceneEditor.canvasSize.value`.",
-      "ImageIO (CGImageSourceCreateWithURL / CGImageSourceCopyPropertiesAtIndex) is replaced by BitmapFactory bounds decoding plus ExifInterface orientation, keeping the iOS orientation>=5 width/height swap.",
-      "CGRect and CGSize are plain classes in the platform layer, so the canvas size check and widgetOutlinesEqual compare the individual components instead of relying on ==.",
-      "WidgetOutline is a data class with a computed id (sceneWidget.id), matching the Swift Identifiable struct; identity checks on sceneWidget/widget use ===.",
-      "The new private helpers (widgetOutlineSize, fitInLayout, widgetImageSize, readImageSize, widgetOutlinesEqual) are Model extension functions, as the Swift methods are.",
-      "The widget type switch keeps Swift's case list; an else branch is added so the Kotlin when stays exhaustive if the enum gains entries."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 52939,
-    "tokens_out": 15363,
-    "seconds": 79.8,
-    "ported_at": "2026-11-07T23:29:40+00:00"
+    "ported_at": "2026-11-28T20:16:34+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift": {
-    "status": "ok",
-    "sha256": "2902129b487d50b7ca4ddfa2499123da944138bd7794e945ac0d0bc3a617ed6b",
-    "moblin_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7d222214-6ef7-4934-a678-7a59ff8fdf9c)'}}",
+    "sha256": "e35ac969032424165d8b74ab7b24fa2f72463c8441b8355ab7ae650581a2164e",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorView.kt",
-    "notes": [
-      "Only the snapThreshold constant changed from 8 * scale to 4 * scale in SceneEditorCanvasView.",
-      "Everything else in the Kotlin file is kept byte-identical, including hand-written Android hooks and imports."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 71374,
-    "tokens_out": 10799,
-    "seconds": 27.9,
-    "ported_at": "2026-11-27T02:28:39+00:00"
+    "ported_at": "2026-11-28T20:16:44+00:00"
   },
   "MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift": {
-    "status": "ok",
-    "sha256": "bf164918cb043a38095b38d2d65f7ca0c3148fb487d7691027f8193ede03a4b0",
-    "moblin_commit": "a04b3ed01577174ed701e23996f459631354b418",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d4f8f30c-02c8-4984-8861-1df78d65fcbb)'}}",
+    "sha256": "7f2d84262d88de05f795b4cd29c14f2b617d5eff01735337ba9e571537315405",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometrySuite.kt",
-    "notes": [
-      "The Swift diff drops sceneEditorSnapAxis's `near` parameter, so every Kotlin call site loses that argument; SceneEditorGeometry.sceneEditorSnapAxis must drop `near` too (bounds now derive from canCenter).",
-      "snapAxisKeepsOffsetWithinBounds now passes canCenter=true for clamped offsets and canCenter=false for unclamped ones.",
-      "The removed assertion `sceneEditorSnapAxis(765, 400, 1920, 10, false, true, [])` is replaced by the new zero-size case asserting position and guide both 960.",
-      "snapAxisBoundsMatchLayoutBounds and snapAxisSnapToOtherWidgets lose the `true` near argument; all other Kotlin unchanged.",
-      "Everything else in the file is kept byte-identical, including imports, Robolectric runner and existing Android doubles literals."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 42458,
-    "tokens_out": 4656,
-    "seconds": 18.3,
-    "ported_at": "2026-11-03T02:05:32+00:00"
+    "ported_at": "2026-11-28T20:16:34+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift": {
-    "status": "ok",
-    "sha256": "25960ac89a2c88f7611c2d591b594558a6d0718bf650457445f94fc68c2f0bdd",
-    "moblin_commit": "a04b3ed01577174ed701e23996f459631354b418",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: bed119d4-0983-48bb-ae5b-7594c5d82188)'}}",
+    "sha256": "5c0065231aab89e4c59d8024c84b43a2ae558de473c807c7fea92b0ff83a609d",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometry.kt",
-    "notes": [
-      "Removed the canCenter parameter from sceneEditorSnapAxis; the centre snap candidate is now always added to the candidate list.",
-      "Everything else in the file is unchanged, including the Android hand-written sceneEditorLayout copy/updatingXString form."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 40478,
-    "tokens_out": 1690,
-    "seconds": 6.4,
-    "ported_at": "2026-11-03T02:06:01+00:00"
+    "ported_at": "2026-11-28T20:16:34+00:00"
   },
   "Moblin/Various/Model/ModelResolvedScene.swift": {
     "status": "ok",
@@ -18196,28 +17923,12 @@
     "ported_at": "2026-11-28T02:15:40+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlStreams.swift": {
-    "status": "ok",
-    "sha256": "541e162384a7d5eb517eb9680667da8b69867888a2e5e0838b9b594709df0eb9",
-    "moblin_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
-    "mode": "full",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: f9ee037d-4485-44b3-82e0-90242f4fab7c)'}}",
+    "sha256": "971f33a1ce8dba807f037a7d6d1fe919247cf4577256cf53dae6239dcdea331b",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlStreams.kt",
-    "notes": [
-      "StreamUpdateEffects stays a private class with mutable fields because Swift threads it through many helpers as an inout parameter; a data class of vals cannot express that.",
-      "ChangeTracker is used as in the rest of the port: `x = tracker.apply(x, new)` for single values and `tracker.applyItems(list, newItems)` for in-place list replacement, mirroring Swift's `apply(&x, new)` / `applyItems(&list, new)`.",
-      "objectWillChange.send() is kept at the top of applyStreamUpdateEffects, since Model is the observable object of the port.",
-      "replay.layout is a SettingsWidgetLayout data class, so the Swift in-place writes become successive copy() calls followed by updatingXString/updatingYString/updatingSizeString.",
-      "Multi-streaming destinations are reused by index and the list is only replaced when the count differs, matching the Swift behaviour.",
-      "Kick channel lookup uses the callback form getKickChannelInfo(channelName, onComplete) and re-checks the channel name before storing ids, as in Swift.",
-      "All other calls are Model members declared by the other Model extension files (reloadStream, setStreamBitrate, updatePictureInPicture, ...) and are kept with their Swift names."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 50385,
-    "tokens_out": 18167,
-    "seconds": 74.9,
-    "ported_at": "2026-11-12T01:43:53+00:00"
+    "ported_at": "2026-11-28T20:16:38+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift": {
     "status": "ok",
