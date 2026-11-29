@@ -101,6 +101,7 @@ class BitrateRateControl(StrEnum):
 
 class VideoEffectType(StrEnum):
     LUT = "lut"
+    SHAPE = "shape"
 
 
 class ColorSpace(StrEnum):
@@ -303,6 +304,7 @@ def scene_widget_settings(
         "size": size,
         "migrated": True,
         "migrated2": True,
+        "centerOffsetMigrated": True,
     }
 
 
