@@ -1,16 +1,16 @@
 # Port report
 
-Generated 2026-11-29T00:52:26+00:00
+Generated 2026-11-30T01:41:02+00:00
 
 ## Summary
 
 | tier | done | error | stale | pending | skipped |
 |---|---|---|---|---|---|
-| logic | 153 | 6 | 0 | 0 | 0 |
+| logic | 150 | 9 | 0 | 0 | 0 |
 | platform | 53 | 4 | 0 | 0 | 0 |
-| test | 86 | 4 | 0 | 0 | 0 |
-| media | 138 | 18 | 0 | 0 | 0 |
-| ui | 364 | 14 | 0 | 0 | 0 |
+| test | 84 | 6 | 0 | 0 | 0 |
+| media | 137 | 19 | 0 | 0 | 0 |
+| ui | 362 | 17 | 0 | 0 | 0 |
 | apple_only | 1 | 0 | 0 | 0 | 0 |
 | skip | 0 | 0 | 0 | 0 | 20 |
 
@@ -93,52 +93,61 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 
 ## Errors
 
-- Moblin/Integrations/GoPro/GoProDevice.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: db9536d4-5995-4dec-9bea-454665edd47d)'}}
-- Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 290c4545-a794-4f59-bd14-07591996586c)'}}
-- Moblin/Media/HaishinKit/Util/ByteWriter.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: db24e5cf-304a-4a56-82d6-00055c4b220e)'}}
-- Moblin/Media/RtspClient/RtspClient.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 035d81b3-542e-4b82-b3ca-a89e3e67e3f8)'}}
-- Moblin/Media/RtspClient/RtspTransport.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: c111fa74-d190-446c-8e75-adb72eabad9f)'}}
-- Moblin/Media/Webrtc/WebrtcIngestClient.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 335179a9-72d4-4793-a1b0-2c320477d1ec)'}}
-- Moblin/MoblinApp.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 8ac1365e-edf0-488d-829f-3409873eddbb)'}}
-- Moblin/RemoteControl/RemoteControl.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 856cffa2-2e9b-449c-ad43-6ef9738d1a0a)'}}
-- Moblin/RemoteControl/RemoteControlChatConfigValidation.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 5fe1b831-8100-4bdf-9fa2-eb0835758eb1)'}}
-- Moblin/RemoteControl/RemoteControlStreamer.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 2fe51bbd-7b79-4c21-ab0b-d5e7813353d5)'}}
-- Moblin/Various/Model/ModelMoblinCloud.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 3446054b-d8ce-4e05-a98d-823c8d8e192e)'}}
-- Moblin/Various/Model/ModelRemoteControl.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 516d0f33-86e0-4d11-b0ea-0a694aea3076)'}}
-- Moblin/Various/Model/ModelRemoteControlChat.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 21df9767-0f78-42e3-b950-e43714d51470)'}}
-- Moblin/Various/Model/ModelRemoteControlStreams.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 0affa361-d36e-4cfa-b2b3-31dc9cd2c89d)'}}
-- Moblin/Various/Model/ModelSceneEditor.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 40d6ca25-cf3d-4f1b-8909-469a9d655879)'}}
-- Moblin/Various/Settings/Settings.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7558d83a-da74-404a-a1e2-a55d066c82da)'}}
-- Moblin/Various/Settings/SettingsChat.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 2cd82af3-7897-4837-8679-4165f6b4ecec)'}}
-- Moblin/Various/Settings/SettingsScene.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 05dad296-1755-4b8a-a0f5-b0202a3a872e)'}}
-- Moblin/Various/Settings/SettingsStream.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 484a53f9-0721-4442-ae1b-017401f91d74)'}}
-- Moblin/VideoEffects/Browser/BrowserEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4dfe8d72-8bb3-4328-b357-09864701fb91)'}}
-- Moblin/VideoEffects/EffectUtils.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 3d2a7d09-8167-4abd-999d-0b2ae6da5f62)'}}
-- Moblin/VideoEffects/PngTuberEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6399c878-5b83-4be2-bf5d-26c88061c686)'}}
-- Moblin/VideoEffects/Replay/ReplayEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 97094f82-c584-4bd5-a0a9-097fa462e97f)'}}
-- Moblin/VideoEffects/ShapeEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a731e605-cdd6-4b95-9a52-096ea3acffff)'}}
-- Moblin/VideoEffects/VTuber/VTuberEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a6d973df-4934-4c0b-82db-abd2d2b4d327)'}}
-- Moblin/View/ControlBar/ControlBarLandscapeView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 3bb2b0f2-933f-4e65-a4e3-d6082ed58a50)'}}
-- Moblin/View/ControlBar/ControlBarPortraitView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 8c75cbd5-15a5-49ac-b9c0-0b2cedb26f78)'}}
-- Moblin/View/ControlBar/QuickButton/QuickButtonGoProView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: b82e83e7-1904-45e2-9805-e907a3ca83fd)'}}
-- Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e2f40405-7a50-46a7-9dfe-64b829dc1767)'}}
-- Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e27b09d4-7fc8-4868-ac93-3f871d2f2429)'}}
-- Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: c1988f8a-7392-480d-b931-6dbbba6af5b4)'}}
-- Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1017bbcb-e7af-44f0-86ff-77110178f978)'}}
-- Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 0654f113-ea06-4dec-b307-279861a2f8f7)'}}
-- Moblin/View/Settings/Streams/Stream/Replay/StreamReplaySettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: b65197c6-79dd-4aba-ac4c-e6b934c755fc)'}}
-- Moblin/View/Stream/Overlay/Right/ReplayView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 5f6fb409-2cf7-4d06-bc85-be26362c0e56)'}}
-- Moblin/View/Stream/Overlay/Right/VideoPreviewView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 867b03e8-4b1e-4e3e-8bf0-232486d875bc)'}}
-- Moblin/View/Stream/Overlay/StreamOverlayChatView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 68d57d8f-d9f2-4dd7-bbd6-8515864c038e)'}}
-- Moblin/View/Stream/StreamView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 532e940e-bddf-460c-bf18-64fbfc64210e)'}}
-- Moblin/View/Utils/BannersView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 690ef272-756a-41ae-abed-4749dea51680)'}}
-- Moblin/View/Utils/PositionEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 3ecf16e7-223a-4387-b838-0cc2d3b70356)'}}
-- Moblin/View/Utils/SizeEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 81ebcc37-082e-40c3-a65b-61bf6cbf2285)'}}
-- Moblin/View/Utils/ValueEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 25a944a5-a44e-436b-9515-ff0abfb06a70)'}}
-- MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: dba60b05-8b2c-4cbc-b462-38ac8456ab7f)'}}
-- MoblinTests/Moblin/Various/Settings/SettingsSecretsSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 277c5bf7-64c2-4be0-b416-010e1d3a1d17)'}}
-- MoblinTests/Moblin/VideoEffects/EffectUtilsSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d1362891-54a7-459d-ae7a-87e772f9cfec)'}}
-- MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: b997301c-ac17-42bd-b41f-188760a93fbb)'}}
+- Moblin/Integrations/GoPro/GoProDevice.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: f652925f-3110-47c9-819a-94e3b1f1f5bc)'}}
+- Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: aa231398-d2ea-44db-9c68-cba4eae25880)'}}
+- Moblin/Media/HaishinKit/Util/ByteWriter.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: b66b8a8b-02f2-456a-ab55-e605b5ba6b0e)'}}
+- Moblin/Media/RtspClient/RtspClient.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d0db9f4c-1fe8-49fa-9237-80de1518d31f)'}}
+- Moblin/Media/RtspClient/RtspTransport.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4d5b8dc0-ceb1-4ad3-9c50-b876b45fba8f)'}}
+- Moblin/Media/Webrtc/WebrtcIngestClient.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 113ac8f2-b280-4894-ad0c-d3011767acc2)'}}
+- Moblin/MoblinApp.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e0dbc988-f470-4cd4-852a-b3a8c92526d2)'}}
+- Moblin/RemoteControl/RemoteControl.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e8fe8274-1a64-468c-b317-6889e9184879)'}}
+- Moblin/RemoteControl/RemoteControlChatConfigValidation.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 8a763086-17b6-48cc-8d90-4bef244038ca)'}}
+- Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 16c1f974-40e0-4644-b01f-2f0520f914e0)'}}
+- Moblin/RemoteControl/RemoteControlStreamer.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 278c90e2-3895-40b1-b209-b8558254462d)'}}
+- Moblin/Various/FeatureVideos.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: c19d7740-09ec-4912-b8c9-fa966d00367d)'}}
+- Moblin/Various/Model/ModelMoblinCloud.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 268c300f-a166-41a8-b6e9-520069ae5a4b)'}}
+- Moblin/Various/Model/ModelRemoteControl.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6b232e7b-fdc9-4121-9b0f-1680db1cb53b)'}}
+- Moblin/Various/Model/ModelRemoteControlChat.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6dcdf2f5-607a-4fca-920a-a1c0798615f1)'}}
+- Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: fe07b033-3268-4194-b6ba-3bfde1359741)'}}
+- Moblin/Various/Model/ModelRemoteControlStreams.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 807e2a8f-04ad-498e-b903-50b3f907521d)'}}
+- Moblin/Various/Model/ModelScene.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 305c7d65-a3c9-41f7-a7a6-bf90004fd13b)'}}
+- Moblin/Various/Model/ModelSceneEditor.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 63ce7a49-b55f-47f0-872e-b9e9dfb0fac2)'}}
+- Moblin/Various/Settings/Settings.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 04bf9c79-7e0b-4dd4-b103-2ffff4614665)'}}
+- Moblin/Various/Settings/SettingsChat.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 33ae04ec-9931-478e-8726-31407271592a)'}}
+- Moblin/Various/Settings/SettingsScene.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e0e995d0-f58e-40d8-9b2d-52cf4ea9f1a5)'}}
+- Moblin/Various/Settings/SettingsStream.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 97d4890b-e1ae-4132-a7fa-24fa0d7898f7)'}}
+- Moblin/VideoEffects/Browser/BrowserEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: ef0f5a52-876d-4365-b195-90ce6ac0813c)'}}
+- Moblin/VideoEffects/EffectUtils.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e3b9baa2-16f9-4f06-9108-e6023fc3eb0a)'}}
+- Moblin/VideoEffects/PngTuberEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 2e6597bd-0cad-4880-a3cd-32306dbbb450)'}}
+- Moblin/VideoEffects/Replay/ReplayEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1851c23f-7467-4236-8235-8098ea6cfd5e)'}}
+- Moblin/VideoEffects/ShapeEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d81ee526-49b8-407a-9bfb-02354d03d526)'}}
+- Moblin/VideoEffects/VTuber/VTuberEffect.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7f37a015-953c-46c5-b481-cf21a88208f9)'}}
+- Moblin/View/ControlBar/ControlBarLandscapeView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1f997762-2e1e-4fdd-934d-bbec4f25ad3c)'}}
+- Moblin/View/ControlBar/ControlBarPortraitView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a331667e-cc76-4f2a-9b57-520f6ce29dd1)'}}
+- Moblin/View/ControlBar/QuickButton/QuickButtonGoProView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9fc8f9a6-466d-4e62-adb0-6b5541280748)'}}
+- Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6f6f2840-39b1-43f3-852f-3d4d30544fe9)'}}
+- Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 0fc6c940-2c4f-4b52-9187-cf7158b26360)'}}
+- Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7210aa4d-050b-4709-baa0-acceb72432ad)'}}
+- Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e116f4c6-27ae-4793-a1de-8dcdab58fe89)'}}
+- Moblin/View/Settings/Scenes/Widgets/Widget/Effects/ShapeEffectView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 8e730f9d-16bc-49a2-aba5-b9bb9ea281a0)'}}
+- Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1cd3678b-22e1-4611-bcd7-d9e9c7a9a035)'}}
+- Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 93388636-76a8-4c0f-a84d-e2b1a66adcef)'}}
+- Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9978150e-ea63-456c-9374-f6384ab5bcfc)'}}
+- Moblin/View/Settings/Streams/Stream/Replay/StreamReplaySettingsView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 3a5914f1-cf0a-44c5-9034-cb5a286c118e)'}}
+- Moblin/View/Stream/Overlay/Right/ReplayView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 53873d43-8323-42ea-a8be-de5c2027f339)'}}
+- Moblin/View/Stream/Overlay/Right/VideoPreviewView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a4597140-3480-4c43-b521-30f98fb6c4b9)'}}
+- Moblin/View/Stream/Overlay/StreamOverlayChatView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: c24e18d9-d36c-4049-a9fd-357a9c3c9a4e)'}}
+- Moblin/View/Stream/StreamView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: f28aa539-8281-4bf9-95d1-c32008bdf101)'}}
+- Moblin/View/Utils/BannersView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e244243c-9218-4c6f-8929-dcb90cd37018)'}}
+- Moblin/View/Utils/PositionEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 902a4ef8-c374-4640-ba12-4d8dc4db9e6d)'}}
+- Moblin/View/Utils/SizeEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4cbf25c8-f2da-47f9-bb1f-100a05f35123)'}}
+- Moblin/View/Utils/ValueEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9aa3c4c3-b9f5-4cb2-9494-d36f511d5636)'}}
+- MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e241f7a5-3525-4b41-9e7e-f0f44ea2d274)'}}
+- MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 5190ba47-4db2-4c72-863e-cf16b42b7a5d)'}}
+- MoblinTests/Moblin/Various/Settings/SettingsSceneWidgetSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e03c4135-0271-45dd-9763-e921ad4a5288)'}}
+- MoblinTests/Moblin/Various/Settings/SettingsSecretsSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9eac56d6-ff7d-400b-8b40-075b343933c4)'}}
+- MoblinTests/Moblin/VideoEffects/EffectUtilsSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a3ab8b7e-7384-4699-816a-639e9fe176c7)'}}
+- MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7f91240e-014e-45e3-9032-e76936f9400d)'}}
 
 ## Ported files
 
@@ -314,7 +323,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Obs/ObsWebSocket.swift | app/src/main/java/com/moblin/android/obs/ObsWebSocket.kt | deepseek-flash | 132.1 |
 | Moblin/RemoteControl/RemoteControlAssistant.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAssistant.kt | deepseek-flash | 44.5 |
 | Moblin/RemoteControl/RemoteControlRelay.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlRelay.kt | deepseek-flash | 40.2 |
-| Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidation.kt | deepseek-flash | 15.9 |
 | Moblin/RemoteControl/RemoteControlStreamConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidation.kt | deepseek-flash | 10.7 |
 | Moblin/RemoteControl/RemoteControlWeb.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlWeb.kt | deepseek-flash | 29.7 |
 | Moblin/StreamingPlatforms/Kick/KickApi.swift | app/src/main/java/com/moblin/android/streamingplatforms/kick/KickApi.kt | deepseek-flash | 16.4 |
@@ -341,7 +349,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Various/ChatTextToSpeech.swift | app/src/main/java/com/moblin/android/various/ChatTextToSpeech.kt | deepseek-flash | 22.2 |
 | Moblin/Various/Detection.swift | app/src/main/java/com/moblin/android/various/Detection.kt | deepseek-flash | 21.6 |
 | Moblin/Various/FaxReceiver.swift | app/src/main/java/com/moblin/android/various/FaxReceiver.kt | deepseek-flash | 8.8 |
-| Moblin/Various/FeatureVideos.swift | app/src/main/java/com/moblin/android/various/FeatureVideos.kt | deepseek-flash | 2.4 |
 | Moblin/Various/Gimbal.swift | app/src/main/java/com/moblin/android/various/Gimbal.kt | deepseek-flash | 27.5 |
 | Moblin/Various/Haptics.swift | app/src/main/java/com/moblin/android/various/Haptics.kt | deepseek-flash | 102.1 |
 | Moblin/Various/KeepSpeakerAlive.swift | app/src/main/java/com/moblin/android/various/KeepSpeakerAlive.kt | deepseek-flash | 4.2 |
@@ -393,13 +400,11 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Various/Model/ModelPictureInPicture.swift | app/src/main/java/com/moblin/android/various/model/ModelPictureInPicture.kt | deepseek-flash | 36.4 |
 | Moblin/Various/Model/ModelRecording.swift | app/src/main/java/com/moblin/android/various/model/ModelRecording.kt | deepseek-flash | 8.3 |
 | Moblin/Various/Model/ModelRemoteControlScenes.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt | deepseek-flash | 14.1 |
-| Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControlSettingsUpdate.kt | deepseek-flash | 29.3 |
 | Moblin/Various/Model/ModelReplay.swift | app/src/main/java/com/moblin/android/various/model/ModelReplay.kt | deepseek-flash | 8.1 |
 | Moblin/Various/Model/ModelResolvedScene.swift | app/src/main/java/com/moblin/android/various/model/ModelResolvedScene.kt | deepseek-flash | 14.9 |
 | Moblin/Various/Model/ModelRistServer.swift | app/src/main/java/com/moblin/android/various/model/ModelRistServer.kt | deepseek-flash | 10.7 |
 | Moblin/Various/Model/ModelRtmpServer.swift | app/src/main/java/com/moblin/android/various/model/ModelRtmpServer.kt | deepseek-flash | 6.5 |
 | Moblin/Various/Model/ModelRtspClient.swift | app/src/main/java/com/moblin/android/various/model/ModelRtspClient.kt | deepseek-flash | 4.5 |
-| Moblin/Various/Model/ModelScene.swift | app/src/main/java/com/moblin/android/various/model/ModelScene.kt | deepseek-flash | 53.7 |
 | Moblin/Various/Model/ModelScoreboard.swift | app/src/main/java/com/moblin/android/various/model/ModelScoreboard.kt | deepseek-flash | 26.4 |
 | Moblin/Various/Model/ModelScreenCapture.swift | app/src/main/java/com/moblin/android/various/model/ModelScreenCapture.kt | deepseek-flash | 8.0 |
 | Moblin/Various/Model/ModelSettingsImportExport.swift | app/src/main/java/com/moblin/android/various/model/ModelSettingsImportExport.kt | deepseek-flash | 5.3 |
@@ -686,7 +691,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/View/Settings/Scenes/Widgets/Widget/Effects/MaskEffectView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/MaskEffectView.kt | deepseek-flash | 21.0 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/Effects/OpacityEffectView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/OpacityEffectView.kt | deepseek-flash | 4.4 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/Effects/RemoveBackgroundEffectView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/RemoveBackgroundEffectView.kt | deepseek-flash | 5.1 |
-| Moblin/View/Settings/Scenes/Widgets/Widget/Effects/ShapeEffectView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/ShapeEffectView.kt | deepseek-flash | 8.9 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectWizardSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/WidgetEffectWizardSettingsView.kt | deepseek-flash | 15.1 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/WidgetEffectsView.kt | deepseek-flash | 21.5 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/Image/WidgetImageSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/image/WidgetImageSettingsView.kt | deepseek-flash | 11.2 |
@@ -707,7 +711,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/vtuber/WidgetVTuberSettingsView.kt | deepseek-flash | 13.6 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/videosource/WidgetVideoSourceSettingsView.kt | deepseek-flash | 10.5 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/WheelOfLuck/WidgetWheelOfLuckSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wheelofluck/WidgetWheelOfLuckSettingsView.kt | deepseek-flash | 14.9 |
-| Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetWizardSettingsView.kt | deepseek-flash | 11.3 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBingoCardSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardBingoCardSettingsView.kt | deepseek-flash | 19.8 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardBrowserSettingsView.kt | deepseek-flash | 25.1 |
 | Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardImageSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardImageSettingsView.kt | deepseek-flash | 21.5 |
@@ -897,7 +900,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | MoblinTests/Moblin/Moblink/MoblinkSuite.swift | app/src/test/java/com/moblin/android/moblink/MoblinkSuite.kt | deepseek-flash | 25.3 |
 | MoblinTests/Moblin/Obs/ObsWebSocketServerMock.swift | app/src/test/java/com/moblin/android/obs/ObsWebSocketServerMock.kt | deepseek-flash | 93.1 |
 | MoblinTests/Moblin/Obs/ObsWebSocketSuite.swift | app/src/test/java/com/moblin/android/obs/ObsWebSocketSuite.kt | deepseek-flash | 140.0 |
-| MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidationSuite.kt | deepseek-flash | 26.8 |
 | MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidationSuite.kt | deepseek-flash | 110.6 |
 | MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt | deepseek-flash | 53.8 |
 | MoblinTests/Moblin/StreamingPlatforms/Kick/KickChatSegmentsSuite.swift | app/src/test/java/com/moblin/android/streamingplatforms/kick/KickChatSegmentsSuite.kt | deepseek-flash | 5.5 |
@@ -924,7 +926,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | MoblinTests/Moblin/Various/Settings/SettingsGameControllerSuite.swift | app/src/test/java/com/moblin/android/various/settings/SettingsGameControllerSuite.kt | deepseek-flash | 12.7 |
 | MoblinTests/Moblin/Various/Settings/SettingsMacrosSuite.swift | app/src/test/java/com/moblin/android/various/settings/SettingsMacrosSuite.kt | deepseek-flash | 14.1 |
 | MoblinTests/Moblin/Various/Settings/SettingsMoblinkSuite.swift | app/src/test/java/com/moblin/android/various/settings/SettingsMoblinkSuite.kt | deepseek-flash | 5.0 |
-| MoblinTests/Moblin/Various/Settings/SettingsSceneWidgetSuite.swift | app/src/test/java/com/moblin/android/various/settings/SettingsSceneWidgetSuite.kt | deepseek-flash | 19.1 |
 | MoblinTests/Moblin/Various/Settings/SettingsStreamSuite.swift | app/src/test/java/com/moblin/android/various/settings/SettingsStreamSuite.kt | deepseek-flash | 16.8 |
 | MoblinTests/Moblin/Various/Settings/SettingsSuite.swift | app/src/test/java/com/moblin/android/various/settings/SettingsSuite.kt | deepseek-flash | 10.2 |
 | MoblinTests/Moblin/Various/Storages/ReplaysStorageSuite.swift | app/src/test/java/com/moblin/android/various/storages/ReplaysStorageSuite.kt | deepseek-flash | 5.5 |

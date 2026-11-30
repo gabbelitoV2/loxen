@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-11-29T22:43:38+00:00",
+  "generated": "2026-11-30T01:40:17+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -1495,8 +1495,8 @@
     },
     {
       "path": "Moblin/Various/FeatureVideos.swift",
-      "lines": 35,
-      "sha256": "35df62aa4b7813a25becd65133f8e9f866934fd584e9762d388036c4702ed0fc",
+      "lines": 40,
+      "sha256": "1994ad2624a365b441da5b58fff81fce71af3def1c91dcc41bbe4a78a2547c51",
       "imports": [
         "Foundation"
       ],
@@ -8680,8 +8680,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlChatConfigValidation.swift",
-      "lines": 75,
-      "sha256": "7d7e06788fd43bdb009a8e1434789d268c41b269d2f78e719357cfc8be25f367",
+      "lines": 78,
+      "sha256": "beaa71c404901ef0e8ebd62be81a0ed8495b9aebb9a21a07fedc4f3bebf58234",
       "imports": [
         "Foundation"
       ],
@@ -9319,8 +9319,8 @@
     },
     {
       "path": "Moblin/VideoEffects/EffectUtils.swift",
-      "lines": 276,
-      "sha256": "c1a2fec06cdd03959c373b1c989443acb7877cc9587d97941b0e220930aa631c",
+      "lines": 289,
+      "sha256": "2f6257dc984be54fcf8a234fe751d944401f698bcbf3e513f3082d0395527a40",
       "imports": [
         "CoreImage",
         "MetalPetal",
@@ -9626,8 +9626,8 @@
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift",
-      "lines": 140,
-      "sha256": "5c0065231aab89e4c59d8024c84b43a2ae558de473c807c7fea92b0ff83a609d",
+      "lines": 264,
+      "sha256": "62a163bf57caf9fee697f2ed1b6a2ea2b3dca4ebe494e2d5b5d8115286f6131f",
       "imports": [
         "CoreGraphics",
         "Foundation"
@@ -9635,7 +9635,8 @@
       "tier": "logic",
       "declared_types": [
         "SceneEditorSnap",
-        "SceneEditorResizeSnap"
+        "SceneEditorResizeSnap",
+        "SceneEditorEdge"
       ],
       "private_types": [],
       "declared_functions": [
@@ -9644,7 +9645,15 @@
         "sceneEditorHandlePoint",
         "sceneEditorFixedPoint",
         "sceneEditorResizedRect",
+        "sceneEditorEdgePoint",
+        "sceneEditorEdgeLine",
+        "sceneEditorCroppedEdges",
+        "sceneEditorUncroppedRect",
+        "sceneEditorCropEdgeRange",
+        "sceneEditorSnapEdge",
+        "sceneEditorCroppedRect",
         "sceneEditorLayout",
+        "sceneEditorCroppedLayout",
         "sceneEditorAlignedLayout",
         "sceneEditorTapSelection"
       ],
@@ -10194,6 +10203,34 @@
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.effects",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/RemoveBackgroundEffectView.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Utils/RgbColorPickerView.swift"
+      ],
+      "wave": 12
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/ShapeEffectView.swift",
+      "lines": 69,
+      "sha256": "0f24907c7aeddfbd6c57ab385f3e8ccd51cccf8c383901f646332831f543621a",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "CornerRadiusView",
+        "BorderView",
+        "ShapeEffectView"
+      ],
+      "private_types": [
+        "CornerRadiusView",
+        "BorderView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.effects",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/ShapeEffectView.kt",
       "deps": [
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
@@ -10801,29 +10838,6 @@
       "deps": [
         "Moblin/Various/MoblinSettingsUrl.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift"
-      ],
-      "wave": 12
-    },
-    {
-      "path": "MoblinTests/Moblin/Various/Settings/SettingsSceneWidgetSuite.swift",
-      "lines": 51,
-      "sha256": "3b7bb18f4688095ca932bebc892837e1cbc72821861f6ef7daaeacc95da4e145",
-      "imports": [
-        "Foundation",
-        "Testing"
-      ],
-      "tier": "test",
-      "declared_types": [
-        "SettingsSceneWidgetSuite"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.various.settings",
-      "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSceneWidgetSuite.kt",
-      "deps": [
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/Various/Settings/SettingsStream.swift"
       ],
       "wave": 12
     },
@@ -11663,8 +11677,8 @@
     },
     {
       "path": "MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift",
-      "lines": 221,
-      "sha256": "7f2d84262d88de05f795b4cd29c14f2b617d5eff01735337ba9e571537315405",
+      "lines": 363,
+      "sha256": "154cb6090c32471e0ce45dae9e12c63562d3888913e0046229c3c47936a6e73f",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -12427,8 +12441,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsChat.swift",
-      "lines": 1082,
-      "sha256": "44cf5288082f8f898dfe07507bc31c79d754afc366d15f08180bc95a49ee603f",
+      "lines": 1085,
+      "sha256": "6bf289f25790ddda49aa65e3f24b3ce87541016906084401c979805edaa90256",
       "imports": [
         "Foundation",
         "SwiftUI"
@@ -14980,8 +14994,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlChat.swift",
-      "lines": 197,
-      "sha256": "304064b92f623a47c8d00a63f041f03eef7b454d17b718ea33b6f8183f77709b",
+      "lines": 208,
+      "sha256": "4b7876112d5b112eb0f9303097a5de7031c66733abde6827cba90b6389e6d9ab",
       "imports": [
         "Foundation"
       ],
@@ -14993,6 +15007,7 @@
         "ChatUpdateEffects"
       ],
       "declared_functions": [
+        "updateChatBotAliases",
         "updateChatBotPermissions"
       ],
       "declared_globals": [],
@@ -16336,8 +16351,8 @@
     },
     {
       "path": "MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift",
-      "lines": 173,
-      "sha256": "b7294b4eaa81bd7455c8413ea7013f86f932633fa623a383a2a26ab6fbeb67d9",
+      "lines": 196,
+      "sha256": "d75023d5541269075262bf5cb6c00a7bd4f71a70e0c5aa3b561658e08e5d2e2c",
       "imports": [
         "Foundation",
         "Testing"
@@ -16360,9 +16375,34 @@
       "wave": 23
     },
     {
+      "path": "MoblinTests/Moblin/Various/Settings/SettingsSceneWidgetSuite.swift",
+      "lines": 146,
+      "sha256": "e4fd8b6f1d1b83f4c9aa544ec17de828cca0a780e6c585c01e25cc7aae9f6821",
+      "imports": [
+        "Foundation",
+        "Testing"
+      ],
+      "tier": "test",
+      "declared_types": [
+        "SettingsSceneWidgetSuite"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.various.settings",
+      "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSceneWidgetSuite.kt",
+      "deps": [
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/Various/Settings/SettingsStream.swift",
+        "MoblinTests/TestUtils.swift"
+      ],
+      "wave": 23
+    },
+    {
       "path": "MoblinTests/Moblin/VideoEffects/EffectUtilsSuite.swift",
-      "lines": 242,
-      "sha256": "e37654f846d44faf62ded4010e520c2b2bbc5d75154ee223bcb9325b5d94ddd4",
+      "lines": 287,
+      "sha256": "3980e01653722e2c7a96326f43ba634a0a770bad4c2ccdb775ca20d5dd2979d5",
       "imports": [
         "CoreImage",
         "Testing"
@@ -16382,7 +16422,8 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift",
         "Moblin/VideoEffects/ShapeEffect.swift",
-        "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift"
+        "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift",
+        "MoblinTests/TestUtils.swift"
       ],
       "wave": 23
     },
@@ -17411,8 +17452,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
-      "lines": 154,
-      "sha256": "c9ba509bc2cc60497d264dd3b28a0b765917b45cab9d0d562dad53129880efd5",
+      "lines": 155,
+      "sha256": "df379fa3d29767a3c0b6763c78932d21141cdd605622fdf98b3b44c2d747cedd",
       "imports": [
         "AVFoundation",
         "CoreImage",
@@ -17772,8 +17813,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelSceneEditor.swift",
-      "lines": 330,
-      "sha256": "0e8743525f4331c6679b0ddfcc01a43a577d448f163831960988296d69210cc7",
+      "lines": 335,
+      "sha256": "6ee1613e3ef44d2a66b5054593aa6b558ce41e09f14042db274009c77550fe6c",
       "imports": [
         "Foundation",
         "ImageIO"
@@ -18346,8 +18387,8 @@
     },
     {
       "path": "Moblin/VideoEffects/ShapeEffect.swift",
-      "lines": 195,
-      "sha256": "81cbe7efd7c4bcb64165f201ece30d476f368f657a27ada4357c7b4f88d60e8d",
+      "lines": 182,
+      "sha256": "d729a3dace328d4e7cc94af0e7fb7248793fabde579c5e8844339f38090d281b",
       "imports": [
         "CoreImage",
         "MetalPetal"
@@ -19466,39 +19507,6 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/MaskEffect.swift",
         "Moblin/View/Utils/HCenter.swift",
-        "Moblin/View/Utils/RgbColorPickerView.swift"
-      ],
-      "wave": 27
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/ShapeEffectView.swift",
-      "lines": 166,
-      "sha256": "4335ccc3c2034ba7c5c22abcdf195d05c1dc5b612bfc76dac99999354ce1a3c9",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "CornerRadiusView",
-        "BorderView",
-        "CropView",
-        "ShapeEffectView"
-      ],
-      "private_types": [
-        "CornerRadiusView",
-        "BorderView",
-        "CropView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.effects",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/ShapeEffectView.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift",
         "Moblin/View/Utils/RgbColorPickerView.swift"
       ],
       "wave": 27
@@ -21030,8 +21038,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControl.swift",
-      "lines": 1573,
-      "sha256": "ff0913b47cd24ca48df8ecb14ef1cc9a2e245ac7b8c8b53ca3cd9711f92e3284",
+      "lines": 1585,
+      "sha256": "60d6197db34b1ac345909c927dcc108bd8922fcdfa9cbf98eb8dd1e40f9d6239",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -21602,8 +21610,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift",
-      "lines": 501,
-      "sha256": "52100cdaba1b71df01e38dc0c5880490f16ddf36ea29bf4ab2d7b4a1ac3637ba",
+      "lines": 515,
+      "sha256": "06eef4f1c14183b9ba7e398e1222a10524ee0f0f2597ae1853db3ced6491a014",
       "imports": [
         "Foundation"
       ],
@@ -21741,8 +21749,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift",
-      "lines": 802,
-      "sha256": "1c3173a30e79f319d576a056543a9e9e5b5416ed7b3538a25c3513b4a4980ea1",
+      "lines": 797,
+      "sha256": "de701a0f7cc9f62128570add3e54bdbac410fb8b1e39be8271025a826ee110d8",
       "imports": [
         "Foundation"
       ],
@@ -21768,8 +21776,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelScene.swift",
-      "lines": 2009,
-      "sha256": "39b61bec13506433f785250e4815192659df0208e5e35884062a4cbdfdede3b8",
+      "lines": 2010,
+      "sha256": "ca944fdd2728ea83be90d9331d36fdc21c13b921bbeaea3e18372916b7a486d1",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -21848,8 +21856,8 @@
     },
     {
       "path": "Moblin/Various/Settings/Settings.swift",
-      "lines": 2580,
-      "sha256": "81b32224afd629ce7a0b4faab29792169b74fbc6d2a291b045a3d38d3fc93632",
+      "lines": 2604,
+      "sha256": "82cd35c8d508ff51eaa6ae3bbefdd19e7eb0fccb3d758129f0c0cefb06dbdc70",
       "imports": [
         "AVFoundation",
         "SwiftUI",
@@ -21972,8 +21980,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsScene.swift",
-      "lines": 4381,
-      "sha256": "c495611473255a3ea165f785875632d48c5ee091b1ed108fbe87df808a79de0a",
+      "lines": 4421,
+      "sha256": "7c30bb1dead1871b0c22b68d1c43df7be1df2e7db5ed5353eb24340f82f89dec",
       "imports": [
         "AVFoundation",
         "SwiftUI"
@@ -22046,6 +22054,7 @@
         "SettingsWidgetPomodoroTimer",
         "SettingsWidgetChatEmoteCombo",
         "SettingsWidget",
+        "SettingsWidgetLayoutCrop",
         "SettingsWidgetLayout",
         "SettingsSceneWidget",
         "SettingsSceneCameraPosition",
@@ -23672,8 +23681,8 @@
     },
     {
       "path": "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift",
-      "lines": 771,
-      "sha256": "737d153df8513907536b490c226d44685d962292dbed9d0749a9118657209457",
+      "lines": 821,
+      "sha256": "29aab844070414385c632be5e1cf2113deb309d1eb68405b852d0abc454951ca",
       "imports": [
         "Foundation",
         "Testing"
@@ -24100,8 +24109,8 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
-      "lines": 368,
-      "sha256": "0e42963f1b3ac737f733a023017da7ca39e573e4c430f894358904f4fba86897",
+      "lines": 369,
+      "sha256": "3f877e5185062132a34982434d756f09bf43396b18032907d6cb91a9f9f8dc55",
       "imports": [
         "SwiftUI"
       ],
@@ -24150,6 +24159,7 @@
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
         "Moblin/View/Utils/DraggableItemPrefixView.swift",
+        "Moblin/View/Utils/FeatureVideoView.swift",
         "Moblin/View/Utils/IconAndTextView.swift",
         "Moblin/View/Utils/InlinePickerView.swift",
         "Moblin/View/Utils/NameEditView.swift",
@@ -24161,8 +24171,8 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift",
-      "lines": 18,
-      "sha256": "a5fc5203cf3c641ae03aed8e1c73d0ad85870fda81630698aed97bfde2ab4dd1",
+      "lines": 19,
+      "sha256": "c268ab65c099dbc489e0c24ef4de851618c06db8fe7e9cddc59e52dcef5f6249",
       "imports": [
         "SwiftUI"
       ],
@@ -24179,7 +24189,8 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift"
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
+        "Moblin/View/Utils/FeatureVideoView.swift"
       ],
       "wave": 44
     },
@@ -24525,7 +24536,7 @@
     {
       "path": "Moblin/View/Settings/Streams/Stream/Replay/StreamReplaySettingsView.swift",
       "lines": 211,
-      "sha256": "bb7c8f6d0a9cc9619c3ad52ecebda8c77a0f957f007782efd8810987bf7c8d12",
+      "sha256": "7f3c72eda9a316fef9c210465727311a78b25b76d67dbf8f8aba47e6e3497e27",
       "imports": [
         "CoreMedia",
         "SwiftUI",
@@ -25793,8 +25804,8 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
-      "lines": 300,
-      "sha256": "5b90e9a1546bb10cb3939019432c585c8221699252e0080a7446ceead4bdd97f",
+      "lines": 312,
+      "sha256": "3f7aaec7240201c0bbde61f778a079ec522b6137b2d2a9abefac797fe170b68a",
       "imports": [
         "CoreMedia",
         "SwiftUI"
@@ -25848,199 +25859,31 @@
       "wave": 52
     },
     {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-      "lines": 244,
-      "sha256": "d3b962756bdc9960ad4e02dfeae87ee4cba84aee350ed7857428e0b85a2a0f03",
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
+      "lines": 37,
+      "sha256": "16545b8c7f90e39404500934eba677c1ac91fa179f6e17246ed29cd9a80bb96f",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
-        "AddWidgetToSceneView",
-        "SceneToAddWidgetTo",
-        "SelectScenesView",
-        "WidgetWizardSelectScenesNavigationView",
-        "WidgetWizardSheetView",
-        "WidgetWizardSettingsView"
+        "WidgetWizardSceneSettingsView"
       ],
-      "private_types": [
-        "AddWidgetToSceneView",
-        "SceneToAddWidgetTo",
-        "SelectScenesView"
-      ],
-      "declared_functions": [
-        "basicWidgetSettingsTitle"
-      ],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetWizardSettingsView.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelScene.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBingoCardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardImageSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardPngTuberSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardScoreboardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVTuberSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardWheelOfLuckSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
-        "Moblin/View/Utils/ButtonView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift"
-      ],
-      "wave": 52
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
-      "lines": 79,
-      "sha256": "6dd9ab565ea223d41c93126f1292e7ba79edbd9955cfb8ab240960d0c0bd5ff0",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "SlideView",
-        "SlidesView",
-        "WidgetWizardSlideshowSettingsView"
-      ],
-      "private_types": [
-        "SlideView",
-        "SlidesView"
-      ],
+      "private_types": [],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSlideshowSettingsView.kt",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSceneSettingsView.kt",
       "deps": [
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Model/ModelScene.swift",
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
+        "Moblin/View/Settings/Scenes/ScenesSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Utils/AddButtonView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
+        "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 53
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/WidgetsSettingsView.swift",
-      "lines": 71,
-      "sha256": "cb287db58514e86a28e4891226232cbd53af34d927890a7a58fe473d90a823aa",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WidgetsSettingsItemView",
-        "WidgetsSettingsView"
-      ],
-      "private_types": [
-        "WidgetsSettingsItemView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/WidgetsSettingsView.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/DraggableItemPrefixView.swift",
-        "Moblin/View/Utils/IconAndTextView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
-      ],
-      "wave": 53
-    },
-    {
-      "path": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift",
-      "lines": 944,
-      "sha256": "67106b3b5ea8f9d7e812b3399e3faebd52773330c2deca3ea02316674e8a04c4",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "SceneEditorEditMode",
-        "SceneEditorEdit",
-        "SceneEditorSelection",
-        "KeepInsideLayout",
-        "WidgetOutlineLabelView",
-        "SceneEditorCanvasView",
-        "SceneEditorButtonView",
-        "SceneEditorButtonGroupView",
-        "SceneEditorEnableButtonView",
-        "SceneEditorDrawOrderButtonsView",
-        "SceneEditorPopoverRowView",
-        "SceneEditorPopoverTitleView",
-        "SceneEditorPopoverCreateRowView",
-        "SceneEditorPopoverListView",
-        "SceneEditorScenesButtonView",
-        "SceneEditorEnableSceneButtonView",
-        "SceneEditorDeleteSceneButtonView",
-        "SceneEditorSelectWidgetButtonView",
-        "SceneEditorAddWidgetButtonView",
-        "SceneEditorToolbarView",
-        "SceneEditorView"
-      ],
-      "private_types": [
-        "SceneEditorEditMode",
-        "SceneEditorEdit",
-        "SceneEditorSelection",
-        "KeepInsideLayout",
-        "WidgetOutlineLabelView",
-        "SceneEditorCanvasView",
-        "SceneEditorButtonView",
-        "SceneEditorButtonGroupView",
-        "SceneEditorEnableButtonView",
-        "SceneEditorDrawOrderButtonsView",
-        "SceneEditorPopoverRowView",
-        "SceneEditorPopoverTitleView",
-        "SceneEditorPopoverCreateRowView",
-        "SceneEditorPopoverListView",
-        "SceneEditorScenesButtonView",
-        "SceneEditorEnableSceneButtonView",
-        "SceneEditorDeleteSceneButtonView",
-        "SceneEditorSelectWidgetButtonView",
-        "SceneEditorAddWidgetButtonView",
-        "SceneEditorToolbarView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.controlbar.quickbutton.sceneeditor",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorView.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelSceneEditor.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift",
-        "Moblin/View/MainView.swift",
-        "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Settings/SettingsView.swift",
-        "Moblin/View/Stream/StreamView.swift",
-        "Moblin/View/Utils/IconAndTextView.swift"
-      ],
-      "wave": 54
+      "wave": 52
     },
     {
       "path": "Moblin/View/MainView.swift",
@@ -26145,6 +25988,202 @@
         "Moblin/View/Stream/StreamView.swift",
         "Moblin/View/Stream/TallyView.swift",
         "Moblin/View/WebBrowser/WebBrowserView.swift"
+      ],
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+      "lines": 250,
+      "sha256": "cf230587b95541d768b76248fdb4cabd4609077f62b198b504681e74ba842f5e",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "AddWidgetToSceneView",
+        "SceneToAddWidgetTo",
+        "SelectScenesView",
+        "WidgetWizardSelectScenesNavigationView",
+        "WidgetWizardSheetView",
+        "WidgetWizardSettingsView"
+      ],
+      "private_types": [
+        "AddWidgetToSceneView",
+        "SceneToAddWidgetTo",
+        "SelectScenesView"
+      ],
+      "declared_functions": [
+        "basicWidgetSettingsTitle"
+      ],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetWizardSettingsView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBingoCardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardImageSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardPngTuberSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardScoreboardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVTuberSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardWheelOfLuckSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift"
+      ],
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
+      "lines": 79,
+      "sha256": "6dd9ab565ea223d41c93126f1292e7ba79edbd9955cfb8ab240960d0c0bd5ff0",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "SlideView",
+        "SlidesView",
+        "WidgetWizardSlideshowSettingsView"
+      ],
+      "private_types": [
+        "SlideView",
+        "SlidesView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSlideshowSettingsView.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Utils/AddButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
+      ],
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/WidgetsSettingsView.swift",
+      "lines": 71,
+      "sha256": "cb287db58514e86a28e4891226232cbd53af34d927890a7a58fe473d90a823aa",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "WidgetsSettingsItemView",
+        "WidgetsSettingsView"
+      ],
+      "private_types": [
+        "WidgetsSettingsItemView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/WidgetsSettingsView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift",
+        "Moblin/View/Utils/IconAndTextView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
+      ],
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift",
+      "lines": 1085,
+      "sha256": "649bd9c2d575e9eb6de1b64aacee00b9f0a6fd15af7f6a4db40221491f116556",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "SceneEditorEditMode",
+        "SceneEditorEdit",
+        "SceneEditorSelection",
+        "KeepInsideLayout",
+        "WidgetOutlineLabelView",
+        "SceneEditorCanvasView",
+        "SceneEditorButtonView",
+        "SceneEditorButtonGroupView",
+        "SceneEditorEnableButtonView",
+        "SceneEditorDrawOrderButtonsView",
+        "SceneEditorPopoverRowView",
+        "SceneEditorPopoverTitleView",
+        "SceneEditorPopoverCreateRowView",
+        "SceneEditorPopoverListView",
+        "SceneEditorScenesButtonView",
+        "SceneEditorEnableSceneButtonView",
+        "SceneEditorDeleteSceneButtonView",
+        "SceneEditorSelectWidgetButtonView",
+        "SceneEditorAddWidgetButtonView",
+        "SceneEditorToolbarView",
+        "SceneEditorView"
+      ],
+      "private_types": [
+        "SceneEditorEditMode",
+        "SceneEditorEdit",
+        "SceneEditorSelection",
+        "KeepInsideLayout",
+        "WidgetOutlineLabelView",
+        "SceneEditorCanvasView",
+        "SceneEditorButtonView",
+        "SceneEditorButtonGroupView",
+        "SceneEditorEnableButtonView",
+        "SceneEditorDrawOrderButtonsView",
+        "SceneEditorPopoverRowView",
+        "SceneEditorPopoverTitleView",
+        "SceneEditorPopoverCreateRowView",
+        "SceneEditorPopoverListView",
+        "SceneEditorScenesButtonView",
+        "SceneEditorEnableSceneButtonView",
+        "SceneEditorDeleteSceneButtonView",
+        "SceneEditorSelectWidgetButtonView",
+        "SceneEditorAddWidgetButtonView",
+        "SceneEditorToolbarView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.controlbar.quickbutton.sceneeditor",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelSceneEditor.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift",
+        "Moblin/View/MainView.swift",
+        "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Settings/SettingsView.swift",
+        "Moblin/View/Stream/StreamView.swift",
+        "Moblin/View/Utils/IconAndTextView.swift"
       ],
       "wave": 54
     }
