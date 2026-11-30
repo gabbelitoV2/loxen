@@ -284,13 +284,10 @@
   "hooks": [],
   "hand_ported": [],
   "effects": [
-    "check_effects_api.py: skipped: 2 findings",
-    "check_effects_api.py:   Moblin/VideoEffects/Blur/BlurFilter.swift: the platform-replaced file was removed upstream (Moblin/VideoEffects/Blur/BlurFilter.swift)",
-    "check_effects_api.py:   Moblin/VideoEffects/Blur/BlurKernel.swift: the platform-replaced file was removed upstream (Moblin/VideoEffects/Blur/BlurKernel.swift)",
     "check_effects_api.py: pins: 1 findings",
     "check_effects_api.py:   metalpetal: pinned d52ee140e275 in the effects plan, upstream has 8a3d7e2fad6d",
     "check_effects_api.py: known gaps: 21 findings are listed in effects_known_gaps.json",
-    "check_effects_api.py: check_effects_api: 3 open findings, 21 known gaps"
+    "check_effects_api.py: check_effects_api: 1 open findings, 21 known gaps"
   ],
   "api35": []
 }

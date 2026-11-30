@@ -37,8 +37,6 @@ SHARED_DIRS = ("Moblin Watch/Shared/", "Moblin Live Activity/Shared/")
 EXCLUDE_DIRS = ("Moblin/Integrations/Tesla/Protobuf/",)
 PLATFORM_REPLACED = {
     "Moblin/VideoEffects/VTuber/Live2DRenderer.swift",
-    "Moblin/VideoEffects/Blur/BlurKernel.swift",
-    "Moblin/VideoEffects/Blur/BlurFilter.swift",
 }
 KOTLIN_KEYWORDS = {
     "as", "break", "class", "continue", "do", "else", "false", "for", "fun", "if", "in", "interface",

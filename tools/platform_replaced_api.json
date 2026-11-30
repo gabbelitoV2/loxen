@@ -1,15 +1,5 @@
 {
   "declarations": {
-    "Moblin/VideoEffects/Blur/BlurFilter.swift": [
-      "class BlurFilter: CIFilter",
-      "    var inputImage: CIImage?",
-      "    var radius: Float",
-      "    override var outputImage: CIImage?"
-    ],
-    "Moblin/VideoEffects/Blur/BlurKernel.swift": [
-      "final class BlurKernel: CIImageProcessorKernel",
-      "    override static func process(with inputs: [any CIImageProcessorInput]?, arguments: [String: Any]?, output: any CIImageProcessorOutput) throws"
-    ],
     "Moblin/VideoEffects/VTuber/Live2DRenderer.swift": [
       "final class Live2DRenderer",
       "    init?(model: AyagamiModel)",
