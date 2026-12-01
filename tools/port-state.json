@@ -513,11 +513,11 @@
   },
   "Moblin/Media/HaishinKit/Util/ByteWriter.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: b66b8a8b-02f2-456a-ab55-e605b5ba6b0e)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e1c72609-ea88-415c-a2ea-ef0a97fd7c3a)'}}",
     "sha256": "e7a318c7bbeef89bb6d3e102b9422dc40b22913769f777780fe1002ddb875a8c",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/util/ByteWriter.kt",
-    "ported_at": "2026-11-30T01:40:27+00:00"
+    "ported_at": "2026-12-01T09:07:56+00:00"
   },
   "Moblin/Media/HaishinKit/Util/ByteReader.swift": {
     "status": "ok",
@@ -753,29 +753,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/VideoEffects/Alerts/AlertsEffectFace.swift": {
-    "status": "ok",
-    "sha256": "338cb6ad49ca8b03e8e6d061d5206cdf5762ee7edd469c931a67a58e47aa133f",
-    "moblin_commit": "d0b4c451c8a9923e22dc4e572b2ca93f82a44265",
-    "mode": "full",
-    "tier": "logic",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 314f58e1-6d61-43df-8588-7803a2a92ce9)'}}",
+    "sha256": "4f8b6396be4d3315d73acefd9bc07b0f900b6512ff0fc057ccd5fca5e78b7bfb",
+    "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/alerts/AlertsEffectFace.kt",
-    "notes": [
-      "Swift's custom init that divides by the reference image size is kept as a companion operator invoke; the primary constructor is private so call sites keep the swift spelling AlertsEffectBackgroundLandmarkRectangle(topLeftX = 40.0, ...).",
-      "The two file-level size constants stay private top-level const vals, matching Swift's private file scope.",
-      "AlertsEffectBackgroundLandmarkRectangle maps to a data class with val fields so equality and copy() behave like the Swift struct.",
-      "width() and height() stay functions (not properties) so the two codebases read side by side.",
-      "AlertsEffectFaceLandmark is an enum class; the Swift case order is preserved.",
-      "AlertsEffectLandmarkSettings is a data class with the same four val fields.",
-      "The four global rectangles are top-level vals initialised with named arguments, exactly as in Swift.",
-      "No platform frameworks are used, so there are no TODO markers."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 28795,
-    "tokens_out": 2635,
-    "seconds": 11.3,
-    "ported_at": "2026-09-23T19:40:34+00:00"
+    "ported_at": "2026-12-01T09:07:56+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/MpegTsAdaptationField.swift": {
     "status": "ok",
@@ -3885,11 +3868,11 @@
   },
   "MoblinTests/Moblin/VideoEffects/EffectUtilsSuite.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a3ab8b7e-7384-4699-816a-639e9fe176c7)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 54fb1635-e8e7-4b3e-af4b-98c27560deb2)'}}",
     "sha256": "3980e01653722e2c7a96326f43ba634a0a770bad4c2ccdb775ca20d5dd2979d5",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/videoeffects/EffectUtilsSuite.kt",
-    "ported_at": "2026-11-30T01:40:46+00:00"
+    "ported_at": "2026-12-01T09:08:04+00:00"
   },
   "MoblinTests/Moblin/Obs/ObsWebSocketServerMock.swift": {
     "status": "ok",
@@ -3916,43 +3899,20 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/Media/HaishinKit/Codec/Audio/AudioEncoder.swift": {
-    "status": "ok",
-    "sha256": "22b02a3779b8d4303c566791d80c1ceddea5f0fad82755ea3d96691580f704df",
-    "moblin_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: df40630b-a993-4a88-8718-dee11ed04e18)'}}",
+    "sha256": "1ff65037de4357b95dfaa7e9568df04bed1fd41b816cd6d483e97c71e946ab80",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/codec/audio/AudioEncoder.kt",
-    "notes": [
-      "Only the setBitrate guard was merged: the bitrate comparison and the applicableEncodeBitRates null check now form one condition, as in the new Swift guard.",
-      "Everything else in the Kotlin file is unchanged, including the Android-specific AVAudioConverter usage, PcmBuffer input and MediaFormat handling."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 38082,
-    "tokens_out": 2034,
-    "seconds": 7.7,
-    "ported_at": "2026-10-22T22:49:55+00:00"
+    "ported_at": "2026-12-01T09:07:59+00:00"
   },
   "Moblin/VideoEffects/Alerts/AlertsEffectMedia.swift": {
-    "status": "ok",
-    "sha256": "125f10a2e548910916b52ed861d044d3afb3f534b6104fea21c994f2b8e1d6f1",
-    "moblin_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 50cfae6b-7507-4296-a35b-2c87398283f4)'}}",
+    "sha256": "18651351e5833ed57a559767ca2809c9f123df6131f1529a50bdf47641fde810",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/alerts/AlertsEffectMedia.kt",
-    "notes": [
-      "Added the soundId null guard at the start of updateGifAndSoundSoundUrl, mirroring the new Swift guard.",
-      "The local val soundId is used for both the bundled-sound lookup and the custom path, as in Swift.",
-      "Everything else in the file is untouched."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 58031,
-    "tokens_out": 3722,
-    "seconds": 13.4,
-    "ported_at": "2026-11-27T02:27:05+00:00"
+    "ported_at": "2026-12-01T09:07:59+00:00"
   },
   "Moblin/Various/ChatBotCommand.swift": {
     "status": "ok",
@@ -5097,11 +5057,11 @@
   },
   "Moblin/Media/RtspClient/RtspTransport.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4d5b8dc0-ceb1-4ad3-9c50-b876b45fba8f)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6149cfbb-fc31-477a-b6ab-d3189b975f08)'}}",
     "sha256": "0ab926df24c00cf277d36edaa6603bd380578d5bc7c9c9a50604a99abeb2cd2a",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtspclient/RtspTransport.kt",
-    "ported_at": "2026-11-30T01:40:27+00:00"
+    "ported_at": "2026-12-01T09:07:56+00:00"
   },
   "Moblin/Integrations/WorkoutDevice/WorkoutDevice.swift": {
     "status": "ok",
@@ -5595,11 +5555,11 @@
   },
   "Moblin/RemoteControl/RemoteControlStreamer.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 278c90e2-3895-40b1-b209-b8558254462d)'}}",
-    "sha256": "802731e073f7c28da489e9f60803fb38a16ecefdb97d5457bb013702eda7243c",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 58e0489c-25b8-4f15-9b89-9df8de0b1e02)'}}",
+    "sha256": "1ff5181d27118383cc9b31077b20a0dc1b93bfb86b6e3f765b7d2c1476f5f8da",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamer.kt",
-    "ported_at": "2026-11-30T01:40:49+00:00"
+    "ported_at": "2026-12-01T09:08:15+00:00"
   },
   "Moblin/RemoteControl/RemoteControlAssistant.swift": {
     "status": "ok",
@@ -5665,11 +5625,11 @@
   },
   "Moblin/Integrations/GoPro/GoProDevice.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: f652925f-3110-47c9-819a-94e3b1f1f5bc)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 01dc4e18-bb10-420c-9e7c-7d761efa3023)'}}",
     "sha256": "50a4df97cf16379edfdd2282143406142ef6e15b34912b2ba010675a6f8d911e",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/gopro/GoProDevice.kt",
-    "ported_at": "2026-11-30T01:40:35+00:00"
+    "ported_at": "2026-12-01T09:08:04+00:00"
   },
   "Moblin/Various/Model/ModelScoreboard.swift": {
     "status": "ok",
@@ -7546,11 +7506,11 @@
   },
   "Moblin/View/Utils/PositionEditView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 902a4ef8-c374-4640-ba12-4d8dc4db9e6d)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 36a31d43-e8a3-45a2-a60c-687947c9b155)'}}",
     "sha256": "89c79c72e566cdcb14c0fac37062f3f21b0f84ef88d10f2a3613217a652b177d",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/PositionEditView.kt",
-    "ported_at": "2026-11-30T01:40:28+00:00"
+    "ported_at": "2026-12-01T09:07:56+00:00"
   },
   "Moblin/View/Utils/HCenter.swift": {
     "status": "ok",
@@ -7598,19 +7558,19 @@
   },
   "Moblin/View/Utils/SizeEditView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4cbf25c8-f2da-47f9-bb1f-100a05f35123)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: b31a8348-a496-48d8-b94a-a19be466442b)'}}",
     "sha256": "224bd8bb907fc31443363be3e13a2828f4c550b0ea28936e6d28bd4196b959ae",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/SizeEditView.kt",
-    "ported_at": "2026-11-30T01:40:28+00:00"
+    "ported_at": "2026-12-01T09:07:56+00:00"
   },
   "Moblin/View/Stream/StreamView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: f28aa539-8281-4bf9-95d1-c32008bdf101)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 2c331cf4-9c1d-49d6-a0b5-2de420829cfd)'}}",
     "sha256": "a81b98d30521493898515e5b716ed1728124132a663929cc26a2a038983ecc3f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/StreamView.kt",
-    "ported_at": "2026-11-30T01:40:45+00:00"
+    "ported_at": "2026-12-01T09:08:10+00:00"
   },
   "Moblin/View/Utils/SwipeLeftToDuplicateOrDeleteHelpView.swift": {
     "status": "ok",
@@ -8603,24 +8563,12 @@
     "ported_at": "2026-10-22T22:49:45+00:00"
   },
   "Moblin/Various/Model/ModelAppMode.swift": {
-    "status": "ok",
-    "sha256": "fa106b8ad60128b927f9c9ec303afb1d1cfd5241387c416272ccfe5a189f4745",
-    "moblin_commit": "4f25c4c9f9af9144ed6860e8ad58677e376d98b2",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9e375433-d6c7-4d04-af66-05ce5902cfdd)'}}",
+    "sha256": "914d99a31ecb0183ba45d35fb3b72f22983182eb51758bd91588b327bb12f692",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelAppMode.kt",
-    "notes": [
-      "The only change is the new SettingsQuickButtonType.sceneEditor -> false branch in Model.isQuickButtonAllowed.",
-      "The branch relies on the Kotlin enum entry SettingsQuickButtonType.sceneEditor; the glossary snapshot of SettingsQuickButtonType ends at photoShoot, so that entry must exist in the settings port for this line to compile.",
-      "Everything else, including the StreamingService background hooks in start/stopChatPhoneBackgroundAudio, is kept byte-identical because the Swift diff does not touch those functions."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 37920,
-    "tokens_out": 1746,
-    "seconds": 10.0,
-    "ported_at": "2026-10-31T22:53:07+00:00"
+    "ported_at": "2026-12-01T09:07:57+00:00"
   },
   "Moblin/Various/Model/ModelLiveActivity.swift": {
     "status": "ok",
@@ -8749,11 +8697,11 @@
   },
   "Moblin/Media/Webrtc/WebrtcIngestClient.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 113ac8f2-b280-4894-ad0c-d3011767acc2)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a16d8f8f-2f0d-4a62-9582-ab07cf496ca0)'}}",
     "sha256": "f990dd20d8535af80e15a00d2ab74c520e5b22d354bb44b87806486d5276d866",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/webrtc/WebrtcIngestClient.kt",
-    "ported_at": "2026-11-30T01:40:32+00:00"
+    "ported_at": "2026-12-01T09:08:01+00:00"
   },
   "Moblin/Various/Model/ModelSettingsImportExport.swift": {
     "status": "ok",
@@ -8888,11 +8836,11 @@
   },
   "Moblin/Media/RtspClient/RtspClient.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d0db9f4c-1fe8-49fa-9237-80de1518d31f)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 973e736a-690e-421c-892f-cb0eac147c81)'}}",
     "sha256": "166216f9441423955b01119199119545b4808f569b3806d5dbd15876ea5fdc21",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtspclient/RtspClient.kt",
-    "ported_at": "2026-11-30T01:40:28+00:00"
+    "ported_at": "2026-12-01T09:07:56+00:00"
   },
   "Moblin/VideoEffects/Dewarp360/Dewarp360Effect.swift": {
     "status": "ok",
@@ -9267,11 +9215,11 @@
   },
   "Moblin/VideoEffects/EffectUtils.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e3b9baa2-16f9-4f06-9108-e6023fc3eb0a)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d5eaecbc-21d2-41a7-b323-8aaabd3ff03e)'}}",
     "sha256": "2f6257dc984be54fcf8a234fe751d944401f698bcbf3e513f3082d0395527a40",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/EffectUtils.kt",
-    "ported_at": "2026-11-30T01:40:28+00:00"
+    "ported_at": "2026-12-01T09:07:59+00:00"
   },
   "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamsSettingsView.swift": {
     "status": "ok",
@@ -10006,11 +9954,11 @@
   },
   "Moblin/View/Stream/Overlay/Right/VideoPreviewView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a4597140-3480-4c43-b521-30f98fb6c4b9)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 70f36fb5-013c-4e6c-8cb5-43846b5f1c0c)'}}",
     "sha256": "c67430b3f26d476476f4948250879ce5108fb30daea9e35b487f1e78643fba13",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/right/VideoPreviewView.kt",
-    "ported_at": "2026-11-30T01:40:31+00:00"
+    "ported_at": "2026-12-01T09:08:01+00:00"
   },
   "Moblin/View/Settings/ImportExport/ImportExportSettingsView.swift": {
     "status": "ok",
@@ -10077,11 +10025,11 @@
   },
   "Moblin/View/Utils/ValueEditView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9aa3c4c3-b9f5-4cb2-9494-d36f511d5636)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1f0de3ce-06c4-4fe4-b897-3350a58f5654)'}}",
     "sha256": "9158da5a677e47014cdcfec1e70b45a89895e31f406333e06b7b661cf2d1c5ad",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ValueEditView.kt",
-    "ported_at": "2026-11-30T01:40:30+00:00"
+    "ported_at": "2026-12-01T09:08:01+00:00"
   },
   "Moblin/Media/Webrtc/WhipServer/WhipServer.swift": {
     "status": "ok",
@@ -10428,11 +10376,11 @@
   },
   "Moblin/VideoEffects/ShapeEffect.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d81ee526-49b8-407a-9bfb-02354d03d526)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1407cdf0-4fa5-4b13-9385-6e046e13e82f)'}}",
     "sha256": "d729a3dace328d4e7cc94af0e7fb7248793fabde579c5e8844339f38090d281b",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/ShapeEffect.kt",
-    "ported_at": "2026-11-30T01:40:41+00:00"
+    "ported_at": "2026-12-01T09:08:08+00:00"
   },
   "Moblin/Integrations/Emotes/Emotes.swift": {
     "status": "ok",
@@ -10460,11 +10408,11 @@
   },
   "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: aa231398-d2ea-44db-9c68-cba4eae25880)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: adb5220c-7663-486f-a20d-c57773a2d445)'}}",
     "sha256": "df379fa3d29767a3c0b6763c78932d21141cdd605622fdf98b3b44c2d747cedd",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/VideoEffect.kt",
-    "ported_at": "2026-11-30T01:40:36+00:00"
+    "ported_at": "2026-12-01T09:08:05+00:00"
   },
   "Moblin/Media/MobcamStream/MobcamStream.swift": {
     "status": "ok",
@@ -10605,25 +10553,12 @@
     "ported_at": "2026-10-09T00:27:20+00:00"
   },
   "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift": {
-    "status": "ok",
-    "sha256": "0b5fce9763411cce0049c23512e55a89d3e1fb6751aefa413a57b3f03932e106",
-    "moblin_commit": "e4e8ebc096598f8a2427d445f5a63e691dd19e6a",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e1f26a9d-ed00-4b08-8923-0d3328bb7cee)'}}",
+    "sha256": "1f5026e718b896b59162526f54a27d3186d9dd4b278a97aee46cff5558d85737",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioUnit.kt",
-    "notes": [
-      "Only makeChannelMap changed: the monotonic-fill loop now fills output channels from output index and duplicates input channel 0 when the source is mono.",
-      "TalkbackPlayer keeps its hand-written AudioTrack implementation instead of AVAudioEngine, as before.",
-      "Everything else in the file is byte-identical to the previous translation.",
-      "makeChannelMap still returns List<Int>; NSNumber wrapping stays dropped on Android."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 56960,
-    "tokens_out": 5793,
-    "seconds": 17.3,
-    "ported_at": "2026-10-24T21:59:15+00:00"
+    "ported_at": "2026-12-01T09:08:01+00:00"
   },
   "Moblin/Various/Model/ModelWhepClient.swift": {
     "status": "ok",
@@ -10905,11 +10840,11 @@
   },
   "Moblin/Various/Settings/SettingsChat.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 33ae04ec-9931-478e-8726-31407271592a)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: fa585071-da28-4e75-b153-b67823cf46c1)'}}",
     "sha256": "6bf289f25790ddda49aa65e3f24b3ce87541016906084401c979805edaa90256",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsChat.kt",
-    "ported_at": "2026-11-30T01:40:31+00:00"
+    "ported_at": "2026-12-01T09:08:00+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/ObsRemoteControl/StreamObsRemoteControlSettingsView.swift": {
     "status": "ok",
@@ -11143,11 +11078,11 @@
   },
   "Moblin/Various/Settings/SettingsStream.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 97d4890b-e1ae-4132-a7fa-24fa0d7898f7)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 27ee241f-52c9-4c15-a4e8-26c7aebda112)'}}",
     "sha256": "2d543298552a7c8124476a599009f29ea3ad801ba5139c842f208537fc032d2d",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsStream.kt",
-    "ported_at": "2026-11-30T01:40:33+00:00"
+    "ported_at": "2026-12-01T09:08:02+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Audio/StreamAudioSettingsView.swift": {
     "status": "ok",
@@ -11334,11 +11269,11 @@
   },
   "Moblin/MoblinApp.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e0dbc988-f470-4cd4-852a-b3a8c92526d2)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: b1a2f72c-68ef-4627-908a-444e37664c09)'}}",
     "sha256": "7b4f0c863add5c89b1ab35264bae506e57cccbc4f48f99fb9194e558ec7806a1",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/MoblinApp.kt",
-    "ported_at": "2026-11-30T01:40:37+00:00"
+    "ported_at": "2026-12-01T09:08:05+00:00"
   },
   "Moblin/VideoEffects/BingoCardEffect.swift": {
     "status": "ok",
@@ -11454,11 +11389,11 @@
   },
   "Moblin/VideoEffects/Browser/BrowserEffect.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: ef0f5a52-876d-4365-b195-90ce6ac0813c)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 0fffe808-1135-4585-afbf-d8a03f4cdcb7)'}}",
     "sha256": "403c99aa94ca165d6e5e6b2eabbf6d652de286e89e4e9049d1ea65bb234f2b58",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffect.kt",
-    "ported_at": "2026-11-30T01:40:38+00:00"
+    "ported_at": "2026-12-01T09:08:08+00:00"
   },
   "Moblin/VideoEffects/DrawOnStreamEffect.swift": {
     "status": "ok",
@@ -11624,11 +11559,11 @@
   },
   "Moblin/VideoEffects/VTuber/VTuberEffect.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7f37a015-953c-46c5-b481-cf21a88208f9)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e0a875e1-6298-42f0-887c-c15460b1e2ec)'}}",
     "sha256": "0db9ffe0f6b309c77d3d0e88d64d32c98180d4866f2da8e2466d9d7eee6cfcef",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/vtuber/VTuberEffect.kt",
-    "ported_at": "2026-11-30T01:40:41+00:00"
+    "ported_at": "2026-12-01T09:08:08+00:00"
   },
   "Moblin/VideoEffects/MaskEffect.swift": {
     "status": "ok",
@@ -11655,11 +11590,11 @@
   },
   "Moblin/VideoEffects/PngTuberEffect.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 2e6597bd-0cad-4880-a3cd-32306dbbb450)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 83ce0c31-30f3-4788-9276-bf01ed3444ed)'}}",
     "sha256": "afa2766b108b16b396a7d62072183e3b6136b49e168ddf44bfe67d7904a34ff0",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/PngTuberEffect.kt",
-    "ported_at": "2026-11-30T01:40:39+00:00"
+    "ported_at": "2026-12-01T09:08:08+00:00"
   },
   "Moblin/VideoEffects/LutEffect.swift": {
     "status": "ok",
@@ -12930,11 +12865,11 @@
   },
   "Moblin/View/Utils/BannersView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e244243c-9218-4c6f-8929-dcb90cd37018)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d23e1208-c9e7-4c7c-a455-a8c4ac9f38de)'}}",
     "sha256": "9fcc23e1f8ffbdfa70114a46b8e6c800dc82aeabe0c821053aa1631d553ad3da",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/BannersView.kt",
-    "ported_at": "2026-11-30T01:40:32+00:00"
+    "ported_at": "2026-12-01T09:08:02+00:00"
   },
   "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift": {
     "status": "ok",
@@ -13273,11 +13208,11 @@
   },
   "Moblin/VideoEffects/Replay/ReplayEffect.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1851c23f-7467-4236-8235-8098ea6cfd5e)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7435cf2b-fa2d-40a9-8d45-0b0b67204194)'}}",
     "sha256": "f88d8abf6c47a2c4d67926ec7554e9b7d1237db8b2b3037a7e968df52fb5b920",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/replay/ReplayEffect.kt",
-    "ported_at": "2026-11-30T01:40:41+00:00"
+    "ported_at": "2026-12-01T09:08:09+00:00"
   },
   "Moblin/Various/Model/ModelAppleWatch.swift": {
     "status": "ok",
@@ -13311,11 +13246,11 @@
   },
   "Moblin/View/Stream/Overlay/Right/ReplayView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 53873d43-8323-42ea-a8be-de5c2027f339)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 5175848e-4a5a-429f-90fb-63a51b906c9d)'}}",
     "sha256": "74eca2db56339c055b21d1ea0548154f743af2829c365e3e4b6fdf3f336aea77",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/right/ReplayView.kt",
-    "ported_at": "2026-11-30T01:40:43+00:00"
+    "ported_at": "2026-12-01T09:08:08+00:00"
   },
   "Moblin/Various/Model/ModelRecording.swift": {
     "status": "ok",
@@ -13338,25 +13273,12 @@
     "ported_at": "2026-11-07T23:30:31+00:00"
   },
   "Moblin/Media/HaishinKit/Media/Processor.swift": {
-    "status": "ok",
-    "sha256": "ca098a7a37df5e02c34f590bd4019e2151826e567051c2ecd7a291d022e992fd",
-    "moblin_commit": "3ffa7e0cb117dd430efd0e275060aa631f52cb3b",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9971acb0-6708-4936-b7f6-3faa294540d1)'}}",
+    "sha256": "63f75292edab753fb71500093b7780053e65c9cbd7b27c10f761ceafacc8d601",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/Processor.kt",
-    "notes": [
-      "ProcessorDelegate gained streamPhotoTaken() right after streamNoTorch(), matching the new Swift protocol member.",
-      "takePhoto() became takePhoto(flash: Boolean) and forwards the flag to VideoUnit; the VideoUnit.takePhoto shim in com.moblin.android.media.haishinkit.media.video must accept the flash parameter, the declaration listed in the request still shows the old no-argument form.",
-      "All other members, imports, formatting and declaration order are unchanged from the previous Kotlin file.",
-      "processorControlQueue / processorPipelineQueue / mainScope and the Android logging and URI-based Recorder calls stay as the hand-written Android layer."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 57811,
-    "tokens_out": 4450,
-    "seconds": 15.7,
-    "ported_at": "2026-10-09T00:01:10+00:00"
+    "ported_at": "2026-12-01T09:08:12+00:00"
   },
   "Moblin/Various/Model/ModelKick.swift": {
     "status": "ok",
@@ -13469,26 +13391,12 @@
     "ported_at": "2026-11-07T23:31:27+00:00"
   },
   "Moblin/Various/Model/ModelChatBot.swift": {
-    "status": "ok",
-    "sha256": "10e0cb6d762cd1a4789ac16f748b12fd37614cd1ad9c1451e23c4cdf3428820b",
-    "moblin_commit": "3f1672131b35948f5f17ad021ee5b712a52f48d0",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: aabac25b-fd0d-475d-b9ef-4b9f4808b783)'}}",
+    "sha256": "e22c568a6d33417ade813a87a13b530c57e74f128edc67671d8efe68edcc8583",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelChatBot.kt",
-    "notes": [
-      "Only the triggerReaction when-block changed: added the pope, pizzaChef and poop branches after sparkle.",
-      "Kept the existing rawValue-string when style used by this file (the SettingsReaction enum in com.moblin.android.various.settings currently lists only fireworks, balloons, hearts, confetti, lasers, rain, glasses, sparkle; the new entries must be added there for the branches to be reachable).",
-      "popeHatEffect / chefHatEffect / moustacheEffect / poopEffect are optional effects on Model, so the Kotlin keeps the safe-call form.",
-      "`.play(alert: .quickButton)` maps to the fully qualified AlertsEffectAlert.QuickButton used by the alerts package, matching the existing fully qualified ChatBotCommand call in this file.",
-      "Imports and all other lines are unchanged."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 67073,
-    "tokens_out": 12557,
-    "seconds": 39.1,
-    "ported_at": "2026-11-24T04:29:26+00:00"
+    "ported_at": "2026-12-01T09:08:07+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonAutoSceneSwitcherView.swift": {
     "status": "ok",
@@ -13584,27 +13492,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/VideoEffects/Alerts/AlertsEffect.swift": {
-    "status": "ok",
-    "sha256": "34c4a8dc96f91fff5352cfb1f1d3e4ea4ca96ba88ed3e36a55bacd309e62d2c8",
-    "moblin_commit": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 0ac924dc-2dcf-4d25-b295-895d556cfd75)'}}",
+    "sha256": "b90425fc7900f1c7746ff90da8ca7e2daeefb3e05ab9b6342eba1ed9979f9a4e",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/alerts/AlertsEffect.kt",
-    "notes": [
-      "AlertsEffectDelegate gains alertsTtsMonsterApiToken() and alertsElevenLabsApiKey(), translated 1:1 into the Kotlin interface.",
-      "say() now branches on the TextToSpeechVoice sealed class (Apple / TtsMonster / ElevenLabs) and downloads generated TTS audio with the existing TtsMonster and ElevenLabs clients.",
-      "New sayGenerated() computes the play instant with ContinuousClock and plays the fetched bytes in a Main coroutine; the coroutine delay is called fully qualified because the parameter is named delay.",
-      "getVoice() now delegates to TextToSpeechVoice.find(voices:, language:) and keeps the hand-written Locale tag/empty check.",
-      "A textToSpeechAudioPlayer property was added next to audioPlayer so the generated audio is not stopped when the alert sound player is replaced.",
-      "New imports: ContinuousClock, TtsMonster, ElevenLabs and TextToSpeechVoice."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 89317,
-    "tokens_out": 13784,
-    "seconds": 43.1,
-    "ported_at": "2026-10-23T22:42:29+00:00"
+    "ported_at": "2026-12-01T09:08:13+00:00"
   },
   "Moblin/View/Settings/Camera/CameraControls/CameraControlsView.swift": {
     "status": "ok",
@@ -13835,24 +13728,12 @@
     "ported_at": "2026-10-01T23:28:39+00:00"
   },
   "Moblin/View/ControlBar/QuickButtonsView.swift": {
-    "status": "ok",
-    "sha256": "e12afea09cb6dad73ec30a85bf6b035bb74449496f247f7fbe2855087c9dc3dd",
-    "moblin_commit": "e8bd765e4ae24aa9ae185be826cad79dc6b05fb9",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d3343578-9532-4559-b621-907d507ddd41)'}}",
+    "sha256": "1a52084dc9079dcf29c180eb4cdd232147b536524c93021908e3d0ba20aa54fd",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/QuickButtonsView.kt",
-    "notes": [
-      "Adds soundBoardAction() and the SettingsQuickButtonType.soundBoard branch, positioned exactly where the Swift diff puts them (after macrosAction/macros, before gimbalTrackingAction/skipCurrentTts).",
-      "The new branch references SettingsQuickButtonType.soundBoard and ShowingPanel.soundBoard; those two enum entries must be added in SettingsQuickButtons.kt and Model.kt (the diff of this file assumes them, but the current Kotlin declarations in this request do not list them yet).",
-      "No other Kotlin line changed: hand-written helpers (MinimumScaleText, SystemImage/AssetImage wrappers, selected-ring Box, LaunchedEffect dialog tracking) are kept byte-identical."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 63853,
-    "tokens_out": 9348,
-    "seconds": 28.7,
-    "ported_at": "2026-11-15T23:33:54+00:00"
+    "ported_at": "2026-12-01T09:08:12+00:00"
   },
   "Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift": {
     "status": "ok",
@@ -14185,11 +14066,11 @@
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/ShapeEffectView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 8e730f9d-16bc-49a2-aba5-b9bb9ea281a0)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a34fbb05-b538-4d28-960b-043d58989399)'}}",
     "sha256": "0f24907c7aeddfbd6c57ab385f3e8ccd51cccf8c383901f646332831f543621a",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/ShapeEffectView.kt",
-    "ported_at": "2026-11-30T01:40:30+00:00"
+    "ported_at": "2026-12-01T09:07:57+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSpeechToTextSettingsView.swift": {
     "status": "ok",
@@ -14534,11 +14415,11 @@
   },
   "Moblin/View/Stream/Overlay/StreamOverlayChatView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: c24e18d9-d36c-4049-a9fd-357a9c3c9a4e)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 8da4a958-114a-4e48-b94b-9f2b02e31c7b)'}}",
     "sha256": "380e5545794ffbc17878b415f5f3f64643a1db531a5a94a161a3918671a05840",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/StreamOverlayChatView.kt",
-    "ported_at": "2026-11-30T01:40:46+00:00"
+    "ported_at": "2026-12-01T09:08:09+00:00"
   },
   "Moblin/View/Settings/GameControllers/GameControllersSettingsView.swift": {
     "status": "ok",
@@ -14561,24 +14442,12 @@
     "ported_at": "2026-11-11T00:16:31+00:00"
   },
   "Moblin/Various/Settings/SettingsQuickButtons.swift": {
-    "status": "ok",
-    "sha256": "3759f7e57ecac154ab075b1cc21e4923cc1926ab8cce8bfaae3a83bcc11fff71",
-    "moblin_commit": "e8bd765e4ae24aa9ae185be826cad79dc6b05fb9",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9a86a89e-6f64-439b-973c-15a473ea0ed4)'}}",
+    "sha256": "3a6567ee29c80268b7cbe86cdd17b37e6658abdd43924ffa718414129128d02b",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsQuickButtons.kt",
-    "notes": [
-      "Added the soundBoard enum entry with rawValue \"Sound board\" after sceneEditor and a matching toString branch.",
-      "The enum's last entry moves to soundBoard, so the trailing semicolon moved with it.",
-      "Everything else in the Kotlin file is unchanged."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 52473,
-    "tokens_out": 3060,
-    "seconds": 10.3,
-    "ported_at": "2026-11-15T23:33:35+00:00"
+    "ported_at": "2026-12-01T09:08:12+00:00"
   },
   "Moblin/View/Settings/Camera/Zoom/ZoomSettingsView.swift": {
     "status": "ok",
@@ -14667,25 +14536,12 @@
     "ported_at": "2026-11-19T20:51:50+00:00"
   },
   "Moblin/Various/Model/ModelMacros.swift": {
-    "status": "ok",
-    "sha256": "a16717305801ea5908b3f082166b3536f9adbf8c60a4c7ba3162797c73545559",
-    "moblin_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 39c2ccb3-2ca3-47ed-9ebe-650a8e6fe6c3)'}}",
+    "sha256": "b9f7ce2792accf437f909018e95caf99e109a08d01b3d50389747d1d3fa50f50",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMacros.kt",
-    "notes": [
-      "Only two additions: the `playSound` branch in `executeNextAction` and the new `executePlaySound` helper placed right after `executeNotification`.",
-      "`SettingsMacrosActionFunction.PLAY_SOUND`, `SettingsMacrosAction.soundId` and `Model.playSoundBoardSound(soundId:)` are assumed to exist from the matching SettingsMacros/sound-board ports; they are called by their Swift names, not through raw values.",
-      "The diff's moved `return true` leaves `executeNotification` unchanged in Kotlin, which already ended with `return true`.",
-      "Filter-name logging uses `Log.i(TAG, ...)` as before."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 53559,
-    "tokens_out": 5413,
-    "seconds": 16.3,
-    "ported_at": "2026-11-27T02:27:21+00:00"
+    "ported_at": "2026-12-01T09:08:14+00:00"
   },
   "Moblin/Various/Model/ModelMediaPlayer.swift": {
     "status": "ok",
@@ -14732,11 +14588,11 @@
   },
   "Moblin/RemoteControl/RemoteControl.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e8fe8274-1a64-468c-b317-6889e9184879)'}}",
-    "sha256": "60d6197db34b1ac345909c927dcc108bd8922fcdfa9cbf98eb8dd1e40f9d6239",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 693fd614-4206-49e1-8065-fd4d14343415)'}}",
+    "sha256": "0c3a1611904b20dff4de19b4acdc6ae88729b7ce8671f32e62e9f807c8f2785c",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControl.kt",
-    "ported_at": "2026-11-30T01:40:50+00:00"
+    "ported_at": "2026-12-01T09:08:13+00:00"
   },
   "Moblin/View/Settings/MediaPlayer/MediaPlayersSettingsView.swift": {
     "status": "ok",
@@ -14760,40 +14616,27 @@
   },
   "Moblin/View/ControlBar/ControlBarLandscapeView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1f997762-2e1e-4fdd-934d-bbec4f25ad3c)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6e67bc53-7536-4d8a-8f6a-819bd8281c9b)'}}",
     "sha256": "3c4de3a97d7e6a992d79f0f8c6e2205a8eee4a426090ea5a92e4c6c68392b587",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/ControlBarLandscapeView.kt",
-    "ported_at": "2026-11-30T01:40:46+00:00"
+    "ported_at": "2026-12-01T09:08:11+00:00"
   },
   "Moblin/Various/Settings/SettingsMacros.swift": {
-    "status": "ok",
-    "sha256": "1f6020e51b8a8edc02bb4ef54b2eadaf6a81fc0a59ae95f768eef755f1d34ce0",
-    "moblin_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: ed5014ed-495a-47f9-a844-d5b44081cc77)'}}",
+    "sha256": "9bd0d23d889899ac46c5bc45f37d09d2a127c953345c22d8d5e457bc06b96dc3",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsMacros.kt",
-    "notes": [
-      "Adds the new PLAY_SOUND action function with raw value \"Play sound\" to SettingsMacrosActionFunction, in both the enum entries and toString().",
-      "Adds the new soundId: UUID? property to SettingsMacrosAction, persisted as JSON key \"soundId\" between notificationMessage and delay, matching the Swift CodingKeys order.",
-      "No import changes were needed; UUID and the existing codable helpers already cover the addition.",
-      "All other members, including the serializer plumbing, remain byte-identical to the previous translation."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 53974,
-    "tokens_out": 6193,
-    "seconds": 17.7,
-    "ported_at": "2026-11-27T02:27:20+00:00"
+    "ported_at": "2026-12-01T09:08:12+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControl.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6b232e7b-fdc9-4121-9b0f-1680db1cb53b)'}}",
-    "sha256": "27d38617a9fcd58ecf31f01cc7b3bcfd48917473ad0eb13c90faee3c57e0dce7",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4b87b2ed-e1c3-4900-a425-111648bed4c0)'}}",
+    "sha256": "52e972e262ff60f5035668c18f742185c0f82ad1074fa3f8204336137d6e2d16",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControl.kt",
-    "ported_at": "2026-11-30T01:40:53+00:00"
+    "ported_at": "2026-12-01T09:08:18+00:00"
   },
   "Moblin/Various/Model/ModelStream.swift": {
     "status": "ok",
@@ -14818,11 +14661,11 @@
   },
   "Moblin/Various/Model/ModelScene.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 305c7d65-a3c9-41f7-a7a6-bf90004fd13b)'}}",
-    "sha256": "ca944fdd2728ea83be90d9331d36fdc21c13b921bbeaea3e18372916b7a486d1",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: f0fef681-c480-4b8b-a496-5e4240371877)'}}",
+    "sha256": "0c25f32746d23c89f1a5ca56a3bed4ab03dfd2ac0a0b873585dead62dcc40a15",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelScene.kt",
-    "ported_at": "2026-11-30T01:41:00+00:00"
+    "ported_at": "2026-12-01T09:08:22+00:00"
   },
   "Moblin/View/ControlBar/StreamButton.swift": {
     "status": "ok",
@@ -14847,11 +14690,11 @@
   },
   "Moblin/View/ControlBar/ControlBarPortraitView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: a331667e-cc76-4f2a-9b57-520f6ce29dd1)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 310e11d3-ed06-4834-87dc-baa39fb04491)'}}",
     "sha256": "1cf3af2ac2d4e8b2ef7104a55d278c61d5e44ad50118c6be1b2df88d5d2d4c1f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/ControlBarPortraitView.kt",
-    "ported_at": "2026-11-30T01:40:46+00:00"
+    "ported_at": "2026-12-01T09:08:14+00:00"
   },
   "Moblin/View/Settings/SelfieStick/SelfieStickSettingsView.swift": {
     "status": "ok",
@@ -14897,11 +14740,11 @@
   },
   "Moblin/Various/Settings/Settings.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 04bf9c79-7e0b-4dd4-b103-2ffff4614665)'}}",
-    "sha256": "82cd35c8d508ff51eaa6ae3bbefdd19e7eb0fccb3d758129f0c0cefb06dbdc70",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 070310cf-5da9-48b5-9eb0-f85ff67f613b)'}}",
+    "sha256": "735f503ede394b1e2cc59ea883d11f496443bcc86b3ad00e62e1800df68b0d0e",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/Settings.kt",
-    "ported_at": "2026-11-30T01:41:01+00:00"
+    "ported_at": "2026-12-01T09:08:23+00:00"
   },
   "Moblin/View/Settings/Display/QuickButtons/QuickButtonsSettingsView.swift": {
     "status": "ok",
@@ -15052,11 +14895,11 @@
   },
   "Moblin/Various/Settings/SettingsScene.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e0e995d0-f58e-40d8-9b2d-52cf4ea9f1a5)'}}",
-    "sha256": "7c30bb1dead1871b0c22b68d1c43df7be1df2e7db5ed5353eb24340f82f89dec",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4dd59a27-80c1-4f35-8806-06664a4127b0)'}}",
+    "sha256": "dae7bcd4da90bf53974b4ab17d93e0bf6b289c213a73867faa78033a0ede4f24",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsScene.kt",
-    "ported_at": "2026-11-30T01:41:02+00:00"
+    "ported_at": "2026-12-01T09:08:25+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonLiveView.swift": {
     "status": "ok",
@@ -15125,24 +14968,12 @@
     "ported_at": "2026-10-24T22:20:46+00:00"
   },
   "Moblin/Various/Model/Model.swift": {
-    "status": "ok",
-    "sha256": "ef67ff17bddff71728fc4868991aac933bec2f2f6f8622d01c252150c29fcd1a",
-    "moblin_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d98b9424-a146-40ee-b54c-e571ced1fc41)'}}",
+    "sha256": "b983a73878947982647a3c017ac6bed97f23c195f211f81b4d82cb62ea0f9864",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/Model.kt",
-    "notes": [
-      "Only fixAlert changed: the sound id is now only replaced when it is non-null and no gallery sound matches it.",
-      "Translated `if let soundId = alert.soundId` with a local val and a null check, dropping the old firstOrNull comparison against a nullable id.",
-      "Everything else in the file is unchanged, including the Android-only helpers and hand-written delegates."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 148555,
-    "tokens_out": 36454,
-    "seconds": 95.0,
-    "ported_at": "2026-11-27T02:29:25+00:00"
+    "ported_at": "2026-12-01T09:08:28+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift": {
     "status": "ok",
@@ -15259,11 +15090,11 @@
   },
   "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7210aa4d-050b-4709-baa0-acceb72432ad)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4b90a8cf-8be6-4e5b-b384-c14f8f18ca5a)'}}",
     "sha256": "3f877e5185062132a34982434d756f09bf43396b18032907d6cb91a9f9f8dc55",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneSettingsView.kt",
-    "ported_at": "2026-11-30T01:40:57+00:00"
+    "ported_at": "2026-12-01T09:08:23+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsImageSettingsView.swift": {
     "status": "ok",
@@ -15753,11 +15584,11 @@
   },
   "Moblin/View/Settings/Streams/Stream/Replay/StreamReplaySettingsView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 3a5914f1-cf0a-44c5-9034-cb5a286c118e)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 59129330-952b-4fd1-8d7c-6bdbb718b0c1)'}}",
     "sha256": "7f3c72eda9a316fef9c210465727311a78b25b76d67dbf8f8aba47e6e3497e27",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/replay/StreamReplaySettingsView.kt",
-    "ported_at": "2026-11-30T01:40:59+00:00"
+    "ported_at": "2026-12-01T09:08:23+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift": {
     "status": "ok",
@@ -16324,11 +16155,11 @@
   },
   "Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e116f4c6-27ae-4793-a1de-8dcdab58fe89)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 02fed500-2b23-49de-9b54-1d60cd2cae44)'}}",
     "sha256": "c268ab65c099dbc489e0c24ef4de851618c06db8fe7e9cddc59e52dcef5f6249",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWidgetSettingsView.kt",
-    "ported_at": "2026-11-30T01:40:55+00:00"
+    "ported_at": "2026-12-01T09:08:22+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/MyServers/StreamWizardNetworkSetupMyServersSettingsView.swift": {
     "status": "ok",
@@ -16419,11 +16250,11 @@
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonGoProView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9fc8f9a6-466d-4e62-adb0-6b5541280748)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e2bd7586-c6f5-48ce-84df-1554105ef33d)'}}",
     "sha256": "1c40f7728c17ff8db38a0e1f92c636a3cba837cdd232bde86f60cd3cde3906b8",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonGoProView.kt",
-    "ported_at": "2026-11-30T01:40:57+00:00"
+    "ported_at": "2026-12-01T09:08:24+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift": {
     "status": "ok",
@@ -16567,11 +16398,11 @@
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1cd3678b-22e1-4611-bcd7-d9e9c7a9a035)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 331af4fd-e598-4fbb-913d-7e37208cf996)'}}",
     "sha256": "3f7aaec7240201c0bbde61f778a079ec522b6137b2d2a9abefac797fe170b68a",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetSettingsView.kt",
-    "ported_at": "2026-11-30T01:41:02+00:00"
+    "ported_at": "2026-12-01T09:08:25+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardTwitchSettingsView.swift": {
     "status": "ok",
@@ -16599,11 +16430,11 @@
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 93388636-76a8-4c0f-a84d-e2b1a66adcef)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 548101d8-8aa7-4d4a-8160-18d12ccb9c4c)'}}",
     "sha256": "cf230587b95541d768b76248fdb4cabd4609077f62b198b504681e74ba842f5e",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetWizardSettingsView.kt",
-    "ported_at": "2026-11-30T01:41:01+00:00"
+    "ported_at": "2026-12-01T09:08:25+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardYouTubeSettingsView.swift": {
     "status": "ok",
@@ -16630,24 +16461,12 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/MainView.swift": {
-    "status": "ok",
-    "sha256": "e70e64ea2139ab930399167ae5fdb56337257fbbaaaf6eff32192f13a5988d5f",
-    "moblin_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 56d2b459-66fb-4f3e-a1d4-9dc03c2db4f2)'}}",
+    "sha256": "6bdfc2ad1e4dc4f1037f46ba8520f761fbe1ea53861017c7500fda76cd6ef4c9",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/MainView.kt",
-    "notes": [
-      "Added PanelButtonsInPanelView composable mirroring the new Swift view, collecting PanelState.searching as state.",
-      "panel() now delegates its buttons block to PanelButtonsInPanelView and no longer collects isPortrait/showingPanel itself.",
-      "The portrait branch keeps the existing Android padding/offset placement for the negative top padding."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 78925,
-    "tokens_out": 14385,
-    "seconds": 40.3,
-    "ported_at": "2026-11-19T20:56:41+00:00"
+    "ported_at": "2026-12-01T09:08:27+00:00"
   },
   "Moblin Watch/Shared/WatchProtocol.swift": {
     "status": "ok",
@@ -17051,11 +16870,11 @@
   },
   "Moblin/Various/Model/ModelMoblinCloud.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 268c300f-a166-41a8-b6e9-520069ae5a4b)'}}",
-    "sha256": "45973fc0a10a3ff7fad426bfc89a43c7b51438002810fd6cd7075803fe9c23e9",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 17353862-08b4-435b-b8e7-51257fd6a03c)'}}",
+    "sha256": "439305cee4ea458b28d362f6ebf6fc4a16f04fd4724b991adc6f87d7dd92640a",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMoblinCloud.kt",
-    "ported_at": "2026-11-30T01:40:52+00:00"
+    "ported_at": "2026-12-01T09:08:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsMoblinCloudSettingsView.swift": {
     "status": "ok",
@@ -17220,35 +17039,35 @@
   },
   "Moblin/Various/Model/ModelSceneEditor.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 63ce7a49-b55f-47f0-872e-b9e9dfb0fac2)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: be88b549-e107-401c-b632-71b8a5d5af41)'}}",
     "sha256": "6ee1613e3ef44d2a66b5054593aa6b558ce41e09f14042db274009c77550fe6c",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelSceneEditor.kt",
-    "ported_at": "2026-11-30T01:40:38+00:00"
+    "ported_at": "2026-12-01T09:08:06+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 0fc6c940-2c4f-4b52-9187-cf7158b26360)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 405b2f08-04b4-4290-842e-60ef11f885ff)'}}",
     "sha256": "649bd9c2d575e9eb6de1b64aacee00b9f0a6fd15af7f6a4db40221491f116556",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorView.kt",
-    "ported_at": "2026-11-30T01:41:02+00:00"
+    "ported_at": "2026-12-01T09:08:26+00:00"
   },
   "MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 7f91240e-014e-45e3-9032-e76936f9400d)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4dac4c3c-3a13-4f96-85b9-566a0984c6b8)'}}",
     "sha256": "154cb6090c32471e0ce45dae9e12c63562d3888913e0046229c3c47936a6e73f",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometrySuite.kt",
-    "ported_at": "2026-11-30T01:40:42+00:00"
+    "ported_at": "2026-12-01T09:07:58+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6f6f2840-39b1-43f3-852f-3d4d30544fe9)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 73a23e60-5c07-439b-b870-d1f2bd543b59)'}}",
     "sha256": "62a163bf57caf9fee697f2ed1b6a2ea2b3dca4ebe494e2d5b5d8115286f6131f",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometry.kt",
-    "ported_at": "2026-11-30T01:40:29+00:00"
+    "ported_at": "2026-12-01T09:07:57+00:00"
   },
   "Moblin/Various/Model/ModelResolvedScene.swift": {
     "status": "ok",
@@ -17318,49 +17137,35 @@
   },
   "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 16c1f974-40e0-4644-b01f-2f0520f914e0)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 0c902ddb-9cae-4da5-93d2-3aba6273c733)'}}",
     "sha256": "06eef4f1c14183b9ba7e398e1222a10524ee0f0f2597ae1853db3ced6491a014",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidation.kt",
-    "ported_at": "2026-11-30T01:40:50+00:00"
+    "ported_at": "2026-12-01T09:08:15+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlScenes.swift": {
-    "status": "ok",
-    "sha256": "a0cebea66c0115ad2195f262e928d37f65b88e360a7557ce1bfc70f8a7c14f9f",
-    "moblin_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
-    "mode": "incremental",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d7d8240f-6aec-4465-a7f5-a04c4369afba)'}}",
+    "sha256": "9ba4a090efaa96b171d4527c7f07985c1878e294016dfd4ba74d90c4d55d362a",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt",
-    "notes": [
-      "remoteControlGetWidgets now takes a `secrets` flag; without secrets each widget is returned as a deep copy with its secrets removed, so Model callers must pass the flag.",
-      "remoteControlCreateWidget and remoteControlUpdateWidget gain a `secrets` parameter; when false the incoming widget inherits the secrets of an empty widget (create) or of the stored widget (update) before validation.",
-      "remoteControlUpdateWidget was restructured: the missing-old-widget check is its own early return so the keepSecrets step can run before name validation.",
-      "Uses SettingsWidget.deepCopy(), SettingsWidget.removeSecrets() and SettingsWidget.keepSecrets(from = ...) from com.moblin.android.various.settings; they must exist with those names in that file.",
-      "No platform or Apple-framework calls changed in this diff; the existing Android-specific calls (IPMonitor, RemoteControlWebRemote port UShort, updatingCameraId) are untouched."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 52955,
-    "tokens_out": 3453,
-    "seconds": 14.1,
-    "ported_at": "2026-11-12T01:44:12+00:00"
+    "ported_at": "2026-12-01T09:08:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: fe07b033-3268-4194-b6ba-3bfde1359741)'}}",
-    "sha256": "de701a0f7cc9f62128570add3e54bdbac410fb8b1e39be8271025a826ee110d8",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 20e43374-d572-4c69-9ce5-c00219aa2a66)'}}",
+    "sha256": "3d9e9d4a5311c8051434795483c653ad6f238facb52192319f35c20b7ee556ae",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlSettingsUpdate.kt",
-    "ported_at": "2026-11-30T01:40:51+00:00"
+    "ported_at": "2026-12-01T09:08:17+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 5190ba47-4db2-4c72-863e-cf16b42b7a5d)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: dfc20b5a-95b1-4996-bdf1-cf6a7f8427b8)'}}",
     "sha256": "29aab844070414385c632be5e1cf2113deb309d1eb68405b852d0abc454951ca",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidationSuite.kt",
-    "ported_at": "2026-11-30T01:40:57+00:00"
+    "ported_at": "2026-12-01T09:08:23+00:00"
   },
   "Moblin/Various/Model/ModelTally.swift": {
     "status": "ok",
@@ -17561,11 +17366,11 @@
   },
   "Moblin/Various/Model/ModelRemoteControlStreams.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 807e2a8f-04ad-498e-b903-50b3f907521d)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: f71979f2-990a-43cf-b007-239002d4e309)'}}",
     "sha256": "971f33a1ce8dba807f037a7d6d1fe919247cf4577256cf53dae6239dcdea331b",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlStreams.kt",
-    "ported_at": "2026-11-30T01:40:35+00:00"
+    "ported_at": "2026-12-01T09:08:04+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift": {
     "status": "ok",
@@ -17594,11 +17399,11 @@
   },
   "MoblinTests/Moblin/Various/Settings/SettingsSecretsSuite.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9eac56d6-ff7d-400b-8b40-075b343933c4)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 0235778a-1f5a-43da-b084-0bd6333dba5f)'}}",
     "sha256": "7b0a98045e508164f42ee072cb31bb82612d4ee80802a856dd07cfd82ddd76bd",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSecretsSuite.kt",
-    "ported_at": "2026-11-30T01:40:43+00:00"
+    "ported_at": "2026-12-01T09:08:01+00:00"
   },
   "MoblinTests/Moblin/Various/Model/ModelControlBarSuite.swift": {
     "status": "ok",
@@ -17622,30 +17427,12 @@
     "ported_at": "2026-11-13T00:43:56+00:00"
   },
   "Moblin/View/ControlBar/QuickButtonsFilterView.swift": {
-    "status": "ok",
-    "sha256": "071f04eb9e02dcf9218a407877e0c361c73058087bec2f1174ae5e7bb6b5acc3",
-    "moblin_commit": "ba625a7df18250057619eb31b88b7c0cdc5f9d13",
-    "mode": "full",
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e17b117c-42fc-4de9-b844-8408f5da0b88)'}}",
+    "sha256": "23073645865124fc1f713361f425d3d0e9da918686ccf19f65ec1c2eb74bf0d7",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/QuickButtonsFilterView.kt",
-    "notes": [
-      "QuickButtonsFilter's published properties (filter, pairs, filtering) are treated as MutableStateFlow and read with collectAsState()/.value, as for model ObservableObjects.",
-      "SwiftUI View extensions controlBarDoubleTapArea/controlBarFilter become composable wrappers taking a content lambda; the background layer and the double-tap catcher sit behind the content, the filter overlay in front, like background/overlay.",
-      "The double tap uses pointerInput + detectTapGestures(onDoubleTap) on a transparent matchParentSize layer behind the content, so buttons inside the content still receive their own clicks.",
-      "@FocusState is a FocusRequester; focus is requested once on appear and quickButtonsFilterFocusLost() is only called after the field actually had focus, so it does not fire on first composition.",
-      "FilterTextFieldView draws an iOS rounded-border field with BasicTextField, an explicit 17.sp style and a localized placeholder; no Material text field defaults are used.",
-      "The orientation branch reads Orientation.isPortrait from the passed Orientation, exactly like the Swift property.",
-      "controlBarWidth flows (bigButtons, twoColumns) are collected so the page view size recomposes when the quick button layout setting changes."
-    ],
-    "unsupported": [
-      "SwiftUI onScrollPhaseChange / onScrollGeometryChange (FilterOnOverscrollModifier, iOS 18) - no Android counterpart, filterQuickButtonsOnOverscroll translates the pre-iOS-18 passthrough branch"
-    ],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 42562,
-    "tokens_out": 10612,
-    "seconds": 47.3,
-    "ported_at": "2026-11-13T00:44:51+00:00"
+    "ported_at": "2026-12-01T09:08:14+00:00"
   },
   "Moblin/Various/Model/ModelSoundBoard.swift": {
     "status": "ok",
@@ -17983,11 +17770,11 @@
   },
   "Moblin/Various/FeatureVideos.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: c19d7740-09ec-4912-b8c9-fa966d00367d)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 71c04bc5-3664-4cf5-a00f-961259330625)'}}",
     "sha256": "1994ad2624a365b441da5b58fff81fce71af3def1c91dcc41bbe4a78a2547c51",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/FeatureVideos.kt",
-    "ported_at": "2026-11-30T01:40:28+00:00"
+    "ported_at": "2026-12-01T09:07:56+00:00"
   },
   "Moblin/View/Utils/FeatureVideoView.swift": {
     "status": "ok",
@@ -18039,42 +17826,90 @@
   },
   "MoblinTests/Moblin/Various/Settings/SettingsSceneWidgetSuite.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e03c4135-0271-45dd-9763-e921ad4a5288)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 04c48c93-e972-4a34-bf7d-d3e7768029fb)'}}",
     "sha256": "e4fd8b6f1d1b83f4c9aa544ec17de828cca0a780e6c585c01e25cc7aae9f6821",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSceneWidgetSuite.kt",
-    "ported_at": "2026-11-30T01:40:44+00:00"
+    "ported_at": "2026-12-01T09:08:03+00:00"
   },
   "Moblin/RemoteControl/RemoteControlChatConfigValidation.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 8a763086-17b6-48cc-8d90-4bef244038ca)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 1a51eddf-b9c1-4d37-9be6-49320ed235a5)'}}",
     "sha256": "beaa71c404901ef0e8ebd62be81a0ed8495b9aebb9a21a07fedc4f3bebf58234",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlChatConfigValidation.kt",
-    "ported_at": "2026-11-30T01:40:27+00:00"
+    "ported_at": "2026-12-01T09:07:57+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlChat.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6dcdf2f5-607a-4fca-920a-a1c0798615f1)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6828d05d-4219-4e3e-9259-562e3b6f3816)'}}",
     "sha256": "4b7876112d5b112eb0f9303097a5de7031c66733abde6827cba90b6389e6d9ab",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlChat.kt",
-    "ported_at": "2026-11-30T01:40:33+00:00"
+    "ported_at": "2026-12-01T09:08:02+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: e241f7a5-3525-4b41-9e7e-f0f44ea2d274)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: f3446ca2-e5f1-4177-bdfe-200e5325a162)'}}",
     "sha256": "d75023d5541269075262bf5cb6c00a7bd4f71a70e0c5aa3b561658e08e5d2e2c",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlChatConfigValidationSuite.kt",
-    "ported_at": "2026-11-30T01:40:45+00:00"
+    "ported_at": "2026-12-01T09:08:03+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift": {
     "status": "error",
-    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 9978150e-ea63-456c-9374-f6384ab5bcfc)'}}",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 87cfface-897d-4e37-8cec-5c7fea7e8b57)'}}",
     "sha256": "16545b8c7f90e39404500934eba677c1ac91fa179f6e17246ed29cd9a80bb96f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSceneSettingsView.kt",
-    "ported_at": "2026-11-30T01:41:00+00:00"
+    "ported_at": "2026-12-01T09:08:24+00:00"
+  },
+  "MoblinTests/Moblin/Media/HaishinKit/Codec/Audio/AudioEncoderSuite.swift": {
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: c7b9e70a-20a1-4713-af62-028b428bec4b)'}}",
+    "sha256": "87f1f79481acbe28878f2e0a9d3822eec1b5260c8d80e23d0676246031ba00f1",
+    "tier": "test",
+    "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/codec/audio/AudioEncoderSuite.kt",
+    "ported_at": "2026-12-01T09:07:56+00:00"
+  },
+  "Moblin/View/ControlBar/QuickButton/QuickButtonReactionsView.swift": {
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: bbe6ef12-ef9a-4700-a53a-315b235b0711)'}}",
+    "sha256": "a3636b24094f100ba7922317ab9937d87263bccb2221cee8bbeb2db35cf5c7f5",
+    "tier": "ui",
+    "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonReactionsView.kt",
+    "ported_at": "2026-12-01T09:07:57+00:00"
+  },
+  "Moblin/Various/Model/ModelRemoteControlMacros.swift": {
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 931648d0-45b6-49a5-8a77-b7512eb569c2)'}}",
+    "sha256": "020c390958ee339628e822c022503582055e093414044c5f365b2ddcd69458da",
+    "tier": "logic",
+    "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlMacros.kt",
+    "ported_at": "2026-12-01T09:08:05+00:00"
+  },
+  "Moblin/VideoEffects/ReactionEffect.swift": {
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 4c3b7a73-bb1e-4c78-806f-450b9a500f79)'}}",
+    "sha256": "eb146f2a47dca75475714ba036e0872cd5157ae04ae2c749e42762d97c750d5f",
+    "tier": "media",
+    "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/ReactionEffect.kt",
+    "ported_at": "2026-12-01T09:08:08+00:00"
+  },
+  "Moblin/RemoteControl/RemoteControlMacrosValidation.swift": {
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 766945ea-7882-4ef9-8a87-43799e108c4a)'}}",
+    "sha256": "c6cb5feab03d0d536e075c3c7d99c6da7d450035c0e0afbbefcd6e628df77cb9",
+    "tier": "logic",
+    "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlMacrosValidation.kt",
+    "ported_at": "2026-12-01T09:08:12+00:00"
+  },
+  "MoblinTests/Moblin/RemoteControl/RemoteControlMacrosValidationSuite.swift": {
+    "status": "error",
+    "error": "Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 28638623-623f-4a8d-a57a-0615b10ab2d9)'}}",
+    "sha256": "0c001b205c531b4f1f19127c86dea8971163ab875bdf6add0a8a281b5bf47fd5",
+    "tier": "test",
+    "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlMacrosValidationSuite.kt",
+    "ported_at": "2026-12-01T09:08:14+00:00"
   }
 }
