@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-02T15:50:24+00:00
+Generated 2026-12-02T21:41:19+00:00
 
 ## Summary
 
@@ -177,7 +177,7 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 - Moblin/View/Stream/StreamView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: aa3d2793-895e-4eda-9d83-824a7707b184)'}}
 - Moblin/View/Utils/BannersView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d0c85411-fb9e-41e6-b317-5dfb06e0dca4)'}}
 - Moblin/View/Utils/PositionEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: d2ed9c65-3fe3-4afe-9fe6-ec455b40b502)'}}
-- Moblin/View/Utils/SizeEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 6776eddf-8b26-4c64-b3a1-bf34fcccf3bc)'}}
+- Moblin/View/Utils/SizeEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 98c49f2e-f308-4076-86f4-c5903b37b5f5)'}}
 - Moblin/View/Utils/ValueEditView.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: c74b4950-fe6e-4594-9da4-5bff63e5a72e)'}}
 - MoblinTests/Moblin/Media/HaishinKit/Codec/Audio/AudioEncoderSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: eb0382e2-056d-4dea-97b6-2dfafc393291)'}}
 - MoblinTests/Moblin/Media/Srtla/SrtAckDeduplicatorSuite.swift: Error code: 402 - {'type': 'error', 'error': {'type': 'billing_error', 'message': 'Insufficient Balance (request_id: 449f7c4d-2573-4993-90c1-9d9b22e9a4ec)'}}
