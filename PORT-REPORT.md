@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-03T20:20:40+00:00
+Generated 2026-12-03T20:29:15+00:00
 
 ## Summary
 
@@ -95,7 +95,7 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 - Moblin/Media/RtspClient/RtspClient.swift: 402 Insufficient Balance (request_id: eafac17d-5ee7-44d7-a8b6-3a3b30b360b9) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/RtspClient/RtspTransport.swift: 402 Insufficient Balance (request_id: f3c61bef-4752-4065-899f-ef4aebe225ce) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/Srtla/Client/RemoteConnection.swift: 402 Insufficient Balance (request_id: 1c5fe1a1-ead4-452d-be87-abf3deb5f8ab) (path: /anthropic/v1/messages, type: billing_error)
-- Moblin/Media/Srtla/Client/SrtAckDeduplicator.swift: 402 Insufficient Balance (request_id: 7063750e-fe29-49d4-8404-0b87d389cfd8) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Media/Srtla/Client/SrtAckDeduplicator.swift: 402 Insufficient Balance (request_id: 4c36159a-fd4f-45c7-a0e9-0d45ac2ffc91) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/Srtla/Client/SrtlaClient.swift: 402 Insufficient Balance (request_id: aa5e854e-d270-46d2-b904-628ba08d88c7) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/Webrtc/WebrtcIngestClient.swift: 402 Insufficient Balance (request_id: b7daea08-d2b4-44a8-974d-aef8896b059d) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/MoblinApp.swift: 402 Insufficient Balance (request_id: 6035e18d-45a9-42a5-9829-388add53e881) (path: /anthropic/v1/messages, type: billing_error)

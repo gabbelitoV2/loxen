@@ -17448,11 +17448,11 @@
   },
   "Moblin/Media/Srtla/Client/SrtAckDeduplicator.swift": {
     "status": "error",
-    "error": "402 Insufficient Balance (request_id: 7063750e-fe29-49d4-8404-0b87d389cfd8) (path: /anthropic/v1/messages, type: billing_error)",
+    "error": "402 Insufficient Balance (request_id: 4c36159a-fd4f-45c7-a0e9-0d45ac2ffc91) (path: /anthropic/v1/messages, type: billing_error)",
     "sha256": "0d533fd7ceb273f177076b516b809f11edfba682a2fb880dd5dca40c8ff61fa2",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/srtla/client/SrtAckDeduplicator.kt",
-    "ported_at": "2026-12-03T20:19:53+00:00"
+    "ported_at": "2026-12-03T20:29:15+00:00"
   },
   "MoblinTests/Moblin/Media/Srtla/SrtAckDeduplicatorSuite.swift": {
     "status": "error",
