@@ -538,7 +538,7 @@
     {
       "swift": "Moblin/View/Utils/SizeEditView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/SizeEditView.kt",
-      "error": "402 Insufficient Balance (request_id: d8e62b35-7b33-45a6-9765-db39b0c8952f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 64e0fa4e-9484-4fcf-9bf9-2338257c1fce) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/ValueEditView.swift",
@@ -618,11 +618,6 @@
   ],
   "hooks": [],
   "hand_ported": [],
-  "effects": [
-    "check_effects_api.py: pins: 1 findings",
-    "check_effects_api.py:   metalpetal: pinned d52ee140e275 in the effects plan, upstream has 8a3d7e2fad6d",
-    "check_effects_api.py: known gaps: 21 findings are listed in effects_known_gaps.json",
-    "check_effects_api.py: check_effects_api: 1 open findings, 21 known gaps"
-  ],
+  "effects": [],
   "api35": []
 }

@@ -7508,11 +7508,11 @@
   },
   "Moblin/View/Utils/SizeEditView.swift": {
     "status": "error",
-    "error": "402 Insufficient Balance (request_id: d8e62b35-7b33-45a6-9765-db39b0c8952f) (path: /anthropic/v1/messages, type: billing_error)",
+    "error": "402 Insufficient Balance (request_id: 64e0fa4e-9484-4fcf-9bf9-2338257c1fce) (path: /anthropic/v1/messages, type: billing_error)",
     "sha256": "e450f88b7299a9a2fb29de1c874c3f70342418efcf0b6ed70ddf6d24bfa1b921",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/SizeEditView.kt",
-    "ported_at": "2026-12-03T20:19:54+00:00"
+    "ported_at": "2026-12-04T23:19:19+00:00"
   },
   "Moblin/View/Stream/StreamView.swift": {
     "status": "error",

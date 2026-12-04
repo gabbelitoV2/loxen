@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-03T20:29:15+00:00
+Generated 2026-12-04T23:19:19+00:00
 
 ## Summary
 
@@ -192,7 +192,7 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 - Moblin/View/Stream/StreamView.swift: 402 Insufficient Balance (request_id: 6602eae7-bb2b-4830-a2bf-b13e2a4f1def) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/View/Utils/BannersView.swift: 402 Insufficient Balance (request_id: 66c05692-97c9-44bd-98c2-3f8b2343d82e) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/View/Utils/PositionEditView.swift: 402 Insufficient Balance (request_id: 853b5112-df72-475b-af3b-d8fdbbc9bddd) (path: /anthropic/v1/messages, type: billing_error)
-- Moblin/View/Utils/SizeEditView.swift: 402 Insufficient Balance (request_id: d8e62b35-7b33-45a6-9765-db39b0c8952f) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/View/Utils/SizeEditView.swift: 402 Insufficient Balance (request_id: 64e0fa4e-9484-4fcf-9bf9-2338257c1fce) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/View/Utils/ValueEditView.swift: 402 Insufficient Balance (request_id: f66ec6a0-0ebd-4ada-881e-72ae7fb759f8) (path: /anthropic/v1/messages, type: billing_error)
 - MoblinTests/Moblin/Media/HaishinKit/Codec/Audio/AudioEncoderSuite.swift: 402 Insufficient Balance (request_id: 3fd46a7a-0bae-40db-9372-b5a2c871cf13) (path: /anthropic/v1/messages, type: billing_error)
 - MoblinTests/Moblin/Media/Srtla/SrtAckDeduplicatorSuite.swift: 402 Insufficient Balance (request_id: 4f15ce08-4ffb-4673-8842-cbb01058bd9d) (path: /anthropic/v1/messages, type: billing_error)
