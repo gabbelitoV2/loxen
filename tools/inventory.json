@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-04T23:18:52+00:00",
+  "generated": "2026-12-05T02:06:57+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -3686,8 +3686,8 @@
     },
     {
       "path": "Common/Various/Validate.swift",
-      "lines": 224,
-      "sha256": "2ab90473576b5648412a3ed45196f125d9c7d5e0c20d132fd9458ca1b524df30",
+      "lines": 238,
+      "sha256": "2bd166f05e9ba17cf42c595c699fc25d67f9d5eeaffaa7e5cf3aab1a747b27b6",
       "imports": [
         "Foundation"
       ],
@@ -3695,6 +3695,8 @@
       "declared_types": [],
       "private_types": [],
       "declared_functions": [
+        "streamKeyInUseError",
+        "isValidNonEmpty",
         "isValidIngestLatency",
         "isValidRistVirtualPort",
         "isValidPort",
@@ -5554,6 +5556,27 @@
       "wave": 5
     },
     {
+      "path": "Moblin/View/Utils/CreateNameSectionView.swift",
+      "lines": 23,
+      "sha256": "f9e67115764ad4b8e48e803f9f357c715692318ed787404915ddd608014af0cd",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "CreateNameSectionView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.utils",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/CreateNameSectionView.kt",
+      "deps": [
+        "Moblin/View/Utils/NameEditView.swift"
+      ],
+      "wave": 5
+    },
+    {
       "path": "Moblin/View/Utils/DraggableItemPrefixView.swift",
       "lines": 20,
       "sha256": "e90fa8a2961a4dd802007322a5ecb55b3c98cac4a539683b97648561744664b3",
@@ -5695,28 +5718,6 @@
       "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/InfoBannerView.kt",
       "deps": [
         "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift"
-      ],
-      "wave": 5
-    },
-    {
-      "path": "Moblin/View/Utils/InlinePickerView.swift",
-      "lines": 46,
-      "sha256": "686610b07b637d7f9d4dd554fe3f9796254a5253d0a404c33ef572d492c14e3b",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "InlinePickerItem",
-        "InlinePickerView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.utils",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/InlinePickerView.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift"
       ],
       "wave": 5
     },
@@ -6597,8 +6598,8 @@
     },
     {
       "path": "Moblin/Integrations/Emotes/Seventv.swift",
-      "lines": 144,
-      "sha256": "3d9c9b16ddddc2efc716ebb2f99b5655c5534438683b393ba6634b7c8bd6871b",
+      "lines": 143,
+      "sha256": "25bc29df4a0068f056fba0b589c6e5f7b6454c57a9bf442269812752f18cb0c6",
       "imports": [
         "Foundation"
       ],
@@ -6657,8 +6658,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Mpeg/Avc/AvcNalUnit.swift",
-      "lines": 154,
-      "sha256": "1a2b8239af1b31a4148d7ca4dcec22c6d4bb362d4c415e1c03da19a19f6a8d16",
+      "lines": 153,
+      "sha256": "37b97e9b91c86837b23267a28abd7dadf4a201b40161bd7e31aedb4ec80ff253",
       "imports": [
         "CoreMedia",
         "Foundation"
@@ -6687,8 +6688,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Mpeg/Hevc/HevcNalUnit.swift",
-      "lines": 180,
-      "sha256": "52b7145ff3035344724d132eca0a3134153fdc0936bc232302e1fefefd4a2352",
+      "lines": 179,
+      "sha256": "04190f2bd01e5ef8d1e71ea5140ca580a927e61b08a0aca8cc9f21c4d9d31961",
       "imports": [
         "CoreMedia",
         "Foundation"
@@ -6751,8 +6752,8 @@
     },
     {
       "path": "Moblin/Obs/ObsWebSocket.swift",
-      "lines": 1087,
-      "sha256": "45893f894cffe9eedfb97e8b0b7f26bd7306a9a067370ce8c95a40ed7fd880c0",
+      "lines": 1085,
+      "sha256": "f06cba28ae2b322b9097a649cb016257b6ae4f613f2fec00087ed2da737ba5d8",
       "imports": [
         "CryptoKit",
         "Foundation",
@@ -7250,34 +7251,9 @@
       "wave": 7
     },
     {
-      "path": "Moblin/View/Settings/Tesla/TeslaVehicleScannerSettingsView.swift",
-      "lines": 48,
-      "sha256": "7589459d51409129563d6adbd16e28680f03ce73d4a11a33f9efe63cfc0ea87a",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "TeslaVehicleScannerSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.tesla",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/tesla/TeslaVehicleScannerSettingsView.kt",
-      "deps": [
-        "Moblin/Integrations/Tesla/TeslaVehicleScanner.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelBluetooth.swift",
-        "Moblin/View/Utils/HCenter.swift",
-        "Moblin/View/Utils/InlinePickerView.swift"
-      ],
-      "wave": 7
-    },
-    {
       "path": "Moblin/View/Utils/NameEditView.swift",
-      "lines": 29,
-      "sha256": "28d5dbeeb6fa78c476c505f2ae9642997001bbaa59660a01dd54a24e2ee7ace5",
+      "lines": 44,
+      "sha256": "aada79da6a3c7d5c62b8ea40a728784b7d852051f9cf909eb3923528322ad3b4",
       "imports": [
         "SwiftUI"
       ],
@@ -7286,7 +7262,10 @@
         "NameEditView"
       ],
       "private_types": [],
-      "declared_functions": [],
+      "declared_functions": [
+        "nameInUseError",
+        "makeCreateName"
+      ],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.utils",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/NameEditView.kt",
@@ -7814,8 +7793,8 @@
     },
     {
       "path": "Moblin/Moblink/MoblinkStreamer.swift",
-      "lines": 418,
-      "sha256": "906857c0e727552ab78003c7f9ba163966ba22c97120e904b8c99e2a7f23378b",
+      "lines": 416,
+      "sha256": "57c8d9a9769f47d12a1b24d485d6fce31d94ffcde6414505fd922c227a1fffc2",
       "imports": [
         "Collections",
         "CryptoKit",
@@ -8275,8 +8254,8 @@
     },
     {
       "path": "Moblin/Integrations/CatPrinter/CatPrinter.swift",
-      "lines": 631,
-      "sha256": "b05e91369bcce21e5f272198131339bdb099469ad44c208b480710eca3c3dff9",
+      "lines": 627,
+      "sha256": "4b96e5d0ee62b210389412724fcc420812a03dffa7bd5030f5d88f071d58b95f",
       "imports": [
         "AVFoundation",
         "Collections",
@@ -9229,8 +9208,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelSettingsImportExport.swift",
-      "lines": 104,
-      "sha256": "233ec76fba2bf28a43e042e9ee3d3574ea613458d196c92041e5f0626562a40b",
+      "lines": 115,
+      "sha256": "223b3cfe61f4f13888832ee35b4816bab0b1585e88985191087bbcec1c593cf4",
       "imports": [
         "UIKit",
         "UniformTypeIdentifiers"
@@ -10011,30 +9990,6 @@
       "wave": 12
     },
     {
-      "path": "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamsSettingsView.swift",
-      "lines": 34,
-      "sha256": "3845386dbbe352f014a4b84db8678b37b7df111a247ddebf83f8bcc670fd7751",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "DeepLinkCreatorStreamsSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.deeplinkcreator",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorStreamsSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Settings/SettingsDeepLinkCreator.swift",
-        "Moblin/Various/Utils/Utils.swift",
-        "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamSettingsView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift"
-      ],
-      "wave": 12
-    },
-    {
       "path": "Moblin/View/Settings/Display/LocalOverlays/LocalOverlaysZoomAndSceneControlsSettingsView.swift",
       "lines": 34,
       "sha256": "c18ba0e9e499d6a198f4f27b714838df42f071b30fb2690ee9be9cb0d2327a75",
@@ -10102,32 +10057,6 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/RgbColorPickerView.swift"
-      ],
-      "wave": 12
-    },
-    {
-      "path": "Moblin/View/Settings/DjiDevices/DjiDeviceScannerSettingsView.swift",
-      "lines": 53,
-      "sha256": "1960ee577fda4a7f09ce70239674fe4a52f2b4a3b28ccf487793207e709bf2e0",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "DjiDeviceScannerSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.djidevices",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/djidevices/DjiDeviceScannerSettingsView.kt",
-      "deps": [
-        "Moblin/Integrations/Dji/DjiDevice/DjiDeviceScanner.swift",
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelBluetooth.swift",
-        "Moblin/View/Utils/HCenter.swift",
-        "Moblin/View/Utils/InlinePickerView.swift"
       ],
       "wave": 12
     },
@@ -10235,34 +10164,9 @@
       "wave": 12
     },
     {
-      "path": "Moblin/View/Settings/Keyboard/KeyboardSettingsView.swift",
-      "lines": 34,
-      "sha256": "2e887a85f026f13cd34f376c7cdb06434b6e7c6aa94b0cc4ffc5d7668a996ab7",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "KeyboardSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.keyboard",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/keyboard/KeyboardSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/SettingsKeyboard.swift",
-        "Moblin/View/Settings/Keyboard/KeyboardKeySettingsView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
-      ],
-      "wave": 12
-    },
-    {
       "path": "Moblin/View/Settings/SaveReset/SettingsResetView.swift",
-      "lines": 30,
-      "sha256": "19835dc11a52344cee65ee935f6d769bf089e96c76af2d37452441d0aa9aa385",
+      "lines": 23,
+      "sha256": "2ac98fce8442e083601c37c938c33d82667fe93956e82196eed148bbf610fba5",
       "imports": [
         "SwiftUI"
       ],
@@ -10619,6 +10523,31 @@
       "wave": 12
     },
     {
+      "path": "Moblin/View/Settings/Tesla/TeslaVehicleScannerSettingsView.swift",
+      "lines": 48,
+      "sha256": "7589459d51409129563d6adbd16e28680f03ce73d4a11a33f9efe63cfc0ea87a",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "TeslaVehicleScannerSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.tesla",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/tesla/TeslaVehicleScannerSettingsView.kt",
+      "deps": [
+        "Moblin/Integrations/Tesla/TeslaVehicleScanner.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelBluetooth.swift",
+        "Moblin/View/Utils/HCenter.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
+      ],
+      "wave": 12
+    },
+    {
       "path": "Moblin/View/Settings/Watch/WatchSettingsView.swift",
       "lines": 40,
       "sha256": "8bd981e6501023b7d369e372051d0dc427209eae699b084c1f91a2799ceaa9c3",
@@ -10641,32 +10570,6 @@
         "Moblin/View/Settings/Watch/Chat/WatchChatSettingsView.swift",
         "Moblin/View/Settings/Watch/Display/WatchDisplaySettingsView.swift",
         "Moblin/View/Utils/TradingCardView.swift"
-      ],
-      "wave": 12
-    },
-    {
-      "path": "Moblin/View/Settings/WorkoutDevices/WorkoutDeviceScannerSettingsView.swift",
-      "lines": 47,
-      "sha256": "424bb0a982c0fabdeba7940f1b7c29a2dd70c8a302e90e763616827ff1f3be1a",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WorkoutDeviceScannerSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.workoutdevices",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/workoutdevices/WorkoutDeviceScannerSettingsView.kt",
-      "deps": [
-        "Moblin/Integrations/WorkoutDevice/WorkoutDevice.swift",
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelBluetooth.swift",
-        "Moblin/View/Utils/HCenter.swift",
-        "Moblin/View/Utils/InlinePickerView.swift"
       ],
       "wave": 12
     },
@@ -11268,8 +11171,8 @@
     },
     {
       "path": "Common/Various/CommonUtils.swift",
-      "lines": 903,
-      "sha256": "faef6775d9327cd60e9f06e9fb30ac7435b00fe8184f72ce8f9f684741f6f619",
+      "lines": 899,
+      "sha256": "2c999f8fc15ce517c070d94da7b3a69a6c7fcba0466198dede6a298692c7b5cf",
       "imports": [
         "AVFoundation",
         "AVKit",
@@ -11302,7 +11205,6 @@
         "formatOneDecimal",
         "formatTwoDecimals",
         "formatThreeDecimals",
-        "formatFourDecimals",
         "bitrateToMbps",
         "bitrateFromMbps",
         "diffAngles",
@@ -11835,32 +11737,6 @@
       "wave": 14
     },
     {
-      "path": "Moblin/View/Settings/CatPrinters/CatPrinterScannerSettingsView.swift",
-      "lines": 47,
-      "sha256": "d06bae982c431a3656085fca0f08c9d543053f541f0f068917534617c8d83bf9",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "CatPrinterScannerSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.catprinters",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/catprinters/CatPrinterScannerSettingsView.kt",
-      "deps": [
-        "Moblin/Integrations/CatPrinter/CatPrinter.swift",
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelBluetooth.swift",
-        "Moblin/View/Utils/HCenter.swift",
-        "Moblin/View/Utils/InlinePickerView.swift"
-      ],
-      "wave": 14
-    },
-    {
       "path": "Moblin/View/Utils/OpenAiSettingsView.swift",
       "lines": 28,
       "sha256": "3e989f38e4c62dc2cdc2389847e0c3137c973f4f6c6364d919e78c7350051657",
@@ -11936,8 +11812,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Mpeg/MpegTsWriter.swift",
-      "lines": 529,
-      "sha256": "70d43413cddc4f111d579c9ce73cf98512b86cb6d344d406c32942d522323836",
+      "lines": 528,
+      "sha256": "3b6d67611ba11960fc17c45f91ae5442fd1de3b255040a14feaa534e6db211ea",
       "imports": [
         "AVFoundation",
         "TrueTime"
@@ -12077,8 +11953,8 @@
     },
     {
       "path": "Moblin/Integrations/Dji/DjiDevice/DjiDevice.swift",
-      "lines": 511,
-      "sha256": "af57257cc3afefb13982ced22ef7b2967b0d0c5b71b36d6b461dd36441779999",
+      "lines": 510,
+      "sha256": "697f7894f3f5dc17c4e3fdad6b699a62c0b07c4c6988a1f385b605519dad9d51",
       "imports": [
         "CoreBluetooth",
         "Foundation"
@@ -12161,8 +12037,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift",
-      "lines": 632,
-      "sha256": "1f5026e718b896b59162526f54a27d3186d9dd4b278a97aee46cff5558d85737",
+      "lines": 590,
+      "sha256": "a7cecfe0664b48043d41b1fe6b25a7a5e433ebc8fbf254af87a586bd2b70c6ed",
       "imports": [
         "AVFoundation",
         "Collections",
@@ -12411,8 +12287,8 @@
     },
     {
       "path": "Moblin/StreamingPlatforms/OpenStreamingPlatform/OpenStreamingPlatformChat.swift",
-      "lines": 351,
-      "sha256": "43d63ff7cc96f541f352957aafd59ecb5acf2a8c9ec08617073a0bf5cad015ac",
+      "lines": 350,
+      "sha256": "77a8e5ef810eff93b6b8b0b55594face2caac8a8ef6ccc2a84b13f7af16f5b2f",
       "imports": [
         "Foundation",
         "XMLCoder"
@@ -13319,6 +13195,39 @@
       "wave": 17
     },
     {
+      "path": "Moblin/View/Utils/CreateNameUrlSheetView.swift",
+      "lines": 93,
+      "sha256": "688fe418b127f4fd9775662e737cd173c2a43d4895fb6d352ee86508a2923b7d",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "CreateNameUrlView",
+        "CreateNameUrlSheetView"
+      ],
+      "private_types": [
+        "CreateNameUrlView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.utils",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/CreateNameUrlSheetView.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Common/Various/Validate.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Utils/Utils.swift",
+        "Moblin/View/Settings/Ingests/RtspClient/RtspClientStreamSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
+        "Moblin/View/Utils/FormFieldError.swift",
+        "Moblin/View/Utils/NameEditView.swift"
+      ],
+      "wave": 17
+    },
+    {
       "path": "Moblin/View/Utils/ValueEditView.swift",
       "lines": 197,
       "sha256": "9da3cfc73428a1c5b39c65713a8a49c2ab1c9bd1ddcc04e494c3c3dd20f6230c",
@@ -13944,8 +13853,8 @@
     },
     {
       "path": "Moblin/Integrations/Tesla/TeslaVehicle.swift",
-      "lines": 682,
-      "sha256": "6ef1a2061689a6f5f6f01928dfccdb48af5535e31acbeb9b56ec3497798e9786",
+      "lines": 677,
+      "sha256": "20b33562155cd87019baf3b2e299534525e7bcc48f4263e5a46c99bc9547b0e3",
       "imports": [
         "Collections",
         "CoreBluetooth",
@@ -13984,8 +13893,8 @@
     },
     {
       "path": "Moblin/Media/RtmpServer/RtmpServer.swift",
-      "lines": 180,
-      "sha256": "0e29ad7ea02cc9de3ac7e54150e175d4d3215c97705b0302492db5b3b13269d5",
+      "lines": 179,
+      "sha256": "365635657dda676fef5e161606c7f2513d87e29b84e99c598c641137c2815933",
       "imports": [
         "AVFAudio",
         "CoreMedia",
@@ -14262,32 +14171,6 @@
         "Moblin/Various/Network/HttpClient.swift",
         "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/Various/SimpleTimer.swift"
-      ],
-      "wave": 20
-    },
-    {
-      "path": "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDeviceScannerSettingsView.swift",
-      "lines": 56,
-      "sha256": "aa3a8bddba4c9718797038c6f145d696a9a39e106c5087d932c6ea0ab2caed36",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "BlackSharkCoolerDeviceScannerSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.blacksharkcoolers",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/blacksharkcoolers/BlackSharkCoolerDeviceScannerSettingsView.kt",
-      "deps": [
-        "Moblin/Integrations/BlackSharkCooler/BlackSharkCoolerDevice.swift",
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelBluetooth.swift",
-        "Moblin/View/Utils/HCenter.swift",
-        "Moblin/View/Utils/InlinePickerView.swift"
       ],
       "wave": 20
     },
@@ -14573,8 +14456,8 @@
     },
     {
       "path": "Moblin/Media/RtmpServer/RtmpServerClient.swift",
-      "lines": 404,
-      "sha256": "93516e821bc577ad9f48987f40a46d714b52ab9ebc06b1408d1fa24bac7f8773",
+      "lines": 397,
+      "sha256": "06e7e7fbe9caf9d8d5665392463312695981bbc2c596682594c0b1f7c5be7255",
       "imports": [
         "AVFAudio",
         "CoreMedia",
@@ -14767,8 +14650,8 @@
     },
     {
       "path": "Moblin/View/Settings/Store/StoreSettingsView.swift",
-      "lines": 169,
-      "sha256": "0145cf613e20cdc3475b66ad8633dd4ae2cb839b2d6662381b6ac3bb355ec439",
+      "lines": 175,
+      "sha256": "40e2b1f9ee3b8c33f21dd720f22edc8e569c6ad50b7f26e3b2abeff188e88579",
       "imports": [
         "SwiftUI"
       ],
@@ -14856,8 +14739,8 @@
     },
     {
       "path": "Moblin/View/Utils/WiFiSsidEditView.swift",
-      "lines": 102,
-      "sha256": "616ada2e5b8b0c98879d1da4623c662e0122038dcbd3629338a59770a464b030",
+      "lines": 117,
+      "sha256": "26c355373b9e3d2e2dd865f5e9894d9229912ebd30a6bd038c9b1960964d9b55",
       "imports": [
         "CoreLocation",
         "SwiftUI"
@@ -14875,10 +14758,12 @@
       "kotlin_package": "com.moblin.android.view.utils",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/WiFiSsidEditView.kt",
       "deps": [
+        "Common/Various/Validate.swift",
         "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
         "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Utils/WiFiUtils.swift"
+        "Moblin/Various/Utils/WiFiUtils.swift",
+        "Moblin/View/Utils/FormFieldError.swift"
       ],
       "wave": 21
     },
@@ -14955,8 +14840,8 @@
     },
     {
       "path": "Moblin/Media/RtmpServer/RtmpServerChunkStream.swift",
-      "lines": 654,
-      "sha256": "f66885c0ee04e609891ae11829574cc8392d0880794b0158f0118bd21c242e0c",
+      "lines": 649,
+      "sha256": "121bdc857a1e32e6b719d4fb9609409ce5e3b0ffb2d5f98c2d14bca70ff7319e",
       "imports": [
         "AVFoundation",
         "Foundation",
@@ -15035,39 +14920,6 @@
         "Moblin/View/Utils/TextEditNavigationView.swift",
         "Moblin/View/Utils/TextItemView.swift",
         "Moblin/View/Utils/TradingCardView.swift",
-        "Moblin/View/Utils/UrlsView.swift"
-      ],
-      "wave": 22
-    },
-    {
-      "path": "Moblin/View/Settings/Streams/Stream/MultiStreaming/StreamMultiStreamingDestinationWizardView.swift",
-      "lines": 118,
-      "sha256": "f54981610fba6ff0707d14053f955a26a5134dc72135e73cd54bcd2c4c4eaeb4",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "DestinationWizardView",
-        "StreamMultiStreamingDestinationWizardSheetView"
-      ],
-      "private_types": [
-        "DestinationWizardView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.streams.stream.multistreaming",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/multistreaming/StreamMultiStreamingDestinationWizardView.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Common/Various/Validate.swift",
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Settings/SettingsStream.swift",
-        "Moblin/Various/Utils/Utils.swift",
-        "Moblin/View/Settings/Streams/Stream/Url/StreamUrlSettingsView.swift",
-        "Moblin/View/Utils/ButtonView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/FormFieldError.swift",
         "Moblin/View/Utils/UrlsView.swift"
       ],
       "wave": 22
@@ -15385,8 +15237,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelWhipServer.swift",
-      "lines": 117,
-      "sha256": "65e7b8f6638263c6a3bee9ae31b7de00beeaea1902da868dea90ba46fd23e10f",
+      "lines": 111,
+      "sha256": "0e15a52cd2e36294c891d83eb07d518f453a6ef2f34e9107d214440dad08016c",
       "imports": [
         "CoreMedia",
         "Foundation"
@@ -15708,9 +15560,61 @@
       "wave": 23
     },
     {
+      "path": "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDeviceScannerSettingsView.swift",
+      "lines": 56,
+      "sha256": "aa3a8bddba4c9718797038c6f145d696a9a39e106c5087d932c6ea0ab2caed36",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "BlackSharkCoolerDeviceScannerSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.blacksharkcoolers",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/blacksharkcoolers/BlackSharkCoolerDeviceScannerSettingsView.kt",
+      "deps": [
+        "Moblin/Integrations/BlackSharkCooler/BlackSharkCoolerDevice.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelBluetooth.swift",
+        "Moblin/View/Utils/HCenter.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
+      ],
+      "wave": 23
+    },
+    {
+      "path": "Moblin/View/Settings/CatPrinters/CatPrinterScannerSettingsView.swift",
+      "lines": 47,
+      "sha256": "d06bae982c431a3656085fca0f08c9d543053f541f0f068917534617c8d83bf9",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "CatPrinterScannerSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.catprinters",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/catprinters/CatPrinterScannerSettingsView.kt",
+      "deps": [
+        "Moblin/Integrations/CatPrinter/CatPrinter.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelBluetooth.swift",
+        "Moblin/View/Utils/HCenter.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
+      ],
+      "wave": 23
+    },
+    {
       "path": "Moblin/View/Settings/CatPrinters/CatPrintersSettingsView.swift",
-      "lines": 88,
-      "sha256": "36500f7b5f0b4224019eef0caab4171cd36168b1361c7a22f500a45ddc29d940",
+      "lines": 135,
+      "sha256": "591e062884fae63566e64ba20e766d14973c47387051aea9aa91de6a17b70132",
       "imports": [
         "SwiftUI"
       ],
@@ -15718,10 +15622,12 @@
       "declared_types": [
         "IntegrationImageView",
         "CatPrinterSettingsWrapperView",
+        "CreateCatPrinterView",
         "CatPrintersSettingsView"
       ],
       "private_types": [
-        "CatPrinterSettingsWrapperView"
+        "CatPrinterSettingsWrapperView",
+        "CreateCatPrinterView"
       ],
       "declared_functions": [],
       "declared_globals": [],
@@ -15729,12 +15635,16 @@
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/catprinters/CatPrintersSettingsView.kt",
       "deps": [
         "Moblin/Integrations/CatPrinter/CatPrinter.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsCatPrinter.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/CatPrinters/CatPrinterSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
       "wave": 23
@@ -15778,30 +15688,35 @@
     },
     {
       "path": "Moblin/View/Settings/Chat/ChatNicknamesSettingsView.swift",
-      "lines": 90,
-      "sha256": "5e7a8bc7a3970bf2dd1b772e9546f42e909b8e76ebbd3f2bb687b28c3e21c978",
+      "lines": 145,
+      "sha256": "5c8ed7afd2dbfc4c82800c63121da37d2dd5505daf8202953877dd52bbea9a06",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
         "NicknameView",
+        "CreateNicknameView",
         "ChatNicknamesSettingsView"
       ],
       "private_types": [
-        "NicknameView"
+        "NicknameView",
+        "CreateNicknameView"
       ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.chat",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatNicknamesSettingsView.kt",
       "deps": [
+        "Common/Various/Validate.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/StreamingPlatforms/Kick/KickPusher.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsChat.swift",
         "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
         "Moblin/View/Utils/DraggableItemPrefixView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
@@ -15835,9 +15750,60 @@
       "wave": 23
     },
     {
+      "path": "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamsSettingsView.swift",
+      "lines": 48,
+      "sha256": "5855a62ccafd84d45ff9c130837c9a3a32f3af690afed6459e5548595c798c32",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "DeepLinkCreatorStreamsSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.deeplinkcreator",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorStreamsSettingsView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Settings/SettingsDeepLinkCreator.swift",
+        "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamSettingsView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameUrlSheetView.swift"
+      ],
+      "wave": 23
+    },
+    {
+      "path": "Moblin/View/Settings/DjiDevices/DjiDeviceScannerSettingsView.swift",
+      "lines": 53,
+      "sha256": "1960ee577fda4a7f09ce70239674fe4a52f2b4a3b28ccf487793207e709bf2e0",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "DjiDeviceScannerSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.djidevices",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/djidevices/DjiDeviceScannerSettingsView.kt",
+      "deps": [
+        "Moblin/Integrations/Dji/DjiDevice/DjiDeviceScanner.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelBluetooth.swift",
+        "Moblin/View/Utils/HCenter.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
+      ],
+      "wave": 23
+    },
+    {
       "path": "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerStreamSettingsView.swift",
-      "lines": 105,
-      "sha256": "7540cc51d874601fcea0f883b351e658ecb13131d10be892c1f9e125a5dac504",
+      "lines": 102,
+      "sha256": "c8747a72dd64a8c6b11f548bb899cc71721b4ea4f0215d628634ceb59c276fd8",
       "imports": [
         "Network",
         "SwiftUI"
@@ -15867,20 +15833,23 @@
     },
     {
       "path": "Moblin/View/Settings/Ingests/RtspClient/RtspClientStreamSettingsView.swift",
-      "lines": 159,
-      "sha256": "0f826a2b8b921046001874dbdb972abd09c064afe4ab8702fd4fe0a7b271c742",
+      "lines": 170,
+      "sha256": "a6ece66233ec2f9804f5909e6c00d44e7adec01c09eba8443fdfef18fcf72644",
       "imports": [
         "Network",
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
+        "UrlExamplesButtonView",
         "UrlSettingsView",
         "RtspClientStreamSettingsView"
       ],
       "private_types": [],
       "declared_functions": [],
-      "declared_globals": [],
+      "declared_globals": [
+        "rtspExamples"
+      ],
       "kotlin_package": "com.moblin.android.view.settings.ingests.rtspclient",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/rtspclient/RtspClientStreamSettingsView.kt",
       "deps": [
@@ -16221,6 +16190,32 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/View/Utils/HCenter.swift"
+      ],
+      "wave": 23
+    },
+    {
+      "path": "Moblin/View/Settings/WorkoutDevices/WorkoutDeviceScannerSettingsView.swift",
+      "lines": 47,
+      "sha256": "424bb0a982c0fabdeba7940f1b7c29a2dd70c8a302e90e763616827ff1f3be1a",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "WorkoutDeviceScannerSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.workoutdevices",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/workoutdevices/WorkoutDeviceScannerSettingsView.kt",
+      "deps": [
+        "Moblin/Integrations/WorkoutDevice/WorkoutDevice.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelBluetooth.swift",
+        "Moblin/View/Utils/HCenter.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
       ],
       "wave": 23
     },
@@ -16957,13 +16952,14 @@
     },
     {
       "path": "Moblin/View/Settings/CatPrinters/CatPrinterSettingsView.swift",
-      "lines": 131,
-      "sha256": "664cce1121f20b03513269f2bddd08f1d88f18fced5b486ba3471c4f91826f05",
+      "lines": 138,
+      "sha256": "2183cc2f7b199dbe4f165735c544e738dabb28819797bfae1ca7a24af1faa6cf",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
+        "CatPrinterSelectDeviceView",
         "CatPrinterSettingsView"
       ],
       "private_types": [],
@@ -17043,8 +17039,8 @@
     },
     {
       "path": "Moblin/View/Settings/Ingests/RistServer/RistServerStreamSettingsView.swift",
-      "lines": 103,
-      "sha256": "7f7de1170ce02f3c92570246d67b8c522a16163b12b5be1fcb65f2ad9d0bf12f",
+      "lines": 108,
+      "sha256": "7e77f4a1bbe14776a06c360ae58b0af7342f7b4edc700ca602a9a61e7fc98d31",
       "imports": [
         "Network",
         "SwiftUI"
@@ -17054,7 +17050,9 @@
         "RistServerStreamSettingsView"
       ],
       "private_types": [],
-      "declared_functions": [],
+      "declared_functions": [
+        "ristVirtualPortError"
+      ],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.ingests.ristserver",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/ristserver/RistServerStreamSettingsView.kt",
@@ -17071,40 +17069,9 @@
       "wave": 24
     },
     {
-      "path": "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift",
-      "lines": 113,
-      "sha256": "0627e331860089a7c3f33dde3fa3a2d1d2a096dae1477fc522caa37141748cde",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "RtmpServerSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.ingests.rtmpserver",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/rtmpserver/RtmpServerSettingsView.kt",
-      "deps": [
-        "Common/Various/Validate.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/SettingsIngests.swift",
-        "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
-        "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerStreamSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/InfoBannerView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
-        "Moblin/View/Utils/TextEditNavigationView.swift"
-      ],
-      "wave": 24
-    },
-    {
       "path": "Moblin/View/Settings/Ingests/RtspClient/RtspClientSettingsView.swift",
-      "lines": 59,
-      "sha256": "0a95842dcf9fcb4c60cb989370b819fee362178bd0aa97c4d3b5c6df33e8da78",
+      "lines": 73,
+      "sha256": "746132054b5d6d783e1fc256055a0b525c04e39ebbad0758202d4ed6fffea047",
       "imports": [
         "SwiftUI"
       ],
@@ -17122,10 +17089,10 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsIngests.swift",
         "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/Ingests/RtspClient/RtspClientStreamSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameUrlSheetView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
       "wave": 24
@@ -17133,7 +17100,7 @@
     {
       "path": "Moblin/View/Settings/Ingests/SrtClient/SrtClientStreamSettingsView.swift",
       "lines": 49,
-      "sha256": "dcb71dd9814a1dc10b9f8a7f65bc4443eb15673ddc8893b3a0914ec278c8f6ab",
+      "sha256": "d9d3539f2b7149321dbaaeef99bde0961a2a400e606837ea03240a8169b313b2",
       "imports": [
         "SwiftUI"
       ],
@@ -17143,7 +17110,9 @@
       ],
       "private_types": [],
       "declared_functions": [],
-      "declared_globals": [],
+      "declared_globals": [
+        "srtClientExamples"
+      ],
       "kotlin_package": "com.moblin.android.view.settings.ingests.srtclient",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtclient/SrtClientStreamSettingsView.kt",
       "deps": [
@@ -17158,8 +17127,8 @@
     },
     {
       "path": "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerStreamSettingsView.swift",
-      "lines": 88,
-      "sha256": "bba2b91fbe29050dcaea19ffde390eff365765811e70bfe7b311eb0f8da2cc13",
+      "lines": 98,
+      "sha256": "f0751165dd512f5eea5a72c10280df54ab5ad4b3fa3a2527e7b7ec0d57954bde",
       "imports": [
         "Network",
         "SwiftUI"
@@ -17169,7 +17138,10 @@
         "SrtlaServerStreamSettingsView"
       ],
       "private_types": [],
-      "declared_functions": [],
+      "declared_functions": [
+        "srtlaStreamIdHelp",
+        "srtlaStreamIdError"
+      ],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.ingests.srtlaserver",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtlaserver/SrtlaServerStreamSettingsView.kt",
@@ -17214,8 +17186,8 @@
     },
     {
       "path": "Moblin/View/Settings/Ingests/WhipServer/WhipServerStreamSettingsView.swift",
-      "lines": 92,
-      "sha256": "7f3db6f67308e530ef1142dfab09877e95f9ebb6afe2fee60a5002532d9a0cad",
+      "lines": 89,
+      "sha256": "8754b869ed5ff05fe9340f0bde29df0035ddac02c3d43d14586707999b6c63c6",
       "imports": [
         "Network",
         "SwiftUI"
@@ -17270,7 +17242,7 @@
     {
       "path": "Moblin/View/Settings/Streams/Stream/Url/StreamUrlSettingsView.swift",
       "lines": 66,
-      "sha256": "1685d29a8517bcb8805a58b00b1428b22bd11b02caedc16b4ace7607e31778d5",
+      "sha256": "f7051819c61eec8ff873d97906557a46cc9a4bf24b235a01e84bcb790e21378e",
       "imports": [
         "SwiftUI"
       ],
@@ -17283,6 +17255,7 @@
       "declared_functions": [],
       "declared_globals": [
         "rtmpExamples",
+        "srtExamples",
         "whipExamples"
       ],
       "kotlin_package": "com.moblin.android.view.settings.streams.stream.url",
@@ -17503,30 +17476,38 @@
     },
     {
       "path": "Moblin/View/Settings/Ingests/RistServer/RistServerSettingsView.swift",
-      "lines": 105,
-      "sha256": "53d314b1f8ed0432bfc0ef7cc690a1acd635372ce4119dacbe34fef7298d14c3",
+      "lines": 175,
+      "sha256": "f53c47b40cc2334dd36af1e3b0abac1fd3990463b027ea0ad6c52f85eac5d06b",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
+        "CreateRistServerStreamView",
         "RistServerSettingsView"
       ],
-      "private_types": [],
+      "private_types": [
+        "CreateRistServerStreamView"
+      ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.ingests.ristserver",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/ristserver/RistServerSettingsView.kt",
       "deps": [
         "Common/Various/Validate.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsIngests.swift",
         "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/Ingests/RistServer/RistServerStreamSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
+        "Moblin/View/Utils/FormFieldError.swift",
         "Moblin/View/Utils/InfoBannerView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
@@ -17534,8 +17515,8 @@
     },
     {
       "path": "Moblin/View/Settings/Ingests/SrtClient/SrtClientSettingsView.swift",
-      "lines": 55,
-      "sha256": "e3b083dd86050cf20711abaf91bb58145ad9c7745ff7833dc87062ca03820d36",
+      "lines": 69,
+      "sha256": "182d72204e095eb794867611343e54f5e4414e17aa2461d53212eae5cc629376",
       "imports": [
         "SwiftUI"
       ],
@@ -17549,52 +17530,22 @@
       "kotlin_package": "com.moblin.android.view.settings.ingests.srtclient",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtclient/SrtClientSettingsView.kt",
       "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsIngests.swift",
         "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/Ingests/SrtClient/SrtClientStreamSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameUrlSheetView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
       "wave": 25
     },
     {
-      "path": "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerSettingsView.swift",
-      "lines": 131,
-      "sha256": "e306c50eb2c9caf9953305ee5be9cfe98397add3fc252c7c220ff39cd03eb33a",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "SrtlaServerSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.ingests.srtlaserver",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtlaserver/SrtlaServerSettingsView.kt",
-      "deps": [
-        "Common/Various/Validate.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/SettingsIngests.swift",
-        "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
-        "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerStreamSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/InfoBannerView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
-        "Moblin/View/Utils/TextEditNavigationView.swift"
-      ],
-      "wave": 25
-    },
-    {
       "path": "Moblin/View/Settings/Ingests/WhepClient/WhepClientSettingsView.swift",
-      "lines": 62,
-      "sha256": "30f830672647b733cabbf8cbfe47d75b5c01044b4cfb35bd5ed8c58c33308396",
+      "lines": 76,
+      "sha256": "fbbb56d437bc9f714afcdd39118120000a4d705d9c8587d98c43a7698b8ad193",
       "imports": [
         "SwiftUI"
       ],
@@ -17612,75 +17563,13 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsIngests.swift",
         "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/Ingests/WhepClient/WhepClientStreamSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameUrlSheetView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
       "wave": 25
-    },
-    {
-      "path": "Moblin/View/Settings/Ingests/WhipServer/WhipServerSettingsView.swift",
-      "lines": 106,
-      "sha256": "f07be86ed79ba6b6d7fff65911fc5ceb853dbb4bfc9e196377f09e0ff3b3451c",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WhipServerSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.ingests.whipserver",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/whipserver/WhipServerSettingsView.kt",
-      "deps": [
-        "Common/Various/Validate.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/SettingsIngests.swift",
-        "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
-        "Moblin/View/Settings/Ingests/WhipServer/WhipServerStreamSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/InfoBannerView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
-        "Moblin/View/Utils/TextEditNavigationView.swift"
-      ],
-      "wave": 25
-    },
-    {
-      "path": "Moblin/View/Settings/Ingests/IngestsSettingsView.swift",
-      "lines": 80,
-      "sha256": "f5f6e682e97f1e4a52c56434d8d0d8adc977e6b8573038ef3bd02b29acd0aed5",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "IngestsSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.ingests",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/IngestsSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/View/Settings/Ingests/RistServer/RistServerSettingsView.swift",
-        "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift",
-        "Moblin/View/Settings/Ingests/RtspClient/RtspClientSettingsView.swift",
-        "Moblin/View/Settings/Ingests/SrtClient/SrtClientSettingsView.swift",
-        "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerSettingsView.swift",
-        "Moblin/View/Settings/Ingests/WhepClient/WhepClientSettingsView.swift",
-        "Moblin/View/Settings/Ingests/WhipServer/WhipServerSettingsView.swift",
-        "Moblin/View/Settings/WiFiAware/WiFiAwareSettingsView.swift",
-        "Moblin/View/Utils/TradingCardView.swift"
-      ],
-      "wave": 26
     },
     {
       "path": "Moblin/Integrations/GoPro/Protobuf/live_streaming.pb.swift",
@@ -17718,7 +17607,7 @@
         "Moblin/Various/Model/ModelCamera.swift",
         "Moblin/View/Settings/About/AboutVersionHistorySettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
@@ -17747,7 +17636,7 @@
         "Moblin/VideoEffects/Dewarp360/Dewarp360Filter.swift",
         "Moblin/VideoEffects/ShapeEffect.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/MoblinApp.swift",
@@ -17774,12 +17663,12 @@
         "Moblin/View/MainView.swift",
         "Moblin/View/Stream/StreamView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlAssistant.swift",
-      "lines": 927,
-      "sha256": "9fc2557c446b08d020a734421edb919be42ae686da0e16e4c3d4714379600b0b",
+      "lines": 926,
+      "sha256": "0a2833e6689e71969b13cee76553d9de7b9246917f0da83048e09ae1a00f72fc",
       "imports": [
         "Collections",
         "CryptoKit",
@@ -17812,7 +17701,7 @@
         "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/MoblinSettingsUrl.swift",
@@ -17857,7 +17746,7 @@
         "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelAppleWatch.swift",
@@ -17885,7 +17774,7 @@
         "Moblin/Various/Storages/StreamingHistory.swift",
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelCamera.swift",
@@ -17921,7 +17810,7 @@
         "Moblin/Various/Utils/CameraUtils.swift",
         "Moblin/Various/Utils/UiUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelChatBot.swift",
@@ -17950,7 +17839,7 @@
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift",
         "Moblin/VideoEffects/Text/TextFormatStringLoader.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelDjiDevice.swift",
@@ -17973,7 +17862,7 @@
         "Moblin/Various/Settings/SettingsDjiDevice.swift",
         "Moblin/View/Settings/DjiDevices/DjiDeviceSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelGimbal.swift",
@@ -17998,7 +17887,7 @@
         "Moblin/Various/Settings/SettingsGimbal.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelKick.swift",
@@ -18029,7 +17918,7 @@
         "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/ControlBar/QuickButton/Chat/QuickButtonChatChatterInfoView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelRecording.swift",
@@ -18054,7 +17943,7 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsMacros.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlMacros.swift",
@@ -18078,7 +17967,7 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsMacros.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelReplay.swift",
@@ -18103,7 +17992,7 @@
         "Moblin/Various/Storages/ReplaysStorage.swift",
         "Moblin/VideoEffects/Replay/ReplayEffect.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelSceneEditor.swift",
@@ -18133,7 +18022,7 @@
         "Moblin/VideoEffects/VTuber/VTuberLive2DEffect.swift",
         "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelScoreboard.swift",
@@ -18158,7 +18047,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelScreenCapture.swift",
@@ -18181,7 +18070,7 @@
         "Moblin/Various/Model/ModelResolvedScene.swift",
         "Moblin/Various/Settings/SettingsScene.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelStreamWizard.swift",
@@ -18214,7 +18103,7 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsStream.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/Various/Model/ModelTwitch.swift",
@@ -18246,7 +18135,7 @@
         "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/AnamorphicLensEffect.swift",
@@ -18269,7 +18158,7 @@
         "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
         "Moblin/Various/Settings/SettingsScene.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/BingoCardEffect.swift",
@@ -18298,7 +18187,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/Browser/BrowserEffect.swift",
@@ -18334,7 +18223,7 @@
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/ChatEffect.swift",
@@ -18373,7 +18262,7 @@
         "Moblin/View/Utils/ChatLineStyle.swift",
         "Moblin/View/Utils/ChatLineView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/ChatEmoteComboEffect.swift",
@@ -18407,7 +18296,7 @@
         "Moblin/Various/SimpleTimer.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/FaceEffect.swift",
@@ -18438,7 +18327,7 @@
         "Moblin/VideoEffects/EffectUtils.swift",
         "Moblin/VideoEffects/PixellateEffect.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/ImageEffect.swift",
@@ -18464,7 +18353,7 @@
         "Moblin/Various/Storages/ImageStorage.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/LutEffect.swift",
@@ -18498,7 +18387,7 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Storages/ImageStorage.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/MapEffect.swift",
@@ -18525,7 +18414,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/MaskEffect.swift",
@@ -18554,12 +18443,12 @@
         "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
         "Moblin/Various/Settings/SettingsScene.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/PngTuberEffect.swift",
-      "lines": 262,
-      "sha256": "e41bc0c0434bb04ab8ad28362b9ab734cb9dca95c73227a8b52e8bc5609e14e2",
+      "lines": 261,
+      "sha256": "38ece1457a0009ad7108dbe17c58213ad549f10fea12b5088602654d5a4c6f14",
       "imports": [
         "MetalPetal",
         "SwiftUI",
@@ -18589,7 +18478,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/PomodoroTimerEffect.swift",
@@ -18620,7 +18509,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/QrCodeEffect.swift",
@@ -18645,7 +18534,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/ReactionEffect.swift",
@@ -18685,7 +18574,7 @@
         "Moblin/VideoEffects/Alerts/AlertsEffectMedia.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/Replay/ReplayEffect.swift",
@@ -18724,7 +18613,7 @@
         "Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift",
         "Moblin/VideoEffects/Replay/ReplayEffectStingerReader.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/ShapeEffect.swift",
@@ -18752,7 +18641,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/SnapshotEffect.swift",
@@ -18778,7 +18667,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/Text/TextEffect.swift",
@@ -18816,7 +18705,7 @@
         "Moblin/VideoEffects/Text/TextEffectFormatter.swift",
         "Moblin/VideoEffects/Text/TextFormatStringLoader.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/VTuber/VTuberEffect.swift",
@@ -18844,7 +18733,7 @@
         "Moblin/Various/Utils/Utils.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/WheelOfLuckEffect.swift",
@@ -18883,7 +18772,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/Chat/Moderation/QuickButtonChatModerationKickView.swift",
@@ -18926,7 +18815,7 @@
         "Moblin/View/Utils/CreateButtonView.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/Chat/Moderation/QuickButtonChatModerationTwitchView.swift",
@@ -18999,7 +18888,7 @@
         "Moblin/View/Utils/CreateButtonView.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/Chat/QuickButtonChatChatterInfoView.swift",
@@ -19034,7 +18923,7 @@
         "Moblin/View/MainView.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonAutoSceneSwitcherView.swift",
@@ -19058,7 +18947,7 @@
         "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonBitrateView.swift",
@@ -19087,7 +18976,7 @@
         "Moblin/View/Settings/BitratePresets/BitratePresetsSettingsView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonObsView.swift",
@@ -19148,17 +19037,18 @@
         "Moblin/View/Utils/TextEditNavigationView.swift",
         "Moblin/View/Utils/ValueEditView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDeviceSettingsView.swift",
-      "lines": 165,
-      "sha256": "589b6d7b0f44a8eee3f8500a516bbb2f80649c211b2e2b4b072006d358957076",
+      "lines": 170,
+      "sha256": "ca4afd99098135bfd14e077d531a12a70dd7135a1e6ef4aa7ea438f5edcdbeb1",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
+        "BlackSharkCoolerSelectDeviceView",
         "BlackSharkCoolerDeviceSettingsView"
       ],
       "private_types": [],
@@ -19175,34 +19065,41 @@
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/NameEditView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDevicesSettingsView.swift",
-      "lines": 49,
-      "sha256": "ed678b2fef5bdea23d069e5153809e90e135227d08efcb6b2fac6e365b835678",
+      "lines": 101,
+      "sha256": "f3acb20382374861cf78cecc4cbfb270ddcdf5381164ee89dd1c7fd4a1ab1e40",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
+        "CreateBlackSharkCoolerDeviceView",
         "BlackSharkCoolerDevicesSettingsView"
       ],
-      "private_types": [],
+      "private_types": [
+        "CreateBlackSharkCoolerDeviceView"
+      ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.blacksharkcoolers",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/blacksharkcoolers/BlackSharkCoolerDevicesSettingsView.kt",
       "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDeviceSettingsView.swift",
         "Moblin/View/Settings/CatPrinters/CatPrintersSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Camera/CameraControls/CameraControlsView.swift",
@@ -19225,7 +19122,7 @@
         "Moblin/Various/Model/ModelCamera.swift",
         "Moblin/Various/Settings/Settings.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Camera/VideoStabilization/VideoStabilizationSettingsView.swift",
@@ -19249,7 +19146,7 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift",
@@ -19286,7 +19183,7 @@
         "Moblin/View/Utils/TextEditNavigationView.swift",
         "Moblin/View/Utils/VoicesView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Debug/DebugSettingsView.swift",
@@ -19320,40 +19217,46 @@
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/DjiDevices/DjiDevicesSettingsView.swift",
-      "lines": 70,
-      "sha256": "1d31dbe9a090a8e01194ed56f118a2a5a3b13b6bd6b7fd2a242ed294994cefad",
+      "lines": 113,
+      "sha256": "82e5fd251f267a94106536458e40b69db34cf1cd6bba1f4002c0949c119923fa",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
         "DjiDeviceSettingsWrapperView",
+        "CreateDjiDeviceView",
         "DjiDevicesSettingsView"
       ],
       "private_types": [
-        "DjiDeviceSettingsWrapperView"
+        "DjiDeviceSettingsWrapperView",
+        "CreateDjiDeviceView"
       ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.djidevices",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/djidevices/DjiDevicesSettingsView.kt",
       "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsDjiDevice.swift",
         "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/CatPrinters/CatPrintersSettingsView.swift",
         "Moblin/View/Settings/DjiDevices/DjiDeviceSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
         "Moblin/View/Utils/DraggableItemPrefixView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/GameControllers/GameControllersControllerSettingsView.swift",
@@ -19377,12 +19280,135 @@
         "Moblin/View/Settings/GameControllers/GameControllersControllerButtonSettingsView.swift",
         "Moblin/View/Settings/GameControllers/GameControllersControllerThumbStickSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
+    },
+    {
+      "path": "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift",
+      "lines": 176,
+      "sha256": "0c2b0e02cea88f29d355c58c9e525d0440b4743ad45ce5a8ec6bc9e3842b4020",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "CreateRtmpServerStreamView",
+        "RtmpServerSettingsView"
+      ],
+      "private_types": [
+        "CreateRtmpServerStreamView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.ingests.rtmpserver",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/rtmpserver/RtmpServerSettingsView.kt",
+      "deps": [
+        "Common/Various/Validate.swift",
+        "Moblin/Media/HaishinKit/Media/Processor.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/SettingsIngests.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
+        "Moblin/Various/Utils/Utils.swift",
+        "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerStreamSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
+        "Moblin/View/Utils/FormFieldError.swift",
+        "Moblin/View/Utils/InfoBannerView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
+        "Moblin/View/Utils/TextEditNavigationView.swift"
+      ],
+      "wave": 26
+    },
+    {
+      "path": "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerSettingsView.swift",
+      "lines": 197,
+      "sha256": "62e89f2fffd91501c11014a5a68ce325b01d9758b21046ca0b918722f9b0d6cc",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "CreateSrtlaServerStreamView",
+        "SrtlaServerSettingsView"
+      ],
+      "private_types": [
+        "CreateSrtlaServerStreamView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.ingests.srtlaserver",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtlaserver/SrtlaServerSettingsView.kt",
+      "deps": [
+        "Common/Various/Validate.swift",
+        "Moblin/Media/HaishinKit/Media/Processor.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/SettingsIngests.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
+        "Moblin/Various/Utils/Utils.swift",
+        "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerStreamSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
+        "Moblin/View/Utils/FormFieldError.swift",
+        "Moblin/View/Utils/InfoBannerView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
+        "Moblin/View/Utils/TextEditNavigationView.swift"
+      ],
+      "wave": 26
+    },
+    {
+      "path": "Moblin/View/Settings/Ingests/WhipServer/WhipServerSettingsView.swift",
+      "lines": 169,
+      "sha256": "28817218100de17060dc51ba3cb3919750fe5f2dfb373ebe3d40526d6c66d77f",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "CreateWhipServerStreamView",
+        "WhipServerSettingsView"
+      ],
+      "private_types": [
+        "CreateWhipServerStreamView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.ingests.whipserver",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/whipserver/WhipServerSettingsView.kt",
+      "deps": [
+        "Common/Various/Validate.swift",
+        "Moblin/Media/HaishinKit/Media/Processor.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/SettingsIngests.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
+        "Moblin/Various/Utils/Utils.swift",
+        "Moblin/View/Settings/Ingests/WhipServer/WhipServerStreamSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
+        "Moblin/View/Utils/FormFieldError.swift",
+        "Moblin/View/Utils/InfoBannerView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
+        "Moblin/View/Utils/TextEditNavigationView.swift"
+      ],
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Keyboard/KeyboardKeySettingsView.swift",
-      "lines": 93,
-      "sha256": "e3f73e2071a18269134d5e0bfceb2679e1dcda0bb8656af869718b08133616d5",
+      "lines": 86,
+      "sha256": "25d90eb8f588efb7288df56fecbebbf2221a10d544e1de02b20ee4b1de2a0594",
       "imports": [
         "SwiftUI"
       ],
@@ -19401,12 +19427,13 @@
       "kotlin_package": "com.moblin.android.view.settings.keyboard",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/keyboard/KeyboardKeySettingsView.kt",
       "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsGameController.swift",
         "Moblin/Various/Settings/SettingsKeyboard.swift",
         "Moblin/View/Settings/GameControllers/GameControllersControllerButtonSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Location/LocationSettingsView.swift",
@@ -19442,7 +19469,7 @@
         "Moblin/View/Utils/ShortcutView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
@@ -19472,7 +19499,7 @@
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/NameEditView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
@@ -19518,28 +19545,31 @@
         "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsChatBotSettingsView.swift",
-      "lines": 106,
-      "sha256": "430c91610f85a4ccf80ef75c2c875544b39e2dcdefde6702dc69aaa5e43b0815",
+      "lines": 159,
+      "sha256": "e281bbc87953af1acb12a2a767fed31ae7c1a47e9804d50bc9259369054b8559",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
         "ChatBotCommandView",
+        "CreateChatBotCommandView",
         "WidgetAlertsChatBotSettingsView"
       ],
       "private_types": [
-        "ChatBotCommandView"
+        "ChatBotCommandView",
+        "CreateChatBotCommandView"
       ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.alerts",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsChatBotSettingsView.kt",
       "deps": [
+        "Common/Various/Validate.swift",
         "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
@@ -19548,11 +19578,12 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsTextSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsKickSettingsView.swift",
@@ -19602,7 +19633,7 @@
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsMoblinCloudSettingsView.swift",
@@ -19631,7 +19662,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsTextSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSoundSettingsView.swift",
@@ -19673,39 +19704,43 @@
         "Moblin/View/Utils/TextEditNavigationView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSpeechToTextSettingsView.swift",
-      "lines": 90,
-      "sha256": "6d61524e2643336d34e18c14ce61222d0378c8acfe5848a72842057cdd0713aa",
+      "lines": 140,
+      "sha256": "74afb7bc4c8c663d511c06e1bdb4b4e852f5e9ef23a8ef46caa92804e047d718",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
         "SpeechToTextStringView",
+        "CreateSpeechToTextStringView",
         "WidgetAlertsSpeechToTextSettingsView"
       ],
       "private_types": [
-        "SpeechToTextStringView"
+        "SpeechToTextStringView",
+        "CreateSpeechToTextStringView"
       ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.alerts",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsSpeechToTextSettingsView.kt",
       "deps": [
+        "Common/Various/Validate.swift",
         "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsTwitchSettingsView.swift",
@@ -19757,37 +19792,7 @@
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift",
-      "lines": 181,
-      "sha256": "c79408e5ed364c030332699888286f6741ac7e80659600aa7d8de00044906ce6",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WidgetBrowserSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.browser",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/browser/WidgetBrowserSettingsView.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Common/Various/Validate.swift",
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift",
-        "Moblin/View/Utils/InlinePickerView.swift",
-        "Moblin/View/Utils/MultiLineTextFieldView.swift",
-        "Moblin/View/Utils/SliderView.swift",
-        "Moblin/View/Utils/TextEditNavigationView.swift"
-      ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Chat/WidgetChatSettingsView.swift",
@@ -19816,7 +19821,7 @@
         "Moblin/View/Utils/FontPickerViews.swift",
         "Moblin/View/Utils/RgbColorPickerView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/MaskEffectView.swift",
@@ -19849,7 +19854,7 @@
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/RgbColorPickerView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Image/WidgetImageSettingsView.swift",
@@ -19877,7 +19882,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/PomodoroTimer/WidgetPomodoroTimerSettingsView.swift",
@@ -19906,7 +19911,7 @@
         "Moblin/View/Utils/RgbColorPickerView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/QrCode/WidgetQrCodeSettingsView.swift",
@@ -19931,7 +19936,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Scene/WidgetSceneSettingsView.swift",
@@ -19954,7 +19959,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/View/Settings/Scenes/ScenesSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardGolfFullScorecardSettingsView.swift",
@@ -19977,7 +19982,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Snapshot/WidgetSnapshotSettingsView.swift",
@@ -20000,7 +20005,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/StreamingHistory/StreamingHistoryStreamSettingsView.swift",
@@ -20033,12 +20038,12 @@
         "Moblin/Various/Storages/StreamingHistory.swift",
         "Moblin/View/Utils/TextValueView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Doink/StreamDoinkSettingsView.swift",
       "lines": 484,
-      "sha256": "28d39348bcace9d4b54fc7e2ca3633815f0f1bc88fd497fc9d7c8ffa27b97ccf",
+      "sha256": "5822ebde829708c1d008c680340a37f60d567f71355d652de62190033d5e3ac0",
       "imports": [
         "SwiftUI"
       ],
@@ -20080,12 +20085,12 @@
         "Moblin/View/Utils/TextEditNavigationView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/MultiStreaming/StreamMultiStreamingSettingsView.swift",
-      "lines": 103,
-      "sha256": "6aa775e310ba699d5c4653971bf6df8d1f0d17171dcac7bb54aebf35aec02f28",
+      "lines": 111,
+      "sha256": "e577e97c17fad57cc4864fd50b5b8e8cd4a1e2d1d0422eb40837eef03cfdb17c",
       "imports": [
         "SwiftUI"
       ],
@@ -20106,15 +20111,15 @@
         "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsStream.swift",
-        "Moblin/View/Settings/Streams/Stream/MultiStreaming/StreamMultiStreamingDestinationWizardView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/Url/StreamUrlSettingsView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameUrlSheetView.swift",
         "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Recording/StreamRecordingSettingsView.swift",
@@ -20154,7 +20159,7 @@
         "Moblin/View/Utils/TextEditView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardObsSettingsView.swift",
@@ -20178,7 +20183,7 @@
         "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupObsSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/YouTube/StreamYouTubeSettingsView.swift",
@@ -20226,7 +20231,7 @@
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/Tesla/TeslaSettingsView.swift",
@@ -20261,17 +20266,18 @@
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/WorkoutDevices/WorkoutDeviceSettingsView.swift",
-      "lines": 127,
-      "sha256": "0cbce1e9c2cac0f24e06671ce2abcf8993a93fdfca855fecc244121f6630ab37",
+      "lines": 132,
+      "sha256": "7280198e6d9585551f1e48ec30c9fdce8cab8e513bdbae26b3440ab1fe87cd86",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
+        "WorkoutDeviceSelectDeviceView",
         "WorkoutDeviceSettingsView"
       ],
       "private_types": [],
@@ -20290,35 +20296,42 @@
         "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Settings/WorkoutDevices/WorkoutDevicesSettingsView.swift",
-      "lines": 56,
-      "sha256": "222d8218ff29bd3034e36450e271f354168af934579c857b0b9e10487173dd5e",
+      "lines": 105,
+      "sha256": "4e036c1462515d00ed6fb6c121c7684b3a9a26581637b1f5ea7175cbd6214348",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
+        "CreateWorkoutDeviceView",
         "WorkoutDevicesSettingsView"
       ],
-      "private_types": [],
+      "private_types": [
+        "CreateWorkoutDeviceView"
+      ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.workoutdevices",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/workoutdevices/WorkoutDevicesSettingsView.kt",
       "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Model/ModelWorkout.swift",
         "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/WorkoutDevices/WorkoutDeviceSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Stream/Overlay/Right/CameraSettingsControlView.swift",
@@ -20365,7 +20378,7 @@
         "Moblin/Various/Utils/CameraUtils.swift",
         "Moblin/View/Stream/Overlay/Right/SegmentedPicker.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Stream/Overlay/Right/ReplayView.swift",
@@ -20413,7 +20426,7 @@
         "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Stream/Overlay/Right/SegmentedPicker.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Stream/Overlay/Right/SceneSelectorView.swift",
@@ -20442,7 +20455,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/View/Stream/Overlay/Right/SegmentedPicker.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Stream/Overlay/Right/ZoomPresetSelctorView.swift",
@@ -20475,7 +20488,7 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/View/Stream/Overlay/Right/SegmentedPicker.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Stream/Overlay/StreamOverlayChatView.swift",
@@ -20528,7 +20541,7 @@
         "Moblin/View/Utils/ChatLineView.swift",
         "Moblin/View/Utils/ChatScrollView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/View/Stream/StreamView.swift",
@@ -20561,7 +20574,36 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/ShapeEffect.swift"
       ],
-      "wave": 27
+      "wave": 26
+    },
+    {
+      "path": "Moblin/View/Utils/InlinePickerView.swift",
+      "lines": 86,
+      "sha256": "bdf27772f39fb3b4e60336cbc39d036f5f44c60eb051aa9ea357c552d77f4370",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "InlinePickerItem",
+        "InlinePickerSectionView",
+        "InlinePickerView",
+        "VideoSourcePickerView"
+      ],
+      "private_types": [
+        "InlinePickerSectionView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.utils",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/InlinePickerView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
+        "Moblin/View/Utils/ShortcutView.swift"
+      ],
+      "wave": 26
     },
     {
       "path": "MoblinTests/Moblin/Obs/ObsWebSocketSuite.swift",
@@ -20596,7 +20638,7 @@
         "MoblinTests/Moblin/Obs/ObsWebSocketServerMock.swift",
         "MoblinTests/TestUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "MoblinTests/Moblin/Various/Settings/SettingsSceneWidgetSuite.swift",
@@ -20623,7 +20665,7 @@
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift",
         "MoblinTests/TestUtils.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "MoblinTests/Moblin/Various/Settings/SettingsWidgetQuickButtonControlsSuite.swift",
@@ -20647,7 +20689,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "MoblinTests/Moblin/View/Settings/SettingsSearchSuite.swift",
@@ -20670,7 +20712,7 @@
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
         "Moblin/View/Settings/SettingsSearchView.swift"
       ],
-      "wave": 27
+      "wave": 26
     },
     {
       "path": "Moblin/VideoEffects/SlideshowEffect.swift",
@@ -20696,7 +20738,7 @@
         "Moblin/VideoEffects/ImageEffect.swift",
         "Moblin/VideoEffects/Text/TextEffect.swift"
       ],
-      "wave": 28
+      "wave": 27
     },
     {
       "path": "Moblin/VideoEffects/VideoSourceEffect.swift",
@@ -20724,7 +20766,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/ShapeEffect.swift"
       ],
-      "wave": 29
+      "wave": 28
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/Chat/QuickButtonChatModerationView.swift",
@@ -20784,7 +20826,7 @@
         "Moblin/View/Utils/ShortcutView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 29
+      "wave": 28
     },
     {
       "path": "Moblin/View/ControlBar/QuickButtonsView.swift",
@@ -20825,7 +20867,38 @@
         "Moblin/Various/Model/ModelReplay.swift",
         "Moblin/Various/Settings/SettingsQuickButtons.swift"
       ],
-      "wave": 29
+      "wave": 28
+    },
+    {
+      "path": "Moblin/View/Settings/Ingests/IngestsSettingsView.swift",
+      "lines": 80,
+      "sha256": "f5f6e682e97f1e4a52c56434d8d0d8adc977e6b8573038ef3bd02b29acd0aed5",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "IngestsSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.ingests",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/IngestsSettingsView.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/View/Settings/Ingests/RistServer/RistServerSettingsView.swift",
+        "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift",
+        "Moblin/View/Settings/Ingests/RtspClient/RtspClientSettingsView.swift",
+        "Moblin/View/Settings/Ingests/SrtClient/SrtClientSettingsView.swift",
+        "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerSettingsView.swift",
+        "Moblin/View/Settings/Ingests/WhepClient/WhepClientSettingsView.swift",
+        "Moblin/View/Settings/Ingests/WhipServer/WhipServerSettingsView.swift",
+        "Moblin/View/Settings/WiFiAware/WiFiAwareSettingsView.swift",
+        "Moblin/View/Utils/TradingCardView.swift"
+      ],
+      "wave": 28
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Video/StreamVideoSettingsView.swift",
@@ -20881,12 +20954,12 @@
         "Moblin/View/Utils/TextEditView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 29
+      "wave": 28
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift",
-      "lines": 680,
-      "sha256": "db3cad02c822029de488f4e70527a481436d199298968cf687cf45c3dded923d",
+      "lines": 677,
+      "sha256": "ed96e63188cedaf64861e7c93ab447f59184c6f53474345260b872429c06956e",
       "imports": [
         "AVFoundation",
         "CoreImage",
@@ -20910,7 +20983,7 @@
         "Moblin/VideoEffects/ShapeEffect.swift",
         "Moblin/VideoEffects/VideoSourceEffect.swift"
       ],
-      "wave": 30
+      "wave": 29
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Video/VideoUnit.swift",
@@ -20960,7 +21033,7 @@
         "Moblin/Various/SimpleTimer.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 31
+      "wave": 30
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Processor.swift",
@@ -21002,7 +21075,7 @@
         "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/VideoEffects/Alerts/AlertsEffect.swift"
       ],
-      "wave": 32
+      "wave": 31
     },
     {
       "path": "Moblin/Various/Media.swift",
@@ -21061,7 +21134,7 @@
         "Moblin/Various/SimpleTimer.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 33
+      "wave": 32
     },
     {
       "path": "Moblin/Various/Model/ModelAudio.swift",
@@ -21093,7 +21166,7 @@
         "Moblin/Various/SimpleTimer.swift",
         "Moblin/Various/Utils/UiUtils.swift"
       ],
-      "wave": 33
+      "wave": 32
     },
     {
       "path": "Moblin/Various/Settings/SettingsGameController.swift",
@@ -21126,7 +21199,7 @@
         "Moblin/Various/Model/ModelZoom.swift",
         "Moblin/View/Stream/Overlay/StreamOverlayChatView.swift"
       ],
-      "wave": 33
+      "wave": 32
     },
     {
       "path": "Moblin/VideoEffects/Alerts/AlertsEffect.swift",
@@ -21175,7 +21248,7 @@
         "Moblin/View/Utils/ChatLineStyle.swift",
         "Moblin/View/Utils/ChatLineView.swift"
       ],
-      "wave": 33
+      "wave": 32
     },
     {
       "path": "Moblin/VideoEffects/Scoreboard/ScoreboardEffect.swift",
@@ -21214,7 +21287,7 @@
         "Moblin/VideoEffects/Scoreboard/ScoreboardEffectModularView.swift",
         "Moblin/VideoEffects/Scoreboard/ScoreboardEffectPadelView.swift"
       ],
-      "wave": 33
+      "wave": 32
     },
     {
       "path": "Moblin/Various/Model/ModelMediaPlayer.swift",
@@ -21240,7 +21313,7 @@
         "Moblin/Various/Model/ModelCamera.swift",
         "Moblin/Various/Settings/Settings.swift"
       ],
-      "wave": 34
+      "wave": 33
     },
     {
       "path": "Moblin/Various/Settings/SettingsQuickButtons.swift",
@@ -21278,7 +21351,7 @@
         "Moblin/View/ControlBar/QuickButtonsView.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift"
       ],
-      "wave": 34
+      "wave": 33
     },
     {
       "path": "Moblin/View/Settings/GameControllers/GameControllersSettingsView.swift",
@@ -21305,7 +21378,40 @@
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TradingCardView.swift"
       ],
-      "wave": 34
+      "wave": 33
+    },
+    {
+      "path": "Moblin/View/Settings/Keyboard/KeyboardSettingsView.swift",
+      "lines": 93,
+      "sha256": "86cdde6a74abd0658e9062e7a4507399650f5d83ef0c6a66b1f411a0b065cc9d",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "CreateKeyboardKeyView",
+        "KeyboardSettingsView"
+      ],
+      "private_types": [
+        "CreateKeyboardKeyView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.keyboard",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/keyboard/KeyboardSettingsView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/SettingsGameController.swift",
+        "Moblin/Various/Settings/SettingsKeyboard.swift",
+        "Moblin/View/Settings/GameControllers/GameControllersControllerButtonSettingsView.swift",
+        "Moblin/View/Settings/Keyboard/KeyboardKeySettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
+      ],
+      "wave": 33
     },
     {
       "path": "Moblin/View/Settings/MediaPlayer/MediaPlayersSettingsView.swift",
@@ -21332,7 +21438,7 @@
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
         "Moblin/View/Utils/CreateButtonView.swift"
       ],
-      "wave": 34
+      "wave": 33
     },
     {
       "path": "Moblin/View/Settings/StreamDeck/StreamDeckLayoutSettingsView.swift",
@@ -21380,7 +21486,7 @@
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 34
+      "wave": 33
     },
     {
       "path": "Moblin/Various/Settings/SettingsMacros.swift",
@@ -21420,7 +21526,7 @@
         "Moblin/Various/Storages/RecordingsStorage.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 35
+      "wave": 34
     },
     {
       "path": "Moblin/View/ControlBar/ControlBarLandscapeView.swift",
@@ -21472,7 +21578,7 @@
         "Moblin/View/Utils/EndAnchoredScrollView.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
-      "wave": 35
+      "wave": 34
     },
     {
       "path": "Moblin/RemoteControl/RemoteControl.swift",
@@ -21599,7 +21705,7 @@
         "Moblin/Various/Utils/Utils.swift",
         "Moblin/Various/Variables.swift"
       ],
-      "wave": 36
+      "wave": 35
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlMacrosValidation.swift",
@@ -21623,7 +21729,7 @@
         "Moblin/Various/Settings/SettingsMacros.swift",
         "Moblin/Various/Settings/SettingsQuickButtons.swift"
       ],
-      "wave": 36
+      "wave": 35
     },
     {
       "path": "Moblin/Various/Model/ModelMacros.swift",
@@ -21649,7 +21755,7 @@
         "Moblin/Various/Settings/SettingsQuickButtons.swift",
         "Moblin/VideoEffects/Text/TextFormatStringLoader.swift"
       ],
-      "wave": 36
+      "wave": 35
     },
     {
       "path": "Moblin/View/ControlBar/ControlBarPortraitView.swift",
@@ -21693,7 +21799,7 @@
         "Moblin/View/ControlBar/ThermalStateSheetView.swift",
         "Moblin/View/Utils/EndAnchoredScrollView.swift"
       ],
-      "wave": 36
+      "wave": 35
     },
     {
       "path": "Moblin/View/ControlBar/QuickButtonsFilterView.swift",
@@ -21730,7 +21836,7 @@
         "Moblin/View/ControlBar/ControlBarLandscapeView.swift",
         "Moblin/View/ControlBar/ControlBarPortraitView.swift"
       ],
-      "wave": 36
+      "wave": 35
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlStreamer.swift",
@@ -21763,7 +21869,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/Various/Settings/SettingsStream.swift"
       ],
-      "wave": 37
+      "wave": 36
     },
     {
       "path": "Moblin/Various/Model/ModelStream.swift",
@@ -21813,7 +21919,7 @@
         "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 37
+      "wave": 36
     },
     {
       "path": "Moblin/Various/Model/ModelZoom.swift",
@@ -21843,7 +21949,7 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Utils/CameraUtils.swift"
       ],
-      "wave": 37
+      "wave": 36
     },
     {
       "path": "Moblin/View/Settings/About/AboutVersionHistorySettingsView.swift",
@@ -21896,7 +22002,7 @@
         "Moblin/View/Utils/VoicesView.swift",
         "MoblinTests/TestUtils.swift"
       ],
-      "wave": 38
+      "wave": 37
     },
     {
       "path": "Moblin/View/Settings/Camera/Zoom/ZoomSettingsView.swift",
@@ -21928,7 +22034,7 @@
         "Moblin/View/Utils/RgbColorPickerView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 38
+      "wave": 37
     },
     {
       "path": "Moblin/View/Settings/Display/LocalOverlays/LocalOverlaysStatusSettingsView.swift",
@@ -21960,7 +22066,7 @@
         "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift"
       ],
-      "wave": 38
+      "wave": 37
     },
     {
       "path": "Moblin/View/Stream/Overlay/StreamOverlayLeftView.swift",
@@ -22004,7 +22110,7 @@
         "Moblin/Various/Model/ModelZoom.swift",
         "Moblin/Various/Settings/Settings.swift"
       ],
-      "wave": 38
+      "wave": 37
     },
     {
       "path": "MoblinTests/Moblin/RemoteControl/RemoteControlMacrosValidationSuite.swift",
@@ -22036,7 +22142,7 @@
         "Moblin/Various/Settings/SettingsMacros.swift",
         "Moblin/Various/Settings/SettingsScene.swift"
       ],
-      "wave": 38
+      "wave": 37
     },
     {
       "path": "Moblin/View/Stream/StreamOverlayView.swift",
@@ -22072,7 +22178,7 @@
         "Moblin/View/Stream/Overlay/StreamOverlayRightView.swift",
         "Moblin/View/Utils/BannersView.swift"
       ],
-      "wave": 39
+      "wave": 38
     },
     {
       "path": "Moblin/View/Main/StealthModeView.swift",
@@ -22104,7 +22210,7 @@
         "Moblin/View/Stream/Overlay/StreamOverlayRightView.swift",
         "Moblin/View/Stream/StreamOverlayView.swift"
       ],
-      "wave": 40
+      "wave": 39
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift",
@@ -22142,7 +22248,7 @@
         "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/WheelOfLuck/WidgetWheelOfLuckSettingsView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/Various/Model/ModelMoblinCloud.swift",
@@ -22200,7 +22306,7 @@
         "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/VideoEffects/Browser/BrowserEffect.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControl.swift",
@@ -22245,7 +22351,7 @@
         "Moblin/Various/Variables.swift",
         "Moblin/View/Settings/Streams/Stream/Srt/StreamSrtConnectionPriority2View.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift",
@@ -22272,12 +22378,12 @@
         "Moblin/Various/Utils/Utils.swift",
         "Moblin/VideoEffects/Text/TextFormatStringLoader.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/Various/Model/ModelScene.swift",
       "lines": 1909,
-      "sha256": "4f7649c54fe937d56f9b14d4142b8ead253594f6c65580a425863aaefc0f27c0",
+      "sha256": "778ab7136db378c525f434bfee5bf833ad7f701e63e80cb66b0ef88b38924933",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -22351,7 +22457,7 @@
         "Moblin/VideoEffects/WhirlpoolEffect.swift",
         "Moblin/View/Stream/StreamView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/Various/Settings/Settings.swift",
@@ -22476,7 +22582,7 @@
         "Moblin/VideoEffects/EffectUtils.swift",
         "Moblin/VideoEffects/FaceEffect.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/Various/Settings/SettingsScene.swift",
@@ -22624,7 +22730,7 @@
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
         "Moblin/View/Utils/FontPickerViews.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonMacrosView.swift",
@@ -22652,7 +22758,7 @@
         "Moblin/View/Settings/Macros/MacrosSettingsView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonSoundBoardView.swift",
@@ -22679,7 +22785,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSoundSettingsView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/ControlBar/StreamButton.swift",
@@ -22713,12 +22819,12 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Chat/ChatBotSettingsView.swift",
-      "lines": 865,
-      "sha256": "28c0e3d80abb5fa4b1df180bc47a5ed26fc06ffc73ac980ead1a076eed888e9e",
+      "lines": 1000,
+      "sha256": "3ce33b09103a1228716860790d44020c86812cfef6d46dcf98f17839ea3ce22f",
       "imports": [
         "SwiftUI"
       ],
@@ -22752,8 +22858,11 @@
         "ChatBotCommandsSettingsView",
         "ChatBotAliasSettingsView",
         "ChatBotCustomCommandTextSettingsView",
+        "ChatBotCustomCommandTextLinkView",
         "ChatBotCustomCommandSettingsView",
+        "CreateChatBotCustomCommandView",
         "ChatBotCustomCommandsSettingsView",
+        "CreateChatBotAliasView",
         "ChatBotAliasesSettingsView",
         "ChatBotSettingsView"
       ],
@@ -22786,8 +22895,11 @@
         "ChatBotCommandsSettingsView",
         "ChatBotAliasSettingsView",
         "ChatBotCustomCommandTextSettingsView",
+        "ChatBotCustomCommandTextLinkView",
         "ChatBotCustomCommandSettingsView",
+        "CreateChatBotCustomCommandView",
         "ChatBotCustomCommandsSettingsView",
+        "CreateChatBotAliasView",
         "ChatBotAliasesSettingsView"
       ],
       "declared_functions": [],
@@ -22806,19 +22918,22 @@
         "Moblin/Various/Settings/SettingsChat.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Text/WidgetTextSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/FormFieldError.swift",
         "Moblin/View/Utils/OpenAiSettingsView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift",
         "Moblin/View/Utils/TextEditView.swift",
         "Moblin/View/Utils/TextItemView.swift",
         "Moblin/View/Utils/TradingCardView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamSettingsView.swift",
-      "lines": 295,
-      "sha256": "2da1b5df2b82e8d6a67410688d5ecb93e4a47cf6fe92f4bf3d535ff2bc358ca0",
+      "lines": 306,
+      "sha256": "299f9da2ef022f16eafae163659e618681aae8a931a7895eae886a8ee9d52e8a",
       "imports": [
         "SwiftUI"
       ],
@@ -22841,7 +22956,10 @@
         "DeepLinkCreatorStreamKickView"
       ],
       "declared_functions": [],
-      "declared_globals": [],
+      "declared_globals": [
+        "deepLinkCreatorStreamUrlPlaceholder",
+        "deepLinkCreatorStreamUrlExamples"
+      ],
       "kotlin_package": "com.moblin.android.view.settings.deeplinkcreator",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorStreamSettingsView.kt",
       "deps": [
@@ -22854,15 +22972,17 @@
         "Moblin/Various/Settings/SettingsDeepLinkCreator.swift",
         "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift",
+        "Moblin/View/Settings/Ingests/RtspClient/RtspClientStreamSettingsView.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/Url/StreamUrlSettingsView.swift",
         "Moblin/View/Utils/DraggableItemPrefixView.swift",
         "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift",
         "Moblin/View/Utils/TextEditView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Display/QuickButtons/QuickButtonsSettingsView.swift",
@@ -22899,7 +23019,7 @@
         "Moblin/View/Utils/FeatureVideoView.swift",
         "Moblin/View/Utils/IconAndTextView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/GameControllers/GameControllersControllerButtonSettingsView.swift",
@@ -22926,7 +23046,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSoundSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Gimbal/GimbalSettingsView.swift",
@@ -22965,7 +23085,37 @@
         "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 41
+      "wave": 40
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift",
+      "lines": 181,
+      "sha256": "c79408e5ed364c030332699888286f6741ac7e80659600aa7d8de00044906ce6",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "WidgetBrowserSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.browser",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/browser/WidgetBrowserSettingsView.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Common/Various/Validate.swift",
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift",
+        "Moblin/View/Utils/InlinePickerView.swift",
+        "Moblin/View/Utils/MultiLineTextFieldView.swift",
+        "Moblin/View/Utils/SliderView.swift",
+        "Moblin/View/Utils/TextEditNavigationView.swift"
+      ],
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift",
@@ -23005,12 +23155,12 @@
         "Moblin/View/Utils/DraggableItemPrefixView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift",
       "lines": 121,
-      "sha256": "bb17d3206d98812a899dee874b44782a74f02a401ab4e8edfbe336715073d0a9",
+      "sha256": "33f732ea8bbceb22106e830cbf3779540394b661f4f48472e91a175ea84be3df",
       "imports": [
         "SwiftUI"
       ],
@@ -23038,7 +23188,7 @@
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/InlinePickerView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WheelOfLuck/WidgetWheelOfLuckSettingsView.swift",
@@ -23083,7 +23233,7 @@
         "Moblin/View/Utils/MultiLineTextFieldView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/SelfieStick/SelfieStickSettingsView.swift",
@@ -23111,7 +23261,7 @@
         "Moblin/View/Settings/GameControllers/GameControllersControllerButtonSettingsView.swift",
         "Moblin/View/Utils/TradingCardView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
@@ -23196,7 +23346,7 @@
         "Moblin/View/Utils/TextEditView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomRistSettingsView.swift",
@@ -23225,7 +23375,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
         "Moblin/View/Utils/FormFieldError.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomRtmpSettingsView.swift",
@@ -23255,7 +23405,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
         "Moblin/View/Utils/FormFieldError.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomSrtSettingsView.swift",
@@ -23286,7 +23436,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
         "Moblin/View/Utils/FormFieldError.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomWhipSettingsView.swift",
@@ -23315,7 +23465,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
         "Moblin/View/Utils/FormFieldError.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/MyServers/StreamWizardNetworkSetupMyServersRtmpSettingsView.swift",
@@ -23344,7 +23494,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardObsRemoteControlSettingsView.swift",
         "Moblin/View/Utils/FormFieldError.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupBelaboxSettingsView.swift",
@@ -23374,7 +23524,7 @@
         "Moblin/View/Utils/FormFieldError.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupDirectSettingsView.swift",
@@ -23403,7 +23553,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
         "Moblin/View/Utils/FormFieldError.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupDoinkTargetsSettingsView.swift",
@@ -23430,7 +23580,7 @@
         "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupObsSettingsView.swift",
@@ -23459,7 +23609,7 @@
         "Moblin/View/Utils/FormFieldError.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardKickSettingsView.swift",
@@ -23486,7 +23636,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardSoopSettingsView.swift",
@@ -23512,7 +23662,7 @@
         "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupSettingsView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardTwitchSettingsView.swift",
@@ -23540,7 +23690,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardYouTubeSettingsView.swift",
@@ -23568,7 +23718,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
@@ -23595,7 +23745,7 @@
         "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardMobcamSettingsView.swift",
@@ -23621,7 +23771,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
         "Moblin/View/Utils/FeatureVideoView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Settings/Talkback/TalkbackSettingsView.swift",
@@ -23648,7 +23798,7 @@
         "Moblin/View/Utils/InlinePickerView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/View/Stream/Overlay/StreamOverlayRightView.swift",
@@ -23754,7 +23904,7 @@
         "Moblin/View/Stream/Overlay/Right/ZoomPresetSelctorView.swift",
         "Moblin/View/Stream/Overlay/Right/ZoomSliderView.swift"
       ],
-      "wave": 41
+      "wave": 40
     },
     {
       "path": "Moblin/Various/Model/Model.swift",
@@ -24010,7 +24160,7 @@
         "Moblin/View/Stream/DrawOnStreamView.swift",
         "Moblin/View/Stream/StreamView.swift"
       ],
-      "wave": 42
+      "wave": 41
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlScenes.swift",
@@ -24038,7 +24188,7 @@
         "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/Various/Utils/Utils.swift"
       ],
-      "wave": 43
+      "wave": 42
     },
     {
       "path": "Moblin/View/Settings/MoblinCloud/MoblinCloudSettingsView.swift",
@@ -24071,7 +24221,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 43
+      "wave": 42
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Text/WidgetTextSettingsView.swift",
@@ -24177,12 +24327,12 @@
         "Moblin/View/Utils/TextEditView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 43
+      "wave": 42
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift",
       "lines": 184,
-      "sha256": "be5412d3b33589932e3cd69f5758f4f2f79448ce6b47d77d77673f1589b1f873",
+      "sha256": "2d670da4666b4f051ce2fe550d3b1967347a5cbff88edc9ce2b0312cf1c7a698",
       "imports": [
         "SwiftUI",
         "ZipArchive"
@@ -24211,7 +24361,7 @@
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/InlinePickerView.swift"
       ],
-      "wave": 43
+      "wave": 42
     },
     {
       "path": "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift",
@@ -24244,7 +24394,7 @@
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift"
       ],
-      "wave": 43
+      "wave": 42
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonLiveView.swift",
@@ -24290,7 +24440,7 @@
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonSceneWidgetsView.swift",
@@ -24321,7 +24471,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WheelOfLuck/WidgetWheelOfLuckSettingsView.swift",
         "Moblin/View/Utils/IconAndTextView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Audio/AudioSettingsView.swift",
@@ -24359,7 +24509,7 @@
         "Moblin/View/Utils/ShortcutView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Chat/ChatSettingsView.swift",
@@ -24399,7 +24549,7 @@
         "Moblin/View/Utils/TextEditView.swift",
         "Moblin/View/Utils/TextItemView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Display/DisplaySettingsView.swift",
@@ -24445,7 +24595,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Display/QuickButtons/QuickButtonsButtonSettingsView.swift",
@@ -24482,12 +24632,12 @@
         "Moblin/View/Utils/RgbColorPickerView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/DjiDevices/DjiDeviceSettingsView.swift",
       "lines": 432,
-      "sha256": "8bf0c35b43d6e9740c0744b362c68f6a536af0b8c1ce782b2af69aa696a44213",
+      "sha256": "92b6ccafe2489cdfa8bf790802b2f1f2db24c5cc8db1c2595a6f728ec9bc08a7",
       "imports": [
         "SwiftUI"
       ],
@@ -24504,7 +24654,6 @@
         "DjiDeviceSettingsView"
       ],
       "private_types": [
-        "DjiDeviceSelectDeviceSettingsView",
         "DjiDeviceWiFiSettingsView",
         "DjiDeviceWiFiSettingsInnerView",
         "RtmpUrlAndImage",
@@ -24547,7 +24696,7 @@
         "Moblin/View/Utils/TextItemView.swift",
         "Moblin/View/Utils/WiFiSsidEditView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Macros/MacrosSettingsView.swift",
@@ -24603,7 +24752,7 @@
         "Moblin/View/Utils/TextItemView.swift",
         "Moblin/View/Utils/TradingCardView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/RemoteControl/RemoteControlSettingsView.swift",
@@ -24670,12 +24819,12 @@
         "Moblin/View/Utils/TradingCardView.swift",
         "Moblin/View/Utils/UrlsView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
-      "lines": 369,
-      "sha256": "dbd3957ced2de80cba9cb4d70fee8c8960f2d78c01a3d7f624ec4d89a09a64cc",
+      "lines": 370,
+      "sha256": "89a7b93aff7eb91e2584a4e2eb1d4563f42f45223f67e91a0b3b077dd1cf71cf",
       "imports": [
         "SwiftUI"
       ],
@@ -24732,7 +24881,7 @@
         "Moblin/View/Utils/SwipeLeftToRemoveHelpView.swift",
         "Moblin/View/Utils/VideoSourceRotationView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift",
@@ -24757,7 +24906,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
         "Moblin/View/Utils/FeatureVideoView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsImageSettingsView.swift",
@@ -24800,7 +24949,7 @@
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Map/WidgetMapSettingsView.swift",
@@ -24827,7 +24976,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardGenericSettingsView.swift",
@@ -24867,12 +25016,12 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Text/WidgetTextSettingsView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift",
       "lines": 212,
-      "sha256": "c617d14bfc33c44e9d15e1c14842612409c0bc49d43d84078bd03e25f2ccb703",
+      "sha256": "4535e424b23e7f179b05e84f4e177f129459aa7ee797dc497702e9535a2f1dc4",
       "imports": [
         "SwiftUI"
       ],
@@ -24903,7 +25052,7 @@
         "Moblin/View/Utils/InlinePickerView.swift",
         "Moblin/View/Utils/VideoSourceRotationView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBingoCardSettingsView.swift",
@@ -24930,7 +25079,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift",
@@ -24957,7 +25106,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardImageSettingsView.swift",
@@ -24985,7 +25134,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardScoreboardSettingsView.swift",
@@ -25011,7 +25160,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift",
@@ -25038,7 +25187,39 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 44
+      "wave": 43
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
+      "lines": 67,
+      "sha256": "357e05c836421053e6e7ced3b229f7de577189a74ac063967cb6ec81d081c37a",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "WizardVideoSourcePickerView",
+        "WidgetWizardVideoSourceSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardVideoSourceSettingsView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelCamera.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
+      ],
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardWheelOfLuckSettingsView.swift",
@@ -25065,7 +25246,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Replay/StreamReplaySettingsView.swift",
@@ -25110,7 +25291,7 @@
         "Moblin/View/Utils/PositionEditView.swift",
         "Moblin/View/Utils/SizeEditView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomSettingsView.swift",
@@ -25139,7 +25320,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomWhipSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardDoinkSettingsView.swift",
@@ -25171,7 +25352,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardObsRemoteControlSettingsView.swift",
@@ -25201,7 +25382,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardGeneralSettingsView.swift",
         "Moblin/View/Utils/FormFieldError.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Streams/StreamsSettingsView.swift",
@@ -25239,7 +25420,7 @@
         "Moblin/View/Utils/SwipeLeftToDuplicateButtonView.swift",
         "Moblin/View/Utils/SwipeLeftToDuplicateOrDeleteHelpView.swift"
       ],
-      "wave": 44
+      "wave": 43
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift",
@@ -25300,7 +25481,7 @@
         "Moblin/View/Utils/TextItemView.swift",
         "Moblin/View/Utils/VoicesView.swift"
       ],
-      "wave": 45
+      "wave": 44
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
@@ -25338,6 +25519,45 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardMobcamSettingsView.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
+      "wave": 44
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
+      "lines": 154,
+      "sha256": "47956e7bdb12fe880a5345ef960a5bb37a5f9d3a010e102f990e12ed43f5ba62",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "SelectWidgetView",
+        "SelectWidgetsView",
+        "SceneWizardSettingsView",
+        "SceneWizardSheetView"
+      ],
+      "private_types": [
+        "SelectWidgetView",
+        "SelectWidgetsView",
+        "SceneWizardSettingsView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.scene",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWizardSettingsView.kt",
+      "deps": [
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelCamera.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/IconAndTextView.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
+      ],
       "wave": 45
     },
     {
@@ -25364,7 +25584,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomSrtSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardObsRemoteControlSettingsView.swift"
       ],
-      "wave": 46
+      "wave": 45
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/MyServers/StreamWizardNetworkSetupMyServersSettingsView.swift",
@@ -25389,7 +25609,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/MyServers/StreamWizardNetworkSetupMyServersRtmpSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/MyServers/StreamWizardNetworkSetupMyServersSrtSettingsView.swift"
       ],
-      "wave": 47
+      "wave": 46
     },
     {
       "path": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupSettingsView.swift",
@@ -25418,7 +25638,7 @@
         "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupObsSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardDoinkSettingsView.swift"
       ],
-      "wave": 48
+      "wave": 47
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonDjiDevicesView.swift",
@@ -25447,7 +25667,7 @@
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 49
+      "wave": 48
     },
     {
       "path": "Moblin/View/ControlBar/RemoteControlAssistant/ControlBarRemoteControlAssistantView.swift",
@@ -25553,7 +25773,7 @@
         "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/HCenter.swift"
       ],
-      "wave": 49
+      "wave": 48
     },
     {
       "path": "Moblin/View/Settings/Camera/CameraSettingsView.swift",
@@ -25608,12 +25828,12 @@
         "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 49
+      "wave": 48
     },
     {
       "path": "Moblin/View/Settings/GoPro/GoProBleDeviceSettingsView.swift",
-      "lines": 376,
-      "sha256": "193effb32f53b1313a2fcb32d512126e525b23c75c6729f0c52cf8e71aad029e",
+      "lines": 422,
+      "sha256": "a40f19d23d6d51a5d38090c034e3e58fb4022e4998fb603aac24c73e65856dee",
       "imports": [
         "SwiftUI"
       ],
@@ -25627,6 +25847,7 @@
         "GoProDeviceStreamSettingsSection",
         "GoProDeviceStartStopSection",
         "GoProBleDeviceSettingsView",
+        "CreateGoProDeviceView",
         "GoProBleDevicesSettingsSection"
       ],
       "private_types": [
@@ -25637,7 +25858,8 @@
         "GoProDeviceRtmpSection",
         "GoProDeviceStreamSettingsSection",
         "GoProDeviceStartStopSection",
-        "GoProBleDeviceSettingsView"
+        "GoProBleDeviceSettingsView",
+        "CreateGoProDeviceView"
       ],
       "declared_functions": [
         "formatGoProDeviceState"
@@ -25651,6 +25873,7 @@
         "Moblin/Integrations/GoPro/GoProDevice.swift",
         "Moblin/Integrations/GoPro/GoProDeviceScanner.swift",
         "Moblin/Media/HaishinKit/Media/Processor.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Model/ModelBluetooth.swift",
         "Moblin/Various/Settings/Settings.swift",
@@ -25658,12 +25881,13 @@
         "Moblin/Various/Settings/SettingsGoPro.swift",
         "Moblin/Various/Settings/SettingsIngests.swift",
         "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/DjiDevices/DjiDeviceSettingsView.swift",
         "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
         "Moblin/View/Utils/DraggableItemPrefixView.swift",
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/NameEditView.swift",
@@ -25672,7 +25896,63 @@
         "Moblin/View/Utils/TextItemView.swift",
         "Moblin/View/Utils/WiFiSsidEditView.swift"
       ],
-      "wave": 49
+      "wave": 48
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/ScenesSettingsView.swift",
+      "lines": 249,
+      "sha256": "61000995be57f03ad90f646e2463d670609eafcff46e83bafebc4b91d58309ca",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "SceneItemView",
+        "ScenesListView",
+        "SceneSwitching",
+        "RemoteSceneView",
+        "GraphicsView",
+        "OpenSceneEditorButtonView",
+        "SceneNameView",
+        "ScenesSettingsView"
+      ],
+      "private_types": [
+        "SceneItemView",
+        "ScenesListView",
+        "SceneSwitching",
+        "RemoteSceneView",
+        "GraphicsView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/ScenesSettingsView.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsDebug.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
+        "Moblin/Various/Utils/Utils.swift",
+        "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
+        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
+        "Moblin/View/Settings/Scenes/DisconnectProtection/DisconnectProtectionSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/WidgetsSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/ContextMenuDeleteButtonView.swift",
+        "Moblin/View/Utils/ContextMenuDuplicateButtonView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
+        "Moblin/View/Utils/SwipeLeftToDuplicateButtonView.swift",
+        "Moblin/View/Utils/SwipeLeftToDuplicateOrDeleteHelpView.swift"
+      ],
+      "wave": 48
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardPadelSettingsView.swift",
@@ -25712,7 +25992,67 @@
         "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 49
+      "wave": 48
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardPngTuberSettingsView.swift",
+      "lines": 40,
+      "sha256": "c9200927cc44b2227f08eb9236f53aae192ebd92d8561a2062ddc0c70d5fedb7",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "WidgetWizardPngTuberSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardPngTuberSettingsView.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelCamera.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
+      ],
+      "wave": 48
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVTuberSettingsView.swift",
+      "lines": 40,
+      "sha256": "b7cf6a9f08081a4470873f936db12e91b2fc23cfdc95b68e20d178d35cce5f09",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "WidgetWizardVTuberSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardVTuberSettingsView.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelCamera.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/InlinePickerView.swift"
+      ],
+      "wave": 48
     },
     {
       "path": "Moblin/View/Utils/ShortcutView.swift",
@@ -25746,7 +26086,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift"
       ],
-      "wave": 49
+      "wave": 48
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonLutsView.swift",
@@ -25773,38 +26113,50 @@
         "Moblin/View/Settings/Camera/CameraSettingsView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 50
+      "wave": 49
     },
     {
       "path": "Moblin/View/Settings/GoPro/GoProSettingsView.swift",
-      "lines": 458,
-      "sha256": "0ab3700aea3563e166226609c7938673444e4e85b9e647047a65c5f0ee90f900",
+      "lines": 647,
+      "sha256": "663b67e3f4f8f69b421cd3739cd319d8dfce580cc6e675af7ee2ef9820e6e0e0",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
+        "GoProLaunchLiveStreamSection",
         "GoProLaunchLiveStreamSettingsView",
         "GoProLaunchLiveStreamSettingsEntryView",
+        "GoProWifiCredentialsSection",
         "GoProWifiCredentialsSettingsView",
         "GoProWifiCredentialsSettingsEntryView",
+        "GoProRtmpUrlSection",
         "GoProRtmpUrlSettingsView",
         "GoProRtmpUrlSettingsEntryView",
+        "GoProCreateLaunchLiveStreamView",
         "GoProLaunchLiveStream",
+        "GoProCreateWifiCredentialsView",
         "GoProWifiCredentials",
+        "GoProCreateRtmpUrlView",
         "GoProRtmpUrls",
         "GoProQrCodesSettingsView",
         "GoProSettingsView"
       ],
       "private_types": [
+        "GoProLaunchLiveStreamSection",
         "GoProLaunchLiveStreamSettingsView",
         "GoProLaunchLiveStreamSettingsEntryView",
+        "GoProWifiCredentialsSection",
         "GoProWifiCredentialsSettingsView",
         "GoProWifiCredentialsSettingsEntryView",
+        "GoProRtmpUrlSection",
         "GoProRtmpUrlSettingsView",
         "GoProRtmpUrlSettingsEntryView",
+        "GoProCreateLaunchLiveStreamView",
         "GoProLaunchLiveStream",
+        "GoProCreateWifiCredentialsView",
         "GoProWifiCredentials",
+        "GoProCreateRtmpUrlView",
         "GoProRtmpUrls",
         "GoProQrCodesSettingsView"
       ],
@@ -25816,6 +26168,7 @@
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/gopro/GoProSettingsView.kt",
       "deps": [
         "Common/Various/CommonUtils.swift",
+        "Common/Various/Validate.swift",
         "Moblin/Integrations/GoPro/GoPro.swift",
         "Moblin/Media/HaishinKit/Media/Processor.swift",
         "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
@@ -25823,12 +26176,14 @@
         "Moblin/Various/Settings/SettingsDjiDevice.swift",
         "Moblin/Various/Settings/SettingsGoPro.swift",
         "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/CatPrinters/CatPrintersSettingsView.swift",
         "Moblin/View/Settings/DjiDevices/DjiDeviceSettingsView.swift",
         "Moblin/View/Settings/GoPro/GoProBleDeviceSettingsView.swift",
         "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
         "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/CreateNameSectionView.swift",
         "Moblin/View/Utils/DraggableItemPrefixView.swift",
         "Moblin/View/Utils/NameEditView.swift",
         "Moblin/View/Utils/QrCodeImageView.swift",
@@ -25839,7 +26194,7 @@
         "Moblin/View/Utils/TextItemView.swift",
         "Moblin/View/Utils/WiFiSsidEditView.swift"
       ],
-      "wave": 50
+      "wave": 49
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/LutEffectView.swift",
@@ -25864,7 +26219,7 @@
         "Moblin/View/Settings/Camera/CameraSettingsView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 50
+      "wave": 49
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardSettingsView.swift",
@@ -25898,7 +26253,7 @@
         "Moblin/View/Utils/RgbColorPickerView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 50
+      "wave": 49
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonGoProView.swift",
@@ -25939,178 +26294,12 @@
         "Moblin/View/Utils/QrCodeImageView.swift",
         "Moblin/View/Utils/ShortcutView.swift"
       ],
-      "wave": 51
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
-      "lines": 156,
-      "sha256": "a12cc1b9cd21446239cb2fd52902bb7afa9c8262decfe29c95832921b4d28d2e",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "SelectWidgetView",
-        "SelectWidgetsView",
-        "SceneWizardSettingsView",
-        "SceneWizardSheetView"
-      ],
-      "private_types": [
-        "SelectWidgetView",
-        "SelectWidgetsView",
-        "SceneWizardSettingsView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.scene",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWizardSettingsView.kt",
-      "deps": [
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelCamera.swift",
-        "Moblin/Various/Model/ModelScene.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
-        "Moblin/View/Utils/ButtonView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/IconAndTextView.swift",
-        "Moblin/View/Utils/InlinePickerView.swift",
-        "Moblin/View/Utils/ShortcutView.swift"
-      ],
-      "wave": 52
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
-      "lines": 117,
-      "sha256": "bdd990a88bf6de4c84d8313728cc2b80d1206576779644cccf544ea787d434d0",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WidgetSlideshowSlidePickerView",
-        "WidgetSlideshowSlideSummaryView",
-        "SlideView",
-        "SlidesView",
-        "WidgetSlideshowSettingsView"
-      ],
-      "private_types": [
-        "SlideView",
-        "SlidesView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.slideshow",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/slideshow/WidgetSlideshowSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
-        "Moblin/View/Utils/AddButtonView.swift",
-        "Moblin/View/Utils/DraggableItemPrefixView.swift",
-        "Moblin/View/Utils/ShortcutView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
-      ],
-      "wave": 52
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
-      "lines": 357,
-      "sha256": "d7607357cc09e98f977697c37755d4d463bb6d587fab69251685b8974a11a60a",
-      "imports": [
-        "CoreMedia",
-        "SwiftUI"
-      ],
-      "tier": "media",
-      "declared_types": [
-        "AlignmentOptionView",
-        "AlignmentPickerView",
-        "CopyLayoutButtonView",
-        "PasteLayoutButtonView",
-        "CopyPasteLayoutView",
-        "WidgetLayoutView",
-        "WidgetNameView",
-        "WidgetSettingsSectionsView",
-        "WidgetSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetSettingsView.kt",
-      "deps": [
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/BingoCard/WidgetBingoCardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Chat/WidgetChatSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/ChatEmoteCombo/WidgetChatEmoteComboSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Crop/WidgetCropSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Image/WidgetImageSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Map/WidgetMapSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/PomodoroTimer/WidgetPomodoroTimerSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/QrCode/WidgetQrCodeSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Scene/WidgetSceneSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Snapshot/WidgetSnapshotSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Text/WidgetTextSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WheelOfLuck/WidgetWheelOfLuckSettingsView.swift",
-        "Moblin/View/Utils/HCenter.swift",
-        "Moblin/View/Utils/NameEditView.swift",
-        "Moblin/View/Utils/PositionEditView.swift",
-        "Moblin/View/Utils/SizeEditView.swift",
-        "Moblin/View/Utils/ValueEditView.swift"
-      ],
-      "wave": 52
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
-      "lines": 79,
-      "sha256": "dcb4e1c7b234e7ffe00332a32cb7077585503f67b876c95cbbecd791efe75f5c",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WizardVideoSourcePickerView",
-        "WidgetWizardVideoSourceSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardVideoSourceSettingsView.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelCamera.swift",
-        "Moblin/Various/Model/ModelScene.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/InlinePickerView.swift",
-        "Moblin/View/Utils/ShortcutView.swift"
-      ],
-      "wave": 52
+      "wave": 50
     },
     {
       "path": "Moblin/View/Settings/SettingsSearchView.swift",
       "lines": 693,
-      "sha256": "2b20955b50a541095661d9e61be89e9af8a81ac390ca77cc316b444897badcde",
+      "sha256": "3039aec39be84557d5d73fc071fd38faab9ced51156106ba8f9232e269277d3e",
       "imports": [
         "SwiftUI"
       ],
@@ -26226,194 +26415,7 @@
         "Moblin/View/Settings/WorkoutDevices/WorkoutDevicesSettingsView.swift",
         "Moblin/View/Utils/VoicesView.swift"
       ],
-      "wave": 52
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/ScenesSettingsView.swift",
-      "lines": 249,
-      "sha256": "61000995be57f03ad90f646e2463d670609eafcff46e83bafebc4b91d58309ca",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "SceneItemView",
-        "ScenesListView",
-        "SceneSwitching",
-        "RemoteSceneView",
-        "GraphicsView",
-        "OpenSceneEditorButtonView",
-        "SceneNameView",
-        "ScenesSettingsView"
-      ],
-      "private_types": [
-        "SceneItemView",
-        "ScenesListView",
-        "SceneSwitching",
-        "RemoteSceneView",
-        "GraphicsView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/ScenesSettingsView.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsDebug.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
-        "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
-        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
-        "Moblin/View/Settings/Scenes/DisconnectProtection/DisconnectProtectionSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/WidgetsSettingsView.swift",
-        "Moblin/View/Utils/ButtonView.swift",
-        "Moblin/View/Utils/ContextMenuDeleteButtonView.swift",
-        "Moblin/View/Utils/ContextMenuDuplicateButtonView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/DraggableItemPrefixView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
-        "Moblin/View/Utils/SwipeLeftToDuplicateButtonView.swift",
-        "Moblin/View/Utils/SwipeLeftToDuplicateOrDeleteHelpView.swift"
-      ],
-      "wave": 53
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardPngTuberSettingsView.swift",
-      "lines": 42,
-      "sha256": "7f209ed8a385173a5a169b8f893986be57817df1a24da9ee733ff307964af085",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WidgetWizardPngTuberSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardPngTuberSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelCamera.swift",
-        "Moblin/Various/Model/ModelScene.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/InlinePickerView.swift",
-        "Moblin/View/Utils/ShortcutView.swift"
-      ],
-      "wave": 53
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
-      "lines": 79,
-      "sha256": "6dd9ab565ea223d41c93126f1292e7ba79edbd9955cfb8ab240960d0c0bd5ff0",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "SlideView",
-        "SlidesView",
-        "WidgetWizardSlideshowSettingsView"
-      ],
-      "private_types": [
-        "SlideView",
-        "SlidesView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSlideshowSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelScene.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Utils/AddButtonView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
-      ],
-      "wave": 53
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVTuberSettingsView.swift",
-      "lines": 42,
-      "sha256": "6f462bd590cf9beee3da0c3f6025d61b605b8c039954f52957e8010d201928fb",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WidgetWizardVTuberSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardVTuberSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelCamera.swift",
-        "Moblin/Various/Model/ModelScene.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/InlinePickerView.swift",
-        "Moblin/View/Utils/ShortcutView.swift"
-      ],
-      "wave": 53
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/WidgetsSettingsView.swift",
-      "lines": 71,
-      "sha256": "cb287db58514e86a28e4891226232cbd53af34d927890a7a58fe473d90a823aa",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WidgetsSettingsItemView",
-        "WidgetsSettingsView"
-      ],
-      "private_types": [
-        "WidgetsSettingsItemView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/WidgetsSettingsView.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/DraggableItemPrefixView.swift",
-        "Moblin/View/Utils/IconAndTextView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
-      ],
-      "wave": 53
+      "wave": 50
     },
     {
       "path": "Moblin/View/Settings/SettingsView.swift",
@@ -26496,7 +26498,7 @@
         "Moblin/View/Settings/WorkoutDevices/WorkoutDevicesSettingsView.swift",
         "Moblin/View/Utils/InfoBannerView.swift"
       ],
-      "wave": 53
+      "wave": 51
     },
     {
       "path": "Moblin/View/MainView.swift",
@@ -26604,58 +26606,101 @@
         "Moblin/View/Stream/TallyView.swift",
         "Moblin/View/WebBrowser/WebBrowserView.swift"
       ],
-      "wave": 54
+      "wave": 52
     },
     {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-      "lines": 250,
-      "sha256": "cf230587b95541d768b76248fdb4cabd4609077f62b198b504681e74ba842f5e",
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
+      "lines": 117,
+      "sha256": "bdd990a88bf6de4c84d8313728cc2b80d1206576779644cccf544ea787d434d0",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
-        "AddWidgetToSceneView",
-        "SceneToAddWidgetTo",
-        "SelectScenesView",
-        "WidgetWizardSelectScenesNavigationView",
-        "WidgetWizardSheetView",
-        "WidgetWizardSettingsView"
+        "WidgetSlideshowSlidePickerView",
+        "WidgetSlideshowSlideSummaryView",
+        "SlideView",
+        "SlidesView",
+        "WidgetSlideshowSettingsView"
       ],
       "private_types": [
-        "AddWidgetToSceneView",
-        "SceneToAddWidgetTo",
-        "SelectScenesView"
+        "SlideView",
+        "SlidesView"
       ],
-      "declared_functions": [
-        "basicWidgetSettingsTitle"
-      ],
+      "declared_functions": [],
       "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetWizardSettingsView.kt",
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.slideshow",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/slideshow/WidgetSlideshowSettingsView.kt",
       "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
         "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelScene.swift",
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBingoCardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardImageSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardPngTuberSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardScoreboardSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVTuberSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardWheelOfLuckSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
-        "Moblin/View/Utils/ButtonView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift"
+        "Moblin/Various/Utils/UiUtils.swift",
+        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
+        "Moblin/View/Utils/AddButtonView.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift",
+        "Moblin/View/Utils/ShortcutView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
-      "wave": 54
+      "wave": 52
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
+      "lines": 357,
+      "sha256": "d7607357cc09e98f977697c37755d4d463bb6d587fab69251685b8974a11a60a",
+      "imports": [
+        "CoreMedia",
+        "SwiftUI"
+      ],
+      "tier": "media",
+      "declared_types": [
+        "AlignmentOptionView",
+        "AlignmentPickerView",
+        "CopyLayoutButtonView",
+        "PasteLayoutButtonView",
+        "CopyPasteLayoutView",
+        "WidgetLayoutView",
+        "WidgetNameView",
+        "WidgetSettingsSectionsView",
+        "WidgetSettingsView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetSettingsView.kt",
+      "deps": [
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/BingoCard/WidgetBingoCardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Chat/WidgetChatSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/ChatEmoteCombo/WidgetChatEmoteComboSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Crop/WidgetCropSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Image/WidgetImageSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Map/WidgetMapSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/PomodoroTimer/WidgetPomodoroTimerSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/QrCode/WidgetQrCodeSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Scene/WidgetSceneSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Snapshot/WidgetSnapshotSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Text/WidgetTextSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WheelOfLuck/WidgetWheelOfLuckSettingsView.swift",
+        "Moblin/View/Utils/HCenter.swift",
+        "Moblin/View/Utils/NameEditView.swift",
+        "Moblin/View/Utils/PositionEditView.swift",
+        "Moblin/View/Utils/SizeEditView.swift",
+        "Moblin/View/Utils/ValueEditView.swift"
+      ],
+      "wave": 52
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
@@ -26685,7 +26730,7 @@
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 54
+      "wave": 52
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift",
@@ -26770,7 +26815,127 @@
         "Moblin/View/Stream/StreamView.swift",
         "Moblin/View/Utils/IconAndTextView.swift"
       ],
-      "wave": 55
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+      "lines": 250,
+      "sha256": "cf230587b95541d768b76248fdb4cabd4609077f62b198b504681e74ba842f5e",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "AddWidgetToSceneView",
+        "SceneToAddWidgetTo",
+        "SelectScenesView",
+        "WidgetWizardSelectScenesNavigationView",
+        "WidgetWizardSheetView",
+        "WidgetWizardSettingsView"
+      ],
+      "private_types": [
+        "AddWidgetToSceneView",
+        "SceneToAddWidgetTo",
+        "SelectScenesView"
+      ],
+      "declared_functions": [
+        "basicWidgetSettingsTitle"
+      ],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetWizardSettingsView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBingoCardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardImageSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardPngTuberSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardScoreboardSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVTuberSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardWheelOfLuckSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift"
+      ],
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
+      "lines": 79,
+      "sha256": "6dd9ab565ea223d41c93126f1292e7ba79edbd9955cfb8ab240960d0c0bd5ff0",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "SlideView",
+        "SlidesView",
+        "WidgetWizardSlideshowSettingsView"
+      ],
+      "private_types": [
+        "SlideView",
+        "SlidesView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSlideshowSettingsView.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Utils/AddButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
+      ],
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/WidgetsSettingsView.swift",
+      "lines": 71,
+      "sha256": "cb287db58514e86a28e4891226232cbd53af34d927890a7a58fe473d90a823aa",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "WidgetsSettingsItemView",
+        "WidgetsSettingsView"
+      ],
+      "private_types": [
+        "WidgetsSettingsItemView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/WidgetsSettingsView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift",
+        "Moblin/View/Utils/IconAndTextView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
+      ],
+      "wave": 53
     }
   ]
 }
