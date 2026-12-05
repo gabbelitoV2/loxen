@@ -13,7 +13,7 @@
     {
       "swift": "Common/Various/Validate.swift",
       "kotlin": "app/src/main/java/com/moblin/android/common/various/Validate.kt",
-      "error": "402 Insufficient Balance (request_id: 83968580-d049-4fa8-8ca6-f48f9769deb1) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cfcf3834-b0e4-4c61-a9bb-49148a55f019) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Integrations/CatPrinter/CatPrinter.swift",
