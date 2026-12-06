@@ -1,11 +1,11 @@
 {
   "Common/Various/Validate.swift": {
     "status": "error",
-    "error": "402 Insufficient Balance (request_id: 17fd567b-f29e-4959-a5a2-0fdd785aee22) (path: /anthropic/v1/messages, type: billing_error)",
+    "error": "402 Insufficient Balance (request_id: 81e49ab9-bf1f-4e0e-8c78-08b1d9325c15) (path: /anthropic/v1/messages, type: billing_error)",
     "sha256": "2bd166f05e9ba17cf42c595c699fc25d67f9d5eeaffaa7e5cf3aab1a747b27b6",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/common/various/Validate.kt",
-    "ported_at": "2026-12-06T01:17:43+00:00"
+    "ported_at": "2026-12-06T01:29:17+00:00"
   },
   "Moblin/Moblink/MoblinkProtocol.swift": {
     "status": "ok",
