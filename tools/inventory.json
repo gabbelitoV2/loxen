@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-08T02:11:41+00:00",
+  "generated": "2026-12-08T06:35:18+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -33,6 +33,26 @@
       "wave": -1
     },
     {
+      "path": "Moblin Mac/MacGlobalHotkeys.swift",
+      "lines": 14,
+      "sha256": "e56438593ae4e5fad79389fb1c965b58a7d5ae3bbf596ea29d9c9a72bb54415a",
+      "imports": [
+        "Foundation"
+      ],
+      "tier": "skip",
+      "declared_types": [
+        "MacGlobalHotkeysDelegate",
+        "MacGlobalHotkeys"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.moblinmac",
+      "kotlin_path": "app/src/main/java/com/moblin/android/moblinmac/MacGlobalHotkeys.kt",
+      "deps": [],
+      "wave": -1
+    },
+    {
       "path": "Moblin Mac/MacStatusItem.swift",
       "lines": 19,
       "sha256": "837f8b7f0852e83f65dd8d0bc85c4f15c14c68e7ad9246294be81fe3f22c324f",
@@ -49,6 +69,26 @@
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.moblinmac",
       "kotlin_path": "app/src/main/java/com/moblin/android/moblinmac/MacStatusItem.kt",
+      "deps": [],
+      "wave": -1
+    },
+    {
+      "path": "Moblin Mac/MoblinMacGlobalHotkeys.swift",
+      "lines": 139,
+      "sha256": "e14cf3727ca3816c5b0f045f5224bca8b8e83142017a8e7b1f8fb90bb47ff409",
+      "imports": [
+        "AppKit",
+        "Carbon"
+      ],
+      "tier": "skip",
+      "declared_types": [
+        "MoblinMacGlobalHotkeys"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.moblinmac",
+      "kotlin_path": "app/src/main/java/com/moblin/android/moblinmac/MoblinMacGlobalHotkeys.kt",
       "deps": [],
       "wave": -1
     },
@@ -1477,6 +1517,26 @@
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.streamingplatforms.twitch",
       "kotlin_path": "app/src/main/java/com/moblin/android/streamingplatforms/twitch/TwitchCommon.kt",
+      "deps": [],
+      "wave": 0
+    },
+    {
+      "path": "Moblin/Various/AnimatedImageSource.swift",
+      "lines": 74,
+      "sha256": "43af30e905621826e875c0eb3b023d422e6502b49b15ba23583208891de5d83b",
+      "imports": [
+        "Foundation",
+        "ImageIO"
+      ],
+      "tier": "logic",
+      "declared_types": [
+        "AnimatedImageSource"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.various",
+      "kotlin_path": "app/src/main/java/com/moblin/android/various/AnimatedImageSource.kt",
       "deps": [],
       "wave": 0
     },
@@ -4780,6 +4840,25 @@
       "wave": 5
     },
     {
+      "path": "Moblin/Various/Model/ModelMacGlobalHotkeys.swift",
+      "lines": 61,
+      "sha256": "47e623c68efec4e09b7837e897eed61ba53cc3010f297ee5a2400c9344f6b1cf",
+      "imports": [
+        "Foundation"
+      ],
+      "tier": "logic",
+      "declared_types": [],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.various.model",
+      "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMacGlobalHotkeys.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift"
+      ],
+      "wave": 5
+    },
+    {
       "path": "Moblin/Various/Model/ModelPhotoShoot.swift",
       "lines": 54,
       "sha256": "63973f67c19f05d6af48303dc326398fc32ab7ecfda1e6fda376c0823067c8df",
@@ -5031,8 +5110,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsKeyboard.swift",
-      "lines": 72,
-      "sha256": "076be271631c400aea7120296087fa2f2e4cb680adf11de164ff38ddcfcc4d4e",
+      "lines": 92,
+      "sha256": "f6ad60a66326211cb3ea431b757f8a3f1d0d79580b592c1c0e0a07280628e129",
       "imports": [
         "Foundation"
       ],
@@ -5588,6 +5667,29 @@
       "wave": 5
     },
     {
+      "path": "Moblin/View/Utils/AnimatedImageView.swift",
+      "lines": 122,
+      "sha256": "6c84278b9fe7868b39c59d0e87a547c5bd0220a4fade05fbf7036a1dfda1c6b6",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "AnimatedImageUiView",
+        "AnimatedImageView"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.utils",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/AnimatedImageView.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Various/AnimatedImageSource.swift"
+      ],
+      "wave": 5
+    },
+    {
       "path": "Moblin/View/Utils/CloseToolbarView.swift",
       "lines": 24,
       "sha256": "9fc2b4ebfd8e042539264fa3a96c8235f5139071ece524296eb798f82e024ad1",
@@ -5713,39 +5815,6 @@
       "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/DraggableItemPrefixView.kt",
       "deps": [
         "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift"
-      ],
-      "wave": 5
-    },
-    {
-      "path": "Moblin/View/Utils/EmotesPlayer.swift",
-      "lines": 516,
-      "sha256": "4f0989a7980a8664d29d8030410e32b99057456be2233bc14c77551dc26b5ae8",
-      "imports": [
-        "SDWebImage",
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "ChatImageSource",
-        "EmoteBorder",
-        "EmoteKey",
-        "WeakEmoteUiView",
-        "AnimatedEmote",
-        "EmotesPlayer",
-        "EmoteUiView"
-      ],
-      "private_types": [
-        "EmoteBorder",
-        "EmoteKey",
-        "WeakEmoteUiView",
-        "AnimatedEmote"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.utils",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/EmotesPlayer.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift"
       ],
       "wave": 5
     },
@@ -9443,8 +9512,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelSettingsImportExport.swift",
-      "lines": 115,
-      "sha256": "223b3cfe61f4f13888832ee35b4816bab0b1585e88985191087bbcec1c593cf4",
+      "lines": 116,
+      "sha256": "5b4ad322761e390d8afb6b85eb940e181ef0dd511d7ab8aa8fa0c9dfd78766ee",
       "imports": [
         "UIKit",
         "UniformTypeIdentifiers"
@@ -10849,44 +10918,6 @@
       "wave": 12
     },
     {
-      "path": "Moblin/View/Utils/ChatLineView.swift",
-      "lines": 557,
-      "sha256": "212398a9ad8c12258ba797c7bdf504866ece8071a53313f865e1ec9c1830bbf7",
-      "imports": [
-        "CoreText",
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "ChatLineTextStyle",
-        "ChatLineImage",
-        "ChatLineItem",
-        "ChatLineContent",
-        "ImageRunMetrics",
-        "LayoutLine",
-        "ChatLineLayout",
-        "ChatLineUiView",
-        "ChatLineImageSizes",
-        "ChatLineView"
-      ],
-      "private_types": [
-        "ImageRunMetrics",
-        "LayoutLine",
-        "ChatLineLayout",
-        "ChatLineImageSizes"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.utils",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ChatLineView.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Utils/EmotesPlayer.swift"
-      ],
-      "wave": 12
-    },
-    {
       "path": "Moblin/View/Utils/ChatScrollView.swift",
       "lines": 66,
       "sha256": "24b3c162a4ed79126121a5220ecf568f6f795634bdae64b7975d9df036c70720",
@@ -10908,6 +10939,42 @@
       "deps": [
         "Moblin/Various/ChatPost.swift",
         "Moblin/Various/Model/Chat/ChatProvider.swift"
+      ],
+      "wave": 12
+    },
+    {
+      "path": "Moblin/View/Utils/EmotesPlayer.swift",
+      "lines": 550,
+      "sha256": "855eabd288186fba5064e1ad8ace6594a408b67670383026d1fe28f50626322f",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "ChatImageSource",
+        "EmoteBorder",
+        "EmoteKey",
+        "EmoteImage",
+        "WeakEmoteUiView",
+        "AnimatedEmote",
+        "EmotesPlayer",
+        "EmoteUiView"
+      ],
+      "private_types": [
+        "EmoteBorder",
+        "EmoteKey",
+        "EmoteImage",
+        "WeakEmoteUiView",
+        "AnimatedEmote"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.utils",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/EmotesPlayer.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Integrations/Emotes/Emotes.swift",
+        "Moblin/Various/AnimatedImageSource.swift"
       ],
       "wave": 12
     },
@@ -11901,12 +11968,12 @@
     {
       "path": "Moblin/VideoEffects/Alerts/AlertsEffectMedia.swift",
       "lines": 257,
-      "sha256": "18651351e5833ed57a559767ca2809c9f123df6131f1529a50bdf47641fde810",
+      "sha256": "cfb3d5d8f32381eb5cedb1c28640520f4c7dfaf06f253811c86424f7a4fb0be0",
       "imports": [
         "Collections",
-        "SDWebImage"
+        "CoreImage"
       ],
-      "tier": "logic",
+      "tier": "media",
       "declared_types": [
         "AlertsEffectMediaItem",
         "AlertsEffectGifImage",
@@ -11926,6 +11993,7 @@
       "deps": [
         "Moblin/Media/HaishinKit/Util/ByteReader.swift",
         "Moblin/Media/Wav.swift",
+        "Moblin/Various/AnimatedImageSource.swift",
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/Various/Storages/AlertMediaStorage.swift",
@@ -12039,6 +12107,44 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/VideoEffects/EffectUtils.swift",
         "Moblin/VideoEffects/ShapeEffect.swift"
+      ],
+      "wave": 14
+    },
+    {
+      "path": "Moblin/View/Utils/ChatLineView.swift",
+      "lines": 557,
+      "sha256": "212398a9ad8c12258ba797c7bdf504866ece8071a53313f865e1ec9c1830bbf7",
+      "imports": [
+        "CoreText",
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "ChatLineTextStyle",
+        "ChatLineImage",
+        "ChatLineItem",
+        "ChatLineContent",
+        "ImageRunMetrics",
+        "LayoutLine",
+        "ChatLineLayout",
+        "ChatLineUiView",
+        "ChatLineImageSizes",
+        "ChatLineView"
+      ],
+      "private_types": [
+        "ImageRunMetrics",
+        "LayoutLine",
+        "ChatLineLayout",
+        "ChatLineImageSizes"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.utils",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ChatLineView.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Utils/EmotesPlayer.swift"
       ],
       "wave": 14
     },
@@ -16888,8 +16994,8 @@
     },
     {
       "path": "Moblin/View/Utils/VoicesView.swift",
-      "lines": 400,
-      "sha256": "3f12f4f175a030eaf8d70fd4f22890aac0f43c9d1ba5d7a78c3c552fa02ca3ee",
+      "lines": 407,
+      "sha256": "a46add6118b60a60d49bee530bccc233df99a1b3e563313683b5aad06977555b",
       "imports": [
         "AVFAudio",
         "SwiftUI"
@@ -16923,6 +17029,7 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsChat.swift",
         "Moblin/Various/SpeechSynthesizer.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/Various/Utils/Utils.swift",
         "Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift"
@@ -19878,8 +19985,8 @@
     },
     {
       "path": "Moblin/View/Settings/Keyboard/KeyboardKeySettingsView.swift",
-      "lines": 86,
-      "sha256": "25d90eb8f588efb7288df56fecbebbf2221a10d544e1de02b20ee4b1de2a0594",
+      "lines": 98,
+      "sha256": "90447fe1311ef3357b7eea6b3096413c9016590aed3f980ded4679044a65fbb4",
       "imports": [
         "SwiftUI"
       ],
@@ -19902,6 +20009,7 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsGameController.swift",
         "Moblin/Various/Settings/SettingsKeyboard.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/View/Settings/GameControllers/GameControllersControllerButtonSettingsView.swift"
       ],
       "wave": 26
@@ -21858,18 +21966,20 @@
     },
     {
       "path": "Moblin/View/Settings/Keyboard/KeyboardSettingsView.swift",
-      "lines": 93,
-      "sha256": "86cdde6a74abd0658e9062e7a4507399650f5d83ef0c6a66b1f411a0b065cc9d",
+      "lines": 131,
+      "sha256": "1984f2007736a8ba2c6fc86c9a07df017b8a369f664c08cee60ceee30ffb2ac5",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
         "CreateKeyboardKeyView",
+        "GlobalHotkeysView",
         "KeyboardSettingsView"
       ],
       "private_types": [
-        "CreateKeyboardKeyView"
+        "CreateKeyboardKeyView",
+        "GlobalHotkeysView"
       ],
       "declared_functions": [],
       "declared_globals": [],
@@ -21880,6 +21990,7 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsGameController.swift",
         "Moblin/Various/Settings/SettingsKeyboard.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/View/Settings/GameControllers/GameControllersControllerButtonSettingsView.swift",
         "Moblin/View/Settings/Keyboard/KeyboardKeySettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift",
@@ -22938,8 +23049,8 @@
     },
     {
       "path": "Moblin/Various/Settings/Settings.swift",
-      "lines": 2649,
-      "sha256": "031f54ca6d8cae4b3017dcf7845accf7405ee55c68cdbf5f7f4032a216321bdf",
+      "lines": 2641,
+      "sha256": "a13f0aba186bead4be26a80ae146b7faf17060821f8aa3c96d408f1c2d4e4b9f",
       "imports": [
         "AVFoundation",
         "SwiftUI",
@@ -23567,8 +23678,8 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift",
-      "lines": 181,
-      "sha256": "c79408e5ed364c030332699888286f6741ac7e80659600aa7d8de00044906ce6",
+      "lines": 180,
+      "sha256": "301bb14351366cd72473e7e8bc2ae285216857a06e8d3154a24c70b0797c2e04",
       "imports": [
         "SwiftUI"
       ],
@@ -24387,8 +24498,8 @@
     },
     {
       "path": "Moblin/Various/Model/Model.swift",
-      "lines": 3538,
-      "sha256": "92eda673bae808d369587f87021cf583731e6f4bdd0dde23b91bdee74c60ab52",
+      "lines": 3546,
+      "sha256": "0d2f85dc9ed073f6ea9047868d62c032297211f6e261d7e4f4a90e9277a90df0",
       "imports": [
         "AVKit",
         "ActivityKit",
@@ -24400,7 +24511,6 @@
         "HealthKit",
         "MediaPlayer",
         "PhotosUI",
-        "SDWebImageWebPCoder",
         "StoreKit",
         "SwiftUI",
         "TrueTime",
@@ -25392,12 +25502,11 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsImageSettingsView.swift",
-      "lines": 203,
-      "sha256": "78ed2be45027b7e903f302d2d49f3ce03deecd6121269d479c005a1150a8ad5c",
+      "lines": 198,
+      "sha256": "f60a84ba69ca7bdf2cdf8e20bc6f98cb0d13df6ce5672def59799d4ffe837b79",
       "imports": [
         "AVFAudio",
         "PhotosUI",
-        "SDWebImageSwiftUI",
         "SwiftUI"
       ],
       "tier": "ui",
@@ -25426,6 +25535,7 @@
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift",
+        "Moblin/View/Utils/AnimatedImageView.swift",
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
@@ -25906,12 +26016,11 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift",
-      "lines": 381,
-      "sha256": "899ee87adb3d0d43e9372c92062d6f756caf199c77cf9df452b449ad718d1f64",
+      "lines": 378,
+      "sha256": "97328a8faf41c8c61061586bb36f508deeb23d0e61f2d15fdafa79cc852385e0",
       "imports": [
         "AVFAudio",
         "PhotosUI",
-        "SDWebImageSwiftUI",
         "SwiftUI",
         "UniformTypeIdentifiers"
       ],
@@ -25958,6 +26067,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsTwitchSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/AnimatedImageView.swift",
         "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/OpenAiSettingsView.swift",
         "Moblin/View/Utils/TextItemView.swift",
