@@ -3781,11 +3781,11 @@
   },
   "Moblin/Various/ChatBotCommand.swift": {
     "status": "error",
-    "error": "402 Insufficient Balance (request_id: 81753b78-e6d3-44c1-b4e2-b18596595a4e) (path: /anthropic/v1/messages, type: billing_error)",
+    "error": "Not logged in · Please run /login",
     "sha256": "3fe3eae67805b7ed701a4fc51bc49a0e74327e69bc98c7e68cf1100e5799d48b",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/ChatBotCommand.kt",
-    "ported_at": "2026-12-09T04:21:24+00:00"
+    "ported_at": "2026-12-09T04:32:39+00:00"
   },
   "Moblin/Various/Model/ModelLog.swift": {
     "status": "ok",
