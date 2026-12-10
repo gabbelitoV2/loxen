@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-09T04:32:02+00:00",
+  "generated": "2026-12-10T08:36:21+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -18208,7 +18208,7 @@
     {
       "path": "Moblin/RemoteControl/RemoteControlAssistant.swift",
       "lines": 926,
-      "sha256": "0a2833e6689e71969b13cee76553d9de7b9246917f0da83048e09ae1a00f72fc",
+      "sha256": "3d0d9d89c2edcb60f4abc4f3b83f7430e9a9a1c198da7612e6eb92bfd0e914a0",
       "imports": [
         "Collections",
         "CryptoKit",
@@ -22169,8 +22169,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControl.swift",
-      "lines": 1595,
-      "sha256": "b0477946a0e9b676208b79f0c469494d07a652af7f8235098703116053b52eaa",
+      "lines": 1588,
+      "sha256": "1b98ea869383f5fc2cf704a612c1b3b7bfadfbf099fa9ec51f475447960a6630",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -22256,7 +22256,6 @@
         "RemoteControlGolfPlayer",
         "RemoteControlGolfScoreboard",
         "RemoteControlAuthentication",
-        "RemoteControlAppAttest",
         "RemoteControlResult",
         "RemoteControlMessageToStreamer",
         "RemoteControlMessageToAssistant",
@@ -22427,8 +22426,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlStreamer.swift",
-      "lines": 646,
-      "sha256": "1ff5181d27118383cc9b31077b20a0dc1b93bfb86b6e3f765b7d2c1476f5f8da",
+      "lines": 632,
+      "sha256": "dbe622b1821b557faa0f1712b44ef850fe308bb7ecbb5dac89ff0cec3349eb30",
       "imports": [
         "Foundation",
         "Network"
@@ -22540,8 +22539,8 @@
     },
     {
       "path": "Moblin/View/Settings/About/AboutVersionHistorySettingsView.swift",
-      "lines": 4517,
-      "sha256": "6f9804bdd54ef16c8af55ce28415ba26c2ca0f1b38f9c29b5455267b6ca3cc63",
+      "lines": 4526,
+      "sha256": "1b2d66914802e4fbd1cc46aaf9938a9b230c5b15d6d94e1a53125ad28ab0d1cc",
       "imports": [
         "SwiftUI"
       ],
@@ -22625,8 +22624,8 @@
     },
     {
       "path": "Moblin/View/Settings/Display/LocalOverlays/LocalOverlaysStatusSettingsView.swift",
-      "lines": 143,
-      "sha256": "26c329262e53c60ecd0503aa0b99dd85db74eff9e3e053c86008ca427600ca05",
+      "lines": 141,
+      "sha256": "e8989527da49026071dde95f637a8f8b41f4dd090aa5f82732fc0045f8dd26de",
       "imports": [
         "SwiftUI"
       ],
@@ -22650,7 +22649,6 @@
         "Moblin/Various/Model/ModelWorkout.swift",
         "Moblin/Various/Model/ModelZoom.swift",
         "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift"
       ],
       "wave": 37
@@ -22839,8 +22837,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelMoblinCloud.swift",
-      "lines": 1065,
-      "sha256": "439305cee4ea458b28d362f6ebf6fc4a16f04fd4724b991adc6f87d7dd92640a",
+      "lines": 1035,
+      "sha256": "617f9c88d536eeae4de028c20d0aa0eca57318b399368d63b2543fe2f390e9f9",
       "imports": [
         "Collections",
         "CryptoKit",
@@ -22897,8 +22895,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControl.swift",
-      "lines": 1797,
-      "sha256": "52e972e262ff60f5035668c18f742185c0f82ad1074fa3f8204336137d6e2d16",
+      "lines": 1791,
+      "sha256": "261e0380d651bf444e17341af240582f38fe1e17438363f2655cee7794d0c4b8",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -26921,8 +26919,8 @@
     },
     {
       "path": "Moblin/View/Settings/SettingsSearchView.swift",
-      "lines": 702,
-      "sha256": "b30fe040b1304e3a40c263458573d91904b2b035a159685f1de4b10fcd2181a2",
+      "lines": 700,
+      "sha256": "36ff2ef2ad7be78cedc9c997445c3844c5484125d6835db98f967cf8db426e94",
       "imports": [
         "SwiftUI"
       ],
@@ -27043,8 +27041,8 @@
     },
     {
       "path": "Moblin/View/Settings/SettingsView.swift",
-      "lines": 345,
-      "sha256": "cae965bf872e1028e4b9cf3e809e5a38827d274ee1b8d4d80021f9a77193241e",
+      "lines": 343,
+      "sha256": "e0afe6a262e04897b7efb17cfa4a9a5c04471b677e584e07f1434c4d23c5cb72",
       "imports": [
         "SwiftUI"
       ],
