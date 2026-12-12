@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-12T05:56:06+00:00",
+  "generated": "2026-12-12T10:20:05+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -8774,8 +8774,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/MacScreenCapture.swift",
-      "lines": 376,
-      "sha256": "d82088abc0bd060300b4d79a87ee9012bfe47c4f327cd2cd940c7a1a37326083",
+      "lines": 405,
+      "sha256": "3a2d87e65c4c3b3523dcc6d5adede78dfaeeff7146e91b45c44baf80ed0163d8",
       "imports": [
         "AVFoundation",
         "ColorSync"
@@ -10752,7 +10752,7 @@
     {
       "path": "Moblin/View/Settings/ScreenCapture/ScreenCapturesSettingsView.swift",
       "lines": 49,
-      "sha256": "43ea0287b6c9aad2b71df521b4c5a8f85cf50361f58967159c3ac1ef83a70b9a",
+      "sha256": "a0be43e76aef77719395c46be4731e094e6faa63432b54e3a3c09eff1d138920",
       "imports": [
         "SwiftUI"
       ],
@@ -11251,8 +11251,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Various/MoblinSettingsUrlSuite.swift",
-      "lines": 220,
-      "sha256": "b350026c55c2f90330e1aeaf55b31d77ea535e21ccbe9db4454924e3e552779d",
+      "lines": 227,
+      "sha256": "652798d243ab3e903f28056a1dcb9b91faad865878e01e8a66a6020b169f6b45",
       "imports": [
         "Foundation",
         "Testing"
@@ -11495,8 +11495,8 @@
     },
     {
       "path": "Common/Various/CommonUtils.swift",
-      "lines": 913,
-      "sha256": "2fb6fa04e1ab11a21dee56c665b979a26c8991067d8546446f7468f9c154f82e",
+      "lines": 917,
+      "sha256": "b834965b09b29a5d4b510b1fc2b4a6b5116562382dd25eb1f64664afb2848341",
       "imports": [
         "AVFoundation",
         "AVKit",
@@ -11551,6 +11551,7 @@
         "mediaPlayerCamera",
         "isMediaPlayerCameraOrMic",
         "screenCaptureCamera",
+        "isScreenCaptureCameraOrMic",
         "formatAudioLevelDb",
         "formatAudioLevel",
         "formatAudioLevelChannels",
@@ -12424,7 +12425,7 @@
     {
       "path": "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift",
       "lines": 590,
-      "sha256": "a7cecfe0664b48043d41b1fe6b25a7a5e433ebc8fbf254af87a586bd2b70c6ed",
+      "sha256": "daede8e9b33ac0cf40a4793d1b500afb557afb7c31d7df0c1c94e3e246f4b4e1",
       "imports": [
         "AVFoundation",
         "Collections",
@@ -12947,7 +12948,7 @@
     {
       "path": "Moblin/Various/Settings/SettingsAudio.swift",
       "lines": 221,
-      "sha256": "4bffa7252af9b9e402cc45d79318418daa2de355fdc8a9adbba1fc1a60342ac9",
+      "sha256": "658ce4f93c5ccc4ea0a9d71369373b0cc2e2556d5c425791d20815b259a72d2e",
       "imports": [
         "Foundation"
       ],
@@ -13758,8 +13759,8 @@
     },
     {
       "path": "MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift",
-      "lines": 418,
-      "sha256": "106db0ce356d339b9808649196ca23ff09c9fb82838fd2137ec6c5c27069360b",
+      "lines": 422,
+      "sha256": "c9c80570a94742f5cd6b06f9532cab9c8bbf0ad86b5e05b19c48a6d83ceb5fad",
       "imports": [
         "CoreGraphics",
         "Foundation",
@@ -15631,8 +15632,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelSettingsUrl.swift",
-      "lines": 263,
-      "sha256": "e20e4d383e350027a08c100606c84441d0a51cde4e7c12144c52192d90f2b891",
+      "lines": 268,
+      "sha256": "26cd75325ba42c21371b4c2e30c9c5aa3deb5083aa8d81ee0ac4514332f49f06",
       "imports": [
         "SwiftUI"
       ],
@@ -18245,8 +18246,8 @@
     },
     {
       "path": "Moblin/Various/MoblinSettingsUrl.swift",
-      "lines": 314,
-      "sha256": "dacb8f61ee666bf73bdfc3b5399b9457721e6cf22e42f86011e866864faa72c7",
+      "lines": 318,
+      "sha256": "e7f5f21776279e4bfc05c0e7c139b96192d5d8219b23bc56e70af0b9d825f4fa",
       "imports": [
         "Foundation"
       ],
@@ -18536,8 +18537,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelSceneEditor.swift",
-      "lines": 432,
-      "sha256": "b0f17fef419a53ff1faed83aa4178b7c3206cfa0d3a77e0ad01bc15cb7318405",
+      "lines": 435,
+      "sha256": "7bc5fba711594871dd0f0a350949d6e304b79dcc1e37e3969797d7a60b5a538b",
       "imports": [
         "Foundation",
         "ImageIO"
@@ -18591,8 +18592,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelScreenCapture.swift",
-      "lines": 162,
-      "sha256": "7249dda8dd19a2be9de5cc9de3faac7dd240172ccf1427d478e43761cb72f0b3",
+      "lines": 179,
+      "sha256": "dc8e83ee7c26d29051515073dd7d4e1c4e86b85870200dc6949696ae4f2bf858",
       "imports": [
         "AVFoundation",
         "ReplayKit"
@@ -21570,8 +21571,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Video/VideoUnit.swift",
-      "lines": 1127,
-      "sha256": "e4f9686a50e1162b6d63fe27b58e0716226e2605c34356e38b34f97803924cd5",
+      "lines": 1088,
+      "sha256": "67da72cb0679e1499b558cefaea7774dbcf87fcde41eb88d15626a6311e6b536",
       "imports": [
         "AVFoundation",
         "CoreImage",
@@ -21600,7 +21601,6 @@
       "deps": [
         "Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift",
         "Moblin/Media/HaishinKit/Codec/Video/VideoEncoderSettings.swift",
-        "Moblin/Media/HaishinKit/Media/MacScreenCapture.swift",
         "Moblin/Media/HaishinKit/Media/MacScreenCaptureTarget.swift",
         "Moblin/Media/HaishinKit/Media/Processor.swift",
         "Moblin/Media/HaishinKit/Media/Video/BufferedVideo.swift",
@@ -21620,8 +21620,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Processor.swift",
-      "lines": 423,
-      "sha256": "8c142a2993ccef97b384415e948b334774fc31e6a4684451c1d29e62050a1981",
+      "lines": 486,
+      "sha256": "3b0bb115dd1d9216a41a53c29a8a842e842dd0e8013a425b81d3520ac95efcb9",
       "imports": [
         "AVFoundation",
         "SwiftUI"
@@ -21650,6 +21650,8 @@
         "Moblin/Media/HaishinKit/Codec/Video/VideoEncoderSettings.swift",
         "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift",
         "Moblin/Media/HaishinKit/Media/DriftTracker.swift",
+        "Moblin/Media/HaishinKit/Media/MacScreenCapture.swift",
+        "Moblin/Media/HaishinKit/Media/MacScreenCaptureTarget.swift",
         "Moblin/Media/HaishinKit/Media/Recorder.swift",
         "Moblin/Media/HaishinKit/Media/Video/PreviewView.swift",
         "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
@@ -21662,8 +21664,8 @@
     },
     {
       "path": "Moblin/Various/Media.swift",
-      "lines": 1446,
-      "sha256": "c08c84e435f4a3050703e3f8ef176c1ceb2cf3eed7852802b07ee8cdc282e84b",
+      "lines": 1450,
+      "sha256": "e491cf852722b693b72548b22eae8f934e69fab517b544db1d3d9900ea757f12",
       "imports": [
         "AVFoundation",
         "Network",
@@ -21722,8 +21724,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelAudio.swift",
-      "lines": 834,
-      "sha256": "800ab39b4536ae622d47753c98a3f8e31c2d1e4137e20c1a6c93d82148875c1b",
+      "lines": 840,
+      "sha256": "eb41d8a70f1e2dd334ac25733bf9f71bfcbeba3c61bd8c7b9d309a7e9b6b8f0d",
       "imports": [
         "AVFAudio",
         "SwiftUI"
@@ -22459,8 +22461,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelStream.swift",
-      "lines": 1158,
-      "sha256": "d81bcb94c1caf54b39f8d56d4e8eeea55e5b1abf5acf1d5d8f8911af4e6a5617",
+      "lines": 1159,
+      "sha256": "c517104fc620763c7f89580b40fbd61e78599262b2f12d1fb2b604666f19b56e",
       "imports": [
         "AVFoundation",
         "Foundation",
@@ -22967,8 +22969,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelScene.swift",
-      "lines": 1928,
-      "sha256": "d6f820de52dc48608377dc8b4ec065a3c167a14e7a9da91502bfd75ab6b06feb",
+      "lines": 1929,
+      "sha256": "f0b3b49485c3f36578624c52ffaaf78c170b4dd157b87cfb1a1f461b068bef4e",
       "imports": [
         "AVFoundation",
         "CoreLocation",
