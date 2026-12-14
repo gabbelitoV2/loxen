@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-13T08:14:19+00:00",
+  "generated": "2026-12-14T08:47:27+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -3978,8 +3978,8 @@
     },
     {
       "path": "Moblin/Integrations/Dji/DjiDevice/DjiDeviceModel.swift",
-      "lines": 60,
-      "sha256": "1ff4a1992542b0889ff20cf017b8f7a007e11289ab168f60df2eb6377b22cdce",
+      "lines": 61,
+      "sha256": "177833946af39049524a2f769570052532e79ce4e0163f2ebc56b65c2c2ac71c",
       "imports": [
         "Foundation"
       ],
@@ -4301,8 +4301,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Video/PreviewView.swift",
-      "lines": 58,
-      "sha256": "933c35670cb3500a89cbb1825ed2bef784b8b2b64e140ba9b4147df3793a2fa9",
+      "lines": 61,
+      "sha256": "207f79bdc986970449fc592c8913f7e523cb695ae42aa8310114d726d367fecd",
       "imports": [
         "AVFoundation",
         "Foundation",
@@ -5074,8 +5074,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsDebug.swift",
-      "lines": 177,
-      "sha256": "fd7c4c79553594f182f892ca0483b982a975cbfc46db608640714cf3e147092e",
+      "lines": 181,
+      "sha256": "0d3c1255071058282aec43b74297d9912a6f40b4796180e8d63c0bb19c2fe40e",
       "imports": [
         "AVFoundation",
         "SwiftUI"
@@ -10185,14 +10185,14 @@
     },
     {
       "path": "Moblin/View/Settings/Camera/MirrorFrontCamera/MirrorFrontCameraView.swift",
-      "lines": 14,
-      "sha256": "8a83269b5d292d75413cfd2b10e5ddf353ce52a43984e906f06e8e8c602d44da",
+      "lines": 19,
+      "sha256": "03c01755ca171b9108ae8873787c5dc0491a41e96ac356b9359d8199046c3037",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
-        "MirrorFrontCameraOnStreamView"
+        "MirrorFrontCameraView"
       ],
       "private_types": [],
       "declared_functions": [],
@@ -18927,7 +18927,7 @@
     {
       "path": "Moblin/VideoEffects/MapEffect.swift",
       "lines": 202,
-      "sha256": "bc18659e59c8611496b742f3d794a8fbad3cbb20068c456e3733fa806d601554",
+      "sha256": "83da00acc0a742967cd3741675a90d80d76dcb8457977224c8d14df5e8d5ce0c",
       "imports": [
         "Collections",
         "CoreImage",
@@ -19756,8 +19756,8 @@
     },
     {
       "path": "Moblin/View/Settings/Debug/DebugSettingsView.swift",
-      "lines": 161,
-      "sha256": "aad2b39c656d4e3e2ee2052bf05fa662c5addfe38dcc4f1a60a78be1c4da4e88",
+      "lines": 165,
+      "sha256": "2f0df6424ecedcd9de7ef625c4b1b354f6ee1c468d7f53ef0a0bf79def031ebd",
       "imports": [
         "Collections",
         "SwiftUI",
@@ -21866,6 +21866,40 @@
       "wave": 32
     },
     {
+      "path": "Moblin/VideoEffects/SmoothMapEffect.swift",
+      "lines": 298,
+      "sha256": "24b8aeb29ef2da54f951e2d4293b5564d3cbc5cbe578e9ed27642a910e39fcf9",
+      "imports": [
+        "Collections",
+        "CoreImage",
+        "MapKit",
+        "MetalPetal"
+      ],
+      "tier": "media",
+      "declared_types": [
+        "SmoothMapState",
+        "SmoothMapSnapshot",
+        "SmoothMapEffect"
+      ],
+      "private_types": [
+        "SmoothMapState",
+        "SmoothMapSnapshot"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.videoeffects",
+      "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/SmoothMapEffect.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Media/Processor.swift",
+        "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/VideoEffects/EffectUtils.swift",
+        "Moblin/VideoEffects/MapEffect.swift"
+      ],
+      "wave": 32
+    },
+    {
       "path": "Moblin/Various/Model/ModelMediaPlayer.swift",
       "lines": 156,
       "sha256": "12fdaf8919939cd58d73e476bfaf5f540682ad10f5d23a0449f6d3a965d7776d",
@@ -22957,8 +22991,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelScene.swift",
-      "lines": 1933,
-      "sha256": "45687a39cb34ab55b37fee657901a3c46a498a842b7583e9afb919aad80b70f4",
+      "lines": 1935,
+      "sha256": "084f7ff6998b28c8fdff91db95a784d7ce81507e2779924d90d59f0238f1780f",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -23020,6 +23054,7 @@
         "Moblin/VideoEffects/SepiaEffect.swift",
         "Moblin/VideoEffects/ShapeEffect.swift",
         "Moblin/VideoEffects/SlideshowEffect.swift",
+        "Moblin/VideoEffects/SmoothMapEffect.swift",
         "Moblin/VideoEffects/SnapshotEffect.swift",
         "Moblin/VideoEffects/Text/TextEffect.swift",
         "Moblin/VideoEffects/Text/TextFormatStringLoader.swift",
@@ -23037,8 +23072,8 @@
     },
     {
       "path": "Moblin/Various/Settings/Settings.swift",
-      "lines": 2641,
-      "sha256": "56748a0bb169fb4eeb0ceefa9a617370c049cf197ad6af8369c9b5f4d05b2084",
+      "lines": 2664,
+      "sha256": "08ee264f3a5e94c3568e71b84d21942f8889d3ddea206c7d9218059c141af362",
       "imports": [
         "AVFoundation",
         "SwiftUI",
@@ -23057,6 +23092,7 @@
         "SettingsZoom",
         "SettingsBitratePreset",
         "SettingsVideoStabilizationMode",
+        "SettingsMirrorFrontCamera",
         "SettingsTesla",
         "SettingsDnsLookupStrategy",
         "SettingsMediaPlayerFile",
@@ -24485,8 +24521,8 @@
     },
     {
       "path": "Moblin/Various/Model/Model.swift",
-      "lines": 3546,
-      "sha256": "3782dd1f6c41b2b266bf0f618da98c2d2e0edfa0ef935629e575c52d069f7868",
+      "lines": 3550,
+      "sha256": "c7d1b2e7dd7f34ae0d39746134acf4cbdb734f0a99991b34f10efe45208f4c88",
       "imports": [
         "AVKit",
         "ActivityKit",
@@ -26384,7 +26420,7 @@
     {
       "path": "Moblin/View/Settings/Camera/CameraSettingsView.swift",
       "lines": 336,
-      "sha256": "484bcf969e89fb8a6db99419b719f6d804be357500bceaef5770eeae3a8552d2",
+      "sha256": "c2ac47c87e46efccf02c473c611b07d28d72d2142077ab6313e260fc37a95656",
       "imports": [
         "PhotosUI",
         "SwiftUI"
@@ -27347,7 +27383,7 @@
     {
       "path": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift",
       "lines": 1316,
-      "sha256": "29489e723711291b79dc9b667e0b42778c34c22026c4f2184cd3199bfc39b48c",
+      "sha256": "9ed61509206c015ef99c549749df1e1488d3f96f834f667360000f78b4cfc2db",
       "imports": [
         "SwiftUI"
       ],
