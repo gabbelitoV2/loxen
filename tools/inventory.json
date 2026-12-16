@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-15T14:51:14+00:00",
+  "generated": "2026-12-16T09:00:32+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -6960,8 +6960,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift",
-      "lines": 468,
-      "sha256": "e06f19f4e9d660abd8b985909b60468a0947dab9295aa91ea42f75ac5c80082a",
+      "lines": 471,
+      "sha256": "277c41746c514edb211bca8fcf2ca08c9da17c3af160b1f853df7f64693ccae4",
       "imports": [
         "AVFoundation",
         "Accelerate"
@@ -12614,8 +12614,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift",
-      "lines": 676,
-      "sha256": "4aa946b8450a0106a6d0d9a91f38ca8d410a5d9a4bc68fd1ba91ab9803d2cd24",
+      "lines": 675,
+      "sha256": "61d38667ac35d7dcdee49b9b3229e0a89bea8278342a9674c79fb802098ea384",
       "imports": [
         "AVFoundation",
         "Collections",
@@ -14241,8 +14241,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Media/HaishinKit/Rtmp/RtmpTestUtils.swift",
-      "lines": 186,
-      "sha256": "a930ffee37ea570d25a342178a27e4f7ea1cddb29c6688e681bb8c59b918e574",
+      "lines": 188,
+      "sha256": "9c8c63acb0f4202729db0baca2c31c2f13960d497d92705f1c78e56b71e4e79a",
       "imports": [
         "AVFoundation",
         "Testing"
@@ -14265,6 +14265,7 @@
       "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/rtmp/RtmpTestUtils.kt",
       "deps": [
         "Common/Various/CommonUtils.swift",
+        "Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift",
         "Moblin/Media/HaishinKit/Media/Processor.swift",
         "Moblin/Media/HaishinKit/Media/Recorder.swift",
         "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
@@ -21139,8 +21140,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Processor.swift",
-      "lines": 499,
-      "sha256": "2f18e772f8f8e08e581db37b452183f1a1d4b196a4152ca7d39d0862a0113e93",
+      "lines": 496,
+      "sha256": "77d10b9abc92db25acbb0419c6a0e1aa6160da5aa5e85b1af5f7efa917efc35f",
       "imports": [
         "AVFoundation",
         "SwiftUI"
@@ -21184,8 +21185,8 @@
     },
     {
       "path": "Moblin/Various/Media.swift",
-      "lines": 1468,
-      "sha256": "2f2bbf80d4862397cc32b857eedaa88b20fc4ebb8d091550e8386e528b8dd018",
+      "lines": 1461,
+      "sha256": "6d8a6b1931d0d1fdf7a584a0ef7c43dd8fd96ba74f6992b8ddbe2be0283438c2",
       "imports": [
         "AVFoundation",
         "Network",
@@ -22562,8 +22563,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelAudioMixer.swift",
-      "lines": 291,
-      "sha256": "9335f6491732204e15f930a62e80b297125d34969ec90bbd9a20e6e88070bb5f",
+      "lines": 287,
+      "sha256": "f1fd727dbb886a810c34330a60a16b0255a5244937426bcc3139ae37f95b10d3",
       "imports": [
         "Foundation"
       ],
@@ -23069,8 +23070,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelStream.swift",
-      "lines": 1177,
-      "sha256": "79c8aeab5f6751678b5c02edcbb2a95f5eab10108276921d6f5fd4bb21293f9c",
+      "lines": 1183,
+      "sha256": "51eed13c58a1a1da8b017877fdce796a1958414db4e26c5459da36f31bd457d6",
       "imports": [
         "AVFoundation",
         "Foundation",
@@ -23096,6 +23097,7 @@
       "deps": [
         "Common/Various/CommonUtils.swift",
         "Moblin/Media/HaishinKit/Codec/Audio/AudioEncoderSettings.swift",
+        "Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift",
         "Moblin/Media/HaishinKit/Media/Processor.swift",
         "Moblin/Media/HaishinKit/Media/Recorder.swift",
         "Moblin/Media/HaishinKit/Mpeg/MpegTsPacket.swift",
@@ -26689,8 +26691,8 @@
     },
     {
       "path": "Moblin/View/Settings/Audio/MicMixerView.swift",
-      "lines": 344,
-      "sha256": "378a0ccfd14c38b2a038b93c0d37eaf11ab1a11e33a02f89d9e88319e1daaf2f",
+      "lines": 347,
+      "sha256": "1f59a26450155b1e06cd7f846841bb93a6c58dd0a1a82c68a21a09ef1bcc2813",
       "imports": [
         "SwiftUI"
       ],
