@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-16T09:11:29+00:00",
+  "generated": "2026-12-17T01:08:38+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -4326,8 +4326,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Audio/AudioMixerInput.swift",
-      "lines": 386,
-      "sha256": "f38b270fcb24491e645cd0b48dd42e95414f52564086345534a6e63879da3ed8",
+      "lines": 424,
+      "sha256": "afe77cf25cedf92c3b1c61f552d563f3a05f80730d0e1d76af423e46bcf3afeb",
       "imports": [
         "AVFoundation",
         "Accelerate"
@@ -5241,8 +5241,8 @@
     },
     {
       "path": "Moblin/Various/SpeechSynthesizer.swift",
-      "lines": 106,
-      "sha256": "51779034721d33fd1c5c1be29ecd634cf084e218407b834f9783c0cfc7b03776",
+      "lines": 123,
+      "sha256": "6ab82486603a399188e57ce462f59f49935db3f07dc0bd8a3daea3050cd627ea",
       "imports": [],
       "tier": "logic",
       "declared_types": [
@@ -6960,8 +6960,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift",
-      "lines": 471,
-      "sha256": "277c41746c514edb211bca8fcf2ca08c9da17c3af160b1f853df7f64693ccae4",
+      "lines": 491,
+      "sha256": "2a71e5e5740890997a73f67c1b16b59974c5595031d0ab6e141a74a87a44a2c2",
       "imports": [
         "AVFoundation",
         "Accelerate"
@@ -8096,8 +8096,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift",
-      "lines": 1003,
-      "sha256": "3125bcf8d9965eb6b36ed8b45bad19566f87e37dc777933f6038c55af691e1ce",
+      "lines": 1073,
+      "sha256": "1861c41e508e22a4a49f1d038beb481ca59dd1ed2190e6f3e7b4d17979915d58",
       "imports": [
         "AVFoundation",
         "Testing"
@@ -12614,8 +12614,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift",
-      "lines": 675,
-      "sha256": "61d38667ac35d7dcdee49b9b3229e0a89bea8278342a9674c79fb802098ea384",
+      "lines": 677,
+      "sha256": "c8f1af36e7c8ef9eac0bc1977ac6d9f0e3de54b89f94b5e4c1f3ca2370f3cee7",
       "imports": [
         "AVFoundation",
         "Collections",
@@ -18865,18 +18865,22 @@
     },
     {
       "path": "Moblin/View/Settings/Audio/BuiltInMicSettingsView.swift",
-      "lines": 66,
-      "sha256": "1db7bc72b86e49d42593c58ce824b8119cddcc5f4345c77126022df833826893",
+      "lines": 84,
+      "sha256": "b8a05b49234bbd949c6594b734e5464d3db12e75a69313e5999a6b226d743e1c",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
-        "SelectedMicView",
         "BuiltInMicItemView",
+        "BuiltInMicsListView",
+        "BuiltInMicsHelpView",
         "BuiltInMicSettingsView"
       ],
-      "private_types": [],
+      "private_types": [
+        "BuiltInMicItemView",
+        "BuiltInMicsHelpView"
+      ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.view.settings.audio",
@@ -18886,6 +18890,7 @@
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Model/ModelAudioMixer.swift",
         "Moblin/Various/Settings/SettingsAudio.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift",
         "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
       ],
       "wave": 27
@@ -19065,8 +19070,8 @@
     },
     {
       "path": "Moblin/View/Settings/Debug/DebugSettingsView.swift",
-      "lines": 183,
-      "sha256": "35285a5c234d619f6d3cb841b443e4544ae72c3f501565bcb5eea1e37abc9e0a",
+      "lines": 186,
+      "sha256": "0d0d55beb51947078c7a071e3cd4408b433c04040be08ea603fcab14c422c946",
       "imports": [
         "Collections",
         "SwiftUI",
@@ -21664,8 +21669,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsAudio.swift",
-      "lines": 289,
-      "sha256": "00644800503d286c7cce160317197c89b048bc25cabfeacb9c6e3877210bc059",
+      "lines": 281,
+      "sha256": "6b40b1ff1affaa0dfcd89a9efa63b57cf690867b3b5255c8e6f13b30d383304e",
       "imports": [
         "Foundation"
       ],
@@ -22440,8 +22445,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Various/Settings/SettingsSuite.swift",
-      "lines": 221,
-      "sha256": "64970aa13d9bda7761f7b93da6150e6574a0ba45e31e4a2a2a9de00ecd6193ba",
+      "lines": 220,
+      "sha256": "d2d5b59fb4d0191b7559be0b3e53385486bd9f2e64b327b4d2ad494f9e8c7317",
       "imports": [
         "Foundation",
         "Testing"
@@ -22469,8 +22474,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelAudio.swift",
-      "lines": 869,
-      "sha256": "e3a143ec062073d8b3c1ddd0a01a692828b90b58cb79fe5b913e2c616e646691",
+      "lines": 877,
+      "sha256": "836cac149dd7d4fc0bb4f949466e2cf4e04a7a9ebecfeb4e1c02c731983434e3",
       "imports": [
         "AVFAudio",
         "SwiftUI"
@@ -22532,43 +22537,13 @@
       "wave": 36
     },
     {
-      "path": "MoblinTests/Moblin/Various/Model/ModelAudioMixerSuite.swift",
-      "lines": 355,
-      "sha256": "807b7c632f1e9440f78d860478b5c99d5b893eab61f5355d7916ef80f719ee2d",
-      "imports": [
-        "Foundation",
-        "Testing"
-      ],
-      "tier": "test",
-      "declared_types": [
-        "ModelAudioMixerSuite"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.various.model",
-      "kotlin_path": "app/src/test/java/com/moblin/android/various/model/ModelAudioMixerSuite.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift",
-        "Moblin/Various/Model/ModelAudioMixer.swift",
-        "Moblin/Various/Model/ModelCamera.swift",
-        "Moblin/Various/Model/ModelResolvedScene.swift",
-        "Moblin/Various/Settings/SettingsAudio.swift",
-        "Moblin/Various/Settings/SettingsDebug.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/Various/Settings/SettingsStream.swift"
-      ],
-      "wave": 36
-    },
-    {
       "path": "Moblin/Various/Model/ModelAudioMixer.swift",
-      "lines": 287,
-      "sha256": "f1fd727dbb886a810c34330a60a16b0255a5244937426bcc3139ae37f95b10d3",
+      "lines": 309,
+      "sha256": "6da0030591f3cf42b9e6ce8930675e80f2f72ef37ad3ad1d6f805150a9534c7a",
       "imports": [
-        "Foundation"
+        "SwiftUI"
       ],
-      "tier": "logic",
+      "tier": "ui",
       "declared_types": [
         "AudioMixerMicVideoSource",
         "AudioMixerMic",
@@ -22581,6 +22556,7 @@
         "makeAudioMixerBuiltInMics",
         "makeAudioMixerBuiltInMic",
         "makeAudioMixerSceneBuiltInMic",
+        "moveAudioMixerBuiltInMics",
         "makeAudioMixerMics",
         "makeAudioMixerSourceMics",
         "calcAudioMixerLevel",
@@ -22804,6 +22780,37 @@
         "Moblin/Various/Model/ModelAudio.swift",
         "Moblin/Various/Model/ModelZoom.swift",
         "Moblin/Various/Settings/Settings.swift"
+      ],
+      "wave": 37
+    },
+    {
+      "path": "MoblinTests/Moblin/Various/Model/ModelAudioMixerSuite.swift",
+      "lines": 437,
+      "sha256": "35dffdb7a284bd2f0a7466328013d9b3cf978c723752b80a1b966d4e597a724e",
+      "imports": [
+        "Foundation",
+        "Testing"
+      ],
+      "tier": "test",
+      "declared_types": [
+        "ModelAudioMixerSuite"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.various.model",
+      "kotlin_path": "app/src/test/java/com/moblin/android/various/model/ModelAudioMixerSuite.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift",
+        "Moblin/Various/Model/ModelAudio.swift",
+        "Moblin/Various/Model/ModelAudioMixer.swift",
+        "Moblin/Various/Model/ModelCamera.swift",
+        "Moblin/Various/Model/ModelResolvedScene.swift",
+        "Moblin/Various/Settings/SettingsAudio.swift",
+        "Moblin/Various/Settings/SettingsDebug.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/Various/Settings/SettingsStream.swift"
       ],
       "wave": 37
     },
@@ -23444,8 +23451,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift",
-      "lines": 796,
-      "sha256": "8f3ac92ceeae73c6ccdbb4833a8f59ff56996f0c91ee501609cbe3d9574fdf5b",
+      "lines": 799,
+      "sha256": "74682e5f0cb6ee330affdb3f230500d0c740569a6cf8fa4227b9fb92b28499e5",
       "imports": [
         "Foundation"
       ],
@@ -23678,8 +23685,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsScene.swift",
-      "lines": 4528,
-      "sha256": "e88015d475f1523fd2483cea8ebcc76fa9d6dce7200dbecc26059bd2ac2f05a7",
+      "lines": 4533,
+      "sha256": "fcf13f3a212d95c304f2ceff19a8eb34f2a390115202a4f6b87f8fa72bf9a44e",
       "imports": [
         "AVFoundation",
         "SwiftUI"
@@ -24879,8 +24886,8 @@
     },
     {
       "path": "Moblin/Various/Model/Model.swift",
-      "lines": 3551,
-      "sha256": "d7bf608f7d2e0e3684657584f4b070d472839e38e11f97d036320680fe6bd276",
+      "lines": 3557,
+      "sha256": "8b65282211127835654a7a82e3cf43c7e96be592d9e967f803b7630925c75eea",
       "imports": [
         "AVKit",
         "ActivityKit",
@@ -25449,7 +25456,7 @@
     {
       "path": "Moblin/View/Settings/Audio/AudioSettingsView.swift",
       "lines": 207,
-      "sha256": "a4e59526e720842bd698fb98644961a571813fa5caa698bc6351b9151abebb0d",
+      "sha256": "87d787cf0b7f556ad5eef1d9dcfded2233afc485a165e4385163842de821f4c4",
       "imports": [
         "SwiftUI"
       ],
@@ -26691,8 +26698,8 @@
     },
     {
       "path": "Moblin/View/Settings/Audio/MicMixerView.swift",
-      "lines": 347,
-      "sha256": "1f59a26450155b1e06cd7f846841bb93a6c58dd0a1a82c68a21a09ef1bcc2813",
+      "lines": 366,
+      "sha256": "f8e44b26bcb175f2a1bbc36e6abc793798df51f0854a9c89e42a6a0aa9ae76d3",
       "imports": [
         "SwiftUI"
       ],
@@ -26704,7 +26711,8 @@
         "DelayView",
         "MicDetailsView",
         "MicView",
-        "MicsView",
+        "MicOverrideView",
+        "SceneView",
         "BuiltInMicsView",
         "OutputView",
         "MicMixerView"
@@ -26716,7 +26724,8 @@
         "DelayView",
         "MicDetailsView",
         "MicView",
-        "MicsView",
+        "MicOverrideView",
+        "SceneView",
         "BuiltInMicsView",
         "OutputView"
       ],
@@ -26737,6 +26746,7 @@
         "Moblin/View/Settings/Audio/AudioSettingsView.swift",
         "Moblin/View/Settings/Audio/BuiltInMicSettingsView.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
+        "Moblin/View/Utils/HCenter.swift",
         "Moblin/View/Utils/ShortcutView.swift",
         "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift"
       ],
