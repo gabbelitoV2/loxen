@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-17T01:08:38+00:00",
+  "generated": "2026-12-17T23:08:26+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -13377,8 +13377,8 @@
     },
     {
       "path": "Moblin/View/Settings/Audio/MicsGainSettingsView.swift",
-      "lines": 44,
-      "sha256": "3e2faee709a38630161257006d286167fb745b0c268ec528c9ddaf3b4a89a2cf",
+      "lines": 40,
+      "sha256": "4e473b0bf294712a467071ac79128bf6bbcb9b12a71a909d144e743128e0c666",
       "imports": [
         "SwiftUI"
       ],
@@ -18864,41 +18864,9 @@
       "wave": 27
     },
     {
-      "path": "Moblin/View/Settings/Audio/BuiltInMicSettingsView.swift",
-      "lines": 84,
-      "sha256": "b8a05b49234bbd949c6594b734e5464d3db12e75a69313e5999a6b226d743e1c",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "BuiltInMicItemView",
-        "BuiltInMicsListView",
-        "BuiltInMicsHelpView",
-        "BuiltInMicSettingsView"
-      ],
-      "private_types": [
-        "BuiltInMicItemView",
-        "BuiltInMicsHelpView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.audio",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/BuiltInMicSettingsView.kt",
-      "deps": [
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelAudioMixer.swift",
-        "Moblin/Various/Settings/SettingsAudio.swift",
-        "Moblin/View/Utils/DraggableItemPrefixView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
-      ],
-      "wave": 27
-    },
-    {
       "path": "Moblin/View/Settings/Audio/MicsDelaySettingsView.swift",
-      "lines": 57,
-      "sha256": "e0897dddecd4c7b133e90d985961e4d846af9c0a3dc71714e96c6f1d7a8e2fa4",
+      "lines": 48,
+      "sha256": "3a9ce2c4456cfa496515da9e1a7c7e8828ed82d8731fc965093511cc6fe5db4a",
       "imports": [
         "SwiftUI"
       ],
@@ -22445,8 +22413,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Various/Settings/SettingsSuite.swift",
-      "lines": 220,
-      "sha256": "d2d5b59fb4d0191b7559be0b3e53385486bd9f2e64b327b4d2ad494f9e8c7317",
+      "lines": 229,
+      "sha256": "29d83cf6bba4b0f9488e939700dacc8676b724e8ced0f0967513ed0b3504ae72",
       "imports": [
         "Foundation",
         "Testing"
@@ -22623,8 +22591,8 @@
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonMicView.swift",
-      "lines": 87,
-      "sha256": "a7cac27e8854bba79a1b35273e03e94147d45efce3afec6774e64d093f19a2a7",
+      "lines": 80,
+      "sha256": "806e243a459df54466739c8087de51d2deb11577bcf3922dedfa10dca858005e",
       "imports": [
         "Foundation",
         "SwiftUI"
@@ -22656,8 +22624,8 @@
     },
     {
       "path": "Moblin/View/Settings/About/AboutVersionHistorySettingsView.swift",
-      "lines": 4526,
-      "sha256": "1b2d66914802e4fbd1cc46aaf9938a9b230c5b15d6d94e1a53125ad28ab0d1cc",
+      "lines": 4538,
+      "sha256": "0aa3d91bf6bbb43b335a19a111bb5d515ad0455f269b94713453d1296c815415",
       "imports": [
         "SwiftUI"
       ],
@@ -22705,6 +22673,36 @@
         "Moblin/View/Utils/VoicesView.swift",
         "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift",
         "MoblinTests/TestUtils.swift"
+      ],
+      "wave": 37
+    },
+    {
+      "path": "Moblin/View/Settings/Audio/BuiltInMicsListView.swift",
+      "lines": 76,
+      "sha256": "f89804424e06bbdb7af3250ec3f8c8d9f851a3ce39ae00cf7f553878fae024b7",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "BuiltInMicItemView",
+        "BuiltInMicsListView",
+        "BuiltInMicsView"
+      ],
+      "private_types": [
+        "BuiltInMicItemView",
+        "BuiltInMicsListView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.audio",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/BuiltInMicsListView.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelAudio.swift",
+        "Moblin/Various/Model/ModelAudioMixer.swift",
+        "Moblin/Various/Settings/SettingsAudio.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift"
       ],
       "wave": 37
     },
@@ -22785,8 +22783,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Various/Model/ModelAudioMixerSuite.swift",
-      "lines": 437,
-      "sha256": "35dffdb7a284bd2f0a7466328013d9b3cf978c723752b80a1b966d4e597a724e",
+      "lines": 434,
+      "sha256": "b249bee5d05cc9c65e38da3c774a05180175bdeb789436b666abfb57eb87ecb2",
       "imports": [
         "Foundation",
         "Testing"
@@ -23451,8 +23449,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift",
-      "lines": 799,
-      "sha256": "74682e5f0cb6ee330affdb3f230500d0c740569a6cf8fa4227b9fb92b28499e5",
+      "lines": 801,
+      "sha256": "f70f74ff18b98496bcc1d4c0da2b02f787f83b3b9ff75814b58025f8fb3f27cf",
       "imports": [
         "Foundation"
       ],
@@ -23685,8 +23683,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsScene.swift",
-      "lines": 4533,
-      "sha256": "fcf13f3a212d95c304f2ceff19a8eb34f2a390115202a4f6b87f8fa72bf9a44e",
+      "lines": 4538,
+      "sha256": "62c1e9e289e28f956cd5d5105368ff2dd19678e328ab41dc38201718258c9985",
       "imports": [
         "AVFoundation",
         "SwiftUI"
@@ -23790,7 +23788,9 @@
         "SettingsGraphicsImplementation"
       ],
       "private_types": [],
-      "declared_functions": [],
+      "declared_functions": [
+        "isDefaultSceneMicMode"
+      ],
       "declared_globals": [
         "cheerBitsAlertOperators",
         "widgetLayoutWidthAndHeightRange"
@@ -25454,46 +25454,6 @@
       "wave": 44
     },
     {
-      "path": "Moblin/View/Settings/Audio/AudioSettingsView.swift",
-      "lines": 207,
-      "sha256": "87d787cf0b7f556ad5eef1d9dcfded2233afc485a165e4385163842de821f4c4",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "MicView",
-        "AudioSettingsView"
-      ],
-      "private_types": [
-        "MicView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.audio",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/AudioSettingsView.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelAudio.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsAudio.swift",
-        "Moblin/Various/Settings/SettingsDebug.swift",
-        "Moblin/Various/Settings/SettingsStream.swift",
-        "Moblin/View/ControlBar/QuickButton/QuickButtonMicView.swift",
-        "Moblin/View/Settings/Audio/BuiltInMicSettingsView.swift",
-        "Moblin/View/Settings/Audio/MicsDelaySettingsView.swift",
-        "Moblin/View/Settings/Audio/MicsGainSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/Audio/StreamAudioSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
-        "Moblin/View/Utils/ShortcutView.swift",
-        "Moblin/View/Utils/TextEditNavigationView.swift",
-        "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift"
-      ],
-      "wave": 44
-    },
-    {
       "path": "Moblin/View/Settings/Chat/ChatSettingsView.swift",
       "lines": 126,
       "sha256": "dd4d009253b2b9cb78fcea982ce81c050e3300f48dd776ca2b42983e624aa5c7",
@@ -26697,62 +26657,6 @@
       "wave": 49
     },
     {
-      "path": "Moblin/View/Settings/Audio/MicMixerView.swift",
-      "lines": 366,
-      "sha256": "f8e44b26bcb175f2a1bbc36e6abc793798df51f0854a9c89e42a6a0aa9ae76d3",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "LevelMeterView",
-        "LevelRowView",
-        "GainView",
-        "DelayView",
-        "MicDetailsView",
-        "MicView",
-        "MicOverrideView",
-        "SceneView",
-        "BuiltInMicsView",
-        "OutputView",
-        "MicMixerView"
-      ],
-      "private_types": [
-        "LevelMeterView",
-        "LevelRowView",
-        "GainView",
-        "DelayView",
-        "MicDetailsView",
-        "MicView",
-        "MicOverrideView",
-        "SceneView",
-        "BuiltInMicsView",
-        "OutputView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.audio",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/MicMixerView.kt",
-      "deps": [
-        "Common/Various/AudioLevel.swift",
-        "Common/Various/CommonUtils.swift",
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelAudio.swift",
-        "Moblin/Various/Model/ModelAudioMixer.swift",
-        "Moblin/Various/Settings/SettingsAudio.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Audio/AudioSettingsView.swift",
-        "Moblin/View/Settings/Audio/BuiltInMicSettingsView.swift",
-        "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
-        "Moblin/View/Utils/HCenter.swift",
-        "Moblin/View/Utils/ShortcutView.swift",
-        "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift"
-      ],
-      "wave": 49
-    },
-    {
       "path": "Moblin/View/Settings/Camera/CameraSettingsView.swift",
       "lines": 336,
       "sha256": "c2ac47c87e46efccf02c473c611b07d28d72d2142077ab6313e260fc37a95656",
@@ -27221,65 +27125,105 @@
       "wave": 51
     },
     {
-      "path": "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
-      "lines": 384,
-      "sha256": "a31ca3d26fb34429c8b282c47e236d676a1b0fe3daff1ad9cb47f39c8097ab61",
+      "path": "Moblin/View/Settings/Audio/AudioSettingsView.swift",
+      "lines": 199,
+      "sha256": "b17c856aa89f987bc7ab10a41815f550b2209f597740dd70fe25833cf165ce32",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
-        "VideoStabilizationView",
         "MicView",
-        "SceneWidgetView",
-        "VideoSourceView",
-        "QuickSwitchGroupView",
-        "SceneColorView",
-        "SceneMicView",
-        "WidgetsView",
-        "SceneSettingsView"
+        "AudioSettingsView"
       ],
       "private_types": [
-        "VideoStabilizationView",
-        "MicView",
-        "SceneWidgetView",
-        "VideoSourceView",
-        "QuickSwitchGroupView",
-        "SceneColorView",
-        "SceneMicView",
-        "WidgetsView"
+        "MicView"
       ],
       "declared_functions": [],
-      "declared_globals": [
-        "startScreenCatptureHelp"
-      ],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.scene",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneSettingsView.kt",
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.audio",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/AudioSettingsView.kt",
       "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelAudio.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsAudio.swift",
+        "Moblin/Various/Settings/SettingsDebug.swift",
+        "Moblin/Various/Settings/SettingsStream.swift",
+        "Moblin/View/ControlBar/QuickButton/QuickButtonMicView.swift",
+        "Moblin/View/Settings/Audio/MicMixerView.swift",
+        "Moblin/View/Settings/Audio/MicsDelaySettingsView.swift",
+        "Moblin/View/Settings/Audio/MicsGainSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/Audio/StreamAudioSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/ShortcutView.swift",
+        "Moblin/View/Utils/TextEditNavigationView.swift",
+        "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift"
+      ],
+      "wave": 52
+    },
+    {
+      "path": "Moblin/View/Settings/Audio/MicMixerView.swift",
+      "lines": 485,
+      "sha256": "caa72558d336a7015973c97ff9278f1c751f41ad0529961f41a0c1f2847b8aae",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "LevelMeterView",
+        "LevelRowView",
+        "ValueHeaderView",
+        "StepButtonView",
+        "GainView",
+        "DelayView",
+        "MicDetailsView",
+        "MicView",
+        "MicOverrideView",
+        "SceneView",
+        "OutputFormatView",
+        "OutputFooterView",
+        "OutputView",
+        "MicMixerView"
+      ],
+      "private_types": [
+        "LevelMeterView",
+        "LevelRowView",
+        "ValueHeaderView",
+        "StepButtonView",
+        "GainView",
+        "DelayView",
+        "MicDetailsView",
+        "MicView",
+        "MicOverrideView",
+        "SceneView",
+        "OutputFormatView",
+        "OutputFooterView",
+        "OutputView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.audio",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/MicMixerView.kt",
+      "deps": [
+        "Common/Various/AudioLevel.swift",
         "Common/Various/CommonUtils.swift",
         "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Model/ModelAudio.swift",
-        "Moblin/Various/Model/ModelCamera.swift",
-        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Model/ModelAudioMixer.swift",
+        "Moblin/Various/Settings/SettingsAudio.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/View/Settings/Audio/MicMixerView.swift",
+        "Moblin/Various/Settings/SettingsStream.swift",
+        "Moblin/View/Settings/Audio/AudioSettingsView.swift",
+        "Moblin/View/Settings/Audio/BuiltInMicsListView.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
-        "Moblin/View/Utils/AddButtonView.swift",
-        "Moblin/View/Utils/ButtonView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/DraggableItemPrefixView.swift",
-        "Moblin/View/Utils/FeatureVideoView.swift",
-        "Moblin/View/Utils/IconAndTextView.swift",
-        "Moblin/View/Utils/InlinePickerView.swift",
-        "Moblin/View/Utils/NameEditView.swift",
-        "Moblin/View/Utils/RgbColorPickerView.swift",
-        "Moblin/View/Utils/SwipeLeftToRemoveHelpView.swift",
-        "Moblin/View/Utils/VideoSourceRotationView.swift"
+        "Moblin/View/Utils/HCenter.swift",
+        "Moblin/View/Utils/ShortcutView.swift",
+        "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift"
       ],
       "wave": 52
     },
@@ -27378,9 +27322,141 @@
       "wave": 52
     },
     {
+      "path": "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
+      "lines": 384,
+      "sha256": "a31ca3d26fb34429c8b282c47e236d676a1b0fe3daff1ad9cb47f39c8097ab61",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "VideoStabilizationView",
+        "MicView",
+        "SceneWidgetView",
+        "VideoSourceView",
+        "QuickSwitchGroupView",
+        "SceneColorView",
+        "SceneMicView",
+        "WidgetsView",
+        "SceneSettingsView"
+      ],
+      "private_types": [
+        "VideoStabilizationView",
+        "MicView",
+        "SceneWidgetView",
+        "VideoSourceView",
+        "QuickSwitchGroupView",
+        "SceneColorView",
+        "SceneMicView",
+        "WidgetsView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [
+        "startScreenCatptureHelp"
+      ],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.scene",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneSettingsView.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelAudio.swift",
+        "Moblin/Various/Model/ModelCamera.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
+        "Moblin/View/Settings/Audio/MicMixerView.swift",
+        "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
+        "Moblin/View/Utils/AddButtonView.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift",
+        "Moblin/View/Utils/FeatureVideoView.swift",
+        "Moblin/View/Utils/IconAndTextView.swift",
+        "Moblin/View/Utils/InlinePickerView.swift",
+        "Moblin/View/Utils/NameEditView.swift",
+        "Moblin/View/Utils/RgbColorPickerView.swift",
+        "Moblin/View/Utils/SwipeLeftToRemoveHelpView.swift",
+        "Moblin/View/Utils/VideoSourceRotationView.swift"
+      ],
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
+      "lines": 79,
+      "sha256": "6dd9ab565ea223d41c93126f1292e7ba79edbd9955cfb8ab240960d0c0bd5ff0",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "SlideView",
+        "SlidesView",
+        "WidgetWizardSlideshowSettingsView"
+      ],
+      "private_types": [
+        "SlideView",
+        "SlidesView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSlideshowSettingsView.kt",
+      "deps": [
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelScene.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Utils/AddButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
+      ],
+      "wave": 53
+    },
+    {
+      "path": "Moblin/View/Settings/Scenes/Widgets/WidgetsSettingsView.swift",
+      "lines": 71,
+      "sha256": "cb287db58514e86a28e4891226232cbd53af34d927890a7a58fe473d90a823aa",
+      "imports": [
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "WidgetsSettingsItemView",
+        "WidgetsSettingsView"
+      ],
+      "private_types": [
+        "WidgetsSettingsItemView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/WidgetsSettingsView.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
+        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift",
+        "Moblin/View/Utils/IconAndTextView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
+      ],
+      "wave": 53
+    },
+    {
       "path": "Moblin/View/Settings/SettingsSearchView.swift",
-      "lines": 700,
-      "sha256": "36ff2ef2ad7be78cedc9c997445c3844c5484125d6835db98f967cf8db426e94",
+      "lines": 715,
+      "sha256": "29365935358a365f9b4e913bf59b02473ebd3e5a0499704be1ddda112350ee4a",
       "imports": [
         "SwiftUI"
       ],
@@ -27497,7 +27573,7 @@
         "Moblin/View/Settings/WorkoutDevices/WorkoutDevicesSettingsView.swift",
         "Moblin/View/Utils/VoicesView.swift"
       ],
-      "wave": 52
+      "wave": 53
     },
     {
       "path": "Moblin/View/Settings/Scenes/ScenesSettingsView.swift",
@@ -27553,76 +27629,7 @@
         "Moblin/View/Utils/SwipeLeftToDuplicateButtonView.swift",
         "Moblin/View/Utils/SwipeLeftToDuplicateOrDeleteHelpView.swift"
       ],
-      "wave": 53
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
-      "lines": 79,
-      "sha256": "6dd9ab565ea223d41c93126f1292e7ba79edbd9955cfb8ab240960d0c0bd5ff0",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "SlideView",
-        "SlidesView",
-        "WidgetWizardSlideshowSettingsView"
-      ],
-      "private_types": [
-        "SlideView",
-        "SlidesView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.wizard",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSlideshowSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Model/ModelScene.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Slideshow/WidgetSlideshowSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Utils/AddButtonView.swift",
-        "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
-      ],
-      "wave": 53
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/WidgetsSettingsView.swift",
-      "lines": 71,
-      "sha256": "cb287db58514e86a28e4891226232cbd53af34d927890a7a58fe473d90a823aa",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WidgetsSettingsItemView",
-        "WidgetsSettingsView"
-      ],
-      "private_types": [
-        "WidgetsSettingsItemView"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/WidgetsSettingsView.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
-        "Moblin/View/Utils/CreateButtonView.swift",
-        "Moblin/View/Utils/DraggableItemPrefixView.swift",
-        "Moblin/View/Utils/IconAndTextView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
-        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift"
-      ],
-      "wave": 53
+      "wave": 54
     },
     {
       "path": "Moblin/View/Settings/SettingsView.swift",
@@ -27706,7 +27713,7 @@
         "Moblin/View/Settings/WorkoutDevices/WorkoutDevicesSettingsView.swift",
         "Moblin/View/Utils/InfoBannerView.swift"
       ],
-      "wave": 53
+      "wave": 55
     },
     {
       "path": "Moblin/View/MainView.swift",
@@ -27815,7 +27822,7 @@
         "Moblin/View/Stream/TallyView.swift",
         "Moblin/View/WebBrowser/WebBrowserView.swift"
       ],
-      "wave": 54
+      "wave": 56
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
@@ -27866,7 +27873,7 @@
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 54
+      "wave": 56
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
@@ -27896,7 +27903,7 @@
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift"
       ],
-      "wave": 54
+      "wave": 56
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift",
@@ -27981,7 +27988,7 @@
         "Moblin/View/Stream/StreamView.swift",
         "Moblin/View/Utils/IconAndTextView.swift"
       ],
-      "wave": 55
+      "wave": 57
     }
   ]
 }
