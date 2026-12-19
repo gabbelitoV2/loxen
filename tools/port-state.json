@@ -5865,11 +5865,11 @@
   },
   "Moblin/Media/HaishinKit/Mpeg/Adts.swift": {
     "status": "error",
-    "error": "402 Insufficient Balance (request_id: 1b112608-a856-4b2e-be90-bbda1cf03529) (path: /anthropic/v1/messages, type: billing_error)",
+    "error": "402 Insufficient Balance (request_id: 28d89fac-cf5b-465a-8613-34150633a229) (path: /anthropic/v1/messages, type: billing_error)",
     "sha256": "403f023acc9d3834b569c520bd436f55e63e5e61c9d5a653e22752545eb71eda",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/Adts.kt",
-    "ported_at": "2026-12-17T23:08:36+00:00"
+    "ported_at": "2026-12-18T23:46:19+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/MpegTsPacket.swift": {
     "status": "ok",

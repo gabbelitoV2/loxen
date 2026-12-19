@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-17T23:10:27+00:00
+Generated 2026-12-18T23:46:19+00:00
 
 ## Summary
 
@@ -106,7 +106,7 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 - Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift: 402 Insufficient Balance (request_id: 737af5c9-4fae-41ad-9d9b-631e378294cd) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift: 402 Insufficient Balance (request_id: a432472f-8401-4129-adb0-c588b57a21f9) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/HaishinKit/Media/Video/VideoUnit.swift: 402 Insufficient Balance (request_id: 21f28edd-cdb1-4c06-bb65-82e9b7cd2ebb) (path: /anthropic/v1/messages, type: billing_error)
-- Moblin/Media/HaishinKit/Mpeg/Adts.swift: 402 Insufficient Balance (request_id: 1b112608-a856-4b2e-be90-bbda1cf03529) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Media/HaishinKit/Mpeg/Adts.swift: 402 Insufficient Balance (request_id: 28d89fac-cf5b-465a-8613-34150633a229) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/HaishinKit/Mpeg/Avc/AvcNalUnit.swift: 402 Insufficient Balance (request_id: c14514a8-5bee-45b6-8367-98a5c815c80e) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/HaishinKit/Mpeg/Avc/MpegTsVideoConfigAvc.swift: 402 Insufficient Balance (request_id: 512ab922-d8ba-4a8a-8729-297ecca0218c) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Media/HaishinKit/Mpeg/Hevc/HevcNalUnit.swift: 402 Insufficient Balance (request_id: 755d3c9c-465e-442b-8793-c1eda85df579) (path: /anthropic/v1/messages, type: billing_error)
