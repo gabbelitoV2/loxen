@@ -428,7 +428,7 @@
     {
       "swift": "Moblin/Various/MoblinSettingsUrl.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/MoblinSettingsUrl.kt",
-      "error": "402 Insufficient Balance (request_id: 8ea698b7-6194-4f75-87fa-0bb0fdaa2bc1) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 69a5dbe0-c3d9-43d1-8943-112c62e23a61) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/Chat/ChatProvider.swift",

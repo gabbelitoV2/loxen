@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-19T22:38:18+00:00
+Generated 2026-12-20T05:12:57+00:00
 
 ## Summary
 
@@ -158,7 +158,7 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 - Moblin/Various/MacUpdate.swift: 402 Insufficient Balance (request_id: c023856a-0daf-48cc-91a9-7cf6c0cc1c9c) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/Managers/WeatherManager.swift: 402 Insufficient Balance (request_id: bc0b180e-18a9-464f-93dd-87c5507eef0a) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/Media.swift: 402 Insufficient Balance (request_id: f9713a31-f22c-4b8c-9c7f-2ba7596100a3) (path: /anthropic/v1/messages, type: billing_error)
-- Moblin/Various/MoblinSettingsUrl.swift: 402 Insufficient Balance (request_id: 8ea698b7-6194-4f75-87fa-0bb0fdaa2bc1) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/MoblinSettingsUrl.swift: 402 Insufficient Balance (request_id: 69a5dbe0-c3d9-43d1-8943-112c62e23a61) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/Model/Chat/ChatProvider.swift: 402 Insufficient Balance (request_id: b3ccdec6-3cda-468a-a82a-25ce975a4b0c) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/Model/Model.swift: 402 Insufficient Balance (request_id: fa57aaab-ae4b-4205-91bd-75cf00db5e0a) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/Model/ModelAppMode.swift: 402 Insufficient Balance (request_id: c05d25b0-7881-46b3-9eef-6d8fb8154cfd) (path: /anthropic/v1/messages, type: billing_error)

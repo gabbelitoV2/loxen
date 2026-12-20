@@ -3795,11 +3795,11 @@
   },
   "Moblin/Various/MoblinSettingsUrl.swift": {
     "status": "error",
-    "error": "402 Insufficient Balance (request_id: 8ea698b7-6194-4f75-87fa-0bb0fdaa2bc1) (path: /anthropic/v1/messages, type: billing_error)",
+    "error": "402 Insufficient Balance (request_id: 69a5dbe0-c3d9-43d1-8943-112c62e23a61) (path: /anthropic/v1/messages, type: billing_error)",
     "sha256": "e7f5f21776279e4bfc05c0e7c139b96192d5d8219b23bc56e70af0b9d825f4fa",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/MoblinSettingsUrl.kt",
-    "ported_at": "2026-12-19T22:37:31+00:00"
+    "ported_at": "2026-12-20T05:12:57+00:00"
   },
   "Moblin/Media/HaishinKit/Whip/WhipStream.swift": {
     "status": "error",
