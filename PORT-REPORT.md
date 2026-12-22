@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-22T02:11:46+00:00
+Generated 2026-12-22T02:17:21+00:00
 
 ## Summary
 
@@ -75,7 +75,7 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 ## Errors
 
 - Common/Various/CommonUtils.swift: 402 Insufficient Balance (request_id: d47cd8c7-8e59-46e2-930a-b4305aa562c2) (path: /anthropic/v1/messages, type: billing_error)
-- Common/Various/Validate.swift: 402 Insufficient Balance (request_id: 1c66db90-8b4f-4c02-a62d-2453db9ab6d5) (path: /anthropic/v1/messages, type: billing_error)
+- Common/Various/Validate.swift: 402 Insufficient Balance (request_id: c1760ff2-0609-434e-a4ea-aab19ae78dca) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Integrations/BlackSharkCooler/BlackSharkCoolerDevice.swift: 402 Insufficient Balance (request_id: 4e630da8-0c83-4fca-b477-e7b1625b0947) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Integrations/CatPrinter/CatPrinter.swift: 402 Insufficient Balance (request_id: d41761d2-ce8b-4379-a482-376f80fdde8c) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Integrations/Dji/DjiDevice/DjiDevice.swift: 402 Insufficient Balance (request_id: 932caf0a-df18-4abc-9358-c755a561f788) (path: /anthropic/v1/messages, type: billing_error)
