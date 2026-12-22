@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-20T22:54:44+00:00",
+  "generated": "2026-12-22T01:54:59+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -7894,8 +7894,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Various/Settings/SettingsWidgetBrowserSuite.swift",
-      "lines": 46,
-      "sha256": "a4e9df5d2ae31191692cb32335843eea55d5019db7387dca77d8f031a2289d47",
+      "lines": 79,
+      "sha256": "e2d455d65bc1f82798de7211afda4ecc0686b879bfd9bb534247aafadf37c307",
       "imports": [
         "Foundation",
         "Testing"
@@ -9340,38 +9340,6 @@
       "wave": 12
     },
     {
-      "path": "Moblin/Media/Srtla/Client/RemoteConnection.swift",
-      "lines": 531,
-      "sha256": "aaef04612d9a80f55593e5b0c0b3283c4507a3558388d4ac1acb3a3f13a33acc",
-      "imports": [
-        "Foundation",
-        "Network"
-      ],
-      "tier": "platform",
-      "declared_types": [
-        "State",
-        "RemoteConnectionDelegate",
-        "RemoteConnection"
-      ],
-      "private_types": [
-        "State"
-      ],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.media.srtla.client",
-      "kotlin_path": "app/src/main/java/com/moblin/android/media/srtla/client/RemoteConnection.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Moblin/Media/HaishinKit/Mpeg/MpegTsPacket.swift",
-        "Moblin/Media/Srtla/Client/SrtlaClient.swift",
-        "Moblin/Media/Srtla/Common/Srt.swift",
-        "Moblin/Media/Srtla/Common/Srtla.swift",
-        "Moblin/RemoteControl/RemoteControlRelay.swift",
-        "Moblin/Various/SimpleTimer.swift"
-      ],
-      "wave": 12
-    },
-    {
       "path": "Moblin/Media/Srtla/Server/SrtlaServerClient.swift",
       "lines": 235,
       "sha256": "63cd43f79b5e991b47d188744757e5dddbe79d17fbdd961429cf349684f68284",
@@ -10122,7 +10090,7 @@
     {
       "path": "Moblin/VideoEffects/EffectUtils.swift",
       "lines": 290,
-      "sha256": "c138d44e074f107ad73c87d9a49b6c3b9f94738f0a2de1dd5509d9a6b78fbc34",
+      "sha256": "f2cf82862aadf63353b7625681a0f93f36a4ec80cdd974e0284d69a03517c191",
       "imports": [
         "CoreImage",
         "MetalPetal",
@@ -10836,29 +10804,6 @@
       "deps": [
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Settings/SettingsScene.swift"
-      ],
-      "wave": 12
-    },
-    {
-      "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Crop/WidgetCropSettingsView.swift",
-      "lines": 118,
-      "sha256": "ae75f32311caf2102982dc6d33c0b2bb45fc5b3b0b34b1e600e2591f0e635a60",
-      "imports": [
-        "SwiftUI"
-      ],
-      "tier": "ui",
-      "declared_types": [
-        "WidgetCropSettingsView"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.view.settings.scenes.widgets.widget.crop",
-      "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/crop/WidgetCropSettingsView.kt",
-      "deps": [
-        "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
       "wave": 12
     },
@@ -11976,43 +11921,6 @@
       "wave": 14
     },
     {
-      "path": "Moblin/Media/Srtla/Client/SrtlaClient.swift",
-      "lines": 526,
-      "sha256": "364dcee24ce3f998eaa439a5306bb612e562997760b47e1602aa09a80a438fb3",
-      "imports": [
-        "Foundation",
-        "Network"
-      ],
-      "tier": "platform",
-      "declared_types": [
-        "SrtlaDelegate",
-        "State",
-        "SrtlaNetworkInterfaces",
-        "SrtlaClient"
-      ],
-      "private_types": [
-        "State"
-      ],
-      "declared_functions": [],
-      "declared_globals": [
-        "srtlaClientQueue"
-      ],
-      "kotlin_package": "com.moblin.android.media.srtla.client",
-      "kotlin_path": "app/src/main/java/com/moblin/android/media/srtla/client/SrtlaClient.kt",
-      "deps": [
-        "Moblin/Media/Srtla/Client/LocalListener.swift",
-        "Moblin/Media/Srtla/Client/RemoteConnection.swift",
-        "Moblin/Media/Srtla/Client/SrtAckDeduplicator.swift",
-        "Moblin/Media/Srtla/Common/Srt.swift",
-        "Moblin/Various/BondingStatisticsFormatter.swift",
-        "Moblin/Various/Network/DnsLookup.swift",
-        "Moblin/Various/Settings/Settings.swift",
-        "Moblin/Various/Settings/SettingsStream.swift",
-        "Moblin/Various/SimpleTimer.swift"
-      ],
-      "wave": 14
-    },
-    {
       "path": "Moblin/Moblink/MoblinkRelay.swift",
       "lines": 489,
       "sha256": "a35446e0ff716b1e23affefd6445cf4181cb6748142fb0666e116c3fab24cb37",
@@ -12052,8 +11960,8 @@
     },
     {
       "path": "Moblin/Various/ChatBotCommand.swift",
-      "lines": 291,
-      "sha256": "0eb5f7ba7074dabce51dc3c9f86ff81def16312b57e39baf32c2367fbb25e912",
+      "lines": 293,
+      "sha256": "6b4f47980bf9164b882d82b6ad1a357356edcaf74d4774d19eee95cef23b2bcb",
       "imports": [
         "Collections",
         "FuzzyMatchingSwift"
@@ -12605,33 +12513,6 @@
       "wave": 16
     },
     {
-      "path": "Moblin/Media/HaishinKit/Srt/SrtStreamMoblin.swift",
-      "lines": 95,
-      "sha256": "621f3ef68a294935cb379afa0b545a35e366ea3c421694ad0d0d5000d30974d8",
-      "imports": [
-        "AVFoundation",
-        "Foundation"
-      ],
-      "tier": "media",
-      "declared_types": [
-        "SrtStreamMoblinDelegate",
-        "SrtStreamMoblin"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.media.haishinkit.srt",
-      "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/srt/SrtStreamMoblin.kt",
-      "deps": [
-        "Moblin/Media/HaishinKit/Media/Processor.swift",
-        "Moblin/Media/HaishinKit/Mpeg/MpegTsWriter.swift",
-        "Moblin/Media/HaishinKit/Srt/SrtPerformanceData.swift",
-        "Moblin/Media/HaishinKit/Srt/SrtSender.swift",
-        "Moblin/Media/Srtla/Client/SrtlaClient.swift"
-      ],
-      "wave": 16
-    },
-    {
       "path": "Moblin/Integrations/BlackSharkCooler/BlackSharkCoolerDevice.swift",
       "lines": 349,
       "sha256": "e71f2975434aac27280003c1c8d7e6d401002ca84c9dd4a6c5819cc7f28b4cd5",
@@ -12863,6 +12744,33 @@
       "wave": 17
     },
     {
+      "path": "Moblin/Media/HaishinKit/Srt/SrtStreamMoblin.swift",
+      "lines": 95,
+      "sha256": "621f3ef68a294935cb379afa0b545a35e366ea3c421694ad0d0d5000d30974d8",
+      "imports": [
+        "AVFoundation",
+        "Foundation"
+      ],
+      "tier": "media",
+      "declared_types": [
+        "SrtStreamMoblinDelegate",
+        "SrtStreamMoblin"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.media.haishinkit.srt",
+      "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/srt/SrtStreamMoblin.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Media/Processor.swift",
+        "Moblin/Media/HaishinKit/Mpeg/MpegTsWriter.swift",
+        "Moblin/Media/HaishinKit/Srt/SrtPerformanceData.swift",
+        "Moblin/Media/HaishinKit/Srt/SrtSender.swift",
+        "Moblin/Media/Srtla/Client/SrtlaClient.swift"
+      ],
+      "wave": 17
+    },
+    {
       "path": "Moblin/Media/HaishinKit/Srt/SrtStreamOfficial.swift",
       "lines": 238,
       "sha256": "6c29204e001e2af86666dcb7af2221462251f7b7b866e7e265e61f960f081496",
@@ -12964,6 +12872,39 @@
         "Moblin/Obs/ObsWebSocket.swift",
         "Moblin/RemoteControl/RemoteControlRelay.swift",
         "Moblin/Various/Network/Ports.swift",
+        "Moblin/Various/SimpleTimer.swift"
+      ],
+      "wave": 17
+    },
+    {
+      "path": "Moblin/Media/Srtla/Client/RemoteConnection.swift",
+      "lines": 541,
+      "sha256": "fc765406f567c6946b07f342991c6996119360739805e0af262906fbdbc9dee3",
+      "imports": [
+        "Foundation",
+        "Network"
+      ],
+      "tier": "platform",
+      "declared_types": [
+        "State",
+        "RemoteConnectionDelegate",
+        "RemoteConnection"
+      ],
+      "private_types": [
+        "State"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.media.srtla.client",
+      "kotlin_path": "app/src/main/java/com/moblin/android/media/srtla/client/RemoteConnection.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Media/HaishinKit/Mpeg/MpegTsPacket.swift",
+        "Moblin/Media/Srtla/Client/SrtlaClient.swift",
+        "Moblin/Media/Srtla/Common/Srt.swift",
+        "Moblin/Media/Srtla/Common/Srtla.swift",
+        "Moblin/RemoteControl/RemoteControlRelay.swift",
+        "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/Various/SimpleTimer.swift"
       ],
       "wave": 17
@@ -13910,8 +13851,8 @@
     },
     {
       "path": "MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift",
-      "lines": 595,
-      "sha256": "32c8d741ce78193affc3bd420a43ed41b5bf5332b88027b7bb6eb44500203618",
+      "lines": 616,
+      "sha256": "fb04ed282bc6d3f93b276697d1aac12c83b1c72d526b22e78753191847053c92",
       "imports": [
         "Foundation",
         "Testing",
@@ -14770,6 +14711,43 @@
         "Moblin/Media/RtmpServer/RtmpServerClient.swift",
         "Moblin/Various/Network/Ports.swift",
         "Moblin/Various/Settings/SettingsIngests.swift",
+        "Moblin/Various/Settings/SettingsStream.swift",
+        "Moblin/Various/SimpleTimer.swift"
+      ],
+      "wave": 22
+    },
+    {
+      "path": "Moblin/Media/Srtla/Client/SrtlaClient.swift",
+      "lines": 526,
+      "sha256": "612ce661ccdbfcf17622ea504126aae45274d5df6005aed6f62f0ca91cefceaa",
+      "imports": [
+        "Foundation",
+        "Network"
+      ],
+      "tier": "platform",
+      "declared_types": [
+        "SrtlaDelegate",
+        "State",
+        "SrtlaNetworkInterfaces",
+        "SrtlaClient"
+      ],
+      "private_types": [
+        "State"
+      ],
+      "declared_functions": [],
+      "declared_globals": [
+        "srtlaClientQueue"
+      ],
+      "kotlin_package": "com.moblin.android.media.srtla.client",
+      "kotlin_path": "app/src/main/java/com/moblin/android/media/srtla/client/SrtlaClient.kt",
+      "deps": [
+        "Moblin/Media/Srtla/Client/LocalListener.swift",
+        "Moblin/Media/Srtla/Client/RemoteConnection.swift",
+        "Moblin/Media/Srtla/Client/SrtAckDeduplicator.swift",
+        "Moblin/Media/Srtla/Common/Srt.swift",
+        "Moblin/Various/BondingStatisticsFormatter.swift",
+        "Moblin/Various/Network/DnsLookup.swift",
+        "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/Various/SimpleTimer.swift"
       ],
@@ -17901,8 +17879,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelChatBot.swift",
-      "lines": 1087,
-      "sha256": "0488267e4f34232ec3de60a63d1f9264b97ae72f05cc7322d6110bc8d93af902",
+      "lines": 1113,
+      "sha256": "996633aca2671230240848a4ddb1b43bdc97b598c1b77ce50449988915f2a8a8",
       "imports": [
         "AVFoundation",
         "Foundation"
@@ -18052,8 +18030,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelSceneEditor.swift",
-      "lines": 435,
-      "sha256": "5de381789b236aecfee9fd063d7ebd01d182c3e5f58e50004d3ec4bf262f504b",
+      "lines": 445,
+      "sha256": "853c1518fad83bd3cfe9eefd09095856b3ba4f3d07f695b073871d3e7db72f62",
       "imports": [
         "Foundation",
         "ImageIO"
@@ -18340,43 +18318,6 @@
         "Moblin/Media/HaishinKit/Media/Processor.swift",
         "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/VideoEffects/EffectUtils.swift"
-      ],
-      "wave": 27
-    },
-    {
-      "path": "Moblin/VideoEffects/Browser/BrowserEffect.swift",
-      "lines": 417,
-      "sha256": "4d88b207a8a11752e694f3fec68a1bdca5d5ae1eaa04d1251da2743ef3f8df57",
-      "imports": [
-        "Collections",
-        "MetalPetal",
-        "SwiftUI",
-        "Vision",
-        "WebKit"
-      ],
-      "tier": "media",
-      "declared_types": [
-        "WidgetCrop",
-        "BrowserEffectMinimized",
-        "BrowserEffect"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.videoeffects.browser",
-      "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffect.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Moblin/Media/HaishinKit/Media/Processor.swift",
-        "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
-        "Moblin/Various/ChatPost.swift",
-        "Moblin/Various/MainTimer.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/Various/Utils/UiUtils.swift",
-        "Moblin/Various/Utils/Utils.swift",
-        "Moblin/VideoEffects/Browser/BrowserEffectFiles.swift",
-        "Moblin/VideoEffects/Browser/BrowserEffectServer.swift",
         "Moblin/VideoEffects/EffectUtils.swift"
       ],
       "wave": 27
@@ -18724,8 +18665,8 @@
     },
     {
       "path": "Moblin/VideoEffects/ReactionEffect.swift",
-      "lines": 668,
-      "sha256": "150530162806f8b980e3d7147d9ebaf7a2d3ee186fc55ef9f3290b9adba2b786",
+      "lines": 670,
+      "sha256": "f012765c528c833b54217761529ff82c76fc1d3af64562173ad562045b0772d4",
       "imports": [
         "Collections",
         "CoreImage",
@@ -20782,6 +20723,31 @@
       "wave": 27
     },
     {
+      "path": "MoblinTests/Moblin/VideoEffects/BrowserEffectSuite.swift",
+      "lines": 93,
+      "sha256": "e22812198b694dfa3f1855c31e6ce178eabbe23e5980056afe877b33ab342712",
+      "imports": [
+        "CoreGraphics",
+        "Testing"
+      ],
+      "tier": "test",
+      "declared_types": [
+        "BrowserLayoutCase",
+        "BrowserEffectSuite"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.videoeffects",
+      "kotlin_path": "app/src/test/java/com/moblin/android/videoeffects/BrowserEffectSuite.kt",
+      "deps": [
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/VideoEffects/Browser/BrowserEffect.swift",
+        "Moblin/VideoEffects/ShapeEffect.swift"
+      ],
+      "wave": 27
+    },
+    {
       "path": "MoblinTests/Moblin/View/Settings/SettingsSearchSuite.swift",
       "lines": 48,
       "sha256": "fb9e85b14323c7759cc4e9616e97ddfb6a585cccabcfa5de9eb449925fe9d163",
@@ -21414,6 +21380,47 @@
       "wave": 30
     },
     {
+      "path": "Moblin/VideoEffects/Browser/BrowserEffect.swift",
+      "lines": 427,
+      "sha256": "8d5e658fac70adebd9194231b51f8c729549e0840334e583a0d8c199163a2c9b",
+      "imports": [
+        "Collections",
+        "MetalPetal",
+        "SwiftUI",
+        "Vision",
+        "WebKit"
+      ],
+      "tier": "media",
+      "declared_types": [
+        "BrowserEffectMinimized",
+        "BrowserEffect"
+      ],
+      "private_types": [],
+      "declared_functions": [
+        "browserWebViewSize",
+        "browserUnscaledLayout",
+        "browserMatchSceneSizeLayout"
+      ],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.videoeffects.browser",
+      "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffect.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Media/HaishinKit/Media/Processor.swift",
+        "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
+        "Moblin/Various/ChatPost.swift",
+        "Moblin/Various/MainTimer.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
+        "Moblin/Various/Utils/Utils.swift",
+        "Moblin/VideoEffects/Browser/BrowserEffectFiles.swift",
+        "Moblin/VideoEffects/Browser/BrowserEffectServer.swift",
+        "Moblin/VideoEffects/EffectUtils.swift",
+        "Moblin/VideoEffects/ShapeEffect.swift"
+      ],
+      "wave": 30
+    },
+    {
       "path": "Moblin/VideoEffects/VideoSourceEffect.swift",
       "lines": 226,
       "sha256": "0e1f2c25412c50b333fba76d97d30772106f9af381a4c4599c1b8095ba284683",
@@ -21885,8 +21892,8 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift",
-      "lines": 197,
-      "sha256": "e1987595c3e763fc4cea9844fc8f46dcf14916349d74cc5a617ee06499cf50a1",
+      "lines": 212,
+      "sha256": "a273371db972458ed6707de537e9b1bcd9373f7778c3583f1cb763231d8d1bef",
       "imports": [
         "SwiftUI"
       ],
@@ -22115,35 +22122,6 @@
         "Moblin/Various/Settings/SettingsStream.swift",
         "Moblin/VideoEffects/Browser/BrowserEffectServer.swift",
         "MoblinTests/TestUtils.swift"
-      ],
-      "wave": 30
-    },
-    {
-      "path": "MoblinTests/Moblin/Various/Settings/SettingsSuite.swift",
-      "lines": 229,
-      "sha256": "29d83cf6bba4b0f9488e939700dacc8676b724e8ced0f0967513ed0b3504ae72",
-      "imports": [
-        "Foundation",
-        "Testing"
-      ],
-      "tier": "test",
-      "declared_types": [
-        "SettingsSuite"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.various.settings",
-      "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSuite.kt",
-      "deps": [
-        "Moblin/Various/Model/ModelAudio.swift",
-        "Moblin/Various/Network/Ports.swift",
-        "Moblin/Various/Settings/SettingsAudio.swift",
-        "Moblin/Various/Settings/SettingsChat.swift",
-        "Moblin/Various/Settings/SettingsDebug.swift",
-        "Moblin/Various/Settings/SettingsIngests.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/Various/Settings/SettingsStream.swift"
       ],
       "wave": 30
     },
@@ -22487,7 +22465,7 @@
     {
       "path": "Moblin/VideoEffects/SmoothMapEffect.swift",
       "lines": 298,
-      "sha256": "24b8aeb29ef2da54f951e2d4293b5564d3cbc5cbe578e9ed27642a910e39fcf9",
+      "sha256": "daad7538240408c15f7d810432cb9a0669a01b95b40df289e439862ab1176a7b",
       "imports": [
         "Collections",
         "CoreImage",
@@ -22772,6 +22750,36 @@
       "wave": 35
     },
     {
+      "path": "MoblinTests/Moblin/Various/Settings/SettingsSuite.swift",
+      "lines": 243,
+      "sha256": "4c481944cc345c841d5123ddbb6bd035a43992295471c77b360d4d24de44c4cd",
+      "imports": [
+        "Foundation",
+        "Testing"
+      ],
+      "tier": "test",
+      "declared_types": [
+        "SettingsSuite"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.various.settings",
+      "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSuite.kt",
+      "deps": [
+        "Moblin/Various/Model/ModelAudio.swift",
+        "Moblin/Various/Network/Ports.swift",
+        "Moblin/Various/Settings/Settings.swift",
+        "Moblin/Various/Settings/SettingsAudio.swift",
+        "Moblin/Various/Settings/SettingsChat.swift",
+        "Moblin/Various/Settings/SettingsDebug.swift",
+        "Moblin/Various/Settings/SettingsIngests.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/Various/Settings/SettingsStream.swift"
+      ],
+      "wave": 35
+    },
+    {
       "path": "Moblin/Various/Settings/SettingsMacros.swift",
       "lines": 701,
       "sha256": "6a367664434cce797e79d305e14a2aea19299473860935ed607f3f971d320e8b",
@@ -22865,8 +22873,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControl.swift",
-      "lines": 1597,
-      "sha256": "5fbdef563bc5309364fe6b945ad8af7961bce305706c8c8f718c3f1250b0c8fb",
+      "lines": 1598,
+      "sha256": "8b8b6dc85685f1e15802dcbb19e1e146ada54cf7a8f9af16306ba65fd031d222",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -23498,8 +23506,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift",
-      "lines": 512,
-      "sha256": "28a1c77131254cda65a914eb95b91babe4d63023911a6d113ce6e0613b02b015",
+      "lines": 493,
+      "sha256": "d0df40faf4e68a48f5b0dc0564fbccd540d16bf66897dae3865c4cc9477899ab",
       "imports": [
         "Foundation"
       ],
@@ -23639,8 +23647,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift",
-      "lines": 814,
-      "sha256": "23567c9eff926aa06f167a791a39f2655c0012dc10855107d7976cb90eb8eef9",
+      "lines": 801,
+      "sha256": "acbd205a81d2972497a0c09f245c52d692583dfb28e8480bb5bbd301d290da6e",
       "imports": [
         "Foundation"
       ],
@@ -23666,8 +23674,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelScene.swift",
-      "lines": 1984,
-      "sha256": "d6f110e9e657c8bc33933100181743699d6e4a2bbd7bc7c93eaefca550993e6a",
+      "lines": 1966,
+      "sha256": "8dadddfee85d86a8735cb9016e6b6b1ae537d8da64b02dbd11230e83dd37362e",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -23747,8 +23755,8 @@
     },
     {
       "path": "Moblin/Various/Settings/Settings.swift",
-      "lines": 2665,
-      "sha256": "229e9ce0f813a126eada657c63f5441a40cbbc918c1feafb63f4f0a5f7bddbf7",
+      "lines": 2677,
+      "sha256": "f79a99308e110863d9098ddc14ab58025f28129c8a55f881d77042eef4bfc03b",
       "imports": [
         "AVFoundation",
         "SwiftUI",
@@ -23798,10 +23806,13 @@
         "SettingsBeauty",
         "SettingsWiFi",
         "SettingsMoblinCloud",
+        "RemovedWidget",
         "Database",
         "Settings"
       ],
-      "private_types": [],
+      "private_types": [
+        "RemovedWidget"
+      ],
       "declared_functions": [
         "getDefaultMic"
       ],
@@ -23874,8 +23885,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsScene.swift",
-      "lines": 4592,
-      "sha256": "3fc3d239353afbb1b2794d945cfdc87346dab33590c9467da63429902fdb8afb",
+      "lines": 4545,
+      "sha256": "c88d7a29c8bea9dcb46f485f78a36dddc5b65857f07ff5a33626f3d17802765e",
       "imports": [
         "AVFoundation",
         "SwiftUI"
@@ -23906,7 +23917,6 @@
         "SettingsWidgetTextRating",
         "SettingsWidgetTextLapTimes",
         "SettingsWidgetText",
-        "SettingsWidgetCrop",
         "SettingsWidgetBrowserMode",
         "SettingsWidgetBrowserSource",
         "SettingsWidgetBrowser",
@@ -24090,8 +24100,8 @@
     },
     {
       "path": "Moblin/View/Settings/Chat/ChatBotSettingsView.swift",
-      "lines": 1027,
-      "sha256": "a707b4bc373f65bd5768c08d9f89c3b3d03a9f1b722505ff3ec72910a0d775b8",
+      "lines": 1033,
+      "sha256": "2bb3180320189c220a060a838e1302bf66cab9f93ea1f18069c76ec010931838",
       "imports": [
         "SwiftUI"
       ],
@@ -25588,8 +25598,8 @@
     },
     {
       "path": "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift",
-      "lines": 884,
-      "sha256": "040c5f019f554925194cb2c4728f2e64e03c5816254e4a60de172c6a4c8559c2",
+      "lines": 858,
+      "sha256": "3e38a3607dc3d628a59c734e2d808918e03c778d13dd7aa134f9b2dc683f5b95",
       "imports": [
         "Foundation",
         "Testing"
@@ -27373,8 +27383,8 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
-      "lines": 357,
-      "sha256": "d7607357cc09e98f977697c37755d4d463bb6d587fab69251685b8974a11a60a",
+      "lines": 355,
+      "sha256": "49c665deecde5ec180ee19a0c6eb76e355d5fc6912f4dfef2980531666f849ab",
       "imports": [
         "CoreMedia",
         "SwiftUI"
@@ -27406,7 +27416,6 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Chat/WidgetChatSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/ChatEmoteCombo/WidgetChatEmoteComboSettingsView.swift",
-        "Moblin/View/Settings/Scenes/Widgets/Widget/Crop/WidgetCropSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Image/WidgetImageSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Map/WidgetMapSettingsView.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift",
