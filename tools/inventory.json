@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-22T02:16:58+00:00",
+  "generated": "2026-12-22T23:59:17+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -13850,35 +13850,6 @@
       "wave": 17
     },
     {
-      "path": "MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift",
-      "lines": 616,
-      "sha256": "fb04ed282bc6d3f93b276697d1aac12c83b1c72d526b22e78753191847053c92",
-      "imports": [
-        "Foundation",
-        "Testing",
-        "WeatherKit"
-      ],
-      "tier": "test",
-      "declared_types": [
-        "RemoteControlSuite"
-      ],
-      "private_types": [],
-      "declared_functions": [],
-      "declared_globals": [],
-      "kotlin_package": "com.moblin.android.remotecontrol",
-      "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt",
-      "deps": [
-        "Common/Various/CommonUtils.swift",
-        "Moblin/Obs/ObsWebSocket.swift",
-        "Moblin/RemoteControl/RemoteControl.swift",
-        "Moblin/Various/Managers/GForceManager.swift",
-        "Moblin/Various/Model/ModelTally.swift",
-        "Moblin/Various/Settings/SettingsScene.swift",
-        "Moblin/Various/Variables.swift"
-      ],
-      "wave": 17
-    },
-    {
       "path": "MoblinTests/Moblin/Various/ChatBotCommandSuite.swift",
       "lines": 159,
       "sha256": "ff4eab86006c6586cedc0af41933b7b1793de38b5a0760d2d6a9ecb7b01c2c9f",
@@ -14290,8 +14261,8 @@
     },
     {
       "path": "Moblin/View/Utils/ChatLineStyle.swift",
-      "lines": 170,
-      "sha256": "400e2540851e774a845f6eaf800ae894dbe79fb2a7e218f49a9b4c3684b3b0f9",
+      "lines": 176,
+      "sha256": "5e8b8aef8c35984ba9550181de84c653fecb556698b0770dad99c5cc9163e890",
       "imports": [
         "SwiftUI"
       ],
@@ -15096,7 +15067,7 @@
     {
       "path": "Moblin/View/ExternalDisplay/ExternalDisplayView.swift",
       "lines": 151,
-      "sha256": "20159333d704ff894fed351045e90d2155052cfa0f9378045d7c1aaba314dc71",
+      "sha256": "d3415b43821eee28c8d42dfde2042154b3863bbf27455b39b69d01a8a1af00ef",
       "imports": [
         "AVFoundation",
         "Foundation",
@@ -17271,7 +17242,7 @@
     {
       "path": "Moblin/View/ControlBar/QuickButton/Chat/QuickButtonChatView.swift",
       "lines": 641,
-      "sha256": "f312491b82a11685ab711039d3085881c40e86e64b7ac3d24475923fdcb22653",
+      "sha256": "0e661277de3ba394c7b6ca0c361c33f5473c164676e81e3740b1be34a7acf07a",
       "imports": [
         "Foundation",
         "SwiftUI"
@@ -19009,6 +18980,57 @@
       "wave": 27
     },
     {
+      "path": "Moblin/View/ControlBar/QuickButton/QuickButtonLivePlaceView.swift",
+      "lines": 428,
+      "sha256": "60dd1ac37c2466b2ca0c4dd1127b876226a9146ded8c287285dcdf07ec44a6c2",
+      "imports": [
+        "CoreLocation",
+        "MapKit",
+        "SwiftUI"
+      ],
+      "tier": "ui",
+      "declared_types": [
+        "PlaceMapView",
+        "PlaceFormView",
+        "PlaceEditView",
+        "CurrentPlaceLabelView",
+        "PlaceView",
+        "PlaceRowView",
+        "PlacesView",
+        "QuickButtonLivePlaceView"
+      ],
+      "private_types": [
+        "PlaceMapView",
+        "PlaceFormView",
+        "PlaceEditView",
+        "CurrentPlaceLabelView",
+        "PlaceView",
+        "PlaceRowView",
+        "PlacesView"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.view.controlbar.quickbutton",
+      "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonLivePlaceView.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
+        "Moblin/RemoteControl/RemoteControl.swift",
+        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
+        "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Model/ModelMoblinCloud.swift",
+        "Moblin/View/Utils/ButtonView.swift",
+        "Moblin/View/Utils/CloseToolbarView.swift",
+        "Moblin/View/Utils/CreateButtonView.swift",
+        "Moblin/View/Utils/HCenter.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteButtonView.swift",
+        "Moblin/View/Utils/SwipeLeftToDeleteHelpView.swift",
+        "Moblin/View/Utils/TextItemView.swift",
+        "MoblinTests/TestUtils.swift"
+      ],
+      "wave": 27
+    },
+    {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonSoundBoardView.swift",
       "lines": 90,
       "sha256": "ccd3951352560e4a246c187ae6ac780e28f2ad2d8595ac302409b131d93e3a68",
@@ -20511,7 +20533,7 @@
     {
       "path": "Moblin/View/Stream/Overlay/StreamOverlayChatView.swift",
       "lines": 457,
-      "sha256": "380e5545794ffbc17878b415f5f3f64643a1db531a5a94a161a3918671a05840",
+      "sha256": "09f60f356fb7cd379085e6a374f79470dcd55934672fed9cb46ca6873104a155",
       "imports": [
         "SwiftUI"
       ],
@@ -20699,6 +20721,36 @@
       "wave": 27
     },
     {
+      "path": "MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift",
+      "lines": 756,
+      "sha256": "e6cabaccdcc54e8a357d9ad2b3fec2ad388a2a5d01302fdf33db63a428fba838",
+      "imports": [
+        "Foundation",
+        "Testing",
+        "WeatherKit"
+      ],
+      "tier": "test",
+      "declared_types": [
+        "RemoteControlSuite"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.remotecontrol",
+      "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt",
+      "deps": [
+        "Common/Various/CommonUtils.swift",
+        "Moblin/Obs/ObsWebSocket.swift",
+        "Moblin/RemoteControl/RemoteControl.swift",
+        "Moblin/Various/Managers/GForceManager.swift",
+        "Moblin/Various/Model/ModelMoblinCloud.swift",
+        "Moblin/Various/Model/ModelTally.swift",
+        "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/Various/Variables.swift"
+      ],
+      "wave": 27
+    },
+    {
       "path": "MoblinTests/Moblin/Various/Settings/SettingsWidgetQuickButtonControlsSuite.swift",
       "lines": 48,
       "sha256": "8b170e45b8465bc4ba765bb56359c8881383651b77bf888a4d1dde7786690e1f",
@@ -20725,7 +20777,7 @@
     {
       "path": "MoblinTests/Moblin/VideoEffects/BrowserEffectSuite.swift",
       "lines": 93,
-      "sha256": "e22812198b694dfa3f1855c31e6ce178eabbe23e5980056afe877b33ab342712",
+      "sha256": "f7e04995110ed4df9e5cd1f401cd2810f4ef611199772725ddafd33fe6433bd9",
       "imports": [
         "CoreGraphics",
         "Testing"
@@ -21243,8 +21295,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlAssistant.swift",
-      "lines": 926,
-      "sha256": "3d0d9d89c2edcb60f4abc4f3b83f7430e9a9a1c198da7612e6eb92bfd0e914a0",
+      "lines": 928,
+      "sha256": "ceceb9d11c7d6665e9d95bd3e928f731f93b28fef679c5472d0adb987bd65dcd",
       "imports": [
         "Collections",
         "CryptoKit",
@@ -22873,8 +22925,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControl.swift",
-      "lines": 1598,
-      "sha256": "8b8b6dc85685f1e15802dcbb19e1e146ada54cf7a8f9af16306ba65fd031d222",
+      "lines": 1638,
+      "sha256": "708b836be0ecf76ffd13e7ad8394f4374ceb50cdbf7f6aa4fb3d95c58e96a82c",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -22891,6 +22943,9 @@
         "RemoteControlMediaShareSource",
         "RemoteControlResponse",
         "RemoteControlEvent",
+        "RemoteControlStreamerRequest",
+        "RemoteControlStreamerResponse",
+        "RemoteControlPlace",
         "RemoteControlMediaShareState",
         "RemoteControlMediaShareEnded",
         "RemoteControlMediaShareEndedReason",
@@ -23130,8 +23185,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlStreamer.swift",
-      "lines": 632,
-      "sha256": "dbe622b1821b557faa0f1712b44ef850fe308bb7ecbb5dac89ff0cec3349eb30",
+      "lines": 685,
+      "sha256": "05ee9d9a7e485eda74f7e3a71d20639ab6f576055a25cd1c843eaafca25ee478",
       "imports": [
         "Foundation",
         "Network"
@@ -23139,9 +23194,12 @@
       "tier": "platform",
       "declared_types": [
         "RemoteControlStreamerDelegate",
+        "RemoteControlStreamerRequestResponse",
         "RemoteControlStreamer"
       ],
-      "private_types": [],
+      "private_types": [
+        "RemoteControlStreamerRequestResponse"
+      ],
       "declared_functions": [],
       "declared_globals": [],
       "kotlin_package": "com.moblin.android.remotecontrol",
@@ -23544,10 +23602,11 @@
     },
     {
       "path": "Moblin/Various/Model/ModelMoblinCloud.swift",
-      "lines": 1035,
-      "sha256": "9c5b2637358eca0bb62b1d7ca93312b451ec3de5785b09a592fd7cd5a19b3cef",
+      "lines": 1173,
+      "sha256": "cb00ac7cc618dd8c6a602d2a80d25782a53477a8b526cb762510ea8f19b4b6f7",
       "imports": [
         "Collections",
+        "CoreLocation",
         "CryptoKit",
         "DeviceCheck",
         "Foundation"
@@ -23561,6 +23620,7 @@
         "MoblinCloudError",
         "MoblinCloudTipEffects",
         "MoblinCloudMediaShare",
+        "MoblinCloudPlaces",
         "MoblinCloudMediaShareMedia",
         "MoblinCloud"
       ],
@@ -23571,7 +23631,9 @@
         "MoblinCloudAppAttest",
         "MoblinCloudError"
       ],
-      "declared_functions": [],
+      "declared_functions": [
+        "moblinCloudPlaceDay"
+      ],
       "declared_globals": [
         "moblinWebsiteApiUrl",
         "moblinCloudApiUrl"
@@ -25141,8 +25203,8 @@
     },
     {
       "path": "Moblin/Various/Model/Model.swift",
-      "lines": 3593,
-      "sha256": "23b28d18de6dc2212c6b59fb7b20be304c220f84c44ba0eb6d6fb88d24ba9f1f",
+      "lines": 3594,
+      "sha256": "e51faf84b44f4ee9ca924e93a55ef6fd08be017d27e00759739a33e6607e6b5e",
       "imports": [
         "AVKit",
         "ActivityKit",
@@ -25427,8 +25489,8 @@
     },
     {
       "path": "Moblin/View/Settings/MoblinCloud/MoblinCloudSettingsView.swift",
-      "lines": 155,
-      "sha256": "fd5c4c92c9cf62a28e543e3b7b462ee3ace482d677edf50a1198929c33f28bfb",
+      "lines": 163,
+      "sha256": "6ec72187a4a6b341ac7b2237c2a72a503e20efe31a680681a33847c763a2e29f",
       "imports": [
         "SwiftUI"
       ],
@@ -25454,6 +25516,7 @@
         "Moblin/Various/Model/ModelYouTube.swift",
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
+        "Moblin/View/ControlBar/QuickButton/QuickButtonLivePlaceView.swift",
         "Moblin/View/Utils/TextEditNavigationView.swift"
       ],
       "wave": 44
@@ -25631,8 +25694,8 @@
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/QuickButtonLiveView.swift",
-      "lines": 184,
-      "sha256": "67f83c10b4c475b682ca39054b148d8a8407dfc12bb664997751ec7653ec36e8",
+      "lines": 201,
+      "sha256": "5e4266a3e968cb0997a46dbedd4c3820d07ec90a6a11f9afaadf7c58ef4b5923",
       "imports": [
         "SwiftUI"
       ],
@@ -25644,6 +25707,7 @@
         "SoopView",
         "GoLiveNotificationView",
         "ShortcutView",
+        "MoblinCloudView",
         "QuickButtonLiveView"
       ],
       "private_types": [
@@ -25652,7 +25716,8 @@
         "YouTubeView",
         "SoopView",
         "GoLiveNotificationView",
-        "ShortcutView"
+        "ShortcutView",
+        "MoblinCloudView"
       ],
       "declared_functions": [],
       "declared_globals": [],
@@ -25665,6 +25730,7 @@
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsDebug.swift",
         "Moblin/Various/Settings/SettingsStream.swift",
+        "Moblin/View/ControlBar/QuickButton/QuickButtonLivePlaceView.swift",
         "Moblin/View/Settings/Streams/Stream/GoLiveNotification/GoLiveNotificationSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/Kick/StreamKickSettingsView.swift",
         "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
