@@ -22,7 +22,7 @@
     {
       "swift": "Common/Various/Validate.swift",
       "kotlin": "app/src/main/java/com/moblin/android/common/various/Validate.kt",
-      "error": "402 Insufficient Balance (request_id: b3dae329-d70a-4684-90ec-404ce59607b3) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: f37cb781-209e-466c-b83a-762a2cb7215e) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Integrations/BlackSharkCooler/BlackSharkCoolerDevice.swift",
