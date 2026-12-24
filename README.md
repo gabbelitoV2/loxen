@@ -187,7 +187,7 @@ A stream:
   - `pip install anthropic` and `ANTHROPIC_API_KEY`.
   - `pip install anthropic` and `DEEPSEEK_API_KEY`, then `--provider deepseek`. Uses `deepseek-flash`,
     the current DeepSeek V4.1 Flash. About forty times cheaper than Claude Opus. Prices double during
-    peak hours, 01:00-04:00 and 06:00-10:00 UTC on weekdays, so the nightly sync runs at 19:47 UTC (GitHub often starts scheduled runs hours late) and the repair
+    peak hours, 01:00-04:00 and 06:00-10:00 UTC on weekdays, so the daily sync is scheduled at 14:47 UTC, early enough to miss them when GitHub starts it hours late, and the repair
     schedule skips the peak hours.
 
   API keys can also be put in a `.env` file in this directory, one `NAME=value` per line. The file is
@@ -234,7 +234,7 @@ model. Every sync runs `tools/pbswift.py`, which translates them deterministical
 understand; the sync then keeps the previously generated Kotlin and reports it. `python tools/pbswift.py --check`
 verifies that the committed Kotlin matches the Swift.
 
-The GitHub Actions workflow in `.github/workflows/android.yml` runs the same sync every night and on
+The GitHub Actions workflow in `.github/workflows/android.yml` runs the same sync every day and on
 demand, then builds `app-debug.apk` and attaches it to the run. It needs the repository secret
 `DEEPSEEK_API_KEY`.
 
