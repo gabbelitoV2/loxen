@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-24T00:08:25+00:00
+Generated 2026-12-24T00:28:20+00:00
 
 ## Summary
 
@@ -152,7 +152,7 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 - Moblin/StreamingPlatforms/Twitch/TwitchChat.swift: 402 Insufficient Balance (request_id: cb170a0d-3235-4837-9b82-b0a9c721d913) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/StreamingPlatforms/YouTube/YouTubeApi.swift: 402 Insufficient Balance (request_id: eca1d2e2-6ad7-4528-8579-6adb1463bcaa) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/AnimatedImageSource.swift: 402 Insufficient Balance (request_id: 93ca7ffb-100e-4919-bd2c-5b33881f79ba) (path: /anthropic/v1/messages, type: billing_error)
-- Moblin/Various/ChatBotCommand.swift: 402 Insufficient Balance (request_id: 5198b9a8-1be5-4481-908b-c8f87b79bde3) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/ChatBotCommand.swift: 402 Insufficient Balance (request_id: 925dcc58-768d-4971-a14c-46de0fee7530) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/ChatTextToSpeech.swift: 402 Insufficient Balance (request_id: 85c6f91c-771f-4c0f-a9bf-0ea75754f905) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/FeatureVideos.swift: 402 Insufficient Balance (request_id: 7c830b01-24af-467b-9811-48ff674ecd58) (path: /anthropic/v1/messages, type: billing_error)
 - Moblin/Various/MacUpdate.swift: 402 Insufficient Balance (request_id: 50043422-728a-4631-a676-49aec7293a91) (path: /anthropic/v1/messages, type: billing_error)
