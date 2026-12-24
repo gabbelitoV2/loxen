@@ -1,5 +1,5 @@
 {
-  "upstream": "31ec941d79dc778f53f5b8bd5d21254abbb09c69",
+  "upstream": "14ce6a7aa49a18df8965a722546591008a1c5afe",
   "sync_error": null,
   "build": [],
   "pbswift": null,
@@ -17,7 +17,7 @@
     {
       "swift": "Common/Various/CommonUtils.swift",
       "kotlin": "app/src/main/java/com/moblin/android/common/various/CommonUtils.kt",
-      "error": "402 Insufficient Balance (request_id: 441c1840-d0f6-4bb6-bcdd-dcd68c9380ca) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c416afc6-ac58-43f1-9162-1b41a158d7ea) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Common/Various/Validate.swift",
@@ -27,7 +27,7 @@
     {
       "swift": "Moblin/Integrations/BlackSharkCooler/BlackSharkCoolerDevice.swift",
       "kotlin": "app/src/main/java/com/moblin/android/integrations/blacksharkcooler/BlackSharkCoolerDevice.kt",
-      "error": "402 Insufficient Balance (request_id: 659675d9-5885-4dcc-a089-7783111f7b68) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c439c50f-210e-438c-98d7-246c01af554c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Integrations/CatPrinter/CatPrinter.swift",
@@ -67,12 +67,12 @@
     {
       "swift": "Moblin/Integrations/GoPro/GoProDevice.swift",
       "kotlin": "app/src/main/java/com/moblin/android/integrations/gopro/GoProDevice.kt",
-      "error": "402 Insufficient Balance (request_id: 84ff3e2f-0da3-475c-a3a7-ffde7cd62627) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 5d05d3d9-fa9f-4730-861d-f11d94102e43) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Integrations/Tesla/TeslaVehicle.swift",
       "kotlin": "app/src/main/java/com/moblin/android/integrations/tesla/TeslaVehicle.kt",
-      "error": "402 Insufficient Balance (request_id: 63601774-29ed-485c-ab17-808692ccc696) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 3728ebd0-ffee-4b91-8737-b6839372f063) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Integrations/TtsMonster/TtsMonster.swift",
@@ -92,17 +92,12 @@
     {
       "swift": "Moblin/Media/HaishinKit/Codec/Audio/AudioEncoder.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/codec/audio/AudioEncoder.kt",
-      "error": "402 Insufficient Balance (request_id: b07b5d94-43e2-4321-9c90-46969a225826) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8fa97ba7-e6a0-4038-ad13-01e152098fc8) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Codec/Video/VideoEncoderSettings.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/codec/video/VideoEncoderSettings.kt",
       "error": "402 Insufficient Balance (request_id: d8f84052-c582-4d68-aa10-0281be752848) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
-      "swift": "Moblin/Media/HaishinKit/Extension/VTDecompressionSession+Extension.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/extension/VTDecompressionSession+Extension.kt",
-      "error": "402 Insufficient Balance (request_id: d76bd560-8d27-4c29-ad86-f240210de2da) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift",
@@ -127,7 +122,7 @@
     {
       "swift": "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioUnit.kt",
-      "error": "402 Insufficient Balance (request_id: a12ea0c5-8d3c-4fa0-a6c5-18c9a8736d9c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 6896d0ed-1046-4f5a-b26e-1def40116a8c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Media/MacScreenCapture.swift",
@@ -142,7 +137,7 @@
     {
       "swift": "Moblin/Media/HaishinKit/Media/Processor.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/Processor.kt",
-      "error": "402 Insufficient Balance (request_id: f7db5b4c-5d5f-47d4-9972-9dcb463e0e36) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: bd9f89f9-a89e-4d51-bbf7-aa1c79c3af73) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Media/Video/BufferedVideo.swift",
@@ -157,17 +152,17 @@
     {
       "swift": "Moblin/Media/HaishinKit/Media/Video/VideoCaptureSession.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/VideoCaptureSession.kt",
-      "error": "402 Insufficient Balance (request_id: eaf1ef59-48cc-48a2-a111-7d7f5863911d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 2e36b803-ed0d-4e45-88f7-294b41a61559) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Media/Video/VideoEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/VideoEffect.kt",
-      "error": "402 Insufficient Balance (request_id: f47e7b7e-e8b1-4962-bad0-c145dc65f04f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 222e1b26-aa8d-475e-adfb-9b9a07e5161b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/VideoEffectsProcessor.kt",
-      "error": "402 Insufficient Balance (request_id: 4c20ddf7-98a1-4b00-96e9-e0dc9aad7c05) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 61498750-4d42-4d9f-bc9d-9c4207a70b53) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Media/Video/VideoUnit.swift",
@@ -207,12 +202,12 @@
     {
       "swift": "Moblin/Media/HaishinKit/Mpeg/MpegTsWriter.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/MpegTsWriter.kt",
-      "error": "402 Insufficient Balance (request_id: 6cec82cc-dcfa-44fa-90a5-a3add5ea46e8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 359591da-7a7d-4315-82c8-047bd1c9bd68) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Rist/RistStream.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/rist/RistStream.kt",
-      "error": "402 Insufficient Balance (request_id: e37c7c19-3b8b-4f26-b3bf-31a1992161ad) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d8d7ce41-e704-4268-8640-2d5f632f5be6) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Srt/SrtSender.swift",
@@ -227,7 +222,7 @@
     {
       "swift": "Moblin/Media/HaishinKit/Srt/SrtStreamOfficial.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/srt/SrtStreamOfficial.kt",
-      "error": "402 Insufficient Balance (request_id: 107c1cf4-0f07-4f6d-9a35-0c8fd49335bf) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: e458fd05-7fd9-4c1b-b88e-0b2b925a4a80) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/HaishinKit/Util/ByteReader.swift",
@@ -242,12 +237,12 @@
     {
       "swift": "Moblin/Media/HaishinKit/Whip/WhipStream.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/whip/WhipStream.kt",
-      "error": "402 Insufficient Balance (request_id: acdfe1da-43a6-43b4-b52e-703eb772ade7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0ed88f06-a5ae-4988-af31-ea419db3a269) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/MobcamStream/MobcamIngestClient.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/mobcamstream/MobcamIngestClient.kt",
-      "error": "402 Insufficient Balance (request_id: a74a1972-367a-49d9-8939-331b04590476) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 41194f3a-b6f4-4cf5-8933-9548b21f19fe) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/MobcamStream/MobcamStreamProtocol.swift",
@@ -262,7 +257,7 @@
     {
       "swift": "Moblin/Media/RtmpServer/RtmpServer.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/rtmpserver/RtmpServer.kt",
-      "error": "402 Insufficient Balance (request_id: 121d1b5e-95a4-4b37-96bc-9da573620474) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 37fa8868-e634-4003-91d5-521333e4076a) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/RtmpServer/RtmpServerChunkStream.swift",
@@ -272,7 +267,7 @@
     {
       "swift": "Moblin/Media/RtmpServer/RtmpServerClient.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/rtmpserver/RtmpServerClient.kt",
-      "error": "402 Insufficient Balance (request_id: cf04926e-1af1-459b-8781-6dfcd9eae907) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 15a14c5d-25bb-49c7-b42f-351c92d02575) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/RtspClient/RtspClient.swift",
@@ -287,17 +282,12 @@
     {
       "swift": "Moblin/Media/Srtla/Client/RemoteConnection.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/srtla/client/RemoteConnection.kt",
-      "error": "402 Insufficient Balance (request_id: e6567c4a-91c9-4706-abc8-ef5ad1b4f293) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
-      "swift": "Moblin/Media/Srtla/Client/SrtAckDeduplicator.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/media/srtla/client/SrtAckDeduplicator.kt",
-      "error": "402 Insufficient Balance (request_id: a35d3540-8fbf-4464-b058-93e52b7dd18d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: fbd4aaeb-f0f3-4192-99f5-f3fafe48cada) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/Srtla/Client/SrtlaClient.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/srtla/client/SrtlaClient.kt",
-      "error": "402 Insufficient Balance (request_id: 7f7910de-269d-4a91-b7f9-3f25ad575efa) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 5a4fa888-b2b6-40d2-98e0-9130827a9c4e) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Media/Webrtc/WebrtcCommon.swift",
@@ -307,12 +297,12 @@
     {
       "swift": "Moblin/Media/Webrtc/WebrtcIngestClient.swift",
       "kotlin": "app/src/main/java/com/moblin/android/media/webrtc/WebrtcIngestClient.kt",
-      "error": "402 Insufficient Balance (request_id: fa3339e6-6767-4ad8-bcc3-770f65fc295d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 68989c91-8e6b-40d2-8f82-f10bbf3039d2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/MoblinApp.swift",
       "kotlin": "app/src/main/java/com/moblin/android/MoblinApp.kt",
-      "error": "402 Insufficient Balance (request_id: 31d76365-31f8-47ea-b173-5109824a8d15) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 61857e2f-fa66-4a63-99e8-5e2bd8173326) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Moblink/MoblinkStreamer.swift",
@@ -327,12 +317,12 @@
     {
       "swift": "Moblin/RemoteControl/RemoteControl.swift",
       "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControl.kt",
-      "error": "402 Insufficient Balance (request_id: e6e608f0-45dd-4ff2-bfff-6efb24b65cca) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 82d1fd76-b4df-420d-8c77-bb974aef844f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/RemoteControl/RemoteControlAssistant.swift",
       "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAssistant.kt",
-      "error": "402 Insufficient Balance (request_id: 45cca5f9-2256-42c0-9c2a-e1911c6d9ac5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 530864b6-1961-4bff-b7e4-9ff7c5aa26b6) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/RemoteControl/RemoteControlChatConfigValidation.swift",
@@ -342,32 +332,27 @@
     {
       "swift": "Moblin/RemoteControl/RemoteControlMacrosValidation.swift",
       "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlMacrosValidation.kt",
-      "error": "402 Insufficient Balance (request_id: 11c7bd7b-2fde-42db-a88c-9f906a613ba5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: fb63b807-63a3-4460-80e1-37ad002d6f6b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift",
       "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidation.kt",
-      "error": "402 Insufficient Balance (request_id: 4b962101-afd6-4063-a5fb-cc44045b51f0) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b962e1ec-22ac-4f01-81b4-125932b11433) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/RemoteControl/RemoteControlStreamConfigValidation.swift",
       "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidation.kt",
-      "error": "402 Insufficient Balance (request_id: 246d4dd1-0146-4f96-9d12-6dc1f6d580b8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: bf419baf-1a08-4108-bc8c-bcae923f6243) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/RemoteControl/RemoteControlStreamer.swift",
       "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamer.kt",
-      "error": "402 Insufficient Balance (request_id: 4e26c62f-55c0-44e6-9d65-30dc943bd1f7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 942cf1ac-86b5-4d05-9d30-011be432a1c9) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/StreamingPlatforms/Doink/DoinkApi.swift",
       "kotlin": "app/src/main/java/com/moblin/android/streamingplatforms/doink/DoinkApi.kt",
       "error": "402 Insufficient Balance (request_id: 0fdc92cf-5551-4a57-9fa2-c9cda09a60c1) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
-      "swift": "Moblin/StreamingPlatforms/Doink/DoinkAuth.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/streamingplatforms/doink/DoinkAuth.kt",
-      "error": "402 Insufficient Balance (request_id: 1e761651-589a-44fa-9241-6a3e4b35ead2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/StreamingPlatforms/Kick/KickApi.swift",
@@ -377,12 +362,12 @@
     {
       "swift": "Moblin/StreamingPlatforms/Kick/KickPusher.swift",
       "kotlin": "app/src/main/java/com/moblin/android/streamingplatforms/kick/KickPusher.kt",
-      "error": "402 Insufficient Balance (request_id: 9eff8aaf-58a5-4ddc-96f6-9e4d2c593fbe) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cc0c83d2-c914-4636-8215-fdfa273418c0) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/StreamingPlatforms/OpenStreamingPlatform/OpenStreamingPlatformChat.swift",
       "kotlin": "app/src/main/java/com/moblin/android/streamingplatforms/openstreamingplatform/OpenStreamingPlatformChat.kt",
-      "error": "402 Insufficient Balance (request_id: 0354a7f8-45ec-4502-911c-12c72f49bcb0) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: dcaf093e-6c02-458f-9064-189da4dd3fd7) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/StreamingPlatforms/Twitch/TwitchApi.swift",
@@ -392,7 +377,7 @@
     {
       "swift": "Moblin/StreamingPlatforms/Twitch/TwitchChat.swift",
       "kotlin": "app/src/main/java/com/moblin/android/streamingplatforms/twitch/TwitchChat.kt",
-      "error": "402 Insufficient Balance (request_id: cb170a0d-3235-4837-9b82-b0a9c721d913) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 5de0478b-fcef-44c9-8f08-ba9c9db94230) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/StreamingPlatforms/YouTube/YouTubeApi.swift",
@@ -407,7 +392,7 @@
     {
       "swift": "Moblin/Various/ChatBotCommand.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/ChatBotCommand.kt",
-      "error": "402 Insufficient Balance (request_id: 925dcc58-768d-4971-a14c-46de0fee7530) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: f880e5f1-2ef4-4a50-851b-22c30336ee95) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/ChatTextToSpeech.swift",
@@ -415,29 +400,19 @@
       "error": "402 Insufficient Balance (request_id: 85c6f91c-771f-4c0f-a9bf-0ea75754f905) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
-      "swift": "Moblin/Various/FeatureVideos.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/various/FeatureVideos.kt",
-      "error": "402 Insufficient Balance (request_id: 7c830b01-24af-467b-9811-48ff674ecd58) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
       "swift": "Moblin/Various/MacUpdate.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/MacUpdate.kt",
       "error": "402 Insufficient Balance (request_id: 50043422-728a-4631-a676-49aec7293a91) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
-      "swift": "Moblin/Various/Managers/WeatherManager.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/various/managers/WeatherManager.kt",
-      "error": "402 Insufficient Balance (request_id: a77a81d8-b0b4-4001-add6-2f18ba24128c) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
       "swift": "Moblin/Various/Media.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/Media.kt",
-      "error": "402 Insufficient Balance (request_id: 1f40506c-3759-4c64-a6c0-c4c3d66acbc3) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 14a601a9-5874-4c3c-8aaf-b69ce4b8eb1b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/MoblinSettingsUrl.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/MoblinSettingsUrl.kt",
-      "error": "402 Insufficient Balance (request_id: f4b925d0-4ec3-4561-9bf1-76e65c3e5e53) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: ee4dbd5a-126f-41fc-94de-5ce9bd6eafef) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/Chat/ChatProvider.swift",
@@ -447,7 +422,7 @@
     {
       "swift": "Moblin/Various/Model/Model.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/Model.kt",
-      "error": "402 Insufficient Balance (request_id: 97ad5c1e-2ac3-45d2-af78-7321f9acf687) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 6b5a4d03-7b2e-48ff-b6b4-aaeeea128f34) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelAppMode.swift",
@@ -457,37 +432,37 @@
     {
       "swift": "Moblin/Various/Model/ModelAudio.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelAudio.kt",
-      "error": "402 Insufficient Balance (request_id: 1bccc286-5ecd-4703-b0e8-80a0704adaf8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0429b4cc-0462-4260-a94c-d98953342c75) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelAudioMixer.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelAudioMixer.kt",
-      "error": "402 Insufficient Balance (request_id: 1ecf6491-6721-4a2f-9204-297808741ee5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 87c1cfdf-2a12-43c1-8357-990824b23c3b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelBlackSharkCoolerDevice.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelBlackSharkCoolerDevice.kt",
-      "error": "402 Insufficient Balance (request_id: 66caaecd-d6c3-48f9-a676-9fb122b0e79d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d66e3098-f81a-4422-b6ee-4e02bfe50f15) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelCamera.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelCamera.kt",
-      "error": "402 Insufficient Balance (request_id: 45cc1867-ccba-4717-9db2-4aeffdd7b09a) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 3ff6ed3f-5aa6-427c-9a3f-967348e160cf) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelCatPrinters.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelCatPrinters.kt",
-      "error": "402 Insufficient Balance (request_id: 95b5a25d-44cf-401a-9cf7-beed293cc273) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 81f9ae0f-9d87-4718-9e31-464394fbdeea) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelChat.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelChat.kt",
-      "error": "402 Insufficient Balance (request_id: 94fca89c-6921-4c9d-87bf-c070e1c92b6c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: af8162a3-c555-4bac-ac8d-31cd6020cddb) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelChatBot.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelChatBot.kt",
-      "error": "402 Insufficient Balance (request_id: 74c5400f-4436-4513-a577-30f2518f9644) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b8c283f9-9804-49d4-af96-0aab281adc93) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelDoink.swift",
@@ -500,16 +475,6 @@
       "error": "402 Insufficient Balance (request_id: b703eaf7-299e-479d-bf2d-a220f94477d3) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
-      "swift": "Moblin/Various/Model/ModelMacGlobalHotkeys.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMacGlobalHotkeys.kt",
-      "error": "402 Insufficient Balance (request_id: 1079767f-b924-421a-b1db-a05e2d36743d) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
-      "swift": "Moblin/Various/Model/ModelMacStatusItem.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMacStatusItem.kt",
-      "error": "402 Insufficient Balance (request_id: 7dcf9e73-417f-4d63-862b-9a9bc1a0425b) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
       "swift": "Moblin/Various/Model/ModelMacUpdate.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMacUpdate.kt",
       "error": "402 Insufficient Balance (request_id: f5fb0389-2c26-4f4a-a739-8f4616cdffae) (path: /anthropic/v1/messages, type: billing_error)"
@@ -517,67 +482,67 @@
     {
       "swift": "Moblin/Various/Model/ModelMacros.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMacros.kt",
-      "error": "402 Insufficient Balance (request_id: 185aaa87-059d-40ae-aaee-fde193b3e1c7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0e9e2682-4742-46d5-9ac2-5322f740cf8f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelMediaPlayer.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMediaPlayer.kt",
-      "error": "402 Insufficient Balance (request_id: 8b0abdf0-0fbd-4876-8792-5305957406af) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b7fd2ae5-7fc4-4ee2-8086-cec291fa3ffb) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelMobcamClient.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMobcamClient.kt",
-      "error": "402 Insufficient Balance (request_id: c2e03949-9e43-4799-9105-7a85cc227cd3) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cdbc8c32-708c-4b15-969f-7923970955d2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelMoblinCloud.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMoblinCloud.kt",
-      "error": "402 Insufficient Balance (request_id: 4c1f9a7f-edd7-4e04-a727-edc3ae40017b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 30334767-49b2-49cb-b546-a224b680e7ec) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelMoblink.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMoblink.kt",
-      "error": "402 Insufficient Balance (request_id: d3f5f0e2-0ec8-4c55-aee0-eb88d959fea9) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 983f33bd-b21b-48ff-b0a8-3cd1edf45878) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelObs.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelObs.kt",
-      "error": "402 Insufficient Balance (request_id: d290a101-496a-4f77-ab2a-02d311475a6d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c02b57fe-d728-4087-b104-0f77fd40d2e8) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelRecording.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRecording.kt",
-      "error": "402 Insufficient Balance (request_id: 276d3b95-2a4b-479b-86a6-f4edfeec94a6) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 1708ef40-5093-4d7c-9c1c-e19104b38ad8) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelRemoteControl.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControl.kt",
-      "error": "402 Insufficient Balance (request_id: e440bcb1-7691-45f8-994a-045c68460fb6) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: be8cf1f5-de8d-4a9b-bb2d-d3663a5b5105) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelRemoteControlChat.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlChat.kt",
-      "error": "402 Insufficient Balance (request_id: 0e459d5b-f29b-4eb2-8b3f-4d6871c48c37) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b48f48e7-3787-4fda-843c-69d61061b1a3) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelRemoteControlMacros.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlMacros.kt",
-      "error": "402 Insufficient Balance (request_id: 5375270b-d033-4f6e-9e00-5c230aafc7a3) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a0c48fe1-4bfa-422e-9ceb-9058a9b68e33) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelRemoteControlScenes.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt",
-      "error": "402 Insufficient Balance (request_id: 103c1acb-2690-408e-993a-d9c803bc36d7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 088d5b8b-3d1b-4e92-8d2f-a767ad19c24a) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlSettingsUpdate.kt",
-      "error": "402 Insufficient Balance (request_id: 9ae3a6ea-5273-4a5d-b0c3-ca1de8749e18) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 01bfca93-48ff-4fee-b9cc-5ca5d106b108) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelRemoteControlStreams.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlStreams.kt",
-      "error": "402 Insufficient Balance (request_id: 849d5744-dc19-4e93-8535-35cd4a99631d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7b8121e2-9319-4f95-82c5-2cd6793a1d1b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelResolvedScene.swift",
@@ -587,27 +552,27 @@
     {
       "swift": "Moblin/Various/Model/ModelRtmpServer.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRtmpServer.kt",
-      "error": "402 Insufficient Balance (request_id: a1579f49-693a-4ffb-bf26-720d2736f94e) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 014f1203-0fb0-46e8-97f4-b9af8da90bd1) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelRtspClient.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRtspClient.kt",
-      "error": "402 Insufficient Balance (request_id: e70720a2-a7e9-4bb6-8875-b5410cb584e9) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8829f76a-1bb5-4da8-a813-95388724de1c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelScene.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelScene.kt",
-      "error": "402 Insufficient Balance (request_id: e22ae903-8830-4ae1-8a99-8b0e31a3f709) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a1979ed6-0385-4c28-b6aa-09e549356701) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelSceneEditor.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelSceneEditor.kt",
-      "error": "402 Insufficient Balance (request_id: b5896a0b-5eda-4bc2-94d2-7152ee825165) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: faf618c5-11c7-4a7d-8b04-814d5200b16f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelScreenCapture.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelScreenCapture.kt",
-      "error": "402 Insufficient Balance (request_id: 0c5c9e11-06db-44e1-8c9c-53c86bcbd26f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: dec3ff1a-e5db-4201-b327-96641c72697c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelSettingsImportExport.swift",
@@ -617,27 +582,27 @@
     {
       "swift": "Moblin/Various/Model/ModelSettingsUrl.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelSettingsUrl.kt",
-      "error": "402 Insufficient Balance (request_id: 276fb8fd-3cec-44d4-a68a-1c5014aa4258) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d04c0c11-8815-4457-b966-5fa6df95a941) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelSrtClient.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelSrtClient.kt",
-      "error": "402 Insufficient Balance (request_id: 48e8962c-6cdb-4ea2-bf8b-8d743f83dbfc) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a710cb50-92d7-4682-bfde-2a324439ceaa) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelStream.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelStream.kt",
-      "error": "402 Insufficient Balance (request_id: 80e4cd8a-f635-49ac-baad-d540589985fa) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8f6e7b34-4b89-4afc-b7b4-e6f7e2321694) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelStreamWizard.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelStreamWizard.kt",
-      "error": "402 Insufficient Balance (request_id: 236b9f61-498e-48c5-88f7-d0de315efe1a) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8b148722-692d-46f9-b36c-ca4a9bade53d) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelTwitch.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelTwitch.kt",
-      "error": "402 Insufficient Balance (request_id: 1c61b2ae-d5db-4c93-a76e-55120f21bf45) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 245d22cd-b2c5-4bb0-aefd-f2c97c53607b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelWebBrowser.swift",
@@ -647,7 +612,7 @@
     {
       "swift": "Moblin/Various/Model/ModelWhipServer.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelWhipServer.kt",
-      "error": "402 Insufficient Balance (request_id: e3593c84-9322-4217-b2db-7913d9cfcd6c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 5fadcd0e-d19f-4a50-8040-96c376305238) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Model/ModelWorkoutDevice.swift",
@@ -657,17 +622,17 @@
     {
       "swift": "Moblin/Various/Settings/Settings.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/settings/Settings.kt",
-      "error": "402 Insufficient Balance (request_id: 31cf1bd3-70fc-4d97-b51a-61fad66a8201) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 38249d32-c98a-4b7c-8745-07d714fe912b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Settings/SettingsAudio.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/settings/SettingsAudio.kt",
-      "error": "402 Insufficient Balance (request_id: b895a37a-b977-41b6-929c-2db5c5f88290) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 82529dbf-e034-4a28-b01b-33ba025224bf) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Settings/SettingsChat.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/settings/SettingsChat.kt",
-      "error": "402 Insufficient Balance (request_id: 67b9c4a7-cfc2-4566-b114-b5953690c116) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 87815699-aca4-4925-933c-0b5ca70b2115) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Settings/SettingsDebug.swift",
@@ -692,12 +657,12 @@
     {
       "swift": "Moblin/Various/Settings/SettingsMacros.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/settings/SettingsMacros.kt",
-      "error": "402 Insufficient Balance (request_id: ded1241b-c00f-4fcc-a042-0ba51e56c4c6) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 9cfbdcb8-c1e9-485c-af00-91405dae0830) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Settings/SettingsQuickButtons.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/settings/SettingsQuickButtons.kt",
-      "error": "402 Insufficient Balance (request_id: 24569b01-cf98-4214-b487-887d9cc70c30) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7ca6e0a6-4034-4ef2-9006-f974987de22f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Settings/SettingsRemoteControl.swift",
@@ -707,7 +672,7 @@
     {
       "swift": "Moblin/Various/Settings/SettingsScene.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/settings/SettingsScene.kt",
-      "error": "402 Insufficient Balance (request_id: ed2e8863-1dc4-4b77-bab5-ebb2caf9ea9b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c67d6971-6711-41c5-bd4b-68d301578381) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/Settings/SettingsScreenCapture.swift",
@@ -717,7 +682,7 @@
     {
       "swift": "Moblin/Various/Settings/SettingsStream.swift",
       "kotlin": "app/src/main/java/com/moblin/android/various/settings/SettingsStream.kt",
-      "error": "402 Insufficient Balance (request_id: 34b4c2d6-50ab-45d2-88d0-b3c082d989ce) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7084da32-84d2-4e30-b88e-3e9ca25c6b76) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/Various/SpeechSynthesizer.swift",
@@ -737,7 +702,7 @@
     {
       "swift": "Moblin/VideoEffects/Alerts/AlertsEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/alerts/AlertsEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 7c6145fa-2d6b-4a79-9699-65bea91bcba7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 017cde6f-4d77-4270-b03b-d4ea6062a28c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/Alerts/AlertsEffectFace.swift",
@@ -747,37 +712,32 @@
     {
       "swift": "Moblin/VideoEffects/Alerts/AlertsEffectMedia.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/alerts/AlertsEffectMedia.kt",
-      "error": "402 Insufficient Balance (request_id: d52d3de1-065e-4765-af3e-8f7cc8d7a609) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 26111b91-c45f-4aa8-9994-27148f2302f7) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/BeautyEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/BeautyEffect.kt",
-      "error": "402 Insufficient Balance (request_id: b489ce50-ea23-4732-a804-49472f0ed10c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 7, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 9cff056c-9a6c-4d8c-8cd9-b7ad5600fbbb) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/VideoEffects/Browser/BrowserEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 12cf0e7c-159d-4f15-b6ad-b173ed0d56be) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
-      "swift": "Moblin/VideoEffects/Browser/BrowserEffectFiles.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffectFiles.kt",
-      "error": "402 Insufficient Balance (request_id: 70206254-f407-4a64-b1f2-20aa017d4fe1) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8abae383-4cdb-481f-aa04-41b865858cbf) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/ChatEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/ChatEffect.kt",
-      "error": "402 Insufficient Balance (request_id: ee33e211-de68-47f5-a233-c1b436ddab6c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c66e87fd-80e7-4aef-8cac-5b66a33b7db9) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/EffectUtils.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/EffectUtils.kt",
-      "error": "402 Insufficient Balance (request_id: a9595dd9-8339-4de7-990c-f1ecff44aef5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 5f8ce720-bc50-488a-8901-c799e3fba84d) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/VideoEffects/FaceEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/FaceEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 70ed2cc2-fc87-4bce-9487-ef6259a311e4) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d716a45f-d19f-4eb2-9ca8-78e90b0dc9bb) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/MapEffect.swift",
@@ -787,17 +747,17 @@
     {
       "swift": "Moblin/VideoEffects/PngTuberEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/PngTuberEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 097649bf-e552-470f-83dc-168119f710b9) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: ffbecb7c-555e-47e2-91a6-89ae5b7b8d5e) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/PomodoroTimerEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/PomodoroTimerEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 84d36308-3c5e-44d9-b758-f6ddfc005a74) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7623749a-00eb-4183-b20f-3cfb8a0a97ec) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/ReactionEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/ReactionEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 19cba3da-c357-4864-b527-e3c1437f20c4) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 543ab06e-7282-42e5-90a1-86e5a39442db) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/ReactionEffectDragon.swift",
@@ -807,497 +767,497 @@
     {
       "swift": "Moblin/VideoEffects/ReactionEffectSwarmIt.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/ReactionEffectSwarmIt.kt",
-      "error": "402 Insufficient Balance (request_id: d680cfb9-f6df-4c90-a536-c99156e3a599) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 64818dfa-2a05-4eca-b020-0afd662c2e83) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/VideoEffects/Replay/ReplayEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/replay/ReplayEffect.kt",
-      "error": "402 Insufficient Balance (request_id: a44f9846-434c-440d-846e-50bdbd0c5562) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 6feb31ef-7c75-40c4-8554-31aedf9a994f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/ShapeEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/ShapeEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 250361c0-e526-4781-affc-40f03fac1fb6) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: fb2ff8a3-143c-4189-ac1d-3e790deeb4ba) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/SmoothMapEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/SmoothMapEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 3bd36178-0842-428f-aaf2-a8f68ec87e4a) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b8f9dded-68f2-4f19-a53e-32c0d7d93b21) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/Text/TextEffectFormatter.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/text/TextEffectFormatter.kt",
-      "error": "402 Insufficient Balance (request_id: 8a2b12e2-d49b-4548-a296-546f34f9aeff) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 1a32ac58-6cba-425b-83f4-d705b59cce07) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/VideoEffects/VTuber/VTuberEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/vtuber/VTuberEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 4e727614-9e9f-490f-b5bb-be6933c2d16b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 40194736-5287-4825-ac23-d9da81f7e979) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/VTuber/VTuberLive2DEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/vtuber/VTuberLive2DEffect.kt",
-      "error": "402 Insufficient Balance (request_id: 8276e8ec-9835-4ab8-bf49-3b6b127ec333) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 758af002-90dc-4ad5-ad49-4f6c5e178802) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/VideoSourceEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/VideoSourceEffect.kt",
-      "error": "402 Insufficient Balance (request_id: e12407a7-5779-4a15-954d-2e920c6e0e38) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 778ef76e-9279-4c7f-a9a8-f0f81f83d1e2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/VideoEffects/WheelOfLuckEffect.swift",
       "kotlin": "app/src/main/java/com/moblin/android/videoeffects/WheelOfLuckEffect.kt",
-      "error": "402 Insufficient Balance (request_id: f7fb3e50-b3d9-4dd3-915b-c47db39bcbdc) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c348ba35-305c-4e71-a2f5-7bec8ea0b30f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/ControlBarLandscapeView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/ControlBarLandscapeView.kt",
-      "error": "402 Insufficient Balance (request_id: 0b2f1734-4f4d-439f-a110-14439ae2467e) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 1add9b91-a7d9-4a2d-a908-4291b06ea77f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/ControlBarPortraitView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/ControlBarPortraitView.kt",
-      "error": "402 Insufficient Balance (request_id: 933361ea-fc0e-4382-8550-b671fa04c8a2) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0132a37b-31ff-4414-a361-578d55a78d70) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/Chat/QuickButtonChatModerationView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/chat/QuickButtonChatModerationView.kt",
-      "error": "402 Insufficient Balance (request_id: f4b0ba54-e15d-4e31-a31a-ff47a63ab86b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8527d677-1262-481c-93b6-2a2d663849be) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/Chat/QuickButtonChatView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/chat/QuickButtonChatView.kt",
-      "error": "402 Insufficient Balance (request_id: ea7c867d-7a54-4802-9ad2-a20eea1e09d3) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cc8a5bf8-4cac-4019-b802-c65e00b92030) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/QuickButtonGoProView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonGoProView.kt",
-      "error": "402 Insufficient Balance (request_id: 62f8c5ce-ba03-4727-905a-6be14214d145) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 82a6bfb0-fb80-4f44-ac2a-19f1a85863fe) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/QuickButtonLivePlaceView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonLivePlaceView.kt",
-      "error": "402 Insufficient Balance (request_id: d3496003-68b5-4c8e-9578-65ee80c15bb9) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: eb192acd-1a38-4cc0-91d4-5f3552b0ebe1) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/QuickButtonLiveView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonLiveView.kt",
-      "error": "402 Insufficient Balance (request_id: ae38aade-0969-4c55-af54-27b67f344139) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 812dc0e8-eda4-44f3-93b0-3cd497f98875) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/QuickButtonMicView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonMicView.kt",
-      "error": "402 Insufficient Balance (request_id: 95ee994f-4192-44d3-89f5-9cc282c4343f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: f0be5684-15ba-4d30-9d0a-d130eb48be16) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/QuickButtonReactionsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonReactionsView.kt",
-      "error": "402 Insufficient Balance (request_id: 136e7d41-6fe5-406c-90c3-bd9759f714af) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 69026a0c-62d2-4792-bf44-bad48a76bf2f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/QuickButtonSceneWidgetsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonSceneWidgetsView.kt",
-      "error": "402 Insufficient Balance (request_id: 09cdb9a5-cefe-4465-a669-55560c7a3d69) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 187734af-f148-42aa-abbc-e4d7f19c12f7) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/QuickButtonSoundBoardView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonSoundBoardView.kt",
-      "error": "402 Insufficient Balance (request_id: 8d65c1ef-de7c-479f-9b45-253006e12702) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a9be8f83-8ba0-482c-8a26-31c09b810134) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/QuickButtonWidgetControlsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonWidgetControlsView.kt",
-      "error": "402 Insufficient Balance (request_id: 5a00257d-acaf-465b-9573-f14d01f81c57) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7e89949d-128a-4721-900d-5ba95cde5e6c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometry.kt",
-      "error": "402 Insufficient Balance (request_id: 5fecf6c0-85f2-43ef-b74f-a348e699ef89) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 702483a1-a290-40a7-a804-9d2ff8fa96e8) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorView.kt",
-      "error": "402 Insufficient Balance (request_id: b1649a04-c7bd-4d64-9039-43dc5fa4b0aa) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7bd79011-10bf-44c7-af8a-2fa58aabd863) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButtonsFilterView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/QuickButtonsFilterView.kt",
-      "error": "402 Insufficient Balance (request_id: b07e2348-1492-4f38-81b3-89fff1f7f511) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d95c7495-8d96-4cbb-8b35-805ceddcd2e1) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/QuickButtonsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/QuickButtonsView.kt",
-      "error": "402 Insufficient Balance (request_id: a5e8230c-327e-491c-9d58-5c8c38b556a1) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 086bcaee-3de8-4d25-a8b8-cad8ce895d4a) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ControlBar/RemoteControlAssistant/ControlBarRemoteControlAssistantView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/remotecontrolassistant/ControlBarRemoteControlAssistantView.kt",
-      "error": "402 Insufficient Balance (request_id: 9aa7ddc2-9435-4934-b4a8-8a139e87fff3) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 506f9df5-c773-4988-a5df-5099f982c314) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/ExternalDisplay/ExternalDisplayView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/externaldisplay/ExternalDisplayView.kt",
-      "error": "402 Insufficient Balance (request_id: f7adebde-077f-4afe-8353-a004ea653a30) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 956086cd-7619-46f4-9770-f190e34b306b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/MainView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/MainView.kt",
-      "error": "402 Insufficient Balance (request_id: f98b7741-437b-4170-add1-ec9ddb1e7d4d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0144f5bd-0267-4c98-b892-ac064dc33303) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/About/AboutSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/about/AboutSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: c1067f20-4442-44c0-9984-d24c9701a114) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 82b87900-c559-443a-a168-6a127df8e283) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/About/AboutVersionHistorySettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/about/AboutVersionHistorySettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 1bd98196-a64b-4340-b266-864d53f9b5de) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 00102ca6-ee10-4006-8180-acf316db3ac8) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/AppleMusic/AppleMusicSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/applemusic/AppleMusicSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 72b9d665-d38d-4a00-8521-58afa79119f1) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 1cfddba8-e02f-492e-a622-3a9c9498a159) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Audio/AudioSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/audio/AudioSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: a04c2f02-366e-450a-95f1-c63f75b6c1bd) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 92b1ebbb-bbae-4f4c-a9ad-0fa1384be419) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Audio/BuiltInMicsListView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/audio/BuiltInMicsListView.kt",
-      "error": "402 Insufficient Balance (request_id: 2eab7994-fd9d-45e2-9382-d5d6faa32eba) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 14fdfc11-9f8c-411f-be17-c024b430bc00) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Audio/MicMixerView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/audio/MicMixerView.kt",
-      "error": "402 Insufficient Balance (request_id: b43c7c7e-45d2-40c9-a1d3-e5c9d1f2bc43) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a65d6053-f481-42f6-b4e3-8d8175c16661) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Audio/MicsDelaySettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/audio/MicsDelaySettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 9c582e52-4bf8-4f6e-a159-3a968873510d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c8c75323-7e1c-4c49-bfa5-d94685c68523) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Audio/MicsGainSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/audio/MicsGainSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: b144ce98-0833-47ac-9eca-bb5653a0f18e) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 3c286c84-1c97-45dd-afd4-c58ae7f01cb5) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDeviceSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/blacksharkcoolers/BlackSharkCoolerDeviceSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 841dfeec-a82e-47d8-9709-766ca1c71991) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 133af1c3-9647-47b9-b15e-646a471028d4) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDevicesSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/blacksharkcoolers/BlackSharkCoolerDevicesSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: bb9f9cb0-df34-4039-885c-eecfe1fa16d6) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 07d5b341-7eef-4e96-8e0d-6320db7831d2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Camera/CameraSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/camera/CameraSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 699a5eff-8680-468f-bfda-8c2888d0387a) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: e65f5e33-4eda-4c47-8009-5eae5b06bf2e) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Camera/MirrorFrontCamera/MirrorFrontCameraView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/camera/mirrorfrontcamera/MirrorFrontCameraView.kt",
-      "error": "402 Insufficient Balance (request_id: ef3d7b09-0fd6-4877-86b4-650f7a6c636f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 165f3687-84ca-43d6-9dbd-7bca989cdc1c) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Settings/CatPrinters/CatPrinterSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/catprinters/CatPrinterSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: ed1bf4a5-a8a8-4f63-b23a-9b2168e8eb98) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cda85aed-7204-415f-9fc0-42409f3ac543) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/CatPrinters/CatPrintersSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/catprinters/CatPrintersSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: ff20be37-c960-4b5b-a58f-3270d41d3421) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 4fb87834-daf0-40a7-b828-c52a1c1c07d3) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Chat/ChatBotSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/chat/ChatBotSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: da09a9eb-a9cd-4c46-945a-b568bb16a9a8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 38ebc594-e103-4a24-9143-3f38b6cb885b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Chat/ChatNicknamesSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/chat/ChatNicknamesSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 7cdee488-ac96-402b-b4cf-adabca6c0fd8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 61726812-c818-41be-abc0-02e0e1165abb) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Chat/ChatSettingsAppearanceView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsAppearanceView.kt",
-      "error": "402 Insufficient Balance (request_id: 3850f767-94bf-4cbf-8426-3e60a10ae61d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0da2527a-716f-4039-8964-b9975d8d8e8a) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Chat/ChatSettingsLayoutView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsLayoutView.kt",
-      "error": "402 Insufficient Balance (request_id: 4586c921-5b62-4adc-81b8-4d01f5822140) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: fd7b966d-8a57-4088-b386-084e9db619dd) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Chat/ChatSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 4e20c3bc-79d9-46ac-9e52-85dca94f5f96) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: f383244f-6e38-4fa7-85a9-4d57f4bb6551) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Debug/DebugSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/debug/DebugSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: de4170c5-6ec0-4c9c-8ac9-30e1488d5b95) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 576cf948-1f7d-4640-8099-f9bad667327d) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 275fb753-d769-48ad-ae72-bd02fd5c4ce5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: e949e3d3-934d-4503-9310-351afb1854b6) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: bb376260-d144-43ca-8770-75b772231258) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 4bccb384-f87a-444d-8549-faf66fa882f1) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamsSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorStreamsSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 4ef694fd-9bb8-4ec7-8fb0-8f3f8144139d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d85ab39c-6ec1-4bce-89d0-5cdc59dab234) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Display/DisplaySettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/display/DisplaySettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 51f04df4-b109-4a58-8212-7dac7ebbcf5e) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 07112afa-daa0-4fa6-84c3-fb2595cc1935) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Display/LocalOverlays/LocalOverlaysStatusSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/display/localoverlays/LocalOverlaysStatusSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 1cae7a81-6ddd-4073-9fc4-89d9e60ad153) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 05fa417d-6473-4e05-b8ec-d10f5b4ad2d6) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Display/LocalOverlays/LocalOverlaysZoomAndSceneControlsSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/display/localoverlays/LocalOverlaysZoomAndSceneControlsSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 7ced5b01-6cbd-46c1-a763-0414d5800a34) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 6779c1fb-c243-4428-8646-996ff2536439) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Settings/Display/QuickButtons/QuickButtonsSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/display/quickbuttons/QuickButtonsSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: bf3fbe4b-cb86-453d-a9d9-fa2cc46b206c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a34d36de-7ef6-425b-b275-1fa6dd0d7eef) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/DjiDevices/DjiDeviceSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/djidevices/DjiDeviceSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 81efc27b-6ee6-484e-9547-250b9b0b391b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 01d71cde-dcca-431d-a0c8-f4cb3c27c448) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/DjiDevices/DjiDevicesSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/djidevices/DjiDevicesSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: e1d726aa-ddab-461e-a6b1-6ed7a8b27f15) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: e5cf4795-6ce3-4719-b029-8ab9002b53b6) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/GoPro/GoProBleDeviceSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/gopro/GoProBleDeviceSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: e77ee0e8-d548-414e-9bb3-8be390cce4f9) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 35ea88ab-ece7-4534-8b07-c947e144e0eb) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/GoPro/GoProSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/gopro/GoProSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 7d23e910-54a7-4537-b41b-9cca746d3398) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d58bf63b-9e7e-42ef-82b8-cc81c3fc6484) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/ImportExport/ImportSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/importexport/ImportSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: d86f3106-4813-463b-b53e-eb8030af6137) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 2ab39484-df15-4c65-ae4a-b6496a5275de) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/IngestsSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/IngestsSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 7ddfd3c8-cd0a-41b9-b381-ffc042913fdd) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: bc588983-9469-47dd-b977-9fa840fab0c1) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/MobcamClient/MobcamClientSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/mobcamclient/MobcamClientSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: a5812c4e-743c-4cfa-92cc-d2144bcd9394) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 6c6e2330-cd5d-4573-85f8-3bd6989f3fa3) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/MobcamClient/MobcamClientStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/mobcamclient/MobcamClientStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 428b0b9b-9dec-4a91-bded-aa7817450f4d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 62e509de-7d8b-4250-bd2f-033e1287fbb1) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/RistServer/RistServerSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/ristserver/RistServerSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: f686353f-ae86-4b1f-a3b1-0fd040fe3db8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 4b3cc95b-b828-4b06-9c07-9c0f48395af4) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/RistServer/RistServerStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/ristserver/RistServerStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: b330e955-27f5-4cb5-9761-f9e03b876543) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cc86b638-31cc-45e6-986f-9e5054eb3816) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/rtmpserver/RtmpServerSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 335ef8cc-6367-4316-a8e0-68d37a169846) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 93f82e35-72f9-461a-a2ae-5bd78d28dc91) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/rtmpserver/RtmpServerStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 4a0636b0-c7f9-4c55-b80c-1495487ae10b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cc29532f-2735-44ca-8eed-2b494c02a523) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/RtspClient/RtspClientSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/rtspclient/RtspClientSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: e04c7270-6b20-487d-ac34-a9adb5bff010) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 22e84926-e436-48b7-8da7-1f0695b4af20) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/RtspClient/RtspClientStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/rtspclient/RtspClientStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 8c7b9292-cc54-438c-8c81-54b95bd765a2) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: fbe31126-f379-43a7-a441-97329c9a774a) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/SrtClient/SrtClientSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/srtclient/SrtClientSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 4adc8be5-e637-4227-9859-14f9118d342a) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7027281e-be91-420a-8228-8aac15162931) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/SrtClient/SrtClientStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/srtclient/SrtClientStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: f30929dd-7c5f-4f94-bfb4-999ac51876ce) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a78cd645-e13a-448d-9201-64eb9f5cf28c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/srtlaserver/SrtlaServerSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 636d76a6-255c-4683-9c54-f15956cb277f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 405cd15e-0eb6-43b2-b556-a0438449148c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/srtlaserver/SrtlaServerStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 96050796-b850-4606-b315-6f536028bb45) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: dce78571-3a98-477f-89f5-5125c0a31819) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/WhepClient/WhepClientSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/whepclient/WhepClientSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: ec007b07-684a-4705-90c9-15fcdfaafa74) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0243ddeb-019c-45ab-9d56-dd4ad57fef3d) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/WhipServer/WhipServerSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/whipserver/WhipServerSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 9c98f477-5185-463f-8ad6-aeef34d49d17) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: de81baae-bbe7-4ee4-93e3-83a6bd7bb288) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Ingests/WhipServer/WhipServerStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/ingests/whipserver/WhipServerStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: ed1e8219-2f06-48a2-b2b5-df9bd463ed13) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7d9d64f8-6c2c-4b9d-ab9d-beb17b5a431f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Keyboard/KeyboardKeySettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/keyboard/KeyboardKeySettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: ef036dfd-4ac9-4d2a-8b20-2f0ae15c4af1) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: e15af3c3-17e2-4fcb-831e-51c08d5afebe) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Keyboard/KeyboardSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/keyboard/KeyboardSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 157a67b9-55d3-4241-9f2c-1351382d4ebe) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: ab95effe-2384-437a-8ad2-3f4bf99cf711) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Location/LocationSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/location/LocationSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 8fcccf6b-2e0e-419d-a7c6-7b1cadff891a) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 64fc5a53-a53f-4208-9eda-74af6348dc10) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/mediaplayer/MediaPlayerSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 0aa70406-4c3f-47ac-b5fa-356720ad6ac7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 3ccaa6f5-5fbf-483f-af95-0ad204012d98) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/MoblinCloud/MoblinCloudSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/moblincloud/MoblinCloudSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 6afb9544-8c16-45e1-9c93-ca2521f3577d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: de1f827d-2590-483f-afae-f8f0165c4de8) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/SaveReset/SettingsResetView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/savereset/SettingsResetView.kt",
-      "error": "402 Insufficient Balance (request_id: f374b96e-feca-4d26-b89c-3f62cceade57) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: a6eef365-5b89-46d0-8f3f-eeef1d6e642d) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Settings/SaveReset/SettingsSaveView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/savereset/SettingsSaveView.kt",
-      "error": "402 Insufficient Balance (request_id: 44be2b51-ef47-4da5-bfbc-b99c82c8ec24) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: ac2e8392-3941-41de-826f-1b347408361e) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: d6055b7a-b20a-4149-9fc0-f618e356c3ab) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b1f3b26e-df62-4512-b150-fe02a4b6807a) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Scene/SceneWidgetSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWidgetSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 77ded22e-0147-4745-ba8d-3e6a1d3f7573) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 16c54910-cf17-40db-93cd-2041f5d13cf1) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWizardSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: ee872228-7609-4130-b8aa-cd95cc45e0b8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a04ecda8-a341-4369-86b5-e9df0e1229cc) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/ScenesSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/ScenesSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: deecc7a2-40a1-4c70-8613-725fca2451fe) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 207a40da-a2d8-4241-b6ca-13052167f344) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsChatBotSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsChatBotSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 4f05c8b0-421e-476b-a75c-43538eb9e15d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 05220cbf-4883-490d-bf8c-76715ca54a26) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsImageSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsImageSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 41ce5f94-13c8-4216-8e9a-293aca7c35a5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 159dc9fa-32e3-4a7f-b4e1-06be9bb8085a) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: c3b1c1f7-680c-4258-a097-e6e5be9953cb) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cae036a7-4dfc-44ec-b932-9d58da7acc01) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSoundSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsSoundSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 3913ce61-1d91-4425-83b3-64616937fbe8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 976170bd-b241-47d2-84fb-5e9f692163b9) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSpeechToTextSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsSpeechToTextSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 235caa6c-19d2-4719-8146-b42de11ac228) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b5b16567-3a4f-414f-8fe6-81ee9bf2b989) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserFilesPickerView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/browser/WidgetBrowserFilesPickerView.kt",
-      "error": "402 Insufficient Balance (request_id: 0b03d65a-a155-42e2-bd3b-57a95557f5bc) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 950a2291-038b-421a-9fff-80a19f5eaa72) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/browser/WidgetBrowserSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: db5e4a84-4382-4da7-bb38-acfe621b2e46) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: dafe6db9-e2f7-4526-ae9b-d99fe700fa17) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Chat/WidgetChatSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/chat/WidgetChatSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 9682e0db-a63b-49e9-bbec-63ab4a3c1251) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b0120cad-be35-4ff2-b1ea-c2eaa469dc71) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/ShapeEffectView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/ShapeEffectView.kt",
-      "error": "402 Insufficient Balance (request_id: 8a9c64e8-6c3a-4ee4-9668-11aea25e6d6f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: cfe35a3a-215e-4cc5-be78-c7fe8dea9c42) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Map/WidgetMapSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/map/WidgetMapSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 4ef1bd19-9f26-4401-b66f-52cddd440a8c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 787f96a0-1ba8-47ba-b0cf-45e2cec0a1cd) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/pngtuber/WidgetPngTuberSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: bbb87548-1009-4aeb-8ebd-9ac41527173b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 312c7ecf-7e47-4904-922d-1e21a641f937) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/PomodoroTimer/WidgetPomodoroTimerSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/pomodorotimer/WidgetPomodoroTimerSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 8eb23ed1-47c6-4a41-9679-a1a42759cc72) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b72721c3-cdb3-454a-a734-d8b37160a6b5) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Scene/WidgetSceneSettingsView.swift",
@@ -1307,17 +1267,17 @@
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/vtuber/WidgetVTuberSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: a658f9c0-2323-4598-8266-4a41187b0403) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 22d39723-4679-454d-ab9a-7a86229657a6) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/videosource/WidgetVideoSourceSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 480f2a16-86c2-487f-a2f2-9b9b7e25a6ff) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8720f2a5-d9aa-40a8-afb1-9c2cb03578cb) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/WheelOfLuck/WidgetWheelOfLuckSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wheelofluck/WidgetWheelOfLuckSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 89c955d0-1075-4f14-823e-0258505b822f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 6e20c9ef-a074-400e-b19e-0723c5a9e19c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift",
@@ -1327,217 +1287,217 @@
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetWizardSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 37ca27c0-d1cc-4e34-95d7-2c6df1241a6b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8828258d-febf-4cae-b65f-8ba4574dceae) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBingoCardSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardBingoCardSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 42cc7f18-6e7c-49d0-8073-8c67354baca5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 41269ffd-420a-4642-8dbf-3cf88f172071) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardBrowserSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 3cfaeeb4-2e71-44c1-b204-788f18e484bc) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 4818a217-97e7-4270-a980-b52297edef53) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardImageSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardImageSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 11d4f76e-1846-4065-8afb-8e47275686b0) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 5bb1f139-7102-4e80-ac29-3c70e984161b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardPngTuberSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardPngTuberSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 487db54f-347b-4978-88ef-f9bb87520e22) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: bd5ac40e-d45c-4e3e-bea2-30dd770990a7) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSceneSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: ac8147ee-9698-4a9b-ac4f-cef902e216d4) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 21eb6987-603c-409a-af83-a55dc69fee3d) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardScoreboardSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardScoreboardSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 4245ff55-af6f-4810-a680-e6087c01cae2) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 441abc7e-b522-4c4d-8a51-802664f4a106) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSlideshowSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: c45ef991-eb7e-4cce-bfcd-6bbbcdee4cb6) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8bd8825d-acb6-4f9e-a79d-9e1172d53709) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardTextSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 9baa4cf9-2f9c-49f0-b711-00ce15cff867) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 2f8416cb-d615-4cde-abe8-58de1e0eff71) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVTuberSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardVTuberSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 69dc5f40-1589-4bc7-a0eb-04cf689b713c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b141d2d5-cbcb-4e43-b30e-9f979b372d48) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardVideoSourceSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 887b200f-139a-4d2e-9213-c4fbe584f0e7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 1f5b5226-1383-4c8e-9000-8bc99dcc68de) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardWheelOfLuckSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardWheelOfLuckSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: e4bb52e3-d881-48dd-9caa-5f1e1322e55c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0eed1940-0e1d-4784-839f-940327990132) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/ScreenCapture/ScreenCaptureSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/screencapture/ScreenCaptureSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: a8537ef9-1d42-49ef-8f7a-c458fb7c8801) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 05a3c1b2-2372-43d7-9a59-d1e399dceb6d) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Settings/ScreenCapture/ScreenCapturesSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/screencapture/ScreenCapturesSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 4f619b2e-9be1-49f9-b675-0f655789e94f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 7b14f255-fda3-46ab-874b-b71698e4bc0f) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Settings/SettingsSearchView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/SettingsSearchView.kt",
-      "error": "402 Insufficient Balance (request_id: 2317c61a-cba4-4309-a9f1-9e7b1e1a85bb) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 3e4b029e-7701-4aed-8b79-a6fdf5b5ddf9) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/SettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/SettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 2194f8af-8f01-4052-b84c-8166a33532f4) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 558db214-bad5-4b65-8a9f-ab22a39a9842) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Store/StoreSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/store/StoreSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 962a37e6-62e2-4d76-a1d1-7bd033b84182) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: f545bc52-036b-4ce3-9c61-5ffe61346164) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/StreamDeck/StreamDeckLayoutSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streamdeck/StreamDeckLayoutSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 3cb8b428-527b-442d-bd0e-c9cb64e5fa9d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 3aba0129-9119-4e16-a41a-c63f3ac0bfd4) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Doink/StreamDoinkSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/doink/StreamDoinkSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 95fed021-3b2c-4296-9db4-fe90aa601670) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 947fb4b1-7f52-4a5d-8a0c-e70ae0b724b9) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/MultiStreaming/StreamMultiStreamingSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/multistreaming/StreamMultiStreamingSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: f3926f8f-374c-44bc-88d0-b03e98467c0f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 87ce8750-0c1e-4cdc-835f-b613c19010fb) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/ObsRemoteControl/StreamObsRemoteControlSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/obsremotecontrol/StreamObsRemoteControlSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 6be38ee8-d0d7-464a-88bd-8908e66d351e) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: fb1909f0-8713-4202-b610-4fa286e69986) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/OpenStreamingPlatform/StreamOpenStreamingPlatformSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/openstreamingplatform/StreamOpenStreamingPlatformSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 3579fb66-6bbf-4a7b-91ca-83ae437de3a7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0f9f9d44-b90c-44e7-96e0-4542903115ae) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/PreviewStream/StreamPreviewStreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/previewstream/StreamPreviewStreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 98b7164a-62d9-4b0a-97a5-d5f24d0a0b1e) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7f9aa24e-6e3a-4f4b-8e90-83f3f967ae55) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Recording/StreamRecordingSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/recording/StreamRecordingSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: a532f03d-ce17-4ad7-9943-16fd0630a2a1) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 9b782ef6-d26d-440e-b96d-bc2c8519b041) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Replay/StreamReplaySettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/replay/StreamReplaySettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 86aff99a-3d34-46e0-9111-cdaa1f5f434c) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 81222d6e-ee28-4349-a5b7-bbce1b8b06f2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Snapshot/StreamSnapshotSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/snapshot/StreamSnapshotSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: f91c8309-144b-4c79-af90-13a17befb5d2) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: e357ea5a-b751-40aa-95c3-db455d5d1ff8) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Srt/StreamSrtSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/srt/StreamSrtSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: e0b535e1-a4b5-4e6a-9826-997a2341adbf) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b773f798-a949-477e-b23f-30b719895bf0) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/StreamSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 546d3481-fd6d-4cb0-aa23-4be41be399fc) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 93f8f161-6f65-4a1a-b012-6a01e2e3d3a8) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/StreamWizardSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 09ec5c31-ea39-4e4e-87d6-8febd8ec09d3) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 57fc0684-b81b-4652-9a27-bb897112c431) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Url/StreamUrlSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/url/StreamUrlSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 646dddda-5e86-4453-828e-fa0e3b2a41aa) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: cc9a058a-2a7c-44b8-9abd-aa9acaf7bafe) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Video/StreamVideoSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/video/StreamVideoSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 27920850-71fa-4df4-a5a5-ac1cfb31d831) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 6ec832db-f9f0-49be-9e5d-4208388bb111) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupDirectSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/wizard/networksetup/StreamWizardNetworkSetupDirectSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 83fecd66-c8e8-470f-8561-6fc337aaa040) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 5cad5db5-2baa-4c8f-96ad-0e511d9d6bff) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupDoinkTargetsSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/wizard/networksetup/StreamWizardNetworkSetupDoinkTargetsSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 3c1f5214-24cc-45f5-a91c-a6d15e5fc140) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 50564854-e12f-46cb-bd2d-84aa1d8f8f27) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupObsSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/wizard/networksetup/StreamWizardNetworkSetupObsSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 79a8d730-3be9-40fc-bbb5-8f8d86a14d69) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7c568e7a-11de-4dbf-893f-42e0ea274667) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/wizard/networksetup/StreamWizardNetworkSetupSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 1f051f55-e3b1-4bd7-a4ae-c14ef2085042) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: ebd0db38-ca42-4b33-ac72-091166974497) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardDoinkSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/streams/stream/wizard/platform/StreamWizardDoinkSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: af97b3e7-9338-4858-9a01-32c014f62ef6) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8438528f-e039-4fc3-a073-fba8ff2da345) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/WorkoutDevices/WorkoutDeviceSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/workoutdevices/WorkoutDeviceSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: 8d611d83-c4cc-47d0-a5ad-e5e0efd5534f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: e5dc9194-48e3-4835-8d2e-25a8ba464f2b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Settings/WorkoutDevices/WorkoutDevicesSettingsView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/settings/workoutdevices/WorkoutDevicesSettingsView.kt",
-      "error": "402 Insufficient Balance (request_id: a3d232e3-4323-4b5e-b332-3ebaf822bce8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 4b77cee5-8b63-4c43-bb67-9cd522d6a8ec) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Stream/Overlay/Right/ReplayView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/stream/overlay/right/ReplayView.kt",
-      "error": "402 Insufficient Balance (request_id: bce6f4ab-b05c-46ee-96e8-e90f4d65d9c7) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c40fb90e-2434-46cd-bc55-f7561250a7e2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Stream/Overlay/Right/StreamOverlayRightBeautyView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/stream/overlay/right/StreamOverlayRightBeautyView.kt",
-      "error": "402 Insufficient Balance (request_id: ddc4b5d9-96ea-4098-b084-cdf31a0cb83d) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 10969119-80a5-4318-9ac2-598cb81b4141) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Stream/Overlay/Right/VideoPreviewView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/stream/overlay/right/VideoPreviewView.kt",
-      "error": "402 Insufficient Balance (request_id: 0e8b8fcb-8136-41dd-b027-5bb5f42c3210) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: fe777266-a9d7-4763-a760-2b3a1fba31f7) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Stream/Overlay/StreamOverlayChatView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/stream/overlay/StreamOverlayChatView.kt",
-      "error": "402 Insufficient Balance (request_id: eb0febfa-6909-4182-bef6-70530915108b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: a7b7b77c-6f49-4aca-93ac-064c6277bdd2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Stream/Overlay/StreamOverlayLeftView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/stream/overlay/StreamOverlayLeftView.kt",
-      "error": "402 Insufficient Balance (request_id: aa04f0a6-f024-42a7-84d7-b0b4ae395c8f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 9f51782b-c83a-4f95-876c-7ad2d0989974) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Stream/StreamView.swift",
@@ -1552,7 +1512,7 @@
     {
       "swift": "Moblin/View/Utils/BannersView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/BannersView.kt",
-      "error": "402 Insufficient Balance (request_id: 62193829-312b-4972-874c-b5aaabab05af) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 16548ba1-0168-4c89-b5e1-37706ea3a836) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/ButtonView.swift",
@@ -1560,14 +1520,19 @@
       "error": "402 Insufficient Balance (request_id: 76bb0742-a795-472f-9eec-24b3019747f2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
+      "swift": "Moblin/View/Utils/ChatActionButtonsView.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/view/utils/ChatActionButtonsView.kt",
+      "error": "402 Insufficient Balance (request_id: 46c2743f-d3e1-4537-86e8-e20500f6eb6e) (path: /anthropic/v1/messages, type: billing_error)"
+    },
+    {
       "swift": "Moblin/View/Utils/ChatLineStyle.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/ChatLineStyle.kt",
-      "error": "402 Insufficient Balance (request_id: c9c77739-b38f-47c2-a4ac-f73f238e7c60) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 6782473b-3304-4f4f-a9b7-00404d9b5428) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/ChatLineView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/ChatLineView.kt",
-      "error": "402 Insufficient Balance (request_id: 20fff98e-86cb-4ef6-b40a-d76416df1ebe) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 48ffe543-22ec-423d-9078-a0a3eade0750) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/CreateNameSectionView.swift",
@@ -1577,7 +1542,7 @@
     {
       "swift": "Moblin/View/Utils/CreateNameUrlSheetView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/CreateNameUrlSheetView.kt",
-      "error": "402 Insufficient Balance (request_id: b34c8a8d-8f3f-42ee-9d62-7594b84e3ba1) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8bf9309e-92cb-4f38-95a5-105de2894314) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/DocumentPickerView.swift",
@@ -1587,17 +1552,17 @@
     {
       "swift": "Moblin/View/Utils/EmotesPlayer.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/EmotesPlayer.kt",
-      "error": "402 Insufficient Balance (request_id: 63fe9456-bbc8-4490-b0ef-6f4ef7cebca4) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 80c3c02a-d752-416b-af12-0813b0c6cdb5) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Utils/IconAndTextView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/IconAndTextView.kt",
-      "error": "402 Insufficient Balance (request_id: 11dfd3cf-6e44-4c9c-bfba-97aa0d5fa3a3) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: d5e20781-6ea7-48a6-a933-caa24901d455) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Utils/InlinePickerView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/InlinePickerView.kt",
-      "error": "402 Insufficient Balance (request_id: 5df1360b-2135-4f9c-b4a5-f410a92b4bba) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b06d6351-f148-4b73-beea-a5fb63a65f60) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/NameEditView.swift",
@@ -1612,22 +1577,17 @@
     {
       "swift": "Moblin/View/Utils/QrCodeImageView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/QrCodeImageView.kt",
-      "error": "402 Insufficient Balance (request_id: 5bd47010-1b9b-4a0c-8ec0-2fee2b392b76) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 858fecbc-7273-4cbd-b265-e38505ab41a6) (path: /anthropic/v1/messages, type: rate_limit_error)"
     },
     {
       "swift": "Moblin/View/Utils/ShortcutView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/ShortcutView.kt",
-      "error": "402 Insufficient Balance (request_id: 1c0f065f-15c3-4bb4-af8e-bef5c7835827) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 31f447c1-b679-4143-954e-0e74c938f52e) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/SizeEditView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/SizeEditView.kt",
       "error": "402 Insufficient Balance (request_id: f3c2a0a3-588c-4698-ace9-fc0ecde0febd) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
-      "swift": "Moblin/View/Utils/SlashedImageView.swift",
-      "kotlin": "app/src/main/java/com/moblin/android/view/utils/SlashedImageView.kt",
-      "error": "402 Insufficient Balance (request_id: 286c1407-7b95-48e2-a49e-98871dc51f32) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/TradingCardView.swift",
@@ -1637,22 +1597,17 @@
     {
       "swift": "Moblin/View/Utils/ValueEditView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/ValueEditView.kt",
-      "error": "402 Insufficient Balance (request_id: 0d031c1e-1b5c-4d40-a47b-1d0559557b2b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d659e376-d109-44ce-9f64-bed0250d651b) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/VoicesView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/VoicesView.kt",
-      "error": "402 Insufficient Balance (request_id: 906bd28f-47f5-42c6-95d1-1624710a14d8) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 638f3906-c593-4416-a01e-52d57b56a072) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "Moblin/View/Utils/WiFiSsidEditView.swift",
       "kotlin": "app/src/main/java/com/moblin/android/view/utils/WiFiSsidEditView.kt",
       "error": "402 Insufficient Balance (request_id: b8b03f00-16c2-423b-b208-8abb91a535af) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
-      "swift": "MoblinTests/Moblin/Media/HaishinKit/Codec/Audio/AudioEncoderSuite.swift",
-      "kotlin": "app/src/test/java/com/moblin/android/media/haishinkit/codec/audio/AudioEncoderSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 13ec9352-d757-45e3-b6fd-8659fcbc7003) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerInputSuite.swift",
@@ -1665,14 +1620,9 @@
       "error": "402 Insufficient Balance (request_id: 99e8ce2e-a412-4595-a3d0-12ab1d96ab16) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
-      "swift": "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerTestUtils.swift",
-      "kotlin": "app/src/test/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerTestUtils.kt",
-      "error": "402 Insufficient Balance (request_id: 7962189d-38c9-4572-b037-6c7dd683aac4) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
       "swift": "MoblinTests/Moblin/Media/HaishinKit/Rtmp/RtmpTestUtils.swift",
       "kotlin": "app/src/test/java/com/moblin/android/media/haishinkit/rtmp/RtmpTestUtils.kt",
-      "error": "402 Insufficient Balance (request_id: 11ec6f81-1551-4d3e-9279-49dff1021f2b) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0f36624e-20e9-43f8-a8ba-31255f194ed9) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Media/MobcamStream/MobcamStreamSuite.swift",
@@ -1685,11 +1635,6 @@
       "error": "402 Insufficient Balance (request_id: b802e5a1-4396-4708-9fab-b6302fe01189) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
-      "swift": "MoblinTests/Moblin/Media/Srtla/SrtAckDeduplicatorSuite.swift",
-      "kotlin": "app/src/test/java/com/moblin/android/media/srtla/SrtAckDeduplicatorSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 0afb0e06-2ff9-4188-9dd7-b4fb0991a64c) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
       "swift": "MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlChatConfigValidationSuite.kt",
       "error": "402 Insufficient Balance (request_id: b635e988-0e44-4d3c-84e4-16bbb688cf95) (path: /anthropic/v1/messages, type: billing_error)"
@@ -1697,27 +1642,27 @@
     {
       "swift": "MoblinTests/Moblin/RemoteControl/RemoteControlMacrosValidationSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlMacrosValidationSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 94f74548-9c7f-41b4-a6ba-d32049d90c1f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7d4151cb-ffdf-416d-af44-3eedf0c869e6) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidationSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 0727ea7e-72c1-4219-8315-8de376d75de6) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: c4fdac61-21f0-48c4-b159-51b447e69737) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidationSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 5a57a860-4895-4a73-a38e-cc0cdc4f053f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 8af712fb-c638-4446-a787-96793f4012cd) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt",
-      "error": "402 Insufficient Balance (request_id: b227aaa8-1951-4028-958d-e314f0c32837) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 4358fb27-b6b4-4901-8cb4-c09fea8dbd9c) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/ChatBotCommandSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/various/ChatBotCommandSuite.kt",
-      "error": "402 Insufficient Balance (request_id: b6baad7e-26cc-49f6-8523-932569b884b5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 7cad97e2-767b-40db-86e4-9a54cc6c10e2) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/MacUpdateSuite.swift",
@@ -1725,24 +1670,19 @@
       "error": "402 Insufficient Balance (request_id: cc9b5b04-6e36-4df5-9f87-d7b34b4c1d75) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
-      "swift": "MoblinTests/Moblin/Various/MoblinSettingsUrlSuite.swift",
-      "kotlin": "app/src/test/java/com/moblin/android/various/MoblinSettingsUrlSuite.kt",
-      "error": "402 Insufficient Balance (request_id: fabea2f3-cbe3-49eb-901d-f0ecded976ac) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
       "swift": "MoblinTests/Moblin/Various/Model/Chat/ChatProviderSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/various/model/chat/ChatProviderSuite.kt",
-      "error": "402 Insufficient Balance (request_id: c6f5965e-9822-421f-bd34-1ec516d4e4d5) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 46d3c2e2-81c9-49aa-9604-85be3f6e479f) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/Model/ModelAudioMixerSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/various/model/ModelAudioMixerSuite.kt",
-      "error": "402 Insufficient Balance (request_id: a16ee478-e0cb-4723-9203-4ae77b711ee9) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: e13742bd-61ee-4549-89f4-7ca968ddbdd9) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/Model/SceneResolverSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/various/model/SceneResolverSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 3c919fa5-298a-40ca-b0e9-7a16ebc2e2d9) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b1a686f2-8674-4508-9d95-58eebfdff6cf) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/Settings/SettingsMacrosSuite.swift",
@@ -1752,12 +1692,12 @@
     {
       "swift": "MoblinTests/Moblin/Various/Settings/SettingsSceneWidgetSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/various/settings/SettingsSceneWidgetSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 1db9216c-b521-4bd6-adb0-3cf2c36dcbd9) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 6eaac70f-f7d6-4b86-ab36-8f2004602923) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/Settings/SettingsScreenCaptureSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/various/settings/SettingsScreenCaptureSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 0241e8c5-c85e-4f32-bd4f-5014eff9b979) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 2ca1b79c-1e68-42ce-bf1f-dfe1dcfad190) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/Settings/SettingsSecretsSuite.swift",
@@ -1767,7 +1707,7 @@
     {
       "swift": "MoblinTests/Moblin/Various/Settings/SettingsSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/various/settings/SettingsSuite.kt",
-      "error": "402 Insufficient Balance (request_id: f6838834-3f91-463f-ba6d-a6335985911e) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 0a470fa8-dca8-4834-9c6e-a187e1a8ab03) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/Settings/SettingsWidgetBrowserSuite.swift",
@@ -1777,7 +1717,7 @@
     {
       "swift": "MoblinTests/Moblin/Various/Settings/SettingsWidgetQuickButtonControlsSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/various/settings/SettingsWidgetQuickButtonControlsSuite.kt",
-      "error": "402 Insufficient Balance (request_id: f2eb5178-9554-4557-a323-952ec8ca222f) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 49f18690-d385-43e6-91c2-dedcb6414f90) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/Various/Utils/ChatLineViewSuite.swift",
@@ -1785,24 +1725,19 @@
       "error": "402 Insufficient Balance (request_id: 7f0fe7f0-7471-48f7-af13-25f716bbb6ac) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
-      "swift": "MoblinTests/Moblin/VideoEffects/BrowserEffectFilesSuite.swift",
-      "kotlin": "app/src/test/java/com/moblin/android/videoeffects/BrowserEffectFilesSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 4d69d3d7-0335-4806-824c-4d1097f364db) (path: /anthropic/v1/messages, type: billing_error)"
-    },
-    {
       "swift": "MoblinTests/Moblin/VideoEffects/BrowserEffectSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/videoeffects/BrowserEffectSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 74a3525a-1fe1-42c1-837f-067130ee3354) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 4665ba5f-9b39-4144-bcda-4a30be1b2c37) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/VideoEffects/ChatEffectSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/videoeffects/ChatEffectSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 94687b57-8df8-4f8d-8525-00475b70153e) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: b66b30d1-7b11-448b-a97c-202daba1a009) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/VideoEffects/EffectUtilsSuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/videoeffects/EffectUtilsSuite.kt",
-      "error": "402 Insufficient Balance (request_id: 7e44a5b1-6652-40b5-83c1-58c36c8e0843) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: d211a8ac-54a7-4ba5-ac6e-e22da8743db9) (path: /anthropic/v1/messages, type: billing_error)"
     },
     {
       "swift": "MoblinTests/Moblin/VideoEffects/PngTuberEffectSuite.swift",
@@ -1812,7 +1747,7 @@
     {
       "swift": "MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift",
       "kotlin": "app/src/test/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometrySuite.kt",
-      "error": "402 Insufficient Balance (request_id: ea377217-8ec3-4ade-9da2-c84b8d494702) (path: /anthropic/v1/messages, type: billing_error)"
+      "error": "402 Insufficient Balance (request_id: 78593606-c026-4e2d-b099-5ad13dfa6b76) (path: /anthropic/v1/messages, type: billing_error)"
     }
   ],
   "hooks": [],

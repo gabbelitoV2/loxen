@@ -1,14 +1,10 @@
 package com.moblin.android.various
 
 import com.moblin.android.various.utils.Identifiable
-import java.net.URI
 
-data class FeatureVideo(
-    override val id: String,
-    val thumbnail: String,
-) : Identifiable<String> {
-    fun url(): URI {
-        return URI.create("https://www.youtube.com/shorts/$id")
+data class FeatureVideo(override val id: String, val thumbnail: String) : Identifiable<String> {
+    fun url(): String {
+        return "https://www.youtube.com/shorts/$id"
     }
 
     companion object {
@@ -27,7 +23,14 @@ data class FeatureVideo(
             id = "QWYT2eC-cio",
             thumbnail = "FeatureVideoFindQuickButtons",
         )
+        val widgetPositioning = FeatureVideo(
+            id = "LvI8mal2Rk4",
+            thumbnail = "FeatureVideoWidgetPositioning",
+        )
+        val reactions = FeatureVideo(id = "2nCTa-3D9vM", thumbnail = "FeatureVideoReactions")
         val all: List<FeatureVideo> = listOf(
+            reactions,
+            widgetPositioning,
             findQuickButtons,
             webcamInObs,
             chatSnapshotsToDiscord,

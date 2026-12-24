@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-24T00:27:57+00:00",
+  "generated": "2026-12-24T20:20:22+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -13216,8 +13216,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsChat.swift",
-      "lines": 1085,
-      "sha256": "a89355abaeab470b526835e1ab74b8f0a2b9d0658f1ca12b0bb5e4ea359c5668",
+      "lines": 1093,
+      "sha256": "58e3cebacfac1e285e092bc16240caf95cac2ed3d6e2446fd484901ec2d74883",
       "imports": [
         "Foundation",
         "SwiftUI"
@@ -16951,8 +16951,8 @@
     },
     {
       "path": "Moblin/View/Utils/ChatActionButtonsView.swift",
-      "lines": 209,
-      "sha256": "8462354bdeeddd3f9602f0a7fef0697b4c769b1cdcc4416b50dbdeef5e99f06d",
+      "lines": 211,
+      "sha256": "72e1cf7f443ebc73762b77922b52f334c8488728b486f535ae262071d6f837ac",
       "imports": [
         "SwiftUI"
       ],
@@ -22930,8 +22930,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Various/Settings/SettingsSuite.swift",
-      "lines": 243,
-      "sha256": "4c481944cc345c841d5123ddbb6bd035a43992295471c77b360d4d24de44c4cd",
+      "lines": 279,
+      "sha256": "9abdc5809bc1df26c4c8b537585b829a251aa811342fea742b931f58725723b3",
       "imports": [
         "Foundation",
         "Testing"

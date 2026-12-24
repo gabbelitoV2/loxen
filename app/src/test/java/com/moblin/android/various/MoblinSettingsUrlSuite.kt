@@ -1,19 +1,15 @@
 package com.moblin.android.various
 
+import com.moblin.android.localized
+import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import org.junit.Test
-import com.moblin.android.localized
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class MoblinSettingsUrlSuite {
-    class InvalidCase(
-        val description: String,
-        val query: String,
-        val message: String,
-    )
+    data class InvalidCase(val testDescription: String, val query: String, val message: String)
 
     @Test
     fun invalid() {
@@ -37,12 +33,12 @@ class MoblinSettingsUrlSuite {
                 "obs websocket url with http scheme",
                 """{"streams":[{"name":"a","url":"srt://host:5000",
 "obs":{"webSocketUrl":"http://host:4455","webSocketPassword":""}}]}""",
-                localized("Unsupported scheme ${"http"}"),
+                localized("Unsupported scheme http"),
             ),
             InvalidCase(
                 "moblin cloud url with ftp scheme",
                 """{"moblinCloud":{"enabled":true,"key":"k","url":"ftp://host"}}""",
-                localized("Unsupported scheme ${"ftp"}"),
+                localized("Unsupported scheme ftp"),
             ),
             InvalidCase(
                 "unsupported video fps",
@@ -75,6 +71,11 @@ class MoblinSettingsUrlSuite {
                 localized("Unsupported audio bitrate"),
             ),
             InvalidCase(
+                "unsupported audio codec",
+                """{"streams":[{"name":"a","url":"srt://host:5000","audio":{"codec":"MP3"}}]}""",
+                localized("Unsupported audio codec"),
+            ),
+            InvalidCase(
                 "too big audio bitrate",
                 """{"streams":[{"name":"a","url":"srt://host:5000","audio":{"bitrate":352000}}]}""",
                 localized("Unsupported audio bitrate"),
@@ -82,13 +83,13 @@ class MoblinSettingsUrlSuite {
             InvalidCase(
                 "remote control streamer url with http scheme",
                 """{"remoteControl":{"password":"p","streamer":{"enabled":true,"url":"http://host:2345"}}}""",
-                localized("Unsupported scheme ${"http"}"),
+                localized("Unsupported scheme http"),
             ),
             InvalidCase(
                 "remote control relay base url with https scheme",
                 """{"remoteControl":{"password":"p","assistant":{"enabled":true,"port":2345,
 "relay":{"enabled":true,"baseUrl":"https://relay","bridgeId":"b"}}}}""",
-                localized("Unsupported scheme ${"https"}"),
+                localized("Unsupported scheme https"),
             ),
             InvalidCase(
                 "empty remote control relay bridge id",
@@ -145,10 +146,7 @@ class MoblinSettingsUrlSuite {
         }
     }
 
-    class ValidCase(
-        val description: String,
-        val query: String,
-    )
+    data class ValidCase(val testDescription: String, val query: String)
 
     @Test
     fun valid() {
@@ -176,6 +174,14 @@ class MoblinSettingsUrlSuite {
             ValidCase(
                 "smallest audio bitrate",
                 """{"streams":[{"name":"a","url":"srt://host:5000","audio":{"bitrate":32000}}]}""",
+            ),
+            ValidCase(
+                "AAC audio codec",
+                """{"streams":[{"name":"a","url":"srt://host:5000","audio":{"codec":"AAC"}}]}""",
+            ),
+            ValidCase(
+                "Opus audio codec",
+                """{"streams":[{"name":"a","url":"srt://host:5000","audio":{"codec":"OPUS"}}]}""",
             ),
             ValidCase(
                 "biggest audio bitrate",
@@ -211,7 +217,8 @@ class MoblinSettingsUrlSuite {
         }
     }
 
-    class CleanUrlCase(
+    data class CleanUrlCase(
+        val testDescription: String,
         val url: String,
         val cleanedUrl: String,
     )
@@ -219,10 +226,10 @@ class MoblinSettingsUrlSuite {
     @Test
     fun streamUrlIsCleaned() {
         val cases = listOf(
-            CleanUrlCase("srt://host:5000", "srt://host:5000"),
-            CleanUrlCase("SRTLA://host:5000", "srtla://host:5000"),
-            CleanUrlCase("srt://host :5000", "srt://host:5000"),
-            CleanUrlCase(" srt://host:5000\n", "srt://host:5000"),
+            CleanUrlCase("srt://host:5000", "srt://host:5000", "srt://host:5000"),
+            CleanUrlCase("SRTLA://host:5000", "SRTLA://host:5000", "srtla://host:5000"),
+            CleanUrlCase("srt://host :5000", "srt://host :5000", "srt://host:5000"),
+            CleanUrlCase(" srt://host:5000\\n", " srt://host:5000\\n", "srt://host:5000"),
         )
         for (cleanUrlCase in cases) {
             val query = """{"streams":[{"name":"a","url":"${cleanUrlCase.url}"}]}"""
@@ -236,10 +243,10 @@ class MoblinSettingsUrlSuite {
     @Test
     fun obsWebSocketUrlIsCleaned() {
         val cases = listOf(
-            CleanUrlCase("ws://host:4455", "ws://host:4455"),
-            CleanUrlCase("WSS://host:4455", "wss://host:4455"),
-            CleanUrlCase("ws://host :4455", "ws://host:4455"),
-            CleanUrlCase(" ws://host:4455\n", "ws://host:4455"),
+            CleanUrlCase("ws://host:4455", "ws://host:4455", "ws://host:4455"),
+            CleanUrlCase("WSS://host:4455", "WSS://host:4455", "wss://host:4455"),
+            CleanUrlCase("ws://host :4455", "ws://host :4455", "ws://host:4455"),
+            CleanUrlCase(" ws://host:4455\\n", " ws://host:4455\\n", "ws://host:4455"),
         )
         for (cleanUrlCase in cases) {
             val query = """{"streams":[{"name":"a","url":"srt://host:5000",
@@ -254,10 +261,7 @@ class MoblinSettingsUrlSuite {
     @Test
     fun remoteControlPasswordIsTrimmed() {
         val query = """{"remoteControl":{"password":" p "}}"""
-        assertEquals(
-            "p",
-            MoblinSettingsUrl.fromString(query = query).remoteControl?.password,
-        )
+        assertEquals("p", MoblinSettingsUrl.fromString(query = query).remoteControl?.password)
     }
 
     @Test
