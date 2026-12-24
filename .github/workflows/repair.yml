@@ -118,6 +118,7 @@ jobs:
           prompt: ${{ steps.start.outputs.prompt }}
           settings: '{"autoContinueAtUsageLimit": false}'
           claude_args: |
+            --model claude-sonnet-5-6
             --max-turns 200
             --allowedTools "Read,Edit,MultiEdit,Write,Glob,Grep,TodoWrite,Bash(python:*),Bash(python3:*),Bash(./gradlew:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(git restore:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(grep:*),Bash(find:*),Bash(wc:*),Bash(diff:*),Bash(sort:*),Bash(mkdir:*),Bash(mv:*),Bash(cp:*),Bash(rm:*)"
             --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(git reset:*),Bash(git checkout:*),Bash(gh:*),WebFetch,WebSearch"

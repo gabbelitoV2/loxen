@@ -97,6 +97,7 @@ class WorkflowSuite(unittest.TestCase):
         self.assertEqual(options["settings"], '{"autoContinueAtUsageLimit": false}')
         self.assertNotIn("anthropic_api_key", options)
         arguments = options["claude_args"]
+        self.assertRegex(arguments, r"--model claude-sonnet-5-6\n")
         self.assertRegex(arguments, r"--max-turns \d+")
         disallowed = re.search(r'--disallowedTools "([^"]+)"', arguments).group(1).split(",")
         for tool in ("Bash(git push:*)", "Bash(git commit:*)", "Bash(gh:*)"):

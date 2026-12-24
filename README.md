@@ -284,7 +284,7 @@ What the nightly sync cannot bring in is repaired by Claude, without anyone touc
    `needs-repair`, or updates the one that is open, with the report. When a later sync has nothing to report, it
    closes the issue. Only issues opened by the workflow itself (`github-actions[bot]`) are used.
 2. `.github/workflows/repair.yml` runs after every sync, at 00:17, 04:17, 12:17, 16:17 and 20:17 UTC and on demand, but only while such an issue is
-   open. It gives Claude `tools/prompts/repair.md` and the report, and Claude fixes the port the same way a person
+   open. It gives Claude Sonnet 5.6 `tools/prompts/repair.md` and the report, and Claude fixes the port the same way a person
    would: shims and translation guidance first, then translating the Swift again through the pipeline, hooks only as
    one-line fixes.
 3. The workflow then checks the result itself: `tools/check_hooks.py` with nothing missing, `tools/pbswift.py --check`,
