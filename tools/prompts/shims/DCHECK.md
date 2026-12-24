@@ -1,0 +1,4 @@
+<!-- scope: Moblin/Various/Model/ModelMoblinCloud.swift -->
+## App Attest (DCHECK, package com.moblin.android.platform.devicecheck)
+- `DCAppAttestService.shared` -> `DCAppAttestService.shared`, with `isSupported` (always false on Android) and the suspend functions `generateKey()`, `attestKey(keyId, clientDataHash = hash)` and `generateAssertion(keyId, clientDataHash = hash)`, which take and return `ByteArray` for `Data` and throw `DCError`. Translate every function that uses it in full, `guard DCAppAttestService.shared.isSupported else { throw ... }` included. Never write `TODO()` for it: `NotImplementedError` is not an `Exception`, so the callers' `catch` misses it and the app crashes.
+- `catch let error as DCError where error.code == .serverUnavailable` -> `catch (error: DCError) { if (error.code == DCError.Code.serverUnavailable) ... }`.

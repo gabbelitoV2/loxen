@@ -74,7 +74,7 @@ fun StreamWizardGeneralSettingsView(model: Model = LocalModel.current, createStr
                 )
             }
         }
-        if (!isMac()) {
+        if (!isMac() && !com.moblin.android.platform.loxen.Loxen.hidesMoblinWebsite) {
             Section {
                 Toggle(
                     localized("Send Go live notification to Moblin website"),

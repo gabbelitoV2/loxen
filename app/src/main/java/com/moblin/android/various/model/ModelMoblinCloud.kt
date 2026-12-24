@@ -73,7 +73,11 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import com.moblin.android.platform.devicecheck.DCAppAttestService
+import com.moblin.android.platform.devicecheck.DCError
+import java.security.MessageDigest
 import java.util.Base64
+import kotlin.random.Random
 
 private const val TAG = "MoblinCloud"
 
@@ -224,14 +228,61 @@ private fun storeAppAttest(appAttest: MoblinCloudAppAttest?) {
     appAttestStorage.set(data)
 }
 
-private suspend fun attestedKey(): MoblinCloudAppAttest =
-    TODO("no Android counterpart for DeviceCheck")
+private suspend fun attestedKey(): MoblinCloudAppAttest {
+    val service = DCAppAttestService.shared
+    val appAttest: MoblinCloudAppAttest
+    val stored = loadAppAttest()
+    if (stored != null) {
+        if (stored.attestation != null) {
+            return stored
+        }
+        appAttest = stored
+    } else {
+        val keyId = service.generateKey()
+        val challenge = Random.nextBytes(32)
+        appAttest = MoblinCloudAppAttest(keyId = keyId, challenge = challenge, attestation = null)
+        storeAppAttest(appAttest)
+    }
+    try {
+        val clientDataHash = MessageDigest.getInstance("SHA-256").digest(appAttest.challenge)
+        appAttest.attestation = service.attestKey(appAttest.keyId, clientDataHash = clientDataHash)
+    } catch (error: Exception) {
+        if (!(error is DCError && error.code == DCError.Code.serverUnavailable)) {
+            storeAppAttest(null)
+        }
+        throw error
+    }
+    storeAppAttest(appAttest)
+    return appAttest
+}
 
-private suspend fun <T> withAttestedKey(body: suspend (MoblinCloudAppAttest) -> T): T =
-    TODO("no Android counterpart for DeviceCheck")
+private suspend fun <T> withAttestedKey(body: suspend (MoblinCloudAppAttest) -> T): T {
+    if (!DCAppAttestService.shared.isSupported) {
+        throw MoblinCloudError.NotSupported()
+    }
+    val attestedBefore = loadAppAttest()?.attestation != null
+    return try {
+        body(attestedKey())
+    } catch (error: MoblinCloudError.KeyRejected) {
+        if (!attestedBefore) {
+            throw error
+        }
+        Log.i(TAG, "moblin-website: Key rejected (${error.reason}), attesting a new one")
+        storeAppAttest(null)
+        body(attestedKey())
+    }
+}
 
-private suspend fun generateAssertion(appAttest: MoblinCloudAppAttest, clientData: ByteArray): ByteArray =
-    ByteArray(0)
+private suspend fun generateAssertion(appAttest: MoblinCloudAppAttest, clientData: ByteArray): ByteArray {
+    try {
+        return DCAppAttestService.shared.generateAssertion(
+            appAttest.keyId,
+            clientDataHash = MessageDigest.getInstance("SHA-256").digest(clientData),
+        )
+    } catch (error: Exception) {
+        throw MoblinCloudError.KeyRejected("assertion: $error")
+    }
+}
 
 private suspend fun fetchChallenge(): String {
     val request = Request.Builder()

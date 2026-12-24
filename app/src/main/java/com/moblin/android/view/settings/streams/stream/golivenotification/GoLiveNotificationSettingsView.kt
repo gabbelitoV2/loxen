@@ -83,7 +83,7 @@ fun GoLiveNotificationSettingsView(
         ) {
             DiscordLogoAndNameView()
         }
-        if (!isMac()) {
+        if (!isMac() && !com.moblin.android.platform.loxen.Loxen.hidesMoblinWebsite) {
             Section {
                 Toggle(
                     title = "[Moblin website](https://moblin.app/#streamers)",

@@ -10,6 +10,7 @@ object Loxen {
     const val noPurchases = "Loxen is free and has no in-app purchases."
     val hidesStore = true
     val hidesStreamDecks = true
+    val hidesMoblinWebsite = true
 
     const val license = """MIT License
 

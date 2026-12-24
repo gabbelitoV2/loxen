@@ -467,6 +467,24 @@
       "old": "        searchItems = if (searchText.value.isEmpty) {",
       "new": "        searchItems = if (searchText.value.isEmpty()) {",
       "note": "See HLOXEN.50."
+    },
+    {
+      "id": "HLOXEN.52",
+      "file": "view/settings/streams/stream/golivenotification/GoLiveNotificationSettingsView.kt",
+      "scope": "fun GoLiveNotificationSettingsView",
+      "op": "replace",
+      "old": "        if (!isMac()) {",
+      "new": "        if (!isMac() && !com.moblin.android.platform.loxen.Loxen.hidesMoblinWebsite) {",
+      "note": "The live list on moblin.app only accepts apps that pass Apple's App Attest as Moblin, which an Android app cannot do, so the toggle is hidden."
+    },
+    {
+      "id": "HLOXEN.53",
+      "file": "view/settings/streams/stream/wizard/StreamWizardGeneralSettingsView.kt",
+      "scope": "fun StreamWizardGeneralSettingsView",
+      "op": "replace",
+      "old": "        if (!isMac()) {",
+      "new": "        if (!isMac() && !com.moblin.android.platform.loxen.Loxen.hidesMoblinWebsite) {",
+      "note": "See HLOXEN.52."
     }
   ]
 }
