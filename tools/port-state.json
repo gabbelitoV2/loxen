@@ -5,6 +5,7 @@
     "sha256": "f125e5a2cacb18ea6b1d2c92d2c1140fa1c2315e2ae80f1df72702ae8f2f1c53",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/common/various/Validate.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:16:22+00:00"
   },
   "Moblin/Moblink/MoblinkProtocol.swift": {
@@ -256,6 +257,7 @@
     "sha256": "002bb9031282435c6ce6450acdd3c8e5cd2ebdedb28de6d9b3206fc074b8b83d",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/adaptivebitrate/AdaptiveBitrate.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:20+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/AudioSpecificConfig.swift": {
@@ -333,6 +335,7 @@
     "sha256": "853481d3e2f6c47b9d635fd2c09b42136ef244f1ca1317e11c7e6097bb5bdbb1",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/webrtc/WebrtcCommon.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:19+00:00"
   },
   "Moblin/StreamingPlatforms/Twitch/TwitchCommon.swift": {
@@ -477,6 +480,7 @@
     "sha256": "e7a318c7bbeef89bb6d3e102b9422dc40b22913769f777780fe1002ddb875a8c",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/util/ByteWriter.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:20+00:00"
   },
   "Moblin/Media/HaishinKit/Util/ByteReader.swift": {
@@ -485,6 +489,7 @@
     "sha256": "23471ccfd8d5563f78c3435b92c6f59a3cec523c296e2d38521ec764ebcf4f41",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/util/ByteReader.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:19+00:00"
   },
   "Moblin/Various/SimpleTimer.swift": {
@@ -702,6 +707,7 @@
     "sha256": "6528a65657a7502cfa611165ec1c75d908abb3b2cfcaf351a76f90a7b72b28d1",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/alerts/AlertsEffectFace.kt",
+    "previous_commit": "d0b4c451c8a9923e22dc4e572b2ca93f82a44265",
     "ported_at": "2026-12-25T20:16:28+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/MpegTsAdaptationField.swift": {
@@ -939,6 +945,7 @@
     "sha256": "58b78d0ce37aa27ddd791ed44bfdb80ec1dd89173df87c67221cc784b5eecd7d",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/mobcamstream/MobcamStreamProtocol.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:21+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/Opus.swift": {
@@ -1019,6 +1026,7 @@
     "sha256": "705d72c7607d24eed1d68621c0ba5db7c165386d0c4e93ad12a8d46e32416b60",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/utils/LocationUtils.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:20+00:00"
   },
   "MoblinTests/Moblin/Integrations/WorkoutDevice/WorkoutDeviceCrankCadenceSuite.swift": {
@@ -1569,6 +1577,7 @@
     "sha256": "177833946af39049524a2f769570052532e79ce4e0163f2ebc56b65c2c2ac71c",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/dji/djidevice/DjiDeviceModel.kt",
+    "previous_commit": "29b5e5b7d8acb5865935e2db6957c5168b802b45",
     "ported_at": "2026-12-25T20:16:22+00:00"
   },
   "MoblinTests/Moblin/Media/HaishinKit/Mpeg/MpegTsSuite.swift": {
@@ -1621,6 +1630,7 @@
     "sha256": "6ed2bfdf1785ca4eeb2dd6629139483eb29ca68be27e850fced1eefa6a09671c",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/media/mobcamstream/MobcamStreamSuite.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:28+00:00"
   },
   "MoblinTests/Moblin/Media/WavSuite.swift": {
@@ -1778,6 +1788,7 @@
     "sha256": "2910032faf4a8aa88c3a45fc5f194f73b97a419315fde05afa9818757fd577aa",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/ttsmonster/TtsMonster.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:24+00:00"
   },
   "Moblin/Integrations/CatPrinter/CatPrinterCommandsMxw01.swift": {
@@ -2000,6 +2011,7 @@
     "sha256": "7b1efc54e2e9580bd2cf78447186c96b9b1ec30b7f0c5a07ebff7a111aeb19ac",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/chat/ChatProvider.kt",
+    "previous_commit": "3a68b5f97fb93e37a5987eff8faeedd8048c82cd",
     "ported_at": "2026-12-25T20:16:43+00:00"
   },
   "Moblin/Various/Model/ModelMusic.swift": {
@@ -2123,6 +2135,7 @@
     "sha256": "1a8ac4949db30ce0d3786ec5f93c8c6cd51e024957344dc1e4be2c281d68854a",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/streamingplatforms/youtube/YouTubeApi.kt",
+    "previous_commit": "4a741f572d6a1f8ce8772a5fe71f035cc97a1bff",
     "ported_at": "2026-12-25T20:16:25+00:00"
   },
   "Moblin/StreamingPlatforms/Twitch/TwitchEventSub.swift": {
@@ -2356,6 +2369,7 @@
     "sha256": "cd21395296414dbf225d5fe88cf8d69d4d477abf573e507be819d1bc3186cf1c",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsMacrosSuite.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:16:30+00:00"
   },
   "MoblinTests/Moblin/Various/Network/HttpClientSuite.swift": {
@@ -2388,6 +2402,7 @@
     "sha256": "f6ad60a66326211cb3ea431b757f8a3f1d0d79580b592c1c0e0a07280628e129",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsKeyboard.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:16:27+00:00"
   },
   "MoblinTests/Moblin/Media/HaishinKit/Rtmp/RtmpStreamInfoSuite.swift": {
@@ -2492,6 +2507,7 @@
     "sha256": "5e5da4a90eb02ebb153b70f78298fcabff96dfbe0a55f83b8470bdb74b178a13",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/utils/ChatLineViewSuite.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:31+00:00"
   },
   "MoblinTests/Moblin/Various/Utils/UtilsSuite.swift": {
@@ -2546,6 +2562,7 @@
     "sha256": "ab1cd436174f3de2683d39af43c8e77da1c79e4e3a0568d17e5f83d10a3ffbfc",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsRemoteControl.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:16:38+00:00"
   },
   "MoblinTests/Moblin/Media/HaishinKit/Media/Video/BufferedVideoSuite.swift": {
@@ -2578,6 +2595,7 @@
     "sha256": "726ab4bea2660c7437d2dac0e6d2420c1dfc3d59388edefbae1e86702341eedc",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/dji/djidevice/DjiDeviceMessage.kt",
+    "previous_commit": "29b5e5b7d8acb5865935e2db6957c5168b802b45",
     "ported_at": "2026-12-25T20:16:33+00:00"
   },
   "Moblin/Various/Settings/SettingsMoblink.swift": {
@@ -2793,6 +2811,7 @@
     "sha256": "e6cabaccdcc54e8a357d9ad2b3fec2ad388a2a5d01302fdf33db63a428fba838",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt",
+    "previous_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
     "ported_at": "2026-12-25T20:17:28+00:00"
   },
   "Moblin/Integrations/Emotes/Bttv.swift": {
@@ -2825,6 +2844,7 @@
     "sha256": "a04f2424cbad982588f0faf061a50456a8b13edc924e3a0683c3ff3c77532e73",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsIngests.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:16:41+00:00"
   },
   "Moblin/Various/Settings/SettingsCatPrinter.swift": {
@@ -2923,6 +2943,7 @@
     "sha256": "25bc29df4a0068f056fba0b589c6e5f7b6454c57a9bf442269812752f18cb0c6",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/emotes/Seventv.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:33+00:00"
   },
   "Moblin/StreamingPlatforms/Soop/SoopPlatformStatus.swift": {
@@ -2975,6 +2996,7 @@
     "sha256": "b68b736245a52d47704114e2579dd782e325455c7155d1bcccc9d2dc1c9b2047",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsGimbal.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:16:40+00:00"
   },
   "Moblin/Various/Settings/SettingsGoPro.swift": {
@@ -3030,6 +3052,7 @@
     "sha256": "22b0c529a2bfb66b8a2a9cb4742c9d6f95871f6e27d7b8c73a888ec91d0c4bd3",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelWorkoutDevice.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:45+00:00"
   },
   "Moblin/Various/Model/ModelAutoSceneSwitcher.swift": {
@@ -3058,6 +3081,7 @@
     "sha256": "7d5374db828b52adf810a80e8cc5929158de1d2316e9a232cf30456c4bd2c2d2",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/srt/SrtSender.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:44+00:00"
   },
   "MoblinTests/Moblin/Integrations/Emotes/EmotesSuite.swift": {
@@ -3203,6 +3227,7 @@
     "sha256": "9abdc5809bc1df26c4c8b537585b829a251aa811342fea742b931f58725723b3",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSuite.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:17:45+00:00"
   },
   "MoblinTests/Moblin/View/Settings/Macros/MacrosSettingsViewSuite.swift": {
@@ -3235,6 +3260,7 @@
     "sha256": "6b40b1ff1affaa0dfcd89a9efa63b57cf690867b3b5255c8e6f13b30d383304e",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsAudio.kt",
+    "previous_commit": "e4e8ebc096598f8a2427d445f5a63e691dd19e6a",
     "ported_at": "2026-12-25T20:17:32+00:00"
   },
   "MoblinTests/Moblin/Various/ChatBotCommandSuite.swift": {
@@ -3243,6 +3269,7 @@
     "sha256": "ff4eab86006c6586cedc0af41933b7b1793de38b5a0760d2d6a9ecb7b01c2c9f",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/ChatBotCommandSuite.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:59+00:00"
   },
   "MoblinTests/Moblin/Media/HaishinKit/Srt/SrtSenderSuite.swift": {
@@ -3476,6 +3503,7 @@
     "sha256": "d93ab67d7caf803fb1b2da8ea349ff0d0b82203b67c92cd6ff8f31e44c6853cc",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/text/TextEffectFormatter.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:47+00:00"
   },
   "Moblin/Various/Model/ModelWiFiAware.swift": {
@@ -3507,6 +3535,7 @@
     "sha256": "8fe62458363880b8a6b7fcf1bb727d4fb6a8e5243653358f3299d4f19de47418",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/videoeffects/EffectUtilsSuite.kt",
+    "previous_commit": "13df78b9956af458a9396b3a282bf0465dfdcb7a",
     "ported_at": "2026-12-25T20:17:10+00:00"
   },
   "MoblinTests/Moblin/Obs/ObsWebSocketServerMock.swift": {
@@ -3539,6 +3568,7 @@
     "sha256": "1ff65037de4357b95dfaa7e9568df04bed1fd41b816cd6d483e97c71e946ab80",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/codec/audio/AudioEncoder.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:53+00:00"
   },
   "Moblin/VideoEffects/Alerts/AlertsEffectMedia.swift": {
@@ -3547,6 +3577,7 @@
     "sha256": "cfb3d5d8f32381eb5cedb1c28640520f4c7dfaf06f253811c86424f7a4fb0be0",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/alerts/AlertsEffectMedia.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:16:51+00:00"
   },
   "Moblin/Various/ChatBotCommand.swift": {
@@ -3555,6 +3586,7 @@
     "sha256": "6b4f47980bf9164b882d82b6ad1a357356edcaf74d4774d19eee95cef23b2bcb",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/ChatBotCommand.kt",
+    "previous_commit": "3f1672131b35948f5f17ad021ee5b712a52f48d0",
     "ported_at": "2026-12-25T20:16:49+00:00"
   },
   "Moblin/Various/Model/ModelLog.swift": {
@@ -3662,6 +3694,7 @@
     "sha256": "77a8e5ef810eff93b6b8b0b55594face2caac8a8ef6ccc2a84b13f7af16f5b2f",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/streamingplatforms/openstreamingplatform/OpenStreamingPlatformChat.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:56+00:00"
   },
   "MoblinTests/Moblin/StreamingPlatforms/Twitch/TwitchChatSuite.swift": {
@@ -3718,6 +3751,7 @@
     "sha256": "221fd5fd9581704f8271b16b77e78d9d14fadac067f1c58021c24fc4d89c283f",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/streamingplatforms/kick/KickPusher.kt",
+    "previous_commit": "ba625a7df18250057619eb31b88b7c0cdc5f9d13",
     "ported_at": "2026-12-25T20:17:00+00:00"
   },
   "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift": {
@@ -3771,6 +3805,7 @@
     "sha256": "e7f5f21776279e4bfc05c0e7c139b96192d5d8219b23bc56e70af0b9d825f4fa",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/MoblinSettingsUrl.kt",
+    "previous_commit": "e8bd765e4ae24aa9ae185be826cad79dc6b05fb9",
     "ported_at": "2026-12-25T20:17:28+00:00"
   },
   "Moblin/Media/HaishinKit/Whip/WhipStream.swift": {
@@ -3779,6 +3814,7 @@
     "sha256": "cd6223c5b8c518c9d23ec3fa63593fd688ad6a6bede457ca257d06e1cd209bca",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/whip/WhipStream.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:02+00:00"
   },
   "Moblin/Various/Model/ModelBlackSharkCoolerDevice.swift": {
@@ -3787,6 +3823,7 @@
     "sha256": "c6d1c3a2ddb6ab34e8e88f1667acc8b8c43eaef94fc372057a09df77b03d78ee",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelBlackSharkCoolerDevice.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:02+00:00"
   },
   "Moblin/Various/Gimbal.swift": {
@@ -3921,6 +3958,7 @@
     "sha256": "1c446efc11472d0518c6e3f4da084c5b91aac2cd4e0158d3012a50c91e766e46",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelStreamWizard.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:30+00:00"
   },
   "Moblin/Various/Model/ModelDjiDevice.swift": {
@@ -4032,6 +4070,7 @@
     "sha256": "42159de7bb84863a58a079531287c7991a070e39560fc867acd0fe2f5afb8637",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelCamera.kt",
+    "previous_commit": "3a68b5f97fb93e37a5987eff8faeedd8048c82cd",
     "ported_at": "2026-12-25T20:17:33+00:00"
   },
   "Moblin/Various/Network/DnsLookup.swift": {
@@ -4391,6 +4430,7 @@
     "sha256": "7fa46e6dfd46d33717cccc9d5cdf13e01b1cb59b87e08708bc1b1633afcf4142",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/workoutdevice/WorkoutDeviceCyclingPower.kt",
+    "previous_commit": "7947162bdce2e500a9fa26637f221b946fa35967",
     "ported_at": "2026-12-25T20:16:21+00:00"
   },
   "Moblin/Various/Managers/GeographyManager.swift": {
@@ -4490,6 +4530,7 @@
     "sha256": "0f5a67a9ca2436f71a638aa75d28b1a3d57e6cc599ac0049aa0f10cdf7d3fd4c",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/srt/SrtSocketOption.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:20+00:00"
   },
   "Moblin/Integrations/Dji/DjiDevice/DjiDeviceScanner.swift": {
@@ -4519,6 +4560,7 @@
     "sha256": "60668364a7fee3259cc870a23cbc3a7d8a605e7f88aa8a60646d15e703b8be91",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelLocation.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:37+00:00"
   },
   "Moblin/Various/Model/ModelHttpProxy.swift": {
@@ -4549,6 +4591,7 @@
     "sha256": "0ab926df24c00cf277d36edaa6603bd380578d5bc7c9c9a50604a99abeb2cd2a",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtspclient/RtspTransport.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:25+00:00"
   },
   "Moblin/Integrations/WorkoutDevice/WorkoutDevice.swift": {
@@ -4631,6 +4674,7 @@
     "sha256": "f06cba28ae2b322b9097a649cb016257b6ae4f613f2fec00087ed2da737ba5d8",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/obs/ObsWebSocket.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:36+00:00"
   },
   "Moblin/Various/ChatTextToSpeech.swift": {
@@ -4639,6 +4683,7 @@
     "sha256": "4116a3d250debf5024fbac8508efc67e4ad7ca2490208e04d7ec691363460f95",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/ChatTextToSpeech.kt",
+    "previous_commit": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
     "ported_at": "2026-12-25T20:16:37+00:00"
   },
   "Moblin/Media/WiFiAware/WiFiAwareReceiver.swift": {
@@ -4699,6 +4744,7 @@
     "sha256": "238ebb1699d43e3d5953a693bde8300e8bcd904b1e3b912def5f8fa0d3e65855",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/gopro/GoProBleProtocol.kt",
+    "previous_commit": "7947162bdce2e500a9fa26637f221b946fa35967",
     "ported_at": "2026-12-25T20:16:42+00:00"
   },
   "Moblin/Moblink/MoblinkStreamer.swift": {
@@ -4707,6 +4753,7 @@
     "sha256": "57c8d9a9769f47d12a1b24d485d6fce31d94ffcde6414505fd922c227a1fffc2",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/moblink/MoblinkStreamer.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:39+00:00"
   },
   "Moblin/Media/HaishinKit/Rtmp/RtmpSocket.swift": {
@@ -4775,6 +4822,7 @@
     "sha256": "e71f2975434aac27280003c1c8d7e6d401002ca84c9dd4a6c5819cc7f28b4cd5",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/blacksharkcooler/BlackSharkCoolerDevice.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:54+00:00"
   },
   "Moblin/Various/Model/ModelWorkout.swift": {
@@ -4837,6 +4885,7 @@
     "sha256": "697f7894f3f5dc17c4e3fdad6b699a62c0b07c4c6988a1f385b605519dad9d51",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/dji/djidevice/DjiDevice.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:54+00:00"
   },
   "Moblin/Media/WiFiAware/WiFiAwareSender.swift": {
@@ -4872,6 +4921,7 @@
     "sha256": "c973ec8545c08fa7fa3a87748fdb7e86b511dfcf49e84ef4b491700369007ec2",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/rist/RistStream.kt",
+    "previous_commit": "a04b3ed01577174ed701e23996f459631354b418",
     "ported_at": "2026-12-25T20:16:52+00:00"
   },
   "Moblin/Media/Srtla/Client/RemoteConnection.swift": {
@@ -4880,6 +4930,7 @@
     "sha256": "fc765406f567c6946b07f342991c6996119360739805e0af262906fbdbc9dee3",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/srtla/client/RemoteConnection.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:57+00:00"
   },
   "Moblin/Media/Srtla/Client/SrtlaClient.swift": {
@@ -4888,6 +4939,7 @@
     "sha256": "612ce661ccdbfcf17622ea504126aae45274d5df6005aed6f62f0ca91cefceaa",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/srtla/client/SrtlaClient.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:01+00:00"
   },
   "Moblin/Various/Network/HttpServer.swift": {
@@ -4921,6 +4973,7 @@
     "sha256": "05ee9d9a7e485eda74f7e3a71d20639ab6f576055a25cd1c843eaafca25ee478",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamer.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:49+00:00"
   },
   "Moblin/RemoteControl/RemoteControlAssistant.swift": {
@@ -4929,6 +4982,7 @@
     "sha256": "ceceb9d11c7d6665e9d95bd3e928f731f93b28fef679c5472d0adb987bd65dcd",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAssistant.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:17:33+00:00"
   },
   "Moblin/RemoteControl/RemoteControlWeb.swift": {
@@ -4979,6 +5033,7 @@
     "sha256": "50a4df97cf16379edfdd2282143406142ef6e15b34912b2ba010675a6f8d911e",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/gopro/GoProDevice.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:06+00:00"
   },
   "Moblin/Various/Model/ModelScoreboard.swift": {
@@ -5007,6 +5062,7 @@
     "sha256": "b23f37d8162080d0b2ef85eb43e568f1410cdba4ff1cd666ff97f6b5136dc412",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/tesla/TeslaVehicle.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:00+00:00"
   },
   "Moblin/Media/HaishinKit/Extension/Data+Extension.swift": {
@@ -5339,6 +5395,7 @@
     "sha256": "4291e4260804a65046f699848aaf240defc06f797a2ce570aba89d6945fab68c",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/MpegTsAudioConfig.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:19+00:00"
   },
   "Moblin/View/Utils/BorderlessButtonView.swift": {
@@ -5640,6 +5697,7 @@
     "sha256": "1e16567f25fcc9ad5597befbf05f921a67376316d2829f54adf43e223c860fd0",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/avc/MpegTsVideoConfigAvc.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:21+00:00"
   },
   "Moblin/View/Utils/StrokeModifier.swift": {
@@ -5869,6 +5927,7 @@
     "sha256": "403f023acc9d3834b569c520bd436f55e63e5e61c9d5a653e22752545eb71eda",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/Adts.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:22+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/MpegTsPacket.swift": {
@@ -5922,6 +5981,7 @@
     "sha256": "dad91c54070e0eafba55979291b853739c85c6d9a40df0b13db5c43989d7341f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/MpegTsPacketizedElementaryStream.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:22+00:00"
   },
   "Moblin/Media/HaishinKit/Media/Video/VideoLowFpsImage.swift": {
@@ -5970,6 +6030,7 @@
     "sha256": "207f79bdc986970449fc592c8913f7e523cb695ae42aa8310114d726d367fecd",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/PreviewView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:24+00:00"
   },
   "Moblin/Various/CacheAsyncImage.swift": {
@@ -6186,6 +6247,7 @@
     "sha256": "7e21a817819536a7301247ee0a659dbf35bf3e35f043a12742951c414c56c5fb",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelWebBrowser.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:16:31+00:00"
   },
   "Moblin/VideoEffects/Crt/CrtEffect.swift": {
@@ -6290,6 +6352,7 @@
     "sha256": "3eb0f621832415bd8b53b1e445ad4f8826d84366b68a011ceafdc083d47e54c3",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsDebug.kt",
+    "previous_commit": "6f9c3366d46355d2d932309ef7e5310a80462e0e",
     "ported_at": "2026-12-25T20:16:26+00:00"
   },
   "Moblin/View/Main/LockScreenView.swift": {
@@ -6748,6 +6811,7 @@
     "sha256": "dea62a69309e68f890468c62c954a08fda6a14c97677fee659c0ec2927a0febe",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/PositionEditView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:37+00:00"
   },
   "Moblin/View/Utils/HCenter.swift": {
@@ -6800,6 +6864,7 @@
     "sha256": "e450f88b7299a9a2fb29de1c874c3f70342418efcf0b6ed70ddf6d24bfa1b921",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/SizeEditView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:38+00:00"
   },
   "Moblin/View/Stream/StreamView.swift": {
@@ -6808,6 +6873,7 @@
     "sha256": "a81b98d30521493898515e5b716ed1728124132a663929cc26a2a038983ecc3f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/StreamView.kt",
+    "previous_commit": "4f25c4c9f9af9144ed6860e8ad58677e376d98b2",
     "ported_at": "2026-12-25T20:17:26+00:00"
   },
   "Moblin/View/Utils/SwipeLeftToDuplicateOrDeleteHelpView.swift": {
@@ -6926,6 +6992,7 @@
     "sha256": "804ea4222edb981fd8406e60c6e9f42b57ad348d2fa42231f000381a7a491341",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/InlinePickerView.kt",
+    "previous_commit": "7237d1c523920441e84a5c9e0449c89b36d0696c",
     "ported_at": "2026-12-25T20:17:25+00:00"
   },
   "Moblin/Various/Model/ModelNavigation.swift": {
@@ -7033,6 +7100,7 @@
     "sha256": "aada79da6a3c7d5c62b8ea40a728784b7d852051f9cf909eb3923528322ad3b4",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/NameEditView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:38+00:00"
   },
   "Moblin/View/Settings/Tesla/TeslaVehicleScannerSettingsView.swift": {
@@ -7066,6 +7134,7 @@
     "sha256": "6d1b948ecd3d97bd3c246598db0263261fe17dbd4a1562ec3a03ef68083cf8e1",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/avc/AvcNalUnit.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:34+00:00"
   },
   "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorWebBrowserSettingsView.swift": {
@@ -7166,6 +7235,7 @@
     "sha256": "f3527930fecad793b2758381996f761c5f477fc8bddd9f7b2645444ec966b8b6",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ButtonView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:40+00:00"
   },
   "Moblin/StreamingPlatforms/Twitch/TwitchApi.swift": {
@@ -7174,6 +7244,7 @@
     "sha256": "6429469f212a061988e1a4199cf902d7963f9ae6d25051316e68c5da75af0510",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/streamingplatforms/twitch/TwitchApi.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:16:37+00:00"
   },
   "Moblin/View/Utils/EmotesPlayer.swift": {
@@ -7182,6 +7253,7 @@
     "sha256": "855eabd288186fba5064e1ad8ace6594a408b67670383026d1fe28f50626322f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/EmotesPlayer.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:16:48+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/Hevc/HevcNalUnit.swift": {
@@ -7190,6 +7262,7 @@
     "sha256": "e2cedfff7c3879e981451ae2651128c1dab64ed15387290069e131a71286a3c1",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/hevc/HevcNalUnit.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:35+00:00"
   },
   "Moblin/Various/Utils/Utils.swift": {
@@ -7415,6 +7488,7 @@
     "sha256": "212398a9ad8c12258ba797c7bdf504866ece8071a53313f865e1ec9c1830bbf7",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ChatLineView.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:16:52+00:00"
   },
   "Moblin/Media/HaishinKit/Codec/Audio/AudioEncoderRingBuffer.swift": {
@@ -7447,6 +7521,7 @@
     "sha256": "3417a946adba788daef3c31ca874cdf3846b908e8f2113c8ed3ff26c97297170",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/codec/video/VideoEncoderSettings.kt",
+    "previous_commit": "3f1672131b35948f5f17ad021ee5b712a52f48d0",
     "ported_at": "2026-12-25T20:16:41+00:00"
   },
   "Moblin/Media/HaishinKit/Media/MacScreenCapture.swift": {
@@ -7455,6 +7530,12 @@
     "sha256": "3a2d87e65c4c3b3523dcc6d5adede78dfaeeff7146e91b45c44baf80ed0163d8",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/MacScreenCapture.kt",
+    "apple_only": [
+      "no Android counterpart for ScreenCaptureKit SCStream",
+      "no Android counterpart for ScreenCaptureKit SCStream.stopCapture",
+      "no Android counterpart for ScreenCaptureKit SCShareableContent"
+    ],
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:43+00:00"
   },
   "Moblin/Media/HaishinKit/Media/Audio/BufferedAudio.swift": {
@@ -7487,6 +7568,7 @@
     "sha256": "e53964c2e890e2806245d5977c7689f8e220042a1b3fc213a019409e8c6e7bf5",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/BufferedVideo.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:43+00:00"
   },
   "Moblin/Media/Webrtc/WhipServer/WhipServerClient.swift": {
@@ -7516,6 +7598,7 @@
     "sha256": "66a519c4d2df95e1f6eef8a527c9853b3a05f1ef9a423f1c5ed24b55a2538bd7",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/catprinter/CatPrinter.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:43+00:00"
   },
   "Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift": {
@@ -7568,6 +7651,7 @@
     "sha256": "365635657dda676fef5e161606c7f2513d87e29b84e99c598c641137c2815933",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtmpserver/RtmpServer.kt",
+    "previous_commit": "ad7072c6ada394a432fcc121ca00bc08a85fa414",
     "ported_at": "2026-12-25T20:17:01+00:00"
   },
   "Moblin/StreamingPlatforms/Twitch/TwitchAuth.swift": {
@@ -7601,6 +7685,7 @@
     "sha256": "61ba2c6bdf3edd4396b1808eae0982d5a15f6331897756665f993ff98f1a11aa",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelAppMode.kt",
+    "previous_commit": "4f25c4c9f9af9144ed6860e8ad58677e376d98b2",
     "ported_at": "2026-12-25T20:16:43+00:00"
   },
   "Moblin/Various/Model/ModelLiveActivity.swift": {
@@ -7675,6 +7760,7 @@
     "sha256": "f2fb2a58ec8710a0da3d6ee6407d3ea40f74c14bcd7ecde51619e949a9b3cd27",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/streamingplatforms/kick/KickApi.kt",
+    "previous_commit": "4a741f572d6a1f8ce8772a5fe71f035cc97a1bff",
     "ported_at": "2026-12-25T20:16:36+00:00"
   },
   "Moblin/Various/Model/ModelRtspClient.swift": {
@@ -7683,6 +7769,7 @@
     "sha256": "8ebc8512a05dfe5e9b19c6a8b0db84d2417c10870b8e95b5f841a4e86adf7c01",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRtspClient.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:16:50+00:00"
   },
   "Moblin/Media/Srtla/Server/SrtServer.swift": {
@@ -7710,6 +7797,7 @@
     "sha256": "f990dd20d8535af80e15a00d2ab74c520e5b22d354bb44b87806486d5276d866",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/webrtc/WebrtcIngestClient.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:57+00:00"
   },
   "Moblin/Various/Model/ModelSettingsImportExport.swift": {
@@ -7718,6 +7806,7 @@
     "sha256": "5b4ad322761e390d8afb6b85eb940e181ef0dd511d7ab8aa8fa0c9dfd78766ee",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelSettingsImportExport.kt",
+    "previous_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
     "ported_at": "2026-12-25T20:16:45+00:00"
   },
   "Moblin/Various/Model/ModelSnapshot.swift": {
@@ -7750,6 +7839,7 @@
     "sha256": "7522fe3c86a1822c89e8406db3ba03eb6b8e6c0b4d92f2c24c0d750dfc89eb5e",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelSrtClient.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:16:50+00:00"
   },
   "Moblin/VideoEffects/Alerts/AlertsEffectVideoReader.swift": {
@@ -7783,6 +7873,7 @@
     "sha256": "1c2b39e990f14d2ff1f4d6933ef01eb923da807e3378b1e446ffd8330153ade4",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/BeautyEffect.kt",
+    "previous_commit": "bd404e9a0ba000cd96ea71b8287aa99552b14c42",
     "ported_at": "2026-12-25T20:16:46+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/MpegTsReader.swift": {
@@ -7813,6 +7904,7 @@
     "sha256": "166216f9441423955b01119199119545b4808f569b3806d5dbd15876ea5fdc21",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtspclient/RtspClient.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:45+00:00"
   },
   "Moblin/VideoEffects/Dewarp360/Dewarp360Effect.swift": {
@@ -8125,6 +8217,7 @@
     "sha256": "03c01755ca171b9108ae8873787c5dc0491a41e96ac356b9359d8199046c3037",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/camera/mirrorfrontcamera/MirrorFrontCameraView.kt",
+    "previous_commit": "d0b4c451c8a9923e22dc4e572b2ca93f82a44265",
     "ported_at": "2026-12-25T20:16:46+00:00"
   },
   "Moblin/View/Settings/Camera/TapScreenToFocus/TapScreenToFocusSettingsView.swift": {
@@ -8181,6 +8274,7 @@
     "sha256": "f2cf82862aadf63353b7625681a0f93f36a4ec80cdd974e0284d69a03517c191",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/EffectUtils.kt",
+    "previous_commit": "7237d1c523920441e84a5c9e0449c89b36d0696c",
     "ported_at": "2026-12-25T20:16:46+00:00"
   },
   "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamsSettingsView.swift": {
@@ -8189,6 +8283,7 @@
     "sha256": "5855a62ccafd84d45ff9c130837c9a3a32f3af690afed6459e5548595c798c32",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorStreamsSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:04+00:00"
   },
   "Moblin/Various/Storages/StreamingHistory.swift": {
@@ -8340,6 +8435,7 @@
     "sha256": "869ce7cd29c6d8369c10d60cc1e55ecfdc244ba461496c30ca676cf7db622bec",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/savereset/SettingsSaveView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:47+00:00"
   },
   "Moblin/View/Settings/SaveReset/SettingsResetView.swift": {
@@ -8348,6 +8444,7 @@
     "sha256": "2ac98fce8442e083601c37c938c33d82667fe93956e82196eed148bbf610fba5",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/savereset/SettingsResetView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:16:47+00:00"
   },
   "Moblin/View/Settings/GameControllers/GameControllersControllerThumbStickSettingsView.swift": {
@@ -8403,6 +8500,7 @@
     "sha256": "733079ab10526f133dc63912fd7cb16b83874e53e95c078871026311ea697a66",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/importexport/ImportSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:16:47+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/AnamorphicLensEffectView.swift": {
@@ -8521,6 +8619,7 @@
     "sha256": "1984f2007736a8ba2c6fc86c9a07df017b8a369f664c08cee60ceee30ffb2ac5",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/keyboard/KeyboardSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:34+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectWizardSettingsView.swift": {
@@ -8732,6 +8831,7 @@
     "sha256": "28dee927b069b62fff59fdbf7bef6ac843827155f7718b69c871afdfa4583cdd",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/QrCodeImageView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:48+00:00"
   },
   "Moblin/View/Utils/MultiLineTextFieldView.swift": {
@@ -8764,6 +8864,7 @@
     "sha256": "b5c705e6cdd1d7b5a64b3387eb6a79603a8f0ffe803584ba399196c4c1f74b87",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/IconAndTextView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:48+00:00"
   },
   "Moblin/View/Settings/WorkoutDevices/WorkoutDeviceScannerSettingsView.swift": {
@@ -8797,6 +8898,7 @@
     "sha256": "c67430b3f26d476476f4948250879ce5108fb30daea9e35b487f1e78643fba13",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/right/VideoPreviewView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:58+00:00"
   },
   "Moblin/View/Settings/ImportExport/ImportExportSettingsView.swift": {
@@ -8868,6 +8970,7 @@
     "sha256": "9da3cfc73428a1c5b39c65713a8a49c2ab1c9bd1ddcc04e494c3c3dd20f6230c",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ValueEditView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:58+00:00"
   },
   "Moblin/Media/Webrtc/WhipServer/WhipServer.swift": {
@@ -8921,6 +9024,7 @@
     "sha256": "f9a4fdf7d40964bdf5934573930e38ec723ca987143e88a4a8d9401f2d8ae0cd",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRtmpServer.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:06+00:00"
   },
   "Moblin/Media/Webrtc/WhepClient/WhepClient.swift": {
@@ -8971,6 +9075,7 @@
     "sha256": "e0964993dc9c036c4635f14bc170ad91f2d064d860ea92ba922bd3742a55e798",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelCatPrinters.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:16:50+00:00"
   },
   "Moblin/Various/Model/ModelStreamDeck.swift": {
@@ -9007,6 +9112,7 @@
     "sha256": "5ac406dcbe53a066b6d164b55f519b2626c027f08addb8278b84bfcef30de289",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelWhipServer.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:06+00:00"
   },
   "Moblin/Media/Srtla/Server/SrtlaServer.swift": {
@@ -9038,6 +9144,7 @@
     "sha256": "3a9ce2c4456cfa496515da9e1a7c7e8828ed82d8731fc965093511cc6fe5db4a",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/MicsDelaySettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:21+00:00"
   },
   "Moblin/View/Utils/OpenAiSettingsView.swift": {
@@ -9070,6 +9177,7 @@
     "sha256": "a6dcaa663c5ed1f08236e8eed7b7ab65ab675a40b62e2ede17fa6517d2699f38",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/vtuber/VTuberLive2DEffect.kt",
+    "previous_commit": "d0b4c451c8a9923e22dc4e572b2ca93f82a44265",
     "ported_at": "2026-12-25T20:16:51+00:00"
   },
   "Moblin/Media/HaishinKit/Mpeg/MpegTsWriter.swift": {
@@ -9078,6 +9186,7 @@
     "sha256": "00ed57be3118e0d0eec708cc1c0df0e47405e3fc6ed35e89e32a1e4f0a35fff3",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/mpeg/MpegTsWriter.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:53+00:00"
   },
   "Moblin/Media/HaishinKit/Srt/SrtStreamMoblin.swift": {
@@ -9130,6 +9239,7 @@
     "sha256": "d729a3dace328d4e7cc94af0e7fb7248793fabde579c5e8844339f38090d281b",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/ShapeEffect.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:21+00:00"
   },
   "Moblin/Integrations/Emotes/Emotes.swift": {
@@ -9162,6 +9272,7 @@
     "sha256": "94c0c3fe4085fa78901bcc8f7b80984cad5b453d9338f6facea96ce08a4de6d3",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/VideoEffect.kt",
+    "previous_commit": "13df78b9956af458a9396b3a282bf0465dfdcb7a",
     "ported_at": "2026-12-25T20:17:31+00:00"
   },
   "Moblin/Media/MobcamStream/MobcamStream.swift": {
@@ -9192,6 +9303,7 @@
     "sha256": "6c29204e001e2af86666dcb7af2221462251f7b7b866e7e265e61f960f081496",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/srt/SrtStreamOfficial.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:54+00:00"
   },
   "Moblin/Various/Model/ModelMoblink.swift": {
@@ -9200,6 +9312,7 @@
     "sha256": "a6ed53486a7a03b1357a7e1d694a1f8f07d9283e7cd8b96894fa144893996bfe",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMoblink.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:57+00:00"
   },
   "Common/Various/CommonUtils.swift": {
@@ -9208,6 +9321,10 @@
     "sha256": "55a162c041af36f1a2998dca9759fc4fdcd8aad3a173d19336a69f97bfee691b",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/common/various/CommonUtils.kt",
+    "apple_only": [
+      "HealthKit HKQuantityType (heartRateType, distanceCyclingType, distanceWalkingRunningType, stepCountType, activeEnergyBurnedType, runningPowerType, cyclingPowerType, cyclingCadenceType)"
+    ],
+    "previous_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
     "ported_at": "2026-12-25T20:16:51+00:00"
   },
   "Moblin/Media/HaishinKit/Media/Recorder.swift": {
@@ -9260,6 +9377,7 @@
     "sha256": "c8f1af36e7c8ef9eac0bc1977ac6d9f0e3de54b89f94b5e4c1f3ca2370f3cee7",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioUnit.kt",
+    "previous_commit": "e4e8ebc096598f8a2427d445f5a63e691dd19e6a",
     "ported_at": "2026-12-25T20:16:55+00:00"
   },
   "Moblin/Various/Model/ModelWhepClient.swift": {
@@ -9364,6 +9482,7 @@
     "sha256": "06e7e7fbe9caf9d8d5665392463312695981bbc2c596682594c0b1f7c5be7255",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtmpserver/RtmpServerClient.kt",
+    "previous_commit": "ad7072c6ada394a432fcc121ca00bc08a85fa414",
     "ported_at": "2026-12-25T20:17:07+00:00"
   },
   "Moblin/Various/Utils/CameraUtils.swift": {
@@ -9461,6 +9580,7 @@
     "sha256": "6fbd82a7a368083c6a47d75b7b74178e445a7d6dd0eb9d3083b1a01c926e21d8",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelObs.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:16:57+00:00"
   },
   "Moblin/View/Settings/Debug/DebugVideoSettingsView.swift": {
@@ -9517,6 +9637,7 @@
     "sha256": "58e3cebacfac1e285e092bc16240caf95cac2ed3d6e2446fd484901ec2d74883",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsChat.kt",
+    "previous_commit": "3a68b5f97fb93e37a5987eff8faeedd8048c82cd",
     "ported_at": "2026-12-25T20:16:58+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/ObsRemoteControl/StreamObsRemoteControlSettingsView.swift": {
@@ -9525,6 +9646,7 @@
     "sha256": "bc6d57a0dad35ad740ee9d19793d71380ef078d41b585aed2f9f278f108d71da",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/obsremotecontrol/StreamObsRemoteControlSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:16:58+00:00"
   },
   "Moblin/View/Settings/StreamingHistory/StreamingHistorySettingsView.swift": {
@@ -9624,6 +9746,7 @@
     "sha256": "5e8b8aef8c35984ba9550181de84c653fecb556698b0770dad99c5cc9163e890",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ChatLineStyle.kt",
+    "previous_commit": "75939ca5be82a86acb57a2d2eb98b07593ad9471",
     "ported_at": "2026-12-25T20:17:00+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Chat/StreamEmotesSettingsView.swift": {
@@ -9679,6 +9802,7 @@
     "sha256": "3babf508aa9380ab0599281e09bc30f7ff6764801dbad3e52081704b2eec58bd",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/openstreamingplatform/StreamOpenStreamingPlatformSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:05+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Recording/StreamRecordingAudioSettingsView.swift": {
@@ -9711,6 +9835,7 @@
     "sha256": "d25b7069ced3966765290c41b8db9ec5956fd35d7295a89553425c1cd22ff940",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsStream.kt",
+    "previous_commit": "e8bd765e4ae24aa9ae185be826cad79dc6b05fb9",
     "ported_at": "2026-12-25T20:17:20+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Audio/StreamAudioSettingsView.swift": {
@@ -9743,6 +9868,7 @@
     "sha256": "d3415b43821eee28c8d42dfde2042154b3863bbf27455b39b69d01a8a1af00ef",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/externaldisplay/ExternalDisplayView.kt",
+    "previous_commit": "3a68b5f97fb93e37a5987eff8faeedd8048c82cd",
     "ported_at": "2026-12-25T20:17:03+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Srt/StreamSrtConnectionPriority2View.swift": {
@@ -9825,6 +9951,7 @@
     "sha256": "26cd75325ba42c21371b4c2e30c9c5aa3deb5083aa8d81ee0ac4514332f49f06",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelSettingsUrl.kt",
+    "previous_commit": "e8bd765e4ae24aa9ae185be826cad79dc6b05fb9",
     "ported_at": "2026-12-25T20:17:15+00:00"
   },
   "Moblin/Media/HaishinKit/Media/Video/VideoCaptureSession.swift": {
@@ -9833,6 +9960,7 @@
     "sha256": "e7a0af6e0f97e92d4854e705227449cd119381db33cb32f8ee97a6e9800e0781",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/VideoCaptureSession.kt",
+    "previous_commit": "9cdae30a02b72102eaeb96ef439b4fe09a0cc048",
     "ported_at": "2026-12-25T20:17:13+00:00"
   },
   "Moblin/StreamingPlatforms/Twitch/TwitchChat.swift": {
@@ -9841,6 +9969,7 @@
     "sha256": "8b2ee51c21d946cc47e63feab2940d474b5b39e848b1d070f3371f3c19309f77",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/streamingplatforms/twitch/TwitchChat.kt",
+    "previous_commit": "ba625a7df18250057619eb31b88b7c0cdc5f9d13",
     "ported_at": "2026-12-25T20:17:01+00:00"
   },
   "Moblin/MoblinApp.swift": {
@@ -9849,6 +9978,7 @@
     "sha256": "431d08f56fb81888bc6d61b8d38148926ac9c1234a6618e98f82fc2f3a6dc4ee",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/MoblinApp.kt",
+    "previous_commit": "1f0fe6374d291c65db556df9029a150d8d993694",
     "ported_at": "2026-12-25T20:17:13+00:00"
   },
   "Moblin/VideoEffects/BingoCardEffect.swift": {
@@ -9882,6 +10012,7 @@
     "sha256": "121bdc857a1e32e6b719d4fb9609409ce5e3b0ffb2d5f98c2d14bca70ff7319e",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/rtmpserver/RtmpServerChunkStream.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:11+00:00"
   },
   "Moblin/Various/Model/ModelChat.swift": {
@@ -9890,6 +10021,7 @@
     "sha256": "b3eaf911e4476272b24881ce32c07fce7cba2e481261da1bcfb838a22e3478a2",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelChat.kt",
+    "previous_commit": "3c125cece77d2f47cea5f500ead02859f92d5537",
     "ported_at": "2026-12-25T20:17:04+00:00"
   },
   "Moblin/VideoEffects/ImageEffect.swift": {
@@ -9943,6 +10075,7 @@
     "sha256": "8d5e658fac70adebd9194231b51f8c729549e0840334e583a0d8c199163a2c9b",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffect.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:17:34+00:00"
   },
   "Moblin/VideoEffects/DrawOnStreamEffect.swift": {
@@ -9976,6 +10109,7 @@
     "sha256": "35cf8394decc2a5646e86d2beac3cc6967a43cf4fe34eca996f297da4615644d",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/FaceEffect.kt",
+    "previous_commit": "d0b4c451c8a9923e22dc4e572b2ca93f82a44265",
     "ported_at": "2026-12-25T20:17:18+00:00"
   },
   "Moblin/VideoEffects/ChatEffect.swift": {
@@ -9984,6 +10118,7 @@
     "sha256": "1deacb7d67222e6650295c884a57bb424057a8b10c75721a757b23f981d51021",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/ChatEffect.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:17:17+00:00"
   },
   "Moblin/VideoEffects/QrCodeEffect.swift": {
@@ -10060,6 +10195,7 @@
     "sha256": "e8f27023560dc44761892c82ebce2880e747987eac232a9770e5ef517c0e5883",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/about/AboutSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:21+00:00"
   },
   "Moblin/VideoEffects/VTuber/VTuberEffect.swift": {
@@ -10068,6 +10204,7 @@
     "sha256": "0db9ffe0f6b309c77d3d0e88d64d32c98180d4866f2da8e2466d9d7eee6cfcef",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/vtuber/VTuberEffect.kt",
+    "previous_commit": "218bcfb64a6fce5eb3fa9327f4aab095de912cc1",
     "ported_at": "2026-12-25T20:17:20+00:00"
   },
   "Moblin/VideoEffects/MaskEffect.swift": {
@@ -10099,6 +10236,7 @@
     "sha256": "38ece1457a0009ad7108dbe17c58213ad549f10fea12b5088602654d5a4c6f14",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/PngTuberEffect.kt",
+    "previous_commit": "218bcfb64a6fce5eb3fa9327f4aab095de912cc1",
     "ported_at": "2026-12-25T20:17:18+00:00"
   },
   "Moblin/VideoEffects/LutEffect.swift": {
@@ -10129,6 +10267,7 @@
     "sha256": "83da00acc0a742967cd3741675a90d80d76dcb8457977224c8d14df5e8d5ce0c",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/MapEffect.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:18+00:00"
   },
   "Moblin/View/Settings/AppleMusic/AppleMusicSettingsView.swift": {
@@ -10137,6 +10276,12 @@
     "sha256": "523985a0c686131be7310bdd516c62fe9573e76b639e7a0c156c73e773377c45",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/applemusic/AppleMusicSettingsView.kt",
+    "apple_only": [
+      "MusicKit MusicSubscription.subscriptionUpdates",
+      "MusicKit MusicSubscriptionOffer (musicSubscriptionOffer modifier)",
+      "MusicKit ApplicationMusicPlayer state and queue (musicPlayer)"
+    ],
+    "previous_commit": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
     "ported_at": "2026-12-25T20:17:03+00:00"
   },
   "Moblin/VideoEffects/VideoSourceEffect.swift": {
@@ -10145,6 +10290,7 @@
     "sha256": "0e1f2c25412c50b333fba76d97d30772106f9af381a4c4599c1b8095ba284683",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/VideoSourceEffect.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:33+00:00"
   },
   "Moblin/View/Settings/BitratePresets/BitratePresetsSettingsView.swift": {
@@ -10177,6 +10323,7 @@
     "sha256": "8f4ca7bc2ecbc7c3fc4eac7c7fe309d7d821628b082ac1a249978ad826c76305",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsLayoutView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:03+00:00"
   },
   "Moblin/View/Settings/Debug/DebugLogSettingsView.swift": {
@@ -10233,6 +10380,7 @@
     "sha256": "00f9c01b3c937f110acc9d12cb5ebf6b39bf102bd7caeeba4f9d0ab377d527e4",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsAppearanceView.kt",
+    "previous_commit": "75939ca5be82a86acb57a2d2eb98b07593ad9471",
     "ported_at": "2026-12-25T20:17:04+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Soop/StreamSoopSettingsView.swift": {
@@ -10265,6 +10413,7 @@
     "sha256": "7d7bd531bb5ce9f7c6defc1e82a48f1ca39e1444630878a5f96840e7caa4fafe",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/snapshot/StreamSnapshotSettingsView.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:17:24+00:00"
   },
   "Moblin/View/Settings/Store/StoreSettingsView.swift": {
@@ -10273,6 +10422,7 @@
     "sha256": "e99d8e2be2144886a3ee38173a5e21aeeadea601ef2cf17926a95bc029ccae14",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/store/StoreSettingsView.kt",
+    "previous_commit": "1f0fe6374d291c65db556df9029a150d8d993694",
     "ported_at": "2026-12-25T20:17:07+00:00"
   },
   "Moblin/View/Settings/Moblink/MoblinkSettingsView.swift": {
@@ -10302,6 +10452,7 @@
     "sha256": "5c8ed7afd2dbfc4c82800c63121da37d2dd5505daf8202953877dd52bbea9a06",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatNicknamesSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:04+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Srt/StreamSrtSettingsView.swift": {
@@ -10310,6 +10461,7 @@
     "sha256": "b7c7c96d85da224508b9b783697869bd5c3f6276159c7a6f313ede97f0db4735",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/srt/StreamSrtSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:24+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Whip/StreamWhipSettingsView.swift": {
@@ -10411,6 +10563,7 @@
     "sha256": "26c355373b9e3d2e2dd865f5e9894d9229912ebd30a6bd038c9b1960964d9b55",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/WiFiSsidEditView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:05+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Twitch/StreamTwitchSettingsView.swift": {
@@ -10527,6 +10680,7 @@
     "sha256": "66716ca10469c6ef226b1a7260181debb8191b2dfefe16eb167bf10ebe3b195f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/PomodoroTimerEffect.kt",
+    "previous_commit": "d0b4c451c8a9923e22dc4e572b2ca93f82a44265",
     "ported_at": "2026-12-25T20:17:18+00:00"
   },
   "Moblin/VideoEffects/Scoreboard/ScoreboardEffectModularView.swift": {
@@ -10560,6 +10714,7 @@
     "sha256": "c8bdfb87aacf51648310ab31d9fc68dfecabf01f68a31efe0a85c04b965c3391",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/WheelOfLuckEffect.kt",
+    "previous_commit": "8e31a3d866e03afd4efe38e2a8bd2733cd08e42f",
     "ported_at": "2026-12-25T20:17:21+00:00"
   },
   "Moblin/Media/HaishinKit/Media/Video/VideoEffectsProcessor.swift": {
@@ -10568,6 +10723,7 @@
     "sha256": "d3a7a4cf16290b5d5ee698f955bdd798a4a9b10b1778cbc2de7c178a4c990c5d",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/VideoEffectsProcessor.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:39+00:00"
   },
   "Moblin/VideoEffects/Replay/ReplayEffectReplayReader.swift": {
@@ -10598,6 +10754,7 @@
     "sha256": "2183cc2f7b199dbe4f165735c544e738dabb28819797bfae1ca7a24af1faa6cf",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/catprinters/CatPrinterSettingsView.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:27+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonMicView.swift": {
@@ -10606,6 +10763,7 @@
     "sha256": "806e243a459df54466739c8087de51d2deb11577bcf3922dedfa10dca858005e",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonMicView.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:43+00:00"
   },
   "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorQuickButtonsSettingsView.swift": {
@@ -10638,6 +10796,7 @@
     "sha256": "591e062884fae63566e64ba20e766d14973c47387051aea9aa91de6a17b70132",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/catprinters/CatPrintersSettingsView.kt",
+    "previous_commit": "0292c5e7efcc2e9519f7f0927ab7b89596094758",
     "ported_at": "2026-12-25T20:17:06+00:00"
   },
   "Moblin/View/Settings/MediaPlayer/MediaPlayerFileSettingsView.swift": {
@@ -10689,6 +10848,7 @@
     "sha256": "c8747a72dd64a8c6b11f548bb899cc71721b4ea4f0215d628634ceb59c276fd8",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/rtmpserver/RtmpServerStreamSettingsView.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:07+00:00"
   },
   "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorSettingsView.swift": {
@@ -10697,6 +10857,7 @@
     "sha256": "4d8740f8ee8523ef03af5ffecd402daf4a1403ada84804772f0cf5b4a7014c02",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:28+00:00"
   },
   "Moblin/VideoEffects/Text/TextEffect.swift": {
@@ -10862,6 +11023,7 @@
     "sha256": "a6ece66233ec2f9804f5909e6c00d44e7adec01c09eba8443fdfef18fcf72644",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/rtspclient/RtspClientStreamSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:07+00:00"
   },
   "Moblin/View/Stream/Overlay/Right/MediaPlayerControlsView.swift": {
@@ -10890,6 +11052,7 @@
     "sha256": "acae8ae7e621bcf29511419ab2a341e81802e784c484f8b11d018f143f36d338",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/right/StreamOverlayRightBeautyView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:08+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/Chat/QuickButtonChatView.swift": {
@@ -10898,6 +11061,7 @@
     "sha256": "0e661277de3ba394c7b6ca0c361c33f5473c164676e81e3740b1be34a7acf07a",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/chat/QuickButtonChatView.kt",
+    "previous_commit": "3c125cece77d2f47cea5f500ead02859f92d5537",
     "ported_at": "2026-12-25T20:17:11+00:00"
   },
   "Moblin/View/Utils/ChatActionButtonsView.swift": {
@@ -10906,6 +11070,7 @@
     "sha256": "72e1cf7f443ebc73762b77922b52f334c8488728b486f535ae262071d6f837ac",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ChatActionButtonsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:08+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/MaskEffectView.swift": {
@@ -10954,6 +11119,7 @@
     "sha256": "a46add6118b60a60d49bee530bccc233df99a1b3e563313683b5aad06977555b",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/VoicesView.kt",
+    "previous_commit": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
     "ported_at": "2026-12-25T20:17:09+00:00"
   },
   "Moblin/View/Settings/Ingests/RistServer/RistServerStreamSettingsView.swift": {
@@ -10962,6 +11128,7 @@
     "sha256": "7e77f4a1bbe14776a06c360ae58b0af7342f7b4edc700ca602a9a61e7fc98d31",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/ristserver/RistServerStreamSettingsView.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:09+00:00"
   },
   "Moblin/VideoEffects/Replay/ReplayEffectStingerReader.swift": {
@@ -11019,6 +11186,7 @@
     "sha256": "9fcc23e1f8ffbdfa70114a46b8e6c800dc82aeabe0c821053aa1631d553ad3da",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/BannersView.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:17:08+00:00"
   },
   "Moblin/View/Settings/Ingests/RtmpServer/RtmpServerSettingsView.swift": {
@@ -11027,6 +11195,7 @@
     "sha256": "0c2b0e02cea88f29d355c58c9e525d0440b4743ad45ce5a8ec6bc9e3842b4020",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/rtmpserver/RtmpServerSettingsView.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:22+00:00"
   },
   "Moblin/View/Settings/Ingests/SrtClient/SrtClientStreamSettingsView.swift": {
@@ -11035,6 +11204,7 @@
     "sha256": "d9d3539f2b7149321dbaaeef99bde0961a2a400e606837ea03240a8169b313b2",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtclient/SrtClientStreamSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:10+00:00"
   },
   "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerStreamSettingsView.swift": {
@@ -11043,6 +11213,7 @@
     "sha256": "f0751165dd512f5eea5a72c10280df54ab5ad4b3fa3a2527e7b7ec0d57954bde",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtlaserver/SrtlaServerStreamSettingsView.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:10+00:00"
   },
   "Moblin/View/Settings/Ingests/WhipServer/WhipServerStreamSettingsView.swift": {
@@ -11051,6 +11222,7 @@
     "sha256": "8754b869ed5ff05fe9340f0bde29df0035ddac02c3d43d14586707999b6c63c6",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/whipserver/WhipServerStreamSettingsView.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:10+00:00"
   },
   "Moblin/View/Settings/Ingests/WhepClient/WhepClientStreamSettingsView.swift": {
@@ -11080,6 +11252,7 @@
     "sha256": "746132054b5d6d783e1fc256055a0b525c04e39ebbad0758202d4ed6fffea047",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/rtspclient/RtspClientSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:10+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/PreviewStream/StreamPreviewStreamSettingsView.swift": {
@@ -11088,6 +11261,7 @@
     "sha256": "43655110f140ee8bbaa28155d50c6ddbadaa92086f98536027a9532773d3efd1",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/previewstream/StreamPreviewStreamSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:30+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Url/StreamUrlSettingsView.swift": {
@@ -11096,6 +11270,7 @@
     "sha256": "f7051819c61eec8ff873d97906557a46cc9a4bf24b235a01e84bcb790e21378e",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/url/StreamUrlSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:28+00:00"
   },
   "Moblin/View/Settings/Ingests/SrtClient/SrtClientSettingsView.swift": {
@@ -11104,6 +11279,7 @@
     "sha256": "182d72204e095eb794867611343e54f5e4414e17aa2461d53212eae5cc629376",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtclient/SrtClientSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:11+00:00"
   },
   "Moblin/View/Settings/Ingests/WhepClient/WhepClientSettingsView.swift": {
@@ -11112,6 +11288,7 @@
     "sha256": "fbbb56d437bc9f714afcdd39118120000a4d705d9c8587d98c43a7698b8ad193",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/whepclient/WhepClientSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:11+00:00"
   },
   "Moblin/View/Settings/Ingests/RistServer/RistServerSettingsView.swift": {
@@ -11120,6 +11297,7 @@
     "sha256": "f53c47b40cc2334dd36af1e3b0abac1fd3990463b027ea0ad6c52f85eac5d06b",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/ristserver/RistServerSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:12+00:00"
   },
   "Moblin/View/Settings/Ingests/IngestsSettingsView.swift": {
@@ -11128,6 +11306,7 @@
     "sha256": "44a5d91a13a014f27979de2b0216f0d4a5c5211744dcbb597255066309f47bfa",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/IngestsSettingsView.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:17:29+00:00"
   },
   "Moblin/Various/Model/ModelReplay.swift": {
@@ -11156,6 +11335,7 @@
     "sha256": "28817218100de17060dc51ba3cb3919750fe5f2dfb373ebe3d40526d6c66d77f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/whipserver/WhipServerSettingsView.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:22+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/WheelOfLuck/WidgetWheelOfLuckSettingsView.swift": {
@@ -11164,6 +11344,7 @@
     "sha256": "a818afb85487b9e84a66cc89164bc9f8216697048358bd14dd8b165ec621e896",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wheelofluck/WidgetWheelOfLuckSettingsView.kt",
+    "previous_commit": "8e31a3d866e03afd4efe38e2a8bd2733cd08e42f",
     "ported_at": "2026-12-25T20:18:04+00:00"
   },
   "Moblin/View/Settings/Ingests/SrtlaServer/SrtlaServerSettingsView.swift": {
@@ -11172,6 +11353,7 @@
     "sha256": "62e89f2fffd91501c11014a5a68ce325b01d9758b21046ca0b918722f9b0d6cc",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/ingests/srtlaserver/SrtlaServerSettingsView.kt",
+    "previous_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
     "ported_at": "2026-12-25T20:17:23+00:00"
   },
   "Moblin/VideoEffects/Replay/ReplayEffect.swift": {
@@ -11180,6 +11362,7 @@
     "sha256": "f88d8abf6c47a2c4d67926ec7554e9b7d1237db8b2b3037a7e968df52fb5b920",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/replay/ReplayEffect.kt",
+    "previous_commit": "ad7072c6ada394a432fcc121ca00bc08a85fa414",
     "ported_at": "2026-12-25T20:17:20+00:00"
   },
   "Moblin/Various/Model/ModelAppleWatch.swift": {
@@ -11218,6 +11401,7 @@
     "sha256": "74eca2db56339c055b21d1ea0548154f743af2829c365e3e4b6fdf3f336aea77",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/right/ReplayView.kt",
+    "previous_commit": "4a741f572d6a1f8ce8772a5fe71f035cc97a1bff",
     "ported_at": "2026-12-25T20:17:25+00:00"
   },
   "Moblin/Various/Model/ModelRecording.swift": {
@@ -11226,6 +11410,7 @@
     "sha256": "c752855f14bd575c22af22d5b17417fbdc20118752a2591e613401ebdc16ff48",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRecording.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:17:13+00:00"
   },
   "Moblin/Media/HaishinKit/Media/Processor.swift": {
@@ -11234,6 +11419,7 @@
     "sha256": "77d10b9abc92db25acbb0419c6a0e1aa6160da5aa5e85b1af5f7efa917efc35f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/Processor.kt",
+    "previous_commit": "3ffa7e0cb117dd430efd0e275060aa631f52cb3b",
     "ported_at": "2026-12-25T20:17:40+00:00"
   },
   "Moblin/Various/Model/ModelKick.swift": {
@@ -11265,6 +11451,7 @@
     "sha256": "18e43b6966122779e7b9d9100eda208b57aa5d9365cf73694f8a44ac9e8700d5",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelScreenCapture.kt",
+    "previous_commit": "218bcfb64a6fce5eb3fa9327f4aab095de912cc1",
     "ported_at": "2026-12-25T20:17:14+00:00"
   },
   "Moblin/Various/Model/ModelZoom.swift": {
@@ -11319,6 +11506,7 @@
     "sha256": "836cac149dd7d4fc0bb4f949466e2cf4e04a7a9ebecfeb4e1c02c731983434e3",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelAudio.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:17:41+00:00"
   },
   "Moblin/Various/Model/ModelChatBot.swift": {
@@ -11327,6 +11515,7 @@
     "sha256": "996633aca2671230240848a4ddb1b43bdc97b598c1b77ce50449988915f2a8a8",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelChatBot.kt",
+    "previous_commit": "3f1672131b35948f5f17ad021ee5b712a52f48d0",
     "ported_at": "2026-12-25T20:17:15+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonAutoSceneSwitcherView.swift": {
@@ -11428,6 +11617,7 @@
     "sha256": "9ab4c54348a006b57838a8d4a39e49da08ef1f16c744183603a5e83d3c850283",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/alerts/AlertsEffect.kt",
+    "previous_commit": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
     "ported_at": "2026-12-25T20:17:43+00:00"
   },
   "Moblin/View/Settings/Camera/CameraControls/CameraControlsView.swift": {
@@ -11456,6 +11646,7 @@
     "sha256": "8a62fea1f8c908da8ae266a94a547532d27ae6d1a6cf67eada5670713f200924",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/video/VideoUnit.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:41+00:00"
   },
   "Moblin/Various/Model/ModelTwitch.swift": {
@@ -11464,6 +11655,7 @@
     "sha256": "570ee4b1a760ba7a30c5692e8d73e964c2db90c8e7bbdb60853768f5ab101841",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelTwitch.kt",
+    "previous_commit": "7237d1c523920441e84a5c9e0449c89b36d0696c",
     "ported_at": "2026-12-25T20:17:34+00:00"
   },
   "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDevicesSettingsView.swift": {
@@ -11472,6 +11664,7 @@
     "sha256": "f3acb20382374861cf78cecc4cbfb270ddcdf5381164ee89dd1c7fd4a1ab1e40",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/blacksharkcoolers/BlackSharkCoolerDevicesSettingsView.kt",
+    "previous_commit": "0292c5e7efcc2e9519f7f0927ab7b89596094758",
     "ported_at": "2026-12-25T20:17:22+00:00"
   },
   "Moblin/View/Settings/Camera/VideoStabilization/VideoStabilizationSettingsView.swift": {
@@ -11543,6 +11736,7 @@
     "sha256": "82e5fd251f267a94106536458e40b69db34cf1cd6bba1f4002c0949c119923fa",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/djidevices/DjiDevicesSettingsView.kt",
+    "previous_commit": "0292c5e7efcc2e9519f7f0927ab7b89596094758",
     "ported_at": "2026-12-25T20:17:22+00:00"
   },
   "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDeviceSettingsView.swift": {
@@ -11551,6 +11745,7 @@
     "sha256": "d27453ddd14b9c9daae21f297c90a3ec1b1b012999b0659e528e8e029667106a",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/blacksharkcoolers/BlackSharkCoolerDeviceSettingsView.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:21+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/Chat/Moderation/QuickButtonChatModerationTwitchView.swift": {
@@ -11583,6 +11778,7 @@
     "sha256": "90447fe1311ef3357b7eea6b3096413c9016590aed3f980ded4679044a65fbb4",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/keyboard/KeyboardKeySettingsView.kt",
+    "previous_commit": "d44af46ea84ff9481870bf73183bd6ce7df6e2a0",
     "ported_at": "2026-12-25T20:17:23+00:00"
   },
   "Moblin/View/ControlBar/QuickButtonsView.swift": {
@@ -11591,6 +11787,7 @@
     "sha256": "d738172e3100c0f8c1bb6a8c07751a125c70c6b0172972db623864683e74088a",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/QuickButtonsView.kt",
+    "previous_commit": "e8bd765e4ae24aa9ae185be826cad79dc6b05fb9",
     "ported_at": "2026-12-25T20:17:35+00:00"
   },
   "Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift": {
@@ -11620,6 +11817,7 @@
     "sha256": "0d0d55beb51947078c7a071e3cd4408b433c04040be08ea603fcab14c422c946",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/debug/DebugSettingsView.kt",
+    "previous_commit": "6f9c3366d46355d2d932309ef7e5310a80462e0e",
     "ported_at": "2026-12-25T20:17:22+00:00"
   },
   "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift": {
@@ -11628,6 +11826,7 @@
     "sha256": "8640bb24d86a7b127d9fab3e44054974406bee98d2462852c4e6f514672a3eba",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/mediaplayer/MediaPlayerSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:23+00:00"
   },
   "Moblin/View/Settings/Location/LocationSettingsView.swift": {
@@ -11636,6 +11835,7 @@
     "sha256": "d97d8bee436a21d6e67dcc8cc5d8521f58a2e3a56a767f29a2be343e63c64ec6",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/location/LocationSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:36+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsKickSettingsView.swift": {
@@ -11668,6 +11868,7 @@
     "sha256": "e281bbc87953af1acb12a2a767fed31ae7c1a47e9804d50bc9259369054b8559",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsChatBotSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:23+00:00"
   },
   "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift": {
@@ -11700,6 +11901,7 @@
     "sha256": "5a2db2ffd98821d3d1521709ef4801d6c550d326bae8dc55ef09da28ce5bb15d",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/chat/WidgetChatSettingsView.kt",
+    "previous_commit": "2590dfe5d86a51c1b2e7ff31c52adce4e0fbd4c2",
     "ported_at": "2026-12-25T20:17:11+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/QrCode/WidgetQrCodeSettingsView.swift": {
@@ -11732,6 +11934,7 @@
     "sha256": "a273371db972458ed6707de537e9b1bcd9373f7778c3583f1cb763231d8d1bef",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/browser/WidgetBrowserSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:35+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsTwitchSettingsView.swift": {
@@ -11761,6 +11964,7 @@
     "sha256": "23dbad73b95a30c01b2ecd1f6791f5a394f7848c42064f909f9badd2a604dbd7",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/scene/WidgetSceneSettingsView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:17:24+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Image/WidgetImageSettingsView.swift": {
@@ -11831,6 +12035,7 @@
     "sha256": "0f24907c7aeddfbd6c57ab385f3e8ccd51cccf8c383901f646332831f543621a",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/effects/ShapeEffectView.kt",
+    "previous_commit": "2590dfe5d86a51c1b2e7ff31c52adce4e0fbd4c2",
     "ported_at": "2026-12-25T20:16:47+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSpeechToTextSettingsView.swift": {
@@ -11839,6 +12044,7 @@
     "sha256": "74afb7bc4c8c663d511c06e1bdb4b4e852f5e9ef23a8ef46caa92804e047d718",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsSpeechToTextSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:17:24+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Snapshot/WidgetSnapshotSettingsView.swift": {
@@ -11915,6 +12121,7 @@
     "sha256": "4e036c1462515d00ed6fb6c121c7684b3a9a26581637b1f5ea7175cbd6214348",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/workoutdevices/WorkoutDevicesSettingsView.kt",
+    "previous_commit": "0292c5e7efcc2e9519f7f0927ab7b89596094758",
     "ported_at": "2026-12-25T20:17:25+00:00"
   },
   "Moblin/View/Settings/Tesla/TeslaSettingsView.swift": {
@@ -11944,6 +12151,7 @@
     "sha256": "7280198e6d9585551f1e48ec30c9fdce8cab8e513bdbae26b3440ab1fe87cd86",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/workoutdevices/WorkoutDeviceSettingsView.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:24+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/PomodoroTimer/WidgetPomodoroTimerSettingsView.swift": {
@@ -11952,6 +12160,7 @@
     "sha256": "76116c3aefbc3e2087594ae2de5b3321dd386e025fccdfe790fd5d5f2c4f3721",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/pomodorotimer/WidgetPomodoroTimerSettingsView.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:11+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/YouTube/StreamYouTubeSettingsView.swift": {
@@ -11980,6 +12189,7 @@
     "sha256": "48eb037934c2478c8db124194803d4c017bc934470d7b0688beff7424682ad1d",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/video/StreamVideoSettingsView.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:17:37+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/MultiStreaming/StreamMultiStreamingSettingsView.swift": {
@@ -11988,6 +12198,7 @@
     "sha256": "458edea6d93dc11e60fa241842fde2952c0d8d4ec84333a67c7debe8cd4153ef",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/multistreaming/StreamMultiStreamingSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:36+00:00"
   },
   "Moblin/View/Stream/Overlay/Right/SceneSelectorView.swift": {
@@ -12016,6 +12227,7 @@
     "sha256": "680c1776505dc3bc1d6ff8d2b11247d15ca21c24ec75236b155b46dc5bf281bb",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/recording/StreamRecordingSettingsView.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:28+00:00"
   },
   "Moblin/Various/Settings/SettingsGameController.swift": {
@@ -12085,6 +12297,7 @@
     "sha256": "09f60f356fb7cd379085e6a374f79470dcd55934672fed9cb46ca6873104a155",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/StreamOverlayChatView.kt",
+    "previous_commit": "3a68b5f97fb93e37a5987eff8faeedd8048c82cd",
     "ported_at": "2026-12-25T20:17:26+00:00"
   },
   "Moblin/View/Settings/GameControllers/GameControllersSettingsView.swift": {
@@ -12113,6 +12326,7 @@
     "sha256": "08ffd91e845e7ba3f2c3f9f39e6385ae915415f0597b34a2c4121eba653e4417",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsQuickButtons.kt",
+    "previous_commit": "e8bd765e4ae24aa9ae185be826cad79dc6b05fb9",
     "ported_at": "2026-12-25T20:17:43+00:00"
   },
   "Moblin/View/Settings/Camera/Zoom/ZoomSettingsView.swift": {
@@ -12141,6 +12355,7 @@
     "sha256": "ca55e8148e7245d77445b99107a57222935d96f0f862c3aa47ab30fa74b0f334",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/StreamOverlayLeftView.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:17:51+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/Chat/QuickButtonChatModerationView.swift": {
@@ -12149,6 +12364,7 @@
     "sha256": "88c0cb9bb8d6e072a99f92128c7b72d5e6e2ba5ed56f0c667c0fad72559ba015",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/chat/QuickButtonChatModerationView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:34+00:00"
   },
   "Moblin/Various/Media.swift": {
@@ -12157,6 +12373,7 @@
     "sha256": "6d8a6b1931d0d1fdf7a584a0ef7c43dd8fd96ba74f6992b8ddbe2be0283438c2",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/Media.kt",
+    "previous_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
     "ported_at": "2026-12-25T20:17:43+00:00"
   },
   "Moblin/Various/Model/ModelMacros.swift": {
@@ -12165,6 +12382,7 @@
     "sha256": "b9f7ce2792accf437f909018e95caf99e109a08d01b3d50389747d1d3fa50f50",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMacros.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:47+00:00"
   },
   "Moblin/Various/Model/ModelMediaPlayer.swift": {
@@ -12173,6 +12391,7 @@
     "sha256": "12fdaf8919939cd58d73e476bfaf5f540682ad10f5d23a0449f6d3a965d7776d",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMediaPlayer.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:17:42+00:00"
   },
   "Moblin/View/Settings/StreamDeck/StreamDeckLayoutSettingsView.swift": {
@@ -12181,6 +12400,10 @@
     "sha256": "e1a08f31f358bdbdcdb6d292acd2c895b33406818cc5ee51b217a77e84e0b8e6",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streamdeck/StreamDeckLayoutSettingsView.kt",
+    "apple_only": [
+      "ColorPicker -> TODO(\"ColorPicker has no Compose counterpart\")"
+    ],
+    "previous_commit": "0292c5e7efcc2e9519f7f0927ab7b89596094758",
     "ported_at": "2026-12-25T20:17:44+00:00"
   },
   "Moblin/RemoteControl/RemoteControl.swift": {
@@ -12189,6 +12412,7 @@
     "sha256": "708b836be0ecf76ffd13e7ad8394f4374ceb50cdbf7f6aa4fb3d95c58e96a82c",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControl.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:48+00:00"
   },
   "Moblin/View/Settings/MediaPlayer/MediaPlayersSettingsView.swift": {
@@ -12217,6 +12441,7 @@
     "sha256": "3c4de3a97d7e6a992d79f0f8c6e2205a8eee4a426090ea5a92e4c6c68392b587",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/ControlBarLandscapeView.kt",
+    "previous_commit": "ba625a7df18250057619eb31b88b7c0cdc5f9d13",
     "ported_at": "2026-12-25T20:17:46+00:00"
   },
   "Moblin/Various/Settings/SettingsMacros.swift": {
@@ -12225,6 +12450,7 @@
     "sha256": "6a367664434cce797e79d305e14a2aea19299473860935ed607f3f971d320e8b",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsMacros.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:46+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControl.swift": {
@@ -12233,6 +12459,7 @@
     "sha256": "676810c4c4bcb24e75e645cb702d97b8e3ead3d6bfca7cd9b603f60b473d6dd6",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControl.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:59+00:00"
   },
   "Moblin/Various/Model/ModelStream.swift": {
@@ -12241,6 +12468,7 @@
     "sha256": "51eed13c58a1a1da8b017877fdce796a1958414db4e26c5459da36f31bd457d6",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelStream.kt",
+    "previous_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
     "ported_at": "2026-12-25T20:17:52+00:00"
   },
   "Moblin/Various/Model/ModelScene.swift": {
@@ -12249,6 +12477,7 @@
     "sha256": "8dadddfee85d86a8735cb9016e6b6b1ae537d8da64b02dbd11230e83dd37362e",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelScene.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:18:03+00:00"
   },
   "Moblin/View/ControlBar/StreamButton.swift": {
@@ -12278,6 +12507,7 @@
     "sha256": "1cf3af2ac2d4e8b2ef7104a55d278c61d5e44ad50118c6be1b2df88d5d2d4c1f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/ControlBarPortraitView.kt",
+    "previous_commit": "ba625a7df18250057619eb31b88b7c0cdc5f9d13",
     "ported_at": "2026-12-25T20:17:48+00:00"
   },
   "Moblin/View/Settings/SelfieStick/SelfieStickSettingsView.swift": {
@@ -12307,6 +12537,7 @@
     "sha256": "5650423499ec152f2f8a7813ba02722edddb7c4c8f05a70373fa6fe03d5359b1",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/about/AboutVersionHistorySettingsView.kt",
+    "previous_commit": "a2f1225ddb7a1e759a943833e1ce2ec9b3e23836",
     "ported_at": "2026-12-25T20:18:00+00:00"
   },
   "Moblin/Various/Settings/Settings.swift": {
@@ -12315,6 +12546,7 @@
     "sha256": "0ee0d4b780ef3020fb79ab79825b5b7f26b20da9df0074581dae5da23b8b13a6",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/Settings.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:18:04+00:00"
   },
   "Moblin/View/Settings/Display/QuickButtons/QuickButtonsSettingsView.swift": {
@@ -12323,6 +12555,7 @@
     "sha256": "5450f504df2e36182a00788d305b3a32b508d26e7438d625d4b4c2149a705276",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/display/quickbuttons/QuickButtonsSettingsView.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:59+00:00"
   },
   "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamSettingsView.swift": {
@@ -12331,6 +12564,7 @@
     "sha256": "299f9da2ef022f16eafae163659e618681aae8a931a7895eae886a8ee9d52e8a",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/deeplinkcreator/DeepLinkCreatorStreamSettingsView.kt",
+    "previous_commit": "ed0c4bd672433448859cd362023824b14d3b9ce5",
     "ported_at": "2026-12-25T20:17:46+00:00"
   },
   "Moblin/View/ControlBar/RemoteControlAssistant/ControlBarRemoteControlAssistantView.swift": {
@@ -12339,6 +12573,7 @@
     "sha256": "dd8a22a959267563eebc9fcf565156d2fdfbde59f9b5e1a45ca7d33381a7a0a1",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/remotecontrolassistant/ControlBarRemoteControlAssistantView.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:18:13+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift": {
@@ -12347,6 +12582,7 @@
     "sha256": "935aac3d3ae3291ab69f078bc1b7949e495a5979b6f8b40b04fd4e3342e860ab",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/StreamSettingsView.kt",
+    "previous_commit": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
     "ported_at": "2026-12-25T20:17:46+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift": {
@@ -12355,6 +12591,7 @@
     "sha256": "8419856bf9587f4c97643a8a945a43dcf3ea5f162e74a380d55bec7f0ef93748",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/pngtuber/WidgetPngTuberSettingsView.kt",
+    "previous_commit": "2590dfe5d86a51c1b2e7ff31c52adce4e0fbd4c2",
     "ported_at": "2026-12-25T20:17:46+00:00"
   },
   "Moblin/View/Stream/StreamOverlayView.swift": {
@@ -12408,6 +12645,7 @@
     "sha256": "c88d7a29c8bea9dcb46f485f78a36dddc5b65857f07ff5a33626f3d17802765e",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsScene.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:18:05+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonLiveView.swift": {
@@ -12416,6 +12654,7 @@
     "sha256": "c8b462d5e0eb92e3a9fbc7a86c383d9e91340b503a12479a18c66fbdd5aeb4c6",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonLiveView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:58+00:00"
   },
   "Moblin/View/Stream/Overlay/StreamOverlayRightView.swift": {
@@ -12445,6 +12684,7 @@
     "sha256": "3fe6c0c91bfae96f63c6c1adb47077c6e2b436743e6c9db1d4b2932e2ecc53be",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/AudioSettingsView.kt",
+    "previous_commit": "e4e8ebc096598f8a2427d445f5a63e691dd19e6a",
     "ported_at": "2026-12-25T20:18:13+00:00"
   },
   "Moblin/Various/Model/Model.swift": {
@@ -12453,6 +12693,7 @@
     "sha256": "e51faf84b44f4ee9ca924e93a55ef6fd08be017d27e00759739a33e6607e6b5e",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/Model.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:18:12+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift": {
@@ -12461,6 +12702,7 @@
     "sha256": "c7c47d4bc384d11224d95f7c8081fa0a28893b4d1599a20d813e50e16e15a900",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/vtuber/WidgetVTuberSettingsView.kt",
+    "previous_commit": "2590dfe5d86a51c1b2e7ff31c52adce4e0fbd4c2",
     "ported_at": "2026-12-25T20:17:48+00:00"
   },
   "Moblin/View/Settings/Chat/ChatSettingsView.swift": {
@@ -12469,6 +12711,7 @@
     "sha256": "ed0dd2e366655ace9bb980809f569b84c717f44f60981a50f380f4bb649e1f38",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsView.kt",
+    "previous_commit": "ba625a7df18250057619eb31b88b7c0cdc5f9d13",
     "ported_at": "2026-12-25T20:18:00+00:00"
   },
   "Moblin/View/Settings/Chat/ChatBotSettingsView.swift": {
@@ -12477,6 +12720,7 @@
     "sha256": "2bb3180320189c220a060a838e1302bf66cab9f93ea1f18069c76ec010931838",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatBotSettingsView.kt",
+    "previous_commit": "3f1672131b35948f5f17ad021ee5b712a52f48d0",
     "ported_at": "2026-12-25T20:17:53+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSoundSettingsView.swift": {
@@ -12485,6 +12729,7 @@
     "sha256": "a44458cebeac188c186a82edcf322f329c857385a784cddae7eaee3edf242d16",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsSoundSettingsView.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:07+00:00"
   },
   "Moblin/View/Settings/Display/DisplaySettingsView.swift": {
@@ -12493,6 +12738,7 @@
     "sha256": "05fea3be0f881addb99604b31e284faddcf08482398c2bff9199ee637a0f83e0",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/display/DisplaySettingsView.kt",
+    "previous_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
     "ported_at": "2026-12-25T20:18:05+00:00"
   },
   "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift": {
@@ -12501,6 +12747,7 @@
     "sha256": "3ebcffe831ca06a116e73d73b50b9dc9024b64a26a442538d54e10046da55f98",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneSettingsView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:18:15+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsImageSettingsView.swift": {
@@ -12509,6 +12756,7 @@
     "sha256": "c65dea8c34736e397d4b820a8a7da68874eee67a5120d757599de722c2c0d067",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsImageSettingsView.kt",
+    "previous_commit": "013f290d6d1de69bfc765cce10845750f571f324",
     "ported_at": "2026-12-25T20:17:23+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Text/WidgetTextSettingsView.swift": {
@@ -12560,6 +12808,7 @@
     "sha256": "92b6ccafe2489cdfa8bf790802b2f1f2db24c5cc8db1c2595a6f728ec9bc08a7",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/djidevices/DjiDeviceSettingsView.kt",
+    "previous_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
     "ported_at": "2026-12-25T20:18:03+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBingoCardSettingsView.swift": {
@@ -12568,6 +12817,7 @@
     "sha256": "9a6001cfa4df157196bde4e814aeaf195394dfbd848bfaff95b135c9a744361f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardBingoCardSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:08+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardPngTuberSettingsView.swift": {
@@ -12576,6 +12826,7 @@
     "sha256": "0f7b4677cc2f49de450f63428cfcbb9b450326712885976ab9bf3003d328ec76",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardPngTuberSettingsView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:18:14+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardImageSettingsView.swift": {
@@ -12584,6 +12835,7 @@
     "sha256": "a8079591613c1c814fe0be7d7e3114b7f986d72c9cbc713c33fbe37176aec285",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardImageSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:09+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift": {
@@ -12592,6 +12844,7 @@
     "sha256": "9209669fa4ff797d9200cb748cc2af206fe2e047bc1d05b5c80b3bcd33732277",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardBrowserSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:08+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift": {
@@ -12600,6 +12853,7 @@
     "sha256": "7cc303b7c6d5b50cdb396e7fc84f6571816b0a15f9f0ddfdb92254e31b909b08",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardTextSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:10+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVTuberSettingsView.swift": {
@@ -12608,6 +12862,7 @@
     "sha256": "6ac8732701196958252c1ba953a78f79d9c6efd0c9d5ead25bf31478bf812b36",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardVTuberSettingsView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:18:14+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardGenericSettingsView.swift": {
@@ -12662,6 +12917,7 @@
     "sha256": "5f4c6c1bff8c3a46192068ecba1291c4b922e2c3f5745419535f83ef64c5f8db",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardScoreboardSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:10+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift": {
@@ -12670,6 +12926,7 @@
     "sha256": "62faa34bac5011501f8390412268b88f6c38db8e9c993d05136de16326144608",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardVideoSourceSettingsView.kt",
+    "previous_commit": "218bcfb64a6fce5eb3fa9327f4aab095de912cc1",
     "ported_at": "2026-12-25T20:18:13+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardWheelOfLuckSettingsView.swift": {
@@ -12678,6 +12935,7 @@
     "sha256": "165e18bb449fd190b24dc0a3740c17e382b288097e63bbd07c735da20cf7a682",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardWheelOfLuckSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:10+00:00"
   },
   "Moblin/View/Settings/Macros/MacrosSettingsView.swift": {
@@ -12817,6 +13075,7 @@
     "sha256": "fa3f41c251dc2f1615059680d2b5ef92f14498f51666be6e1a68c67a9be95bbd",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/map/WidgetMapSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:02+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Replay/StreamReplaySettingsView.swift": {
@@ -12825,6 +13084,7 @@
     "sha256": "aa1bbe7daceff75789db4cc16cb3d266cbc66705bba9b84cb9a8a58f6375cad0",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/replay/StreamReplaySettingsView.kt",
+    "previous_commit": "4f25c4c9f9af9144ed6860e8ad58677e376d98b2",
     "ported_at": "2026-12-25T20:17:38+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/VideoSource/WidgetVideoSourceSettingsView.swift": {
@@ -12833,6 +13093,7 @@
     "sha256": "ea87699793866df4e9d439b1a4b7a3af46d6a2919dc82246ec27f502db5cb02d",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/videosource/WidgetVideoSourceSettingsView.kt",
+    "previous_commit": "2590dfe5d86a51c1b2e7ff31c52adce4e0fbd4c2",
     "ported_at": "2026-12-25T20:18:04+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSettingsView.swift": {
@@ -12841,6 +13102,7 @@
     "sha256": "b0ed6555193d8d5f16130a97be5bebcbeddd91d4442714a6df947ca407503f72",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsSettingsView.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:18:04+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomSrtSettingsView.swift": {
@@ -12873,6 +13135,7 @@
     "sha256": "eee4fe1b3089439dc6d5fefabdcf08ec3496ba20aaa33f735220af9368c9c44e",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/camera/CameraSettingsView.kt",
+    "previous_commit": "ce903a1b1c796d4bacf47c64d6862d194db44f2d",
     "ported_at": "2026-12-25T20:18:08+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomRistSettingsView.swift": {
@@ -12953,6 +13216,7 @@
     "sha256": "cdbc96558454bb558a7f156630c806c7b7f447bdd5eed82017092cb9392ff2ec",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/ScenesSettingsView.kt",
+    "previous_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
     "ported_at": "2026-12-25T20:18:16+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardPadelSettingsView.swift": {
@@ -12982,6 +13246,7 @@
     "sha256": "a40f19d23d6d51a5d38090c034e3e58fb4022e4998fb603aac24c73e65856dee",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/gopro/GoProBleDeviceSettingsView.kt",
+    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
     "ported_at": "2026-12-25T20:18:09+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/StreamWizardMobcamSettingsView.swift": {
@@ -13079,6 +13344,7 @@
     "sha256": "31b4571b53c2eee6e770d2baae576bc85f51f6d411c1afab6bc873f93a708e72",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/wizard/networksetup/StreamWizardNetworkSetupDirectSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:17:51+00:00"
   },
   "Moblin/View/Settings/Gimbal/GimbalSettingsView.swift": {
@@ -13225,6 +13491,7 @@
     "sha256": "3487c55ad54fd4de340464c95c23538567d90303f43949846718c5df853f5f1d",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/wizard/networksetup/StreamWizardNetworkSetupObsSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:04+00:00"
   },
   "Moblin/View/Utils/ShortcutView.swift": {
@@ -13233,6 +13500,7 @@
     "sha256": "a2142cf8eabae31fbe0a9a4bae1ad53c3492ea0cba012230d76e8f45b57d9272",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/ShortcutView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:18:11+00:00"
   },
   "Moblin/View/Settings/SettingsView.swift": {
@@ -13241,6 +13509,7 @@
     "sha256": "5688c5e4fb662a6b6ed2e0999dd5b15e8b40ca3dd625303caff01d3d1dec8002",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/SettingsView.kt",
+    "previous_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
     "ported_at": "2026-12-25T20:18:16+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardSettingsView.swift": {
@@ -13270,6 +13539,7 @@
     "sha256": "c268ab65c099dbc489e0c24ef4de851618c06db8fe7e9cddc59e52dcef5f6249",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWidgetSettingsView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:18:08+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/MyServers/StreamWizardNetworkSetupMyServersSettingsView.swift": {
@@ -13300,6 +13570,7 @@
     "sha256": "663b67e3f4f8f69b421cd3739cd319d8dfce580cc6e675af7ee2ef9820e6e0e0",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/gopro/GoProSettingsView.kt",
+    "previous_commit": "0292c5e7efcc2e9519f7f0927ab7b89596094758",
     "ported_at": "2026-12-25T20:18:13+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonSceneWidgetsView.swift": {
@@ -13308,6 +13579,7 @@
     "sha256": "a042f4e618ec0ebe4d0e7fc93f6f707c370934c9fba4fc4a08ee15f5893a2619",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonSceneWidgetsView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:18:10+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/NetworkSetup/StreamWizardNetworkSetupSettingsView.swift": {
@@ -13316,6 +13588,7 @@
     "sha256": "64b6cbb27b7fd0aebcdcdb055d2fc44f5aa2632baab13e9e954c9836a6bf8656",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/wizard/networksetup/StreamWizardNetworkSetupSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:06+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonGoProView.swift": {
@@ -13324,6 +13597,7 @@
     "sha256": "1c40f7728c17ff8db38a0e1f92c636a3cba837cdd232bde86f60cd3cde3906b8",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonGoProView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:12+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSlideshowSettingsView.swift": {
@@ -13332,6 +13606,7 @@
     "sha256": "32b61a5dbb414db8474dab89723f19604dc9a318df41e4095354ea02a46d0460",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSlideshowSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:15+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardKickSettingsView.swift": {
@@ -13432,6 +13707,7 @@
     "sha256": "79215658bf96208996c7dc8d5625e234589b67693b699638eaf2d3752deaac68",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/StreamWizardSettingsView.kt",
+    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
     "ported_at": "2026-12-25T20:18:06+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetSettingsView.swift": {
@@ -13440,6 +13716,7 @@
     "sha256": "d7607357cc09e98f977697c37755d4d463bb6d587fab69251685b8974a11a60a",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetSettingsView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-20T22:58:03+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardTwitchSettingsView.swift": {
@@ -13472,6 +13749,7 @@
     "sha256": "edbf41814ced9c66a53b651418d68da7db57ecfe4a6d8b7a8e3963476d1f69f7",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/WidgetWizardSettingsView.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:18:16+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Platform/StreamWizardYouTubeSettingsView.swift": {
@@ -13504,6 +13782,7 @@
     "sha256": "c4f121f656a53e534df0e3a652aaae606d5df223c1e219714772bfcfbe66e637",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/MainView.kt",
+    "previous_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
     "ported_at": "2026-12-25T20:18:18+00:00"
   },
   "Moblin Watch/Shared/WatchProtocol.swift": {
@@ -13670,6 +13949,7 @@
     "sha256": "a90a6de9684263ee33d068f75a87b25e0d4b28bd0fdc1e9c55605af1c34a9539",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/model/chat/ChatProviderSuite.kt",
+    "previous_commit": "3a68b5f97fb93e37a5987eff8faeedd8048c82cd",
     "ported_at": "2026-12-25T20:16:51+00:00"
   },
   "Moblin/View/Main/KeyPressView.swift": {
@@ -13879,6 +14159,7 @@
     "sha256": "6ec72187a4a6b341ac7b2237c2a72a503e20efe31a680681a33847c763a2e29f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/moblincloud/MoblinCloudSettingsView.kt",
+    "previous_commit": "7237d1c523920441e84a5c9e0449c89b36d0696c",
     "ported_at": "2026-12-25T20:18:06+00:00"
   },
   "Moblin/Various/Model/ModelMoblinCloud.swift": {
@@ -13887,6 +14168,7 @@
     "sha256": "cb00ac7cc618dd8c6a602d2a80d25782a53477a8b526cb762510ea8f19b4b6f7",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMoblinCloud.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:17:57+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsMoblinCloudSettingsView.swift": {
@@ -13940,6 +14222,7 @@
     "sha256": "6ab82486603a399188e57ce462f59f49935db3f07dc0bd8a3daea3050cd627ea",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/SpeechSynthesizer.kt",
+    "previous_commit": "b293e6dafda62993032ac50b2ee50b636c516935",
     "ported_at": "2026-12-25T20:16:27+00:00"
   },
   "Moblin/Various/TextToSpeechVoice.swift": {
@@ -13970,6 +14253,7 @@
     "sha256": "5ffbf89de328d34e8b9a394db100c2eb353926613ec5f32b5e921430bcbd0e83",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/integrations/elevenlabs/ElevenLabs.kt",
+    "previous_commit": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
     "ported_at": "2026-12-25T20:16:23+00:00"
   },
   "Moblin/View/Settings/Audio/MicsGainSettingsView.swift": {
@@ -13978,6 +14262,7 @@
     "sha256": "4e473b0bf294712a467071ac79128bf6bbcb9b12a71a909d144e743128e0c666",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/audio/MicsGainSettingsView.kt",
+    "previous_commit": "e4e8ebc096598f8a2427d445f5a63e691dd19e6a",
     "ported_at": "2026-12-25T20:16:57+00:00"
   },
   "MoblinTests/Moblin/Various/Network/WebSocketClientSuite.swift": {
@@ -14009,6 +14294,7 @@
     "sha256": "853c1518fad83bd3cfe9eefd09095856b3ba4f3d07f695b073871d3e7db72f62",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelSceneEditor.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:17:15+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift": {
@@ -14017,6 +14303,7 @@
     "sha256": "b3b302309198884099afc88847b0d1030fe17803918d4d212a0edda182dd81a5",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorView.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:18:17+00:00"
   },
   "MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift": {
@@ -14025,6 +14312,7 @@
     "sha256": "c9c80570a94742f5cd6b06f9532cab9c8bbf0ad86b5e05b19c48a6d83ceb5fad",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometrySuite.kt",
+    "previous_commit": "a04b3ed01577174ed701e23996f459631354b418",
     "ported_at": "2026-12-25T20:16:59+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift": {
@@ -14033,6 +14321,7 @@
     "sha256": "8762c35543be74cff4104f163b958c57859e4cce73b873cc1d1b41c01f0d9783",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometry.kt",
+    "previous_commit": "a04b3ed01577174ed701e23996f459631354b418",
     "ported_at": "2026-12-25T20:16:51+00:00"
   },
   "Moblin/Various/Model/ModelResolvedScene.swift": {
@@ -14041,6 +14330,7 @@
     "sha256": "c06ae0e4b6714ec8f15ad61294fc05298a0f540f6d4750815093ec474c9d9fcf",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelResolvedScene.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:16:45+00:00"
   },
   "MoblinTests/Moblin/Various/Model/SceneResolverSuite.swift": {
@@ -14049,6 +14339,7 @@
     "sha256": "d298b802d8f225a2bd2ca4a041217d067652c47db65e4d7442a6775f99ef378b",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/model/SceneResolverSuite.kt",
+    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
     "ported_at": "2026-12-25T20:17:09+00:00"
   },
   "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift": {
@@ -14057,6 +14348,7 @@
     "sha256": "f448ff7bdb1b316a6bb16a5016c841f618477e637684c3fdebfc9b8cb12923ba",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWizardSettingsView.kt",
+    "previous_commit": "218bcfb64a6fce5eb3fa9327f4aab095de912cc1",
     "ported_at": "2026-12-25T20:18:08+00:00"
   },
   "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift": {
@@ -14065,6 +14357,7 @@
     "sha256": "d0df40faf4e68a48f5b0dc0564fbccd540d16bf66897dae3865c4cc9477899ab",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidation.kt",
+    "previous_commit": "7237d1c523920441e84a5c9e0449c89b36d0696c",
     "ported_at": "2026-12-25T20:17:55+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlScenes.swift": {
@@ -14073,6 +14366,7 @@
     "sha256": "b84cf13512c5088b571f7d1ba80e6513674c3bc203a53e0fa6a28c4893b758fd",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt",
+    "previous_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
     "ported_at": "2026-12-25T20:18:05+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift": {
@@ -14081,6 +14375,7 @@
     "sha256": "acbd205a81d2972497a0c09f245c52d692583dfb28e8480bb5bbd301d290da6e",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlSettingsUpdate.kt",
+    "previous_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
     "ported_at": "2026-12-25T20:17:56+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift": {
@@ -14089,6 +14384,7 @@
     "sha256": "3e38a3607dc3d628a59c734e2d808918e03c778d13dd7aa134f9b2dc683f5b95",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidationSuite.kt",
+    "previous_commit": "7237d1c523920441e84a5c9e0449c89b36d0696c",
     "ported_at": "2026-12-25T20:18:08+00:00"
   },
   "Moblin/Various/Model/ModelTally.swift": {
@@ -14211,6 +14507,7 @@
     "sha256": "9b9bba1e8612d66adc59876211f540e221ef43228ba817ef6d11c6b3f5e6e870",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/utils/TradingCardView.kt",
+    "previous_commit": "0292c5e7efcc2e9519f7f0927ab7b89596094758",
     "ported_at": "2026-12-25T20:16:38+00:00"
   },
   "MoblinTests/Moblin/Various/MoblinSettingsUrlSuite.swift": {
@@ -14268,6 +14565,7 @@
     "sha256": "ec56eff1f64decaef387ef08338c1376b46c75db7425850e6573b30f900fc2a0",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidation.kt",
+    "previous_commit": "7237d1c523920441e84a5c9e0449c89b36d0696c",
     "ported_at": "2026-12-25T20:17:13+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlStreams.swift": {
@@ -14276,6 +14574,7 @@
     "sha256": "549a8c31c60d116b0db7c6e35240fda167d5e3c6e4682bb36ba639d683689bde",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlStreams.kt",
+    "previous_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
     "ported_at": "2026-12-25T20:17:28+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift": {
@@ -14284,6 +14583,7 @@
     "sha256": "799595b241cef2a737e91c9e2d33b2adc708f01880f49a3cf967f84c975e4dd3",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidationSuite.kt",
+    "previous_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
     "ported_at": "2026-12-25T20:17:30+00:00"
   },
   "MoblinTests/Moblin/Various/Settings/SettingsSecretsSuite.swift": {
@@ -14292,6 +14592,7 @@
     "sha256": "7b0a98045e508164f42ee072cb31bb82612d4ee80802a856dd07cfd82ddd76bd",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSecretsSuite.kt",
+    "previous_commit": "33acad8eb54894bacb3b7cf647e14214f3095625",
     "ported_at": "2026-12-25T20:17:05+00:00"
   },
   "MoblinTests/Moblin/Various/Model/ModelControlBarSuite.swift": {
@@ -14321,6 +14622,7 @@
     "sha256": "23073645865124fc1f713361f425d3d0e9da918686ccf19f65ec1c2eb74bf0d7",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/QuickButtonsFilterView.kt",
+    "previous_commit": "ba625a7df18250057619eb31b88b7c0cdc5f9d13",
     "ported_at": "2026-12-25T20:17:48+00:00"
   },
   "Moblin/Various/Model/ModelSoundBoard.swift": {
@@ -14352,6 +14654,7 @@
     "sha256": "ccd3951352560e4a246c187ae6ac780e28f2ad2d8595ac302409b131d93e3a68",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonSoundBoardView.kt",
+    "previous_commit": "04a17f4a153da0dbf84fb9ea22cc9978b85c8933",
     "ported_at": "2026-12-25T20:17:20+00:00"
   },
   "MoblinTests/Moblin/View/Settings/SettingsSearchSuite.swift": {
@@ -14382,6 +14685,7 @@
     "sha256": "0be752dc4f2744f52b0d58eb2f7551ce1fd17dfe1c0e260336a0a37d8a3b151e",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/SettingsSearchView.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:18:18+00:00"
   },
   "MoblinTests/Moblin/Media/HaishinKit/Rtmp/RtmpChunkSuite.swift": {
@@ -14526,6 +14830,7 @@
     "sha256": "9c8c63acb0f4202729db0baca2c31c2f13960d497d92705f1c78e56b71e4e79a",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/rtmp/RtmpTestUtils.kt",
+    "previous_commit": "ed96f78947c8ab8bbfc1c4c08e944aac9b849449",
     "ported_at": "2026-12-25T20:17:01+00:00"
   },
   "Moblin/View/Settings/Display/LocalOverlays/LocalOverlaysZoomAndSceneControlsSettingsView.swift": {
@@ -14534,6 +14839,7 @@
     "sha256": "eeaaa6c33c9ed45b995ff58a635b81cc3de8569ae5ea1518a146e721cbec5102",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/display/localoverlays/LocalOverlaysZoomAndSceneControlsSettingsView.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:16:46+00:00"
   },
   "Moblin/View/Settings/Display/LocalOverlays/LocalOverlaysStatusSettingsView.swift": {
@@ -14542,6 +14848,7 @@
     "sha256": "e0a495c21e5b7f73134a80c4ef349a77a6ff269d95885cafa0d6d736b79aa0a5",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/display/localoverlays/LocalOverlaysStatusSettingsView.kt",
+    "previous_commit": "44882cf528418c3ac4a90da77e5eedb898421861",
     "ported_at": "2026-12-25T20:17:51+00:00"
   },
   "Moblin/Various/Model/ModelShowTaps.swift": {
@@ -14664,6 +14971,7 @@
     "sha256": "3444112c7c276013839dc9b035feaa38537898e5ac64cd4f5be7e128139ab90c",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsSceneWidgetSuite.kt",
+    "previous_commit": "7237d1c523920441e84a5c9e0449c89b36d0696c",
     "ported_at": "2026-12-25T20:17:37+00:00"
   },
   "Moblin/RemoteControl/RemoteControlChatConfigValidation.swift": {

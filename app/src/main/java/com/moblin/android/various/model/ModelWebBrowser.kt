@@ -41,7 +41,7 @@ fun makeWebBrowserUrl(text: String): String? {
     if (text.contains(".")) {
         return "https://$text"
     }
-    val query = text.addingPercentEncoding(CharacterSet.urlQueryAllowed)
+    val query = text.addingPercentEncoding(CharacterSet.urlQueryAllowed)?.replace("&", "%26")?.replace("=", "%3D")
         ?.replace("+", "%2B")
     return "https://www.google.com/search?q=${query ?: ""}"
 }

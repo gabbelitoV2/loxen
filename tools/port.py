@@ -749,6 +749,27 @@ def build_incremental_prompt(entry, glossary, old_source, source, kotlin, depend
     return "\n\n".join(parts)
 
 
+def last_ported_commit(saved):
+    return saved.get("moblin_commit" if saved.get("status") == "ok" else "previous_commit")
+
+
+def failed_entry(entry, error, previous):
+    previous = previous or {}
+    kept = {key: previous[key] for key in CLASSIFIED_NOTES if previous.get(key)}
+    commit = last_ported_commit(previous)
+    if commit:
+        kept["previous_commit"] = commit
+    return {
+        "status": "error",
+        "error": error,
+        "sha256": entry["sha256"],
+        "tier": entry["tier"],
+        "kotlin_path": entry["kotlin_path"],
+        **kept,
+        "ported_at": now_iso(),
+    }
+
+
 def build_prompts(entry, root, out_dir, by_path, system, tiers, previous=None, incremental=False):
     source = (root / entry["path"]).read_text(encoding="utf-8", errors="replace")
     target = out_dir / entry["kotlin_path"]
@@ -758,8 +779,8 @@ def build_prompts(entry, root, out_dir, by_path, system, tiers, previous=None, i
     if platform:
         dependencies = "\n\n".join(part for part in (dependencies, platform) if part)
     old_source = None
-    if incremental and previous and previous.get("status") == "ok" and target.exists():
-        old_source = swift_at(root, previous.get("moblin_commit"), entry["path"])
+    if incremental and previous and target.exists():
+        old_source = swift_at(root, last_ported_commit(previous), entry["path"])
     if old_source is not None:
         kotlin_before = target.read_text(encoding="utf-8", errors="replace")
         return {
@@ -1072,14 +1093,7 @@ def main():
                 with lock:
                     finished += 1
                     if error:
-                        state[entry["path"]] = {
-                            "status": "error",
-                            "error": error,
-                            "sha256": entry["sha256"],
-                            "tier": entry["tier"],
-                            "kotlin_path": entry["kotlin_path"],
-                            "ported_at": now_iso(),
-                        }
+                        state[entry["path"]] = failed_entry(entry, error, state.get(entry["path"]))
                         print(f"[{finished}/{len(todo)}] FAIL {entry['path']}: {error}")
                     else:
                         state[entry["path"]] = result

@@ -1,0 +1,14 @@
+{
+  "task": "URLQUERY",
+  "hooks": [
+    {
+      "id": "HURLQUERY.1",
+      "file": "various/model/ModelWebBrowser.kt",
+      "scope": "fun makeWebBrowserUrl",
+      "op": "replace",
+      "old": "    val query = text.addingPercentEncoding(CharacterSet.urlQueryAllowed)",
+      "new": "    val query = text.addingPercentEncoding(CharacterSet.urlQueryAllowed)?.replace(\"&\", \"%26\")?.replace(\"=\", \"%3D\")",
+      "note": "Swift builds the search URL with URLQueryItem, which also encodes & and =."
+    }
+  ]
+}
