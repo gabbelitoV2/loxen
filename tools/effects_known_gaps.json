@@ -35,6 +35,7 @@
         "Moblin/Various/Model/ModelNavigation.swift",
         "Moblin/Various/Utils/LocationUtils.swift",
         "Moblin/View/Settings/Location/LocationSettingsView.swift",
+        "Moblin/View/ControlBar/QuickButton/QuickButtonLivePlaceView.swift",
         "Moblin/View/Stream/Overlay/StreamOverlayNavigationView.swift"
       ],
       "owner": "UI port",

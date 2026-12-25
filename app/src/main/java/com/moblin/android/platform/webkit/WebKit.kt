@@ -316,6 +316,16 @@ class WKWebViewConfiguration {
     var mediaTypesRequiringUserActionForPlayback: Set<WKAudiovisualMediaTypes> = setOf(WKAudiovisualMediaTypes.all)
     var userContentController: WKUserContentController = WKUserContentController()
     var websiteDataStore: WKWebsiteDataStore = WKWebsiteDataStore.default()
+    internal val urlSchemeHandlers = ConcurrentHashMap<String, WKURLSchemeHandler>()
+
+    fun setURLSchemeHandler(urlSchemeHandler: WKURLSchemeHandler?, forURLScheme: String) {
+        val scheme = forURLScheme.lowercase()
+        if (urlSchemeHandler == null) {
+            urlSchemeHandlers.remove(scheme)
+        } else {
+            urlSchemeHandlers[scheme] = urlSchemeHandler
+        }
+    }
 }
 
 class WKSnapshotConfiguration {

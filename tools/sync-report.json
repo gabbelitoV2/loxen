@@ -1752,22 +1752,6 @@
   ],
   "hooks": [],
   "hand_ported": [],
-  "effects": [
-    "check_effects_api.py: types: 4 findings",
-    "check_effects_api.py:   MKCoordinateRegion: no declaration under platform/** (Moblin/View/ControlBar/QuickButton/QuickButtonLivePlaceView.swift)",
-    "check_effects_api.py:   MKCoordinateSpan: no declaration under platform/** (Moblin/View/ControlBar/QuickButton/QuickButtonLivePlaceView.swift)",
-    "check_effects_api.py:   WKURLSchemeHandler: no declaration under platform/** (Moblin/VideoEffects/Browser/BrowserEffectFiles.swift)",
-    "check_effects_api.py:   WKURLSchemeTask: no declaration under platform/** (Moblin/VideoEffects/Browser/BrowserEffectFiles.swift)",
-    "check_effects_api.py: members: 7 findings",
-    "check_effects_api.py:   MKMapSnapshotter.heading: no member or extension with this name (Moblin/VideoEffects/SmoothMapEffect.swift)",
-    "check_effects_api.py:   MKMapSnapshotter.image: no member or extension with this name (Moblin/VideoEffects/SmoothMapEffect.swift)",
-    "check_effects_api.py:   MKMapSnapshotter.pixelsPerMeter: no member or extension with this name (Moblin/VideoEffects/SmoothMapEffect.swift)",
-    "check_effects_api.py:   MKMapSnapshotter.pixelsPerPoint: no member or extension with this name (Moblin/VideoEffects/SmoothMapEffect.swift)",
-    "check_effects_api.py:   MKMapSnapshotter.point: no member or extension with this name (Moblin/VideoEffects/SmoothMapEffect.swift)",
-    "check_effects_api.py:   MKMapSnapshotter.snapshot: no member or extension with this name (Moblin/VideoEffects/SmoothMapEffect.swift)",
-    "check_effects_api.py:   WKWebViewConfiguration.setURLSchemeHandler: no member or extension with this name (Moblin/VideoEffects/Browser/BrowserEffect.swift)",
-    "check_effects_api.py: known gaps: 21 findings are listed in effects_known_gaps.json",
-    "check_effects_api.py: check_effects_api: 11 open findings, 21 known gaps"
-  ],
+  "effects": [],
   "api35": []
 }

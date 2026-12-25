@@ -549,7 +549,7 @@ def kotlin_has_member(type_name, member, classes, extensions, seen=None):
 
 SWIFT_EXTENSION_RE = re.compile(r"\bextension\s+(\w+)\b[^{\n]*\{")
 SWIFT_EXTENSION_MEMBER_RE = re.compile(r"\b(?:func|var|let)\s+(\w+)")
-BINDING_TYPE_RE = re.compile(r"(?<![\w.])([a-z_]\w*)\s*:\s*(?:inout\s+|@escaping\s+)?([A-Z]\w*)\b")
+BINDING_TYPE_RE = re.compile(r"(?<![\w.])([a-z_]\w*)\s*:\s*(?:inout\s+|@escaping\s+)?([A-Z]\w*(?:\.[A-Z]\w*)*)\b")
 BINDING_INIT_RE = re.compile(r"\b(?:let|var)\s+([a-z_]\w*)\s*(?::\s*[\w.<>?!\[\] ]+)?=\s*(?:try[?!]?\s+)?(?:await\s+)?([A-Z]\w*)\s*\(")
 BINDING_FACTORY_RE = re.compile(r"\b(?:let|var)\s+([a-z_]\w*)\s*(?::\s*[\w.<>?!&\[\] ]+)?=\s*CIFilter\.(\w+)\s*\(")
 INIT_CHAIN_RE = re.compile(r"\b([A-Z]\w*)\s*\(([^()]|\([^()]*\))*\)\s*[?!]?\s*\.\s*([a-z_]\w*)")

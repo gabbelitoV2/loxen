@@ -2,8 +2,12 @@ package com.moblin.android.platform.webkit
 
 import android.os.Looper
 import com.moblin.android.platform.coregraphics.CGRect
+import com.moblin.android.videoeffects.browser.BrowserEffectFilesSchemeHandler
 import com.moblin.android.videoeffects.browser.BrowserEffectServer
 import com.moblin.android.videoeffects.browser.BrowserEffectServerDelegate
+import com.moblin.android.videoeffects.browser.browserFilesScheme
+import java.io.File
+import java.nio.file.Files
 import java.util.Base64
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -146,6 +150,33 @@ class WebKitSuite {
         page.postFromPage("not json")
         assertEquals(1, page.delegate.playing)
         assertEquals(1, page.delegate.ended)
+    }
+
+    @Test
+    fun schemeHandlerServesFilesUnderAVirtualHttpsHost() {
+        val directory = Files.createTempDirectory("website").toFile()
+        File(directory, "index.html").writeText("<html></html>")
+        val configuration = WKWebViewConfiguration()
+        configuration.setURLSchemeHandler(
+            BrowserEffectFilesSchemeHandler(directory),
+            forURLScheme = browserFilesScheme,
+        )
+        val webView = WKWebView(frame = CGRect(0.0, 0.0, 200.0, 100.0), configuration = configuration)
+        webView.load(URLRequest("moblin-files://abc/index.html"))
+        idle()
+        val view = webView.borrowView()
+        val loaded = shadowOf(view).lastLoadedUrl
+        webView.returnView()
+        assertEquals("https://abc.moblin-files.invalid/index.html", loaded)
+        val found = assertNotNull(loadSchemeTask(webView, loaded))
+        assertEquals(200, found.statusCode)
+        assertEquals("<html></html>", found.data.readBytes().decodeToString())
+        val direct = assertNotNull(loadSchemeTask(webView, "moblin-files://abc/index.html"))
+        assertEquals(200, direct.statusCode)
+        val missing = assertNotNull(loadSchemeTask(webView, "https://abc.moblin-files.invalid/missing.js"))
+        assertEquals(404, missing.statusCode)
+        assertNull(loadSchemeTask(webView, "https://example.com/index.html"))
+        directory.deleteRecursively()
     }
 
     private companion object {

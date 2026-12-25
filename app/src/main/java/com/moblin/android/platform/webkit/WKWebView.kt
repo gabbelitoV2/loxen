@@ -9,6 +9,8 @@ import android.webkit.JsPromptResult
 import android.webkit.JsResult
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -35,6 +37,10 @@ private class WKScriptBridge(private val owner: WeakReference<WKWebView>) {
 }
 
 private class WKWebViewClient(private val owner: WeakReference<WKWebView>) : WebViewClient() {
+    override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+        return owner.get()?.let { loadSchemeTask(it, request.url.toString()) }
+    }
+
     override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
         owner.get()?.pageStarted(view, url)
     }
@@ -171,7 +177,7 @@ class WKWebView(frame: CGRect, configuration: WKWebViewConfiguration) {
         url = request.url
         isLoading = true
         estimatedProgress = 0.0
-        val target = request.url
+        val target = webViewUrl(request.url, configuration.urlSchemeHandlers.keys)
         navigate(startsHost = true) { it.loadUrl(target) }
     }
 
@@ -231,7 +237,10 @@ class WKWebView(frame: CGRect, configuration: WKWebViewConfiguration) {
         val view = createView(host.viewContext)
         host.attach(view)
         installScripts(view)
-        lastRequestedUrl?.let { target -> navigate(startsHost = true) { it.loadUrl(target) } }
+        lastRequestedUrl?.let { requested ->
+            val target = webViewUrl(requested, configuration.urlSchemeHandlers.keys)
+            navigate(startsHost = true) { it.loadUrl(target) }
+        }
         return host.borrow() ?: view
     }
 
@@ -270,7 +279,7 @@ class WKWebView(frame: CGRect, configuration: WKWebViewConfiguration) {
         if (view !== host.webView) {
             return
         }
-        this.url = url ?: this.url
+        this.url = url?.let { schemeUrl(it, configuration.urlSchemeHandlers.keys) } ?: this.url
         isLoading = true
         if (WebKitFeatures.documentStartScript) {
             return
@@ -292,7 +301,7 @@ class WKWebView(frame: CGRect, configuration: WKWebViewConfiguration) {
         if (view !== host.webView) {
             return
         }
-        this.url = url ?: this.url
+        this.url = url?.let { schemeUrl(it, configuration.urlSchemeHandlers.keys) } ?: this.url
         title = view.title
         isLoading = false
         estimatedProgress = 1.0
@@ -329,7 +338,10 @@ class WKWebView(frame: CGRect, configuration: WKWebViewConfiguration) {
                 val newView = createView(host.viewContext)
                 host.attach(newView)
                 installScripts(newView)
-                lastRequestedUrl?.let { target -> navigate(startsHost = true) { it.loadUrl(target) } }
+                lastRequestedUrl?.let { requested ->
+                    val target = webViewUrl(requested, configuration.urlSchemeHandlers.keys)
+                    navigate(startsHost = true) { it.loadUrl(target) }
+                }
             } catch (error: Throwable) {
                 WebKitLog.error("recreating the WebView failed: $error")
             }

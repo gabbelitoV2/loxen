@@ -4,6 +4,7 @@ import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.os.Looper
 import android.util.Log
+import android.webkit.MimeTypeMap
 import com.moblin.android.media.MediaSample
 import com.moblin.android.platform.audio.audioChannelCount
 import com.moblin.android.platform.audio.audioSampleRate
@@ -69,6 +70,19 @@ private fun logOnce(message: String) {
 
 object UTType {
     const val mpeg4Movie = "public.mpeg-4"
+
+    class FilenameExtensionType(val preferredMIMEType: String?)
+
+    operator fun invoke(filenameExtension: String): FilenameExtensionType {
+        val extension = filenameExtension.lowercase()
+        val mimeType = when (extension) {
+            "js", "mjs" -> "text/javascript"
+            "json" -> "application/json"
+            "wasm" -> "application/wasm"
+            else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension)
+        }
+        return FilenameExtensionType(mimeType)
+    }
 }
 
 object AVFileTypeProfile {

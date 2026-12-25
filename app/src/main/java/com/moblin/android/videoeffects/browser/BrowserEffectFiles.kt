@@ -1,5 +1,9 @@
 package com.moblin.android.videoeffects.browser
 
+import com.moblin.android.platform.avfoundation.UTType
+import com.moblin.android.platform.webkit.HTTPURLResponse
+import com.moblin.android.platform.webkit.WKURLSchemeHandler
+import com.moblin.android.platform.webkit.WKURLSchemeTask
 import com.moblin.android.platform.webkit.WKWebView
 import java.io.File
 import java.io.IOException
@@ -66,11 +70,34 @@ fun importBrowserWebsite(from: File, to: File): File? {
     return findBrowserWebsiteRoot(to)
 }
 
-class BrowserEffectFilesSchemeHandler(private val directory: File) {
-    fun webViewStart(webView: WKWebView, task: Any) {
-        Unit
+class BrowserEffectFilesSchemeHandler(private val directory: File) : WKURLSchemeHandler {
+    override fun webViewStart(webView: WKWebView, task: WKURLSchemeTask) {
+        val url = runCatching { URI(task.request.url) }.getOrNull()
+        if (url == null) {
+            task.didFailWithError(IOException("Bad URL"))
+            return
+        }
+        val file = resolveBrowserFile(directory = directory, path = url.path.orEmpty())
+        val data = file?.let { runCatching { it.readBytes() }.getOrNull() }
+        if (file == null || data == null) {
+            task.didReceive(
+                HTTPURLResponse(url = url, statusCode = 404, httpVersion = "HTTP/1.1", headerFields = null)
+            )
+            task.didFinish()
+            return
+        }
+        val mimeType = UTType(filenameExtension = file.extension).preferredMIMEType ?: "application/octet-stream"
+        task.didReceive(
+            HTTPURLResponse(
+                url = url,
+                statusCode = 200,
+                httpVersion = "HTTP/1.1",
+                headerFields = mapOf("Content-Type" to mimeType, "Content-Length" to data.size.toString()),
+            )
+        )
+        task.didReceive(data)
+        task.didFinish()
     }
 
-    fun webViewStop(webView: WKWebView, task: Any) {
-    }
+    override fun webViewStop(webView: WKWebView, task: WKURLSchemeTask) {}
 }
