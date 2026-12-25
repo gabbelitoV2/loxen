@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-25T00:20:35+00:00",
+  "generated": "2026-12-25T20:16:12+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -20616,8 +20616,8 @@
     },
     {
       "path": "Moblin/View/Utils/InlinePickerView.swift",
-      "lines": 97,
-      "sha256": "80f5ebf2273c70ce350d33ad1a0f7a74001c9e810f80983388fc9ce84388ceb0",
+      "lines": 99,
+      "sha256": "804ea4222edb981fd8406e60c6e9f42b57ad348d2fa42231f000381a7a491341",
       "imports": [
         "SwiftUI"
       ],
@@ -20638,6 +20638,7 @@
       "deps": [
         "Moblin/Media/HaishinKit/Rtmp/RtmpStream.swift",
         "Moblin/Various/Model/Model.swift",
+        "Moblin/Various/Utils/UiUtils.swift",
         "Moblin/View/Settings/Ingests/MobcamClient/MobcamClientStreamSettingsView.swift",
         "Moblin/View/Settings/MediaPlayer/MediaPlayerSettingsView.swift",
         "Moblin/View/Settings/ScreenCapture/ScreenCaptureSettingsView.swift",
@@ -27536,8 +27537,8 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Scene/SceneSettingsView.swift",
-      "lines": 383,
-      "sha256": "65a52734167d06c861a16bb7c6593c3dc81e1f1c0d785f6b6092fbb8d098bc70",
+      "lines": 382,
+      "sha256": "3ebcffe831ca06a116e73d73b50b9dc9024b64a26a442538d54e10046da55f98",
       "imports": [
         "SwiftUI"
       ],
