@@ -63,7 +63,7 @@ fun LocalOverlaysStatusSettingsView(database: Database, show: SettingsShow) {
                 Toggle(isOn = show.remoteControl, onChange = { show.remoteControl = it }) {
                     Label("Remote control", systemImage = "appletvremote.gen1")
                 }
-                if (!isMac()) {
+                if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {
                     Toggle(isOn = show.moblinCloud, onChange = { show.moblinCloud = it }) {
                         Label("Moblin Cloud", systemImage = "cloud")
                     }

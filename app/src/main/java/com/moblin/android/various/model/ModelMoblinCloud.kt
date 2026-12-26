@@ -422,7 +422,7 @@ fun Model.reloadMoblinCloud() {
     stopMoblinCloud()
     val settings = database.moblinCloud
     val key = settings.key.trim()
-    if (isMac() || !settings.enabled || key.isEmpty()) {
+    if (com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud || !settings.enabled || key.isEmpty()) {
         updateMoblinCloudStatus()
         return
     }
@@ -441,7 +441,7 @@ fun Model.reloadMoblinCloud() {
 }
 
 fun Model.isShowingStatusMoblinCloud(): Boolean {
-    return database.show.moblinCloud && database.moblinCloud.enabled && !isMac()
+    return database.show.moblinCloud && database.moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud
 }
 
 fun Model.updateMoblinCloudStatus() {

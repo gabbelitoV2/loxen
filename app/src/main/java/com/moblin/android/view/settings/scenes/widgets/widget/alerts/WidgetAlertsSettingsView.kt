@@ -452,7 +452,7 @@ fun WidgetAlertsSettingsView(
         NavigationLink(destination = { WidgetAlertsKickSettingsView(kick = widget.alerts.kick) }) {
             KickLogoAndNameView()
         }
-        NavigationLink(destination = { WidgetAlertsMoblinCloudSettingsView(moblinCloud = widget.alerts.moblinCloud) }) {
+        if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) NavigationLink(destination = { WidgetAlertsMoblinCloudSettingsView(moblinCloud = widget.alerts.moblinCloud) }) {
             Label(title = "Moblin Cloud", systemImage = "cloud")
         }
         NavigationLink(destination = { WidgetAlertsChatBotSettingsView(model = model, chatBot = widget.alerts.chatBot) }) {

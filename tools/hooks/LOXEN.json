@@ -485,6 +485,60 @@
       "old": "        if (!isMac()) {",
       "new": "        if (!isMac() && !com.moblin.android.platform.loxen.Loxen.hidesMoblinWebsite) {",
       "note": "See HLOXEN.52."
+    },
+    {
+      "id": "HLOXEN.54",
+      "file": "view/settings/SettingsView.kt",
+      "scope": "fun SettingsContentView",
+      "op": "replace",
+      "old": "            if (!isMac()) {",
+      "new": "            if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {",
+      "note": "Moblin Cloud is Moblin's own service, so Loxen hides it until Erik has agreed to Loxen using it. The code stays, and tools/prompts/shims/MCLOUD.md makes a new translation write the same line."
+    },
+    {
+      "id": "HLOXEN.55",
+      "file": "view/settings/SettingsSearchView.kt",
+      "scope": "fun settingsSearchItems",
+      "op": "replace",
+      "old": "    return builder.items",
+      "new": "    return builder.items.filterNot { com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud && it.title == localized(\"Moblin Cloud\") }",
+      "note": "See HLOXEN.54. The search in Settings does not lead to the hidden page."
+    },
+    {
+      "id": "HLOXEN.56",
+      "file": "view/settings/display/localoverlays/LocalOverlaysStatusSettingsView.kt",
+      "scope": "fun LocalOverlaysStatusSettingsView",
+      "op": "replace",
+      "old": "                if (!isMac()) {",
+      "new": "                if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {",
+      "note": "See HLOXEN.54."
+    },
+    {
+      "id": "HLOXEN.57",
+      "file": "view/settings/scenes/widgets/widget/alerts/WidgetAlertsSettingsView.kt",
+      "scope": "fun WidgetAlertsSettingsView",
+      "op": "replace",
+      "old": "        NavigationLink(destination = { WidgetAlertsMoblinCloudSettingsView(moblinCloud = widget.alerts.moblinCloud) }) {",
+      "new": "        if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) NavigationLink(destination = { WidgetAlertsMoblinCloudSettingsView(moblinCloud = widget.alerts.moblinCloud) }) {",
+      "note": "See HLOXEN.54."
+    },
+    {
+      "id": "HLOXEN.58",
+      "file": "various/model/ModelMoblinCloud.kt",
+      "scope": "fun Model.reloadMoblinCloud",
+      "op": "replace",
+      "old": "    if (isMac() || !settings.enabled || key.isEmpty()) {",
+      "new": "    if (com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud || !settings.enabled || key.isEmpty()) {",
+      "note": "See HLOXEN.54. Without the page nobody could turn it off again, so it does not connect while it is hidden, also not from an imported settings link."
+    },
+    {
+      "id": "HLOXEN.59",
+      "file": "various/model/ModelMoblinCloud.kt",
+      "scope": "fun Model.isShowingStatusMoblinCloud",
+      "op": "replace",
+      "old": "    return database.show.moblinCloud && database.moblinCloud.enabled && !isMac()",
+      "new": "    return database.show.moblinCloud && database.moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud",
+      "note": "See HLOXEN.54."
     }
   ]
 }

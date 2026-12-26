@@ -408,7 +408,7 @@ private fun SettingsContentView(
             }) {
                 Label("Remote control", systemImage = "appletvremote.gen1")
             }
-            if (!isMac()) {
+            if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {
                 NavigationLink(destination = {
                     MoblinCloudSettingsView(
                         model = model,

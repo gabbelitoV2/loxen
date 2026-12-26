@@ -892,7 +892,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
             DeepLinkCreatorSettingsView(deepLinkCreator = database.deepLinkCreator)
         }
     }
-    return builder.items
+    return builder.items.filterNot { com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud && it.title == localized("Moblin Cloud") }
 }
 
 @Composable

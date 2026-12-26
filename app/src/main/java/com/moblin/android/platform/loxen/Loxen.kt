@@ -11,6 +11,7 @@ object Loxen {
     val hidesStore = true
     val hidesStreamDecks = true
     val hidesMoblinWebsite = true
+    val hidesMoblinCloud = true
 
     const val license = """MIT License
 
