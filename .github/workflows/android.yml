@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     env:
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
     steps:
@@ -37,7 +37,7 @@ jobs:
       - name: Sync with eerimoq/moblin
         id: sync
         if: github.event_name != 'push' && env.DEEPSEEK_API_KEY != ''
-        timeout-minutes: 150
+        timeout-minutes: 270
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
