@@ -52,6 +52,23 @@ class WorkflowSuite(unittest.TestCase):
         self.assertIn("python tools/sync_report.py --sync-failed", step["run"])
         self.assertEqual(step["env"]["GH_TOKEN"], "${{ github.token }}")
 
+    def test_translations_are_kept_between_runs_also_when_one_is_stopped(self):
+        for workflow, job, runs in ((self.sync, "build", "Sync with eerimoq/moblin"),
+                                    (self.repair, "repair", "Repair with Claude")):
+            job_steps = list(workflow["jobs"][job]["steps"])
+            names = [step.get("name") for step in job_steps]
+            fetch = job_steps[names.index("Fetch the translations that are already paid for")]
+            keep = job_steps[names.index("Keep the translations for the next run")]
+            self.assertLess(names.index(fetch["name"]), names.index(runs))
+            self.assertLess(names.index(runs), names.index(keep["name"]))
+            self.assertRegex(fetch["uses"], r"^actions/cache/restore@")
+            self.assertRegex(keep["uses"], r"^actions/cache/save@")
+            self.assertTrue(keep["if"].startswith("always() && "))
+            self.assertEqual({"path": ".translations", "key": keep["with"]["key"]}, keep["with"])
+            self.assertEqual({**keep["with"], "restore-keys": "translations-"}, fetch["with"])
+            self.assertIn("github.run_id", keep["with"]["key"])
+        self.assertIn(".translations/", (TOOLS.parent / ".gitignore").read_text(encoding="utf-8").splitlines())
+
     def test_repair_triggers(self):
         triggers = self.repair["on"]
         self.assertEqual(triggers["workflow_run"]["workflows"], [self.sync["name"]])

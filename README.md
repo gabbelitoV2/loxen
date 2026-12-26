@@ -219,6 +219,12 @@ from Android 15) goes into `tools/sync-report.json`, which is committed with the
 that does not build: when it still fails with every change held back, only the report is committed. Before pushing
 on top of a `main` that moved in the meantime, it builds again.
 
+Every translation is saved in `.translations/` as soon as the model has answered, and again when `tools/fix.py` has
+fixed a compile error in it. The sync and the repair keep that folder between runs in the GitHub Actions cache, also
+when a run is stopped halfway, so the next run reuses what is already paid for. A saved translation counts as long as
+the Swift file and the Kotlin file it started from are the same. After five runs that did not get it into the app the
+file is translated anew, and `python tools/port.py --fresh` does that at once.
+
 Compiled against Java 21, `removeFirst()` and `removeLast()` on a `MutableList` become calls to `java.util.List`
 methods that only exist from Android 15 and crash on older Android. `tools/postprocess.py` rewrites them to
 `removeAt(...)` on lists declared in the same file and on non-private properties and top-level lists of other files
@@ -456,7 +462,7 @@ python tools/port.py --report-only                # rebuild PORT-REPORT.md
 
 Runs can be interrupted and resumed. `tools/port-state.json` remembers, for every Swift file, the checksum
 and upstream commit it was ported from. Useful flags: `--provider deepseek`, `--model claude-sonnet-5`,
-`--workers 8`, `--include Moblin/Moblink`, `--force`, `--incremental`.
+`--workers 8`, `--include Moblin/Moblink`, `--force`, `--incremental`, `--fresh`.
 
 ## Tiers
 

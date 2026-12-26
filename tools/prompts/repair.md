@@ -45,8 +45,10 @@ Prefer fixes that survive the next sync, in this order:
 
 1. Fix the cause in a shim under `platform/**` or in the guidance in `tools/prompts/shims/*.md` or
    `tools/prompts/*.md`, then translate the Swift file again through the pipeline:
-   `python tools/port.py --tier all --incremental --provider deepseek --include "<swift path>"`. It runs
-   `tools/postprocess.py` on the result and updates `tools/port-state.json`. DEEPSEEK_API_KEY is set.
+   `python tools/port.py --tier all --incremental --provider deepseek --fresh --include "<swift path>"`. It runs
+   `tools/postprocess.py` on the result and updates `tools/port-state.json`. DEEPSEEK_API_KEY is set. Without
+   `--fresh` it reuses the translation an earlier run paid for and saved in `.translations/`, if there is one, with the
+   compile errors fixed so far. Use `--fresh` only for the files whose guidance you changed.
 2. A hook, only as a one-line fix in a generated file, following `tools/hooks/README.md`. Never several hooks to rewrite
    logic, and never hooks in hand-written files.
 3. Editing a generated Kotlin file directly is the last resort, because the next translation of that Swift file
@@ -55,9 +57,10 @@ Prefer fixes that survive the next sync, in this order:
 Per kind of item:
 
 - Held back: the Kotlin file still matches the Swift it was last ported from and its entry in
-  `tools/port-state.json` is stale on purpose, so the next sync retries it. Translate it again as in step 1, compile,
-  and fix what breaks. A held-back file is done when `python tools/port.py --tier all --dry-run` no longer lists it.
-- Translation failed: run `tools/port.py` again for that file.
+  `tools/port-state.json` is stale on purpose, so the next sync retries it. Translate it again as in step 1, but without
+  `--fresh` unless you changed its guidance, compile, and fix what breaks. A held-back file is done when
+  `python tools/port.py --tier all --dry-run` no longer lists it.
+- Translation failed: run `tools/port.py` again for that file, without `--fresh`.
 - Missing hook: the generated line under the hook changed. Re-derive the hook as `tools/hooks/README.md` says.
 - Swift files ported by hand changed upstream: bring the Kotlin in step by hand, then run
   `python tools/check_hand_ported.py --update`.

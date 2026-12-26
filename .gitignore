@@ -9,6 +9,7 @@ __pycache__/
 tools/*.tmp
 .kotlin/
 .upstream/
+.translations/
 .cxx/
 *.log
 *.jks

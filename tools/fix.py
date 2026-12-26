@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import port
 import postprocess
+import translations
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -239,6 +240,8 @@ def main():
 
     backend = None
     previous_count = None
+    state = port.load_json(HERE / "port-state.json", {})
+    store = translations.Translations()
     for round_number in range(1, args.rounds + 1):
         postprocess.run(False)
         print(f"round {round_number}: compiling...")
@@ -303,9 +306,14 @@ def main():
         def work(item):
             path, file_errors = item
             try:
-                return path, fix_one(backend, path, file_errors, by_kotlin, by_path, moblin_root), None
+                result = fix_one(backend, path, file_errors, by_kotlin, by_path, moblin_root)
             except Exception as exc:
                 return path, None, str(exc)
+            entry = by_kotlin.get(path)
+            if entry:
+                store.improve(entry["path"], state.get(entry["path"], {}).get("ported_at"),
+                              path.read_text(encoding="utf-8"))
+            return path, result, None
 
         waves = {}
         for item in files:

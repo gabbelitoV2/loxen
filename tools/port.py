@@ -16,6 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import postprocess
+import translations
 
 PROMPTS = HERE / "prompts"
 SHIMS = PROMPTS / "shims"
@@ -789,21 +790,29 @@ def build_prompts(entry, root, out_dir, by_path, system, tiers, previous=None, i
             "user": build_incremental_prompt(entry, glossary, old_source, source, kotlin_before, dependencies),
             "kotlin_before": kotlin_before,
             "swift_changed": changed_lines(old_source, source),
+            "sources": (source, old_source, kotlin_before),
         }
     return {
         "mode": "full",
         "system": system_prompt(system, tiers, entry["tier"], out_dir, swift_path=entry["path"]),
         "user": build_user_prompt(entry, glossary, source, dependencies),
+        "sources": (source,),
     }
 
 
-def port_one(backend, entry, root, out_dir, by_path, system, tiers, previous=None, incremental=False, commit=None):
+def port_one(backend, entry, root, out_dir, by_path, system, tiers, previous=None, incremental=False, commit=None,
+             store=None, fresh=False):
     target = out_dir / entry["kotlin_path"]
     prompts = build_prompts(entry, root, out_dir, by_path, system, tiers, previous, incremental)
     started = time.time()
     mode = prompts["mode"]
     warning = None
-    if mode == "incremental":
+    key = translations.key_of(backend.model, *prompts["sources"])
+    saved = store.find(entry["path"], key) if store and not fresh else None
+    if saved:
+        kotlin, meta, warning = saved["kotlin"], saved["meta"], saved["warning"]
+        tokens_in, tokens_out = saved["tokens_in"], saved["tokens_out"]
+    elif mode == "incremental":
         kotlin_before = prompts["kotlin_before"]
         swift_changed = prompts["swift_changed"]
         prompt_system = prompts["system"]
@@ -830,6 +839,10 @@ def port_one(backend, entry, root, out_dir, by_path, system, tiers, previous=Non
     else:
         text, tokens_in, tokens_out = backend.complete(prompts["system"], prompts["user"])
         meta, kotlin = parse_response(text)
+    ported_at = now_iso()
+    if store:
+        uses = saved["uses"] + 1 if saved else 0
+        store.keep(entry["path"], key, kotlin, meta, tokens_in, tokens_out, warning, ported_at, uses)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(kotlin.rstrip() + "\n", encoding="utf-8", newline="\n")
     unsupported, classified = classified_notes(list(meta.get("unsupported", [])), previous)
@@ -848,8 +861,10 @@ def port_one(backend, entry, root, out_dir, by_path, system, tiers, previous=Non
         "tokens_in": tokens_in,
         "tokens_out": tokens_out,
         "seconds": round(time.time() - started, 1),
-        "ported_at": now_iso(),
+        "ported_at": ported_at,
     }
+    if saved:
+        result["reused"] = True
     if warning:
         result["warning"] = warning
     return result
@@ -1024,6 +1039,8 @@ def main():
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--report-only", action="store_true")
     parser.add_argument("--incremental", action="store_true")
+    parser.add_argument("--fresh", action="store_true",
+                        help="ask the model again instead of reusing the translations saved in .translations")
     parser.add_argument("--no-postprocess", action="store_true",
                         help="do not run tools/postprocess.py (rules and hooks) on the files written")
     parser.add_argument("--print-prompt", metavar="SWIFT_PATH", default=None,
@@ -1070,6 +1087,7 @@ def main():
     finished = 0
 
     commit = git_head(root)
+    store = translations.Translations()
 
     kotlin_before = {}
 
@@ -1080,6 +1098,7 @@ def main():
             result = port_one(
                 backend, entry, root, out_dir, by_path, system, tiers,
                 previous=state.get(entry["path"]), incremental=args.incremental, commit=commit,
+                store=store, fresh=args.fresh,
             )
             return entry, result, None, before
         except Exception as exc:
@@ -1099,7 +1118,8 @@ def main():
                         state[entry["path"]] = result
                         if result["mode"] == "incremental" and before is not None:
                             kotlin_before[out_dir / entry["kotlin_path"]] = before
-                        extra = f", WARNING {result['warning']}" if result.get("warning") else ""
+                        extra = ", reused, already paid for" if result.get("reused") else ""
+                        extra += f", WARNING {result['warning']}" if result.get("warning") else ""
                         print(
                             f"[{finished}/{len(todo)}] ok   {entry['path']} -> {entry['kotlin_path']} "
                             f"({result['mode']}, {result['seconds']}s, {len(result['unsupported'])} TODO{extra})"
@@ -1118,6 +1138,9 @@ def main():
         postprocess.run(False, only=written, before=kotlin_before)
     write_report(out_dir, inventory, state)
     ok = sum(1 for e in todo if state.get(e["path"], {}).get("status") == "ok")
+    reused = sum(1 for e in todo if state.get(e["path"], {}).get("status") == "ok" and state[e["path"]].get("reused"))
+    if reused:
+        print(f"\nreused {reused} translations saved by earlier runs")
     print(f"\ndone: {ok} ok, {len(todo) - ok} failed. Report: {out_dir / 'PORT-REPORT.md'}")
 
 
