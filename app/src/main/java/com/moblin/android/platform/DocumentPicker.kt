@@ -58,6 +58,8 @@ object DocumentPicker {
         "public.zip-archive" to "application/zip",
         "json" to "application/json",
         "public.json" to "application/json",
+        "html" to "text/html",
+        "public.html" to "text/html",
         "text" to "text/*",
         "public.text" to "text/*",
         "plaintext" to "text/plain",

@@ -26,7 +26,7 @@ import kotlin.math.sin
 import kotlin.math.tan
 import kotlinx.coroutines.launch
 
-class MapEffect(widget: SettingsWidgetMap) : VideoEffect() {
+open class MapEffect(widget: SettingsWidgetMap) : VideoEffect() {
     private var mapSnapshot: EffectImageCiImage? = null
     private val widget: SettingsWidgetMap = widget.clone()
     private var sceneWidget: SettingsSceneWidget? = null
@@ -40,7 +40,7 @@ class MapEffect(widget: SettingsWidgetMap) : VideoEffect() {
     private var isLocationUpdated: Boolean = true
     private var isSnapshotInProgress: Boolean = false
 
-    fun zoomOutTemporarily() {
+    open fun zoomOutTemporarily() {
         processorPipelineQueue.launch {
             if (this@MapEffect.zoomOutFactor == null) {
                 this@MapEffect.zoomOutFactor = 2
@@ -48,13 +48,13 @@ class MapEffect(widget: SettingsWidgetMap) : VideoEffect() {
         }
     }
 
-    fun setSceneWidget(sceneWidget: SettingsSceneWidget?) {
+    open fun setSceneWidget(sceneWidget: SettingsSceneWidget?) {
         processorPipelineQueue.launch {
             this@MapEffect.sceneWidget = sceneWidget
         }
     }
 
-    fun updateLocation(location: Location) {
+    open fun updateLocation(location: Location) {
         processorPipelineQueue.launch {
             this@MapEffect.isLocationUpdated = true
             this@MapEffect.newLocations.addLast(location)

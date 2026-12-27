@@ -10,6 +10,10 @@ import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.binding
 import com.moblin.android.platform.swiftui.rememberDismiss
+import com.moblin.android.various.model.isPreviewStreamAudioMixerSampleRateSupported
+import com.moblin.android.various.settings.SettingsAudio
+import com.moblin.android.various.settings.SettingsDebug
+import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.various.settings.SettingsStreamPreviewStream
 import com.moblin.android.various.settings.SettingsStreamResolution
 import com.moblin.android.view.settings.ingests.rtspclient.UrlSettingsView
@@ -28,7 +32,10 @@ private fun videoBitrates(): List<Int> =
 
 @Composable
 fun StreamPreviewStreamSettingsView(
+    stream: SettingsStream,
     previewStream: SettingsStreamPreviewStream,
+    debug: SettingsDebug,
+    audio: SettingsAudio,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
     Form(title = "Preview stream") {
@@ -37,6 +44,19 @@ fun StreamPreviewStreamSettingsView(
                 "A low-quality low-latency stream sent to a WHIP server. Can be used to " +
                     "preview the stream from another device.",
             )
+        }
+        if (!isPreviewStreamAudioMixerSampleRateSupported(
+                debug = debug,
+                audio = audio,
+                codec = stream.audioCodec,
+            )
+        ) {
+            Section {
+                Text(
+                    "⚠️ Preview stream audio does not support 44.1 kHz. Select 48 kHz mixer output " +
+                        "in Audio settings.",
+                )
+            }
         }
         Section {
             NavigationLink(

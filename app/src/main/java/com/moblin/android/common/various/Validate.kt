@@ -3,6 +3,20 @@ package com.moblin.android.common.various
 import com.moblin.android.localized
 import java.net.URI
 
+fun streamKeyInUseError(streamKey: String, existingStreamKeys: List<String>): String? {
+    if (existingStreamKeys.contains(streamKey)) {
+        return localized("Already in use")
+    }
+    return null
+}
+
+fun isValidNonEmpty(value: String): String? {
+    if (value.isEmpty()) {
+        return localized("Empty")
+    }
+    return null
+}
+
 fun isValidIngestLatency(value: String): String? {
     val latency = value.toIntOrNull() ?: return localized("Not a number")
     if (latency < 5) {
@@ -21,6 +35,16 @@ fun isValidRistVirtualPort(value: String): String? {
     val port = value.toUIntOrNull() ?: return localized("Not a number")
     if (port % 2u != 0u) {
         return localized("Must be even")
+    }
+    return null
+}
+
+fun isValidSrtlaPort(value: String): String? {
+    isValidPort(value = value)?.let { error ->
+        return error
+    }
+    if (value.toUShortOrNull() == UShort.MAX_VALUE) {
+        return localized("Too big")
     }
     return null
 }
@@ -49,7 +73,7 @@ fun isValidRtmpUrl(url: String, rtmpStreamKeyRequired: Boolean): String? {
     return null
 }
 
-fun isValidSrtUrl(url: String): String? {
+private fun isValidSrtUrl(url: String): String? {
     val parsedUrl = runCatching { URI(url) }.getOrNull() ?: return localized("Malformed SRT(LA) URL")
     if (parsedUrl.port == -1) {
         return localized("SRT(LA) port number missing")
@@ -57,7 +81,7 @@ fun isValidSrtUrl(url: String): String? {
     return null
 }
 
-fun isValidRistUrl(url: String): String? {
+private fun isValidRistUrl(url: String): String? {
     val parsedUrl = runCatching { URI(url) }.getOrNull() ?: return localized("Malformed RIST URL")
     if (parsedUrl.port == -1) {
         return localized("RIST port number missing")
@@ -65,14 +89,14 @@ fun isValidRistUrl(url: String): String? {
     return null
 }
 
-fun isValidWhipUrl(url: String): String? {
+private fun isValidWhipUrl(url: String): String? {
     if (runCatching { URI(url) }.getOrNull() == null) {
         return localized("Malformed WHIP URL")
     }
     return null
 }
 
-fun isValidMobcamUrl(url: String): String? {
+private fun isValidMobcamUrl(url: String): String? {
     val parsedUrl = runCatching { URI(url) }.getOrNull() ?: return localized("Malformed Mobcam URL")
     val host = parsedUrl.host
     if (host == null || !listOf("localhost", "127.0.0.1").contains(host.lowercase())) {

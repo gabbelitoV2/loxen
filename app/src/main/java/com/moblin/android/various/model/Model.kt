@@ -26,6 +26,7 @@ import com.moblin.android.media.adaptivebitrate.*
 import com.moblin.android.media.haishinkit.media.*
 import com.moblin.android.media.haishinkit.media.video.*
 import com.moblin.android.media.haishinkit.rtmp.*
+import com.moblin.android.media.mobcamstream.*
 import com.moblin.android.media.ristserver.*
 import com.moblin.android.media.rtmpserver.*
 import com.moblin.android.media.rtspclient.*
@@ -37,6 +38,7 @@ import com.moblin.android.moblink.*
 import com.moblin.android.obs.*
 import com.moblin.android.remotecontrol.*
 import com.moblin.android.streamingplatforms.*
+import com.moblin.android.streamingplatforms.doink.*
 import com.moblin.android.streamingplatforms.kick.*
 import com.moblin.android.streamingplatforms.openstreamingplatform.*
 import com.moblin.android.streamingplatforms.soop.*
@@ -129,6 +131,7 @@ enum class ShowingPanel {
     luts,
     obs,
     sceneWidgets,
+    widgetControls,
     store,
     chat,
     djiDevices,
@@ -140,7 +143,8 @@ enum class ShowingPanel {
     streamingButtonSettings,
     live,
     macros,
-    soundBoard;
+    soundBoard,
+    reactions;
 
     fun buttonsBackgroundColor(): Color = if (this == chat) Color.Black else com.moblin.android.platform.uikit.UIColor.secondarySystemBackground
 }
@@ -151,7 +155,7 @@ class Browser(var name: String, var browserEffect: BrowserEffect) {
 
 val fallbackStream = SettingsStream(name = "Fallback")
 val flameRedMessage = localized("🔥 Flame is red 🔥")
-val flameRedSubMessage = localized("Your device is hot and may overheat.")
+internal val flameRedSubMessage = localized("Your device is hot and may overheat.")
 val unknownSad = localized("Unknown 😢")
 const val maxNotLoggedInToastCount = 10
 
@@ -291,6 +295,7 @@ class Ingests {
     var rtsp: MutableList<RtspClient> = mutableListOf()
     var whip: WhipServer? = null
     var whep: MutableList<WhepClient> = mutableListOf()
+    var mobcam: MutableList<MobcamIngestClient> = mutableListOf()
     val speedAndTotal = MutableStateFlow(noValue)
 }
 
@@ -611,6 +616,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     val sceneEditor = SceneEditor()
     val sceneSelector = SceneSelector()
     val toast = Toast()
+    val macUpdate = MacUpdate()
     val panelState = PanelState()
     val statusOther = StatusOther()
     val statusTopLeft = StatusTopLeft()
@@ -639,19 +645,21 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var currentFps: Int? = null
     var currentResolution: String? = null
     var lowLightBoost = false
-    var showBackgroundStreamingDisabledToast = false
+    private var showBackgroundStreamingDisabledToast = false
     private var manualFocusMotionAttitude: com.moblin.android.platform.coremotion.CMAttitude? = null
     var streaming = false
-    var inServiceBackground = false
+    internal var inServiceBackground = false
     var chatPhoneBackgroundAudioPlayer: AudioPlayer? = null
     var liveActivity: com.moblin.android.platform.activitykit.Activity<com.moblin.android.moblinliveactivity.shared.LiveActivityAttributes>? = null
     var macStatusItem: Any? = null
+    var macGlobalHotkeys: Any? = null
     var streamStartTime: Instant? = null
     var isRecorderRecording = false
     var currentRecording: Recording? = null
     val recording = RecordingProvider()
     var streamUptime = StreamUptimeProvider()
     val audio = AudioProvider()
+    val audioMixerMeters = AudioMixerMeters()
     var inputGainObservation: Any? = null
     var settings = Settings()
     var twitchChat: TwitchChat? = null
@@ -722,6 +730,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     val alertMediaStorage = AlertMediaStorage()
     val vTuberStorage = VTuberStorage()
     val pngTuberStorage = PngTuberStorage()
+    val browserStorage = BrowserStorage()
     val reconnectTimer = MainTimer()
     val haptics = Haptics()
     var logId = 1
@@ -747,6 +756,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var speechToText: SpeechToText? = null
     val twitchAuth = TwitchAuth()
     var twitchAuthOnComplete: ((accessToken: String) -> Unit)? = null
+    val doinkAuth = DoinkAuth()
     var kickAuthOnComplete: ((accessToken: String) -> Unit)? = null
     var twitchPlatformStatus: PlatformStatus = PlatformStatus.unknown
     val twitchSearchCategoriesTimer = MainTimer()
@@ -771,6 +781,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var moblinCloud: MoblinCloud? = null
     val moblinCloudTipEffects = MoblinCloudTipEffects()
     val moblinCloudMediaShare = MoblinCloudMediaShare()
+    val moblinCloudPlaces = MoblinCloudPlaces()
     var isRemoteControlAssistantRequestingPreview = false
     var isRemoteControlAssistantRequestingStatus = false
     var isRemoteControlAssistantRequestingStats = false
@@ -815,7 +826,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var recordingsStorage = RecordingsStorage()
     var recordingThumbnailsCache: MutableMap<String, ByteArray> = mutableMapOf()
     var latestLowBitrateTime = Instant.now()
-    var bluetoothCentralManger: com.moblin.android.platform.corebluetooth.CBCentralManager? = null
+    internal var bluetoothCentralManger: com.moblin.android.platform.corebluetooth.CBCentralManager? = null
     var sceneSettingsPanelScene = SettingsScene(name = "")
     var snapshotJobs: ArrayDeque<SnapshotJob> = ArrayDeque()
     var discordSnapshotUploads: ArrayDeque<DiscordSnapshotUpload> = ArrayDeque()
@@ -874,12 +885,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var cameraManEffect = CameraManEffect(moveVertically = false, speed = 1.0, alwaysMove = false)
     var pollEffect: PollEffect? = null
     var fixedHorizonEffect = FixedHorizonEffect()
-    var glassesEffect: AlertsEffect? = null
-    var sparkleEffect: AlertsEffect? = null
-    var popeHatEffect: AlertsEffect? = null
-    var chefHatEffect: AlertsEffect? = null
-    var moustacheEffect: AlertsEffect? = null
-    var poopEffect: AlertsEffect? = null
+    val reactionEffect = ReactionEffect()
     var beautyEffect = BeautyEffect(fps = 30f)
     var replayEffect: ReplayEffect? = null
     var locationManager = Location(context = AppDelegate.context)
@@ -994,6 +1000,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
 
     private fun isShowingPanelQuickButton(type: SettingsQuickButtonType): Boolean = listOf(
         SettingsQuickButtonType.widgets,
+        SettingsQuickButtonType.widgetControls,
         SettingsQuickButtonType.luts,
         SettingsQuickButtonType.chat,
         SettingsQuickButtonType.mic,
@@ -1007,6 +1014,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         SettingsQuickButtonType.live,
         SettingsQuickButtonType.macros,
         SettingsQuickButtonType.soundBoard,
+        SettingsQuickButtonType.reactions,
     ).contains(type)
 
     fun toggleShowingPanel(type: SettingsQuickButtonType?, panel: ShowingPanel) {
@@ -1216,6 +1224,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         val streamIds = database.streams.map { it.id }
         removeUnusedTwitchAccessTokensInKeychain(usedStreamIds = streamIds)
         removeUnusedKickAccessTokensInKeychain(usedStreamIds = streamIds)
+        removeUnusedDoinkAccessTokensInKeychain(usedStreamIds = streamIds)
         removeUnusedYouTubeAuthStatesInKeychain(usedStreamIds = streamIds)
     }
 
@@ -1345,6 +1354,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         updateScreenAutoOff()
         setDisplayPortrait(portrait = database.portrait)
         setBitrateDropFix()
+        removeSdWebImageCache()
         setupLogging()
         updateVideoSources()
         updateBatteryLevel()
@@ -1393,10 +1403,13 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         startPeriodicTimers()
         setupThermalState()
         setupMacStatusItem()
+        setupMacGlobalHotkeys()
+        setupMacUpdate()
         removeUnusedImages()
         removeUnusedAlertMedias()
         removeUnusedVTubers()
         removeUnusedPngTubers()
+        removeUnusedBrowserFiles()
         addObserver("UIDevice.orientationDidChangeNotification", "handleOrientationDidChange")
         store.iconImage.value = database.iconImage
         mainScope.launch {
@@ -1409,6 +1422,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         addObserver("UIApplication.willResignActiveNotification", "handleApplicationDidChangeActive")
         addObserver("UIApplication.didBecomeActiveNotification", "handleApplicationDidChangeActive")
         addObserver("AVAudioSession.routeChangeNotification", "handleAudioRouteChange")
+        addObserver("AVAudioSession.availableInputsChangeNotification", "handleAudioAvailableInputsChange")
         updateIsBluetoothAudioOutput()
         addObserver(
             "UIApplication.didEnterBackgroundNotification",
@@ -1512,6 +1526,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         reloadRtspClient()
         reloadWhipServer()
         reloadWhepClient()
+        reloadMobcamClient()
     }
 
     fun handleApplicationDidChangeActive(notificationName: String) {
@@ -1537,7 +1552,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         startGForceManager(drawnWidgets = drawnWidgets)
     }
 
-    fun startGForceManager(drawnWidgets: List<SettingsWidget>) {
+    internal fun startGForceManager(drawnWidgets: List<SettingsWidget>) {
         if (isGForceManagerNeeded(drawnWidgets = drawnWidgets)) {
             gForceManager?.start()
         } else {
@@ -1616,7 +1631,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         }
     }
 
-    fun stopNtpClient() {
+    private fun stopNtpClient() {
         Log.d("Model", "Stopping NTP client")
         com.moblin.android.platform.ntp.TrueTimeClient.sharedInstance.pause()
     }
@@ -1651,7 +1666,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         return false
     }
 
-    fun startWeatherManager(drawnWidgets: List<SettingsWidget>) {
+    private fun startWeatherManager(drawnWidgets: List<SettingsWidget>) {
         weatherManager.setEnabled(value = isWeatherNeeded(drawnWidgets = drawnWidgets))
         weatherManager.start()
     }
@@ -1686,7 +1701,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         return false
     }
 
-    fun startGeographyManager(drawnWidgets: List<SettingsWidget>) {
+    private fun startGeographyManager(drawnWidgets: List<SettingsWidget>) {
         geographyManager.setEnabled(value = isGeographyNeeded(drawnWidgets = drawnWidgets))
         geographyManager.start()
     }
@@ -1886,6 +1901,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         }
         stopLiveActivity()
         stopMacStatusItem()
+        stopMacGlobalHotkeys()
         writeFileLogToFile()
         flushFileLogToFile()
     }
@@ -1899,8 +1915,10 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         stopRtmpServer()
         stopSrtlaServer()
         stopSrtClient()
+        stopRistServer()
         stopRtspClient()
         stopWhepClient()
+        stopMobcamClient()
         stopWhipServer()
         teardownAudioSession()
         chatTextToSpeech.reset(running = false)
@@ -2152,7 +2170,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         writeFileLogToFile()
     }
 
-    fun stopPeriodicTimers(keepChatRunning: Boolean, keepBatteryLevelRunning: Boolean) {
+    private fun stopPeriodicTimers(keepChatRunning: Boolean, keepBatteryLevelRunning: Boolean) {
         periodicTimer20ms.stop()
         if (!keepChatRunning) {
             periodicTimer200ms.stop()
@@ -2198,6 +2216,13 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     private fun updateCurrentSsid() {
         fetchCurrentWiFiSsid { ssid ->
             currentWiFiSsid = ssid
+        }
+    }
+
+    private fun removeSdWebImageCache() {
+        val directory = java.io.File(AppDelegate.context.cacheDir, "com.hackemist.SDImageCache")
+        CoroutineScope(Dispatchers.IO).launch {
+            runCatching { directory.deleteRecursively() }
         }
     }
 
@@ -2341,6 +2366,21 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         }
     }
 
+    private fun removeUnusedBrowserFiles() {
+        for (browserId in browserStorage.ids()) {
+            var found = false
+            for (widget in database.widgets) {
+                if (widget.browser.id == browserId) {
+                    found = true
+                    break
+                }
+            }
+            if (!found) {
+                browserStorage.remove(id = browserId)
+            }
+        }
+    }
+
     fun getAlertSoundUrl(soundId: UUID): String? {
         val bundledSound = database.alertsMediaGallery.bundledSounds.firstOrNull { it.id == soundId }
         if (bundledSound != null) {
@@ -2358,7 +2398,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         return null
     }
 
-    fun setPoll(on: Boolean) {
+    private fun setPoll(on: Boolean) {
         pollEnabled = on
         pollVotes = mutableListOf(0, 0, 0)
         if (pollEnabled) {
@@ -2368,7 +2408,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         }
     }
 
-    fun togglePoll() {
+    private fun togglePoll() {
         setPoll(on = !pollEnabled)
     }
 
@@ -2815,6 +2855,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         stats = updateRtspIngestsSpeed(stats)
         stats = updateWhipIngestsSpeed(stats)
         stats = updateWhepIngestsSpeed(stats)
+        stats = updateMobcamIngestsSpeed(stats)
         val message: String
         if (stats.anyServerEnabled) {
             if (stats.numberOfClients > 0) {
@@ -2943,6 +2984,20 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         return result
     }
 
+    private fun updateMobcamIngestsSpeed(stats: IngestStats): IngestStats {
+        var result = stats
+        for (client in ingests.mobcam) {
+            val clientStats = client.updateStats()
+            result = result.copy(
+                total = result.total + clientStats.total.toLong(),
+                speed = result.speed + clientStats.speed.toLong(),
+                numberOfClients = result.numberOfClients + 1,
+                anyServerEnabled = true,
+            )
+        }
+        return result
+    }
+
     fun checkPhotoLibraryAuthorization() {
         com.moblin.android.platform.avfoundation.PHPhotoLibrary.requestAuthorization(`for` = com.moblin.android.platform.avfoundation.PHAccessLevel.readWrite) { authorizationStatus -> when (authorizationStatus) { com.moblin.android.platform.avfoundation.PHAuthorizationStatus.limited -> com.moblin.android.various.logger.info("photo-auth: limited authorization granted"); com.moblin.android.platform.avfoundation.PHAuthorizationStatus.authorized -> com.moblin.android.various.logger.info("photo-auth: authorization granted"); else -> com.moblin.android.various.logger.info("photo-auth: Status $authorizationStatus") } }
     }
@@ -2994,7 +3049,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             fillFrame = false,
             isLandscapeStreamAndPortraitUi = isLandscapeStreamAndPortraitUi(),
             forceSceneTransition = false,
-            macScreenCapture = false,
+            macScreenCaptures = emptyList(),
             attachPhotoShoot = false,
         )
         media.attachCamera(params)
@@ -3023,14 +3078,17 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
 
     fun getVideoMirroredOnStream(device: CaptureDevice): Boolean {
         if ((device.device as? com.moblin.android.platform.avfoundation.AVCaptureDevice)?.position == com.moblin.android.platform.avfoundation.AVCaptureDevice.Position.front) {
-            return database.mirrorFrontCameraOnStream
+            return database.mirrorFrontCamera == SettingsMirrorFrontCamera.streamAndScreen
         }
         return false
     }
 
+    fun isFrontCameraMirroredOnScreenOnly(): Boolean =
+        streamOverlay.isFrontCameraSelected.value && database.mirrorFrontCamera == SettingsMirrorFrontCamera.screenOnly
+
     private fun getVideoMirroredOnScreen(): Boolean {
         if (cameraPosition == CameraSelector.LENS_FACING_FRONT) {
-            return !database.mirrorFrontCameraOnStream
+            return database.mirrorFrontCamera == SettingsMirrorFrontCamera.screenOnly
         }
         return false
     }
@@ -3170,7 +3228,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             fillFrame = getFillFrame(scene = scene),
             isLandscapeStreamAndPortraitUi = isLandscapeStreamAndPortraitUi(),
             forceSceneTransition = database.forceSceneSwitchTransition,
-            macScreenCapture = sceneNeedsMacScreenCapture(scene = scene, resolver = resolver),
+            macScreenCaptures = sceneMacScreenCaptures(scene = scene, resolver = resolver),
             attachPhotoShoot = photoShootEnabled.value || database.alwaysAttachPhotoShoot,
         )
         media.attachCamera(
@@ -3234,7 +3292,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             fillFrame = getFillFrame(scene = scene),
             isLandscapeStreamAndPortraitUi = isLandscapeStreamAndPortraitUi(),
             forceSceneTransition = database.forceSceneSwitchTransition,
-            macScreenCapture = sceneNeedsMacScreenCapture(scene = scene, resolver = resolver),
+            macScreenCaptures = sceneMacScreenCaptures(scene = scene, resolver = resolver),
             attachPhotoShoot = photoShootEnabled.value || database.alwaysAttachPhotoShoot,
             onSuccess = {
                 activatePhotoShoot()
@@ -3420,6 +3478,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             ingests.rtsp.isNotEmpty() ||
             whipServerEnabled() ||
             ingests.whep.isNotEmpty() ||
+            ingests.mobcam.isNotEmpty() ||
             ingests.srt.isNotEmpty()
 
     fun isShowingStatusMoblink(): Boolean = database.show.moblink && isAnyMoblinkConfigured()
@@ -3465,73 +3524,62 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         database.face.blurFaces = on
         setFilterQuickButton(type = SettingsQuickButtonType.blurFaces, on = on)
         updateFaceFilterSettings()
+        if (on) {
+            makeToastIfNoFaceEffectsVideoSource()
+        }
     }
 
     fun toggleBlurFaces() {
         database.face.blurFaces = !database.face.blurFaces
         toggleFilterQuickButton(type = SettingsQuickButtonType.blurFaces)
         updateFaceFilterSettings()
+        if (database.face.blurFaces) {
+            makeToastIfNoFaceEffectsVideoSource()
+        }
     }
 
     fun toggleBlurText() {
         database.face.blurText = !database.face.blurText
         toggleFilterQuickButton(type = SettingsQuickButtonType.blurText)
         updateFaceFilterSettings()
+        if (database.face.blurText) {
+            makeToastIfNoFaceEffectsVideoSource()
+        }
     }
 
     fun setPrivacy(on: Boolean) {
         database.face.blurBackground = on
         setFilterQuickButton(type = SettingsQuickButtonType.privacy, on = on)
         updateFaceFilterSettings()
+        if (on) {
+            makeToastIfNoFaceEffectsVideoSource()
+        }
     }
 
     fun togglePrivacy() {
         database.face.blurBackground = !database.face.blurBackground
         toggleFilterQuickButton(type = SettingsQuickButtonType.privacy)
         updateFaceFilterSettings()
+        if (database.face.blurBackground) {
+            makeToastIfNoFaceEffectsVideoSource()
+        }
     }
 
     fun setMoblinInMouth(on: Boolean) {
         database.face.showMoblin = on
         setFilterQuickButton(type = SettingsQuickButtonType.moblinInMouth, on = on)
         updateFaceFilterSettings()
+        if (on) {
+            makeToastIfNoFaceEffectsVideoSource()
+        }
     }
 
     fun toggleMoblinInMouth() {
         database.face.showMoblin = !database.face.showMoblin
         toggleFilterQuickButton(type = SettingsQuickButtonType.moblinInMouth)
         updateFaceFilterSettings()
-    }
-
-    fun triggerGlasses() {
-        triggerQuickButtonEffect(
-            type = SettingsQuickButtonType.glasses,
-            effect = glassesEffect,
-            duration = 5.8,
-        )
-    }
-
-    fun triggerSparkle() {
-        triggerQuickButtonEffect(
-            type = SettingsQuickButtonType.sparkle,
-            effect = sparkleEffect,
-            duration = 1.3,
-        )
-    }
-
-    private fun triggerQuickButtonEffect(
-        type: SettingsQuickButtonType,
-        effect: AlertsEffect?,
-        duration: Double,
-    ) {
-        if (getQuickButton(type = type)?.isOn?.value != false) {
-            return
-        }
-        setQuickButton(type = type, isOn = true)
-        effect?.play(alert = com.moblin.android.videoeffects.alerts.AlertsEffectAlert.QuickButton)
-        mainScope.launch {
-            delay((duration * 1000).toLong())
-            setQuickButton(type = type, isOn = false)
+        if (database.face.showMoblin) {
+            makeToastIfNoFaceEffectsVideoSource()
         }
     }
 
@@ -3609,6 +3657,18 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     fun stopMacStatusItem() {
         Unit
     }
+
+    fun setupMacGlobalHotkeys() {
+        Unit
+    }
+
+    fun stopMacGlobalHotkeys() {
+        Unit
+    }
+
+    fun setupMacUpdate() {
+        Unit
+    }
 }
 
 fun Model.toggleDrawOnStream() {
@@ -3621,7 +3681,7 @@ fun Model.drawOnStreamLineComplete() {
         videoSize = media.getCanvasSize().toCGSize(),
         size = drawOnStreamSize.toCGSize(),
         lines = drawOnStream.lines.value,
-        mirror = streamOverlay.isFrontCameraSelected.value && !database.mirrorFrontCameraOnStream,
+        mirror = isFrontCameraMirroredOnScreenOnly(),
     )
     media.registerEffect(drawOnStreamEffect)
     drawOnStreamUpdateButtonState()
@@ -3633,7 +3693,7 @@ fun Model.drawOnStreamWipe() {
         videoSize = media.getCanvasSize().toCGSize(),
         size = drawOnStreamSize.toCGSize(),
         lines = drawOnStream.lines.value,
-        mirror = streamOverlay.isFrontCameraSelected.value && !database.mirrorFrontCameraOnStream,
+        mirror = isFrontCameraMirroredOnScreenOnly(),
     )
     media.unregisterEffect(drawOnStreamEffect)
     drawOnStreamUpdateButtonState()
@@ -3648,7 +3708,7 @@ fun Model.drawOnStreamUndo() {
         videoSize = media.getCanvasSize().toCGSize(),
         size = drawOnStreamSize.toCGSize(),
         lines = drawOnStream.lines.value,
-        mirror = streamOverlay.isFrontCameraSelected.value && !database.mirrorFrontCameraOnStream,
+        mirror = isFrontCameraMirroredOnScreenOnly(),
     )
     if (drawOnStream.lines.value.isEmpty()) {
         media.unregisterEffect(drawOnStreamEffect)
@@ -3656,7 +3716,7 @@ fun Model.drawOnStreamUndo() {
     drawOnStreamUpdateButtonState()
 }
 
-fun Model.drawOnStreamUpdateButtonState() {
+private fun Model.drawOnStreamUpdateButtonState() {
     setQuickButton(
         type = SettingsQuickButtonType.draw,
         isOn = showDrawOnStream.value || drawOnStream.lines.value.isNotEmpty(),

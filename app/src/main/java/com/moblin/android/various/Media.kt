@@ -22,12 +22,15 @@ import com.moblin.android.media.haishinkit.codec.video.VideoEncoderDelegate
 import com.moblin.android.media.haishinkit.codec.video.VideoEncoderSettings
 import com.moblin.android.media.haishinkit.codec.video.numberOfFailedEncodings
 import com.moblin.android.media.haishinkit.media.AudioVideoEncoderDelegate
+import com.moblin.android.media.haishinkit.media.MacScreenCaptureTarget
 import com.moblin.android.media.haishinkit.media.Processor
 import com.moblin.android.media.haishinkit.media.ProcessorDelegate
 import com.moblin.android.media.haishinkit.media.RecorderDataSegment
 import com.moblin.android.media.haishinkit.media.processorControlQueue
 import com.moblin.android.media.haishinkit.media.processorPipelineQueue
 import com.moblin.android.media.haishinkit.media.audio.AudioUnitAttachParams
+import com.moblin.android.media.haishinkit.media.audio.AudioMixerSettings
+import com.moblin.android.media.haishinkit.media.audio.AudioMixerStatus
 import com.moblin.android.media.haishinkit.media.video.CaptureDevice
 import com.moblin.android.media.haishinkit.media.video.CaptureDevices
 import com.moblin.android.media.haishinkit.media.video.PreviewView
@@ -67,6 +70,7 @@ import com.moblin.android.various.settings.SettingsStreamResolution
 import com.moblin.android.various.settings.SettingsStreamSrtAdaptiveBitrateAlgorithm
 import com.moblin.android.various.settings.SettingsStreamSrtConnectionPriorities
 import com.moblin.android.various.settings.SettingsStreamSrtImplementation
+import com.moblin.android.various.settings.SettingsStreamSrtlaImplementation
 import com.moblin.android.various.settings.SettingsVideoStabilizationMode
 import com.moblin.android.various.utils.extractSrtStreamId
 import java.net.URI
@@ -80,6 +84,8 @@ import okhttp3.Response
 import com.moblin.android.platform.avfoundation.AVCaptureDevice
 import com.moblin.android.platform.avfoundation.AVVideoProfileLevelKey
 import com.moblin.android.platform.videotoolbox.kVTProfileLevel_HEVC_Main10_AutoLevel
+import com.moblin.android.platform.coregraphics.CGSize
+import com.moblin.android.platform.coregraphics.toSize
 
 interface MediaDelegate {
     fun mediaOnSrtConnected()
@@ -100,11 +106,13 @@ interface MediaDelegate {
         completion: ((ByteArray?, Response?, Throwable?) -> Unit)?
     )
     fun mediaOnAudioBuffer(sampleBuffer: MediaSample)
+    fun mediaOnAudioMixerStatus(status: AudioMixerStatus)
     fun mediaOnLowFpsImage(lowFpsImage: ByteArray?, frameNumber: Long)
     fun mediaOnAttachCameraError()
     fun mediaOnCaptureSessionError(message: String)
     fun mediaOnBufferedVideoReady(cameraId: UUID)
     fun mediaOnBufferedVideoRemoved(cameraId: UUID)
+    fun mediaOnBufferedVideoSize(cameraId: UUID, size: Size)
     fun mediaOnEncoderResolutionChanged(resolution: Size)
     fun mediaOnRecorderInitSegment(data: ByteArray)
     fun mediaOnRecorderDataSegment(segment: RecorderDataSegment)
@@ -294,7 +302,8 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         packetPadding: Boolean,
         networkInterfaceNames: List<SettingsNetworkInterfaceName>,
         connectionPriorities: SettingsStreamSrtConnectionPriorities,
-        dnsLookupStrategy: SettingsDnsLookupStrategy
+        dnsLookupStrategy: SettingsDnsLookupStrategy,
+        srtlaImplementation: SettingsStreamSrtlaImplementation
     ) {
         srtUrl = url
         srtInitStream(
@@ -308,7 +317,8 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
             mpegtsPacketsPerPacket = mpegtsPacketsPerPacket,
             packetPadding = packetPadding,
             networkInterfaceNames = networkInterfaceNames,
-            connectionPriorities = connectionPriorities
+            connectionPriorities = connectionPriorities,
+            srtlaImplementation = srtlaImplementation
         )
         srtlaClient!!.start(uri = url, timeout = reconnectTime + 1, dnsLookupStrategy = dnsLookupStrategy)
         srtTransportBitrate = targetBitrate.toLong()
@@ -325,7 +335,8 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         mpegtsPacketsPerPacket: Int,
         packetPadding: Boolean,
         networkInterfaceNames: List<SettingsNetworkInterfaceName>,
-        connectionPriorities: SettingsStreamSrtConnectionPriorities
+        connectionPriorities: SettingsStreamSrtConnectionPriorities,
+        srtlaImplementation: SettingsStreamSrtlaImplementation
     ) {
         srtConnected = false
         this.latency = latency
@@ -343,7 +354,8 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
             packetPadding = packetPadding,
             networkInterfaceNames = networkInterfaceNames,
             connectionPriorities = connectionPriorities,
-            srtImplementation = srtImplementation
+            srtImplementation = srtImplementation,
+            srtlaImplementation = srtlaImplementation
         )
         srtSetAdaptiveBitrateAlgorithm(
             targetBitrate = targetBitrate,
@@ -586,7 +598,7 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         srtPreviousTotalByteCount = srtTotalByteCount
     }
 
-    fun streamTransportBitrate(): Long? {
+    private fun streamTransportBitrate(): Long? {
         if (!limitAdaptiveBitrateByTransportBitrate) {
             return null
         }
@@ -636,7 +648,7 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         return uri.getQueryParameter(name) != null
     }
 
-    fun makeLocalhostSrtUrl(
+    private fun makeLocalhostSrtUrl(
         url: String,
         port: Int,
         latency: Int,
@@ -768,6 +780,14 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         processor?.setAudioDelay(delay = delay)
     }
 
+    fun setAudioMixer(settings: AudioMixerSettings?) {
+        processor?.setAudioMixer(settings = settings)
+    }
+
+    fun setMacScreenCaptureMics(targets: List<MacScreenCaptureTarget>) {
+        processor?.setMacScreenCaptureMics(targets = targets)
+    }
+
     fun registerEffect(effect: VideoEffect) {
         processor?.registerVideoEffect(effect)
     }
@@ -797,7 +817,7 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
     }
 
     fun setShowCameraPreview(show: Boolean) {
-        processor?.setShowCameraPreview(show)
+        processor?.setShowCameraPreview(show = show)
     }
 
     fun setVideoPreviewEnabled(enabled: Boolean) {
@@ -1012,7 +1032,7 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         fillFrame: Boolean,
         isLandscapeStreamAndPortraitUi: Boolean,
         forceSceneTransition: Boolean,
-        macScreenCapture: Boolean,
+        macScreenCaptures: List<MacScreenCaptureTarget>,
         attachPhotoShoot: Boolean,
         onSuccess: (() -> Unit)? = null
     ) {
@@ -1028,7 +1048,7 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
             fillFrame = fillFrame,
             isLandscapeStreamAndPortraitUi = isLandscapeStreamAndPortraitUi,
             forceSceneTransition = forceSceneTransition,
-            macScreenCapture = macScreenCapture,
+            macScreenCaptures = macScreenCaptures,
             attachPhotoShoot = attachPhotoShoot)
         attachCamera(params = params, onSuccess = onSuccess)
     }
@@ -1082,11 +1102,12 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         videoBitrate: Int?,
         keyFrameInterval: Int?,
         audioBitrate: Int?,
+        audioSampleRate: Int,
         hdr: Boolean
     ) {
         processor?.startRecording(url = url?.let { URI.create(it) },
             replay = replay,
-            audioSettings = makeAudioCompressionSettings(audioBitrate = audioBitrate),
+            audioSettings = makeAudioCompressionSettings(audioBitrate = audioBitrate, audioSampleRate = audioSampleRate),
             videoSettings = makeVideoCompressionSettings(
                 videoCodec = videoCodec,
                 videoBitrate = videoBitrate,
@@ -1133,10 +1154,10 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         return settings
     }
 
-    private fun makeAudioCompressionSettings(audioBitrate: Int?): Map<String, Any> {
+    private fun makeAudioCompressionSettings(audioBitrate: Int?, audioSampleRate: Int): Map<String, Any> {
         val settings = mutableMapOf<String, Any>(
             android.media.MediaFormat.KEY_MIME to android.media.MediaFormat.MIMETYPE_AUDIO_AAC,
-            android.media.MediaFormat.KEY_SAMPLE_RATE to 48000,
+            android.media.MediaFormat.KEY_SAMPLE_RATE to audioSampleRate,
             android.media.MediaFormat.KEY_CHANNEL_COUNT to 0,
         )
         if (audioBitrate != null) {
@@ -1157,6 +1178,10 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         }
     }
 
+    override fun streamAudioMixerStatus(status: AudioMixerStatus) {
+        delegate.mediaOnAudioMixerStatus(status = status)
+    }
+
     override fun streamLowFpsImage(lowFpsImage: ByteArray?, frameNumber: Long) {
         delegate.mediaOnLowFpsImage(lowFpsImage, frameNumber)
     }
@@ -1175,6 +1200,10 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
 
     override fun streamVideoBufferedVideoRemoved(cameraId: UUID) {
         delegate.mediaOnBufferedVideoRemoved(cameraId = cameraId)
+    }
+
+    override fun streamVideoBufferedVideoSize(cameraId: UUID, size: CGSize) {
+        delegate.mediaOnBufferedVideoSize(cameraId = cameraId, size = size.toSize())
     }
 
     override fun streamVideoEncoderResolution(resolution: Size) {

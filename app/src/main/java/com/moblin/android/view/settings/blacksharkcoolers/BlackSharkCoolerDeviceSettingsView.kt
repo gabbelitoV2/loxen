@@ -50,13 +50,42 @@ private fun formatBlackSharkCoolerDeviceState(state: BlackSharkCoolerDeviceState
 }
 
 @Composable
+fun BlackSharkCoolerSelectDeviceView(
+    device: SettingsBlackSharkCoolerDevice,
+    enabled: Boolean = true,
+) {
+    fun onDeviceChange(value: String) {
+        val deviceId = runCatching { UUID.fromString(value) }.getOrNull() ?: return
+        val peripheral = blackSharkCoolerScanner.discoveredPeripherals.value
+            .firstOrNull { it.identifier == deviceId }
+            ?: return
+        device.bluetoothPeripheralName = peripheral.name
+        device.bluetoothPeripheralId = deviceId
+    }
+
+    NavigationLink(
+        destination = {
+            BlackSharkCoolerDeviceScannerSettingsView(
+                onChange = { onDeviceChange(it) },
+                selectedId = device.bluetoothPeripheralId?.toString()
+                    ?: localized("Select device"),
+            )
+        },
+        enabled = enabled,
+    ) {
+        GrayTextView(
+            text = device.bluetoothPeripheralName ?: localized("Select device"),
+        )
+    }
+}
+
+@Composable
 fun BlackSharkCoolerDeviceSettingsView(
     model: Model = LocalModel.current,
     blackSharkCoolerDevices: SettingsBlackSharkCoolerDevices,
     device: SettingsBlackSharkCoolerDevice,
     status: StatusTopRight,
 ) {
-    val scanner = blackSharkCoolerScanner
     val blackSharkCoolerDeviceState by status.blackSharkCoolerDeviceState.collectAsState()
     val blackSharkCoolerPhoneTemp by status.blackSharkCoolerPhoneTemp.collectAsState()
     val blackSharkCoolerExhaustTemp by status.blackSharkCoolerExhaustTemp.collectAsState()
@@ -69,17 +98,8 @@ fun BlackSharkCoolerDeviceSettingsView(
         return device.bluetoothPeripheralId != null
     }
 
-    fun onDeviceChange(value: String) {
-        val deviceId = runCatching { UUID.fromString(value) }.getOrNull() ?: return
-        val peripheral = scanner.discoveredPeripherals.value.firstOrNull { it.identifier == deviceId }
-            ?: return
-        device.bluetoothPeripheralName = peripheral.name
-        device.bluetoothPeripheralId = deviceId
-    }
-
     fun changeColor() {
-        val blackSharkCoolerDevice = model.blackSharkCoolerDevices.entries
-            .firstOrNull { it.key == device.bluetoothPeripheralId }?.value
+        val blackSharkCoolerDevice = model.blackSharkCoolerDevices[device.id]
             ?: run {
                 Log.i("BlackSharkCoolerDeviceSettingsView", "Could not find phone cooler")
                 return
@@ -91,8 +111,7 @@ fun BlackSharkCoolerDeviceSettingsView(
     }
 
     fun toggleLight() {
-        val blackSharkCoolerDevice = model.blackSharkCoolerDevices.entries
-            .firstOrNull { it.key == device.bluetoothPeripheralId }?.value
+        val blackSharkCoolerDevice = model.blackSharkCoolerDevices[device.id]
             ?: run {
                 Log.i("BlackSharkCoolerDeviceSettingsView", "Could not find phone cooler")
                 return
@@ -135,20 +154,7 @@ fun BlackSharkCoolerDeviceSettingsView(
                         }
                     },
                 ) {
-                    NavigationLink(
-                        destination = {
-                            BlackSharkCoolerDeviceScannerSettingsView(
-                                onChange = { onDeviceChange(it) },
-                                selectedId = device.bluetoothPeripheralId?.toString()
-                                    ?: localized("Select device"),
-                            )
-                        },
-                        enabled = !device.enabled,
-                    ) {
-                        GrayTextView(
-                            text = device.bluetoothPeripheralName ?: localized("Select device"),
-                        )
-                    }
+                    BlackSharkCoolerSelectDeviceView(device = device, enabled = !device.enabled)
                 }
                 Section {
                     Toggle(

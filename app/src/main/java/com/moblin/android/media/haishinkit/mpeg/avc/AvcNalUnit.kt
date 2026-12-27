@@ -44,7 +44,7 @@ class AvcNalUnit(val header: AvcNalUnitHeader, val payload: AvcNalUnitPayload) :
     )
 
     companion object {
-        val audHeader: ByteArray = AvcNalUnitHeader(0u, AvcNalUnitType.aud).encode()
+        private val audHeader: ByteArray = AvcNalUnitHeader(0u, AvcNalUnitType.aud).encode()
         val aud10WithStartCode: ByteArray = nalUnitStartCode + audHeader + byteArrayOf(0x10)
         val aud30WithStartCode: ByteArray = nalUnitStartCode + audHeader + byteArrayOf(0x30)
 
@@ -71,7 +71,7 @@ class AvcNalUnit(val header: AvcNalUnitHeader, val payload: AvcNalUnitPayload) :
     }
 }
 
-class AvcNalUnitHeader(val refIdc: UByte, val type: AvcNalUnitType) {
+class AvcNalUnitHeader(private val refIdc: UByte, val type: AvcNalUnitType) {
     companion object {
         fun from(reader: NalUnitReader): AvcNalUnitHeader {
             reader.skipBits(1)

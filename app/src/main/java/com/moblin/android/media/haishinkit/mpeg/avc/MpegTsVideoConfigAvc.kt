@@ -19,7 +19,7 @@ class MpegTsVideoConfigAvc {
             return MpegTsVideoConfigAvc(data)
         }
 
-        val reserveNumOfSequenceParameterSets: UByte = 0xE0u.toUByte()
+        private val reserveNumOfSequenceParameterSets: UByte = 0xE0u.toUByte()
     }
 
     var sequenceParameterSet: ByteArray? = null

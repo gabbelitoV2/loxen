@@ -14,9 +14,11 @@ import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.SettingsDnsLookupStrategy
+import com.moblin.android.various.settings.SettingsStreamDetailedProtocol
 import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.various.settings.SettingsStreamSrt
 import com.moblin.android.various.settings.SettingsStreamSrtImplementation
+import com.moblin.android.various.settings.SettingsStreamSrtlaImplementation
 import com.moblin.android.view.utils.TextEditNavigationView
 import com.moblin.android.various.model.reloadStreamIfEnabled
 
@@ -188,6 +190,29 @@ fun StreamSrtSettingsView(
             ) {
                 srt.implementation = it
                 model.reloadStreamIfEnabled(stream)
+            }
+        }
+        if (stream.getDetailedProtocol() == SettingsStreamDetailedProtocol.srtla) {
+            Section(
+                footerContent = {
+                    Text(
+                        localized(
+                            "\"Experimental\" drops duplicate SRT acknowledgements received on " +
+                                "multiple connections.",
+                        ),
+                    )
+                },
+            ) {
+                Picker(
+                    title = localized("SRTLA implementation"),
+                    selection = srt.srtlaImplementation,
+                    options = SettingsStreamSrtlaImplementation.entries,
+                    enabled = !disabled,
+                    text = { it.toString() },
+                ) {
+                    srt.srtlaImplementation = it
+                    model.reloadStreamIfEnabled(stream)
+                }
             }
         }
     }

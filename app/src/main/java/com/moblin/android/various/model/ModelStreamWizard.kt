@@ -4,6 +4,8 @@ import com.moblin.android.common.various.cleanUrl
 import com.moblin.android.common.various.isValidUrl
 import com.moblin.android.common.various.isValidWebSocketUrl
 import com.moblin.android.localized
+import com.moblin.android.streamingplatforms.doink.doinkStreamKey
+import com.moblin.android.streamingplatforms.doink.storeDoinkAccessTokenInKeychain
 import com.moblin.android.streamingplatforms.kick.storeKickAccessTokenInKeychain
 import com.moblin.android.streamingplatforms.twitch.storeTwitchAccessTokenInKeychain
 import com.moblin.android.various.MoblinSettingsUrl
@@ -21,6 +23,7 @@ enum class WizardPlatform {
     kick,
     youTube,
     soop,
+    doink,
     custom,
     obs,
     mobcam,
@@ -29,6 +32,7 @@ enum class WizardPlatform {
 enum class WizardNetworkSetup {
     obs,
     belaboxCloudObs,
+    doink,
     direct,
     myServers,
 }
@@ -147,6 +151,9 @@ private fun Model.createStreamFromWizardUrl(): String {
                 WizardNetworkSetup.belaboxCloudObs -> {
                     url = createStreamWizard.belaboxUrl
                 }
+                WizardNetworkSetup.doink -> {
+                    url = createStreamWizard.doinkStream.url
+                }
                 WizardNetworkSetup.direct -> {
                     val ingestUrl = createStreamWizard.directIngest
                         .trim('/')
@@ -168,6 +175,7 @@ fun Model.createStreamFromWizard() {
     stream.goLiveNotificationMoblinWebsite = createStreamWizard.goLiveNotificationMoblinWebsite
     if (createStreamWizard.platform != WizardPlatform.custom &&
         createStreamWizard.networkSetup != WizardNetworkSetup.direct &&
+        createStreamWizard.networkSetup != WizardNetworkSetup.doink &&
         createStreamWizard.obsRemoteControlEnabled
     ) {
         val url = cleanUrl(value = createStreamWizard.obsRemoteControlUrl.trim())
@@ -223,6 +231,7 @@ fun Model.createStreamFromWizard() {
                 stream.soopStreamId = createStreamWizard.soopStreamId.trim()
             }
         }
+        WizardPlatform.doink -> {}
         WizardPlatform.obs -> {}
         WizardPlatform.custom -> {}
         WizardPlatform.mobcam -> {}
@@ -231,6 +240,16 @@ fun Model.createStreamFromWizard() {
     stream.chat.ffzEmotes = false
     stream.chat.seventvEmotes = false
     stream.url = createStreamFromWizardUrl()
+    if (doinkStreamKey(url = stream.url) != null) {
+        stream.doinkAccessToken = createStreamWizard.doinkStream.doinkAccessToken
+        if (stream.doinkAccessToken.isNotEmpty()) {
+            storeDoinkAccessTokenInKeychain(
+                streamId = stream.id,
+                accessToken = stream.doinkAccessToken
+            )
+        }
+        stream.doinkChannelName = createStreamWizard.doinkStream.doinkChannelName
+    }
     if (stream.url.startsWith("rtmp") || stream.url.startsWith("mobcam")) {
         stream.rateControl = SettingsStreamRateControl.cbr
     } else {
@@ -255,6 +274,9 @@ fun Model.createStreamFromWizard() {
                 }
                 WizardNetworkSetup.belaboxCloudObs -> {
                     stream.codec = SettingsStreamCodec.h265hevc
+                }
+                WizardNetworkSetup.doink -> {
+                    stream.codec = SettingsStreamCodec.h264avc
                 }
                 WizardNetworkSetup.direct -> {
                     stream.codec = SettingsStreamCodec.h264avc
@@ -294,6 +316,8 @@ fun Model.resetWizard() {
     createStreamWizard.youTubeStream.youTubeAuthState = null
     createStreamWizard.soopChannelName = ""
     createStreamWizard.soopStreamId = ""
+    createStreamWizard.doinkStream.doinkAccessToken = ""
+    createStreamWizard.doinkStream.doinkChannelName = ""
     createStreamWizard.obsAddress = ""
     createStreamWizard.obsPort = ""
     createStreamWizard.obsRemoteControlEnabled = false
@@ -313,6 +337,7 @@ fun Model.handleSettingsUrlsInWizard(settings: MoblinSettingsUrl) {
                 createStreamWizard.belaboxUrl = stream.url
             }
         }
+        WizardNetworkSetup.doink -> {}
         WizardNetworkSetup.direct -> {}
         WizardNetworkSetup.myServers -> {}
     }

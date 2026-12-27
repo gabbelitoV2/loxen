@@ -295,6 +295,7 @@ private fun StatusesView(
     val numberOfViewersIconColor by status.numberOfViewersIconColor.collectAsState()
     val numberOfViewersCompact by status.numberOfViewersCompact.collectAsState()
     val currentMic by mic.current.collectAsState()
+    val audioMixer by model.database.debug.audioMixer.collectAsState()
     key(stream, isLive, hasZoom, streamingPlatformStatuses) {
         if (model.isShowingStatusStream()) {
             StreamStatusView(streamText = statusStreamText, textPlacement = textPlacement)
@@ -309,7 +310,7 @@ private fun StatusesView(
         if (model.isShowingStatusMic()) {
             StreamOverlayIconAndTextView(
                 icon = "music.mic",
-                text = currentMic.name,
+                text = mic.statusText(isMixing = audioMixer),
                 textPlacement = textPlacement,
             )
         }

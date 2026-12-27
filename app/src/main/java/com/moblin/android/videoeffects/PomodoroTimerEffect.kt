@@ -33,6 +33,7 @@ import com.moblin.android.view.utils.FontDesign
 import java.util.Locale
 import java.util.UUID
 import kotlin.math.max
+import kotlin.math.min
 import kotlinx.coroutines.launch
 
 internal fun ViewBuilder.PomodoroTimerView(
@@ -40,15 +41,17 @@ internal fun ViewBuilder.PomodoroTimerView(
     sceneWidget: SettingsSceneWidget,
     canvasSize: CGSize,
 ): View {
-    val baseWidth = toPixels(sceneWidget.layout.size, canvasSize.minimum())
-    val padding = baseWidth * 0.06
-    val cornerRadius = baseWidth * 0.08
-    val barHeight = baseWidth * 0.07
+    val boxWidth = toPixels(sceneWidget.layout.width, canvasSize.width)
+    val boxHeight = toPixels(sceneWidget.layout.height, canvasSize.height)
+    val side = min(boxHeight / SettingsWidgetPomodoroTimer.heightToSideRatio, boxWidth)
+    val padding = side * 0.06
+    val cornerRadius = side * 0.08
+    val barHeight = side * 0.07
     val barCornerRadius = barHeight / 2
-    val phaseSize = baseWidth * 0.15
-    val timerSize = baseWidth * 0.18
-    val spacing = baseWidth * 0.04
-    val width = settings.width * baseWidth
+    val phaseSize = side * 0.15
+    val timerSize = side * 0.18
+    val spacing = side * 0.04
+    val width = boxWidth
     val phaseColor = when (settings.phase) {
         PomodoroPhase.focus -> settings.focusColorColor
         PomodoroPhase.shortBreak -> settings.breakColorColor
@@ -98,7 +101,7 @@ internal fun ViewBuilder.PomodoroTimerView(
     }
         .padding(EdgeSet.top, padding / 2)
         .padding(EdgeSet.horizontal + EdgeSet.bottom, padding)
-        .frame(width = width)
+        .frame(width = width, height = boxHeight)
         .background(settings.backgroundColorColor)
         .clipShape(RoundedRectangle(cornerRadius = cornerRadius))
 }

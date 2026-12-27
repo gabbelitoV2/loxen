@@ -39,6 +39,38 @@ import com.moblin.android.various.model.reloadRtspClient
 import com.moblin.android.various.model.updateRtspVideoSources
 
 @Composable
+fun UrlExamplesButtonView(examples: List<Pair<String, String>>) {
+    var presenting by remember { mutableStateOf(false) }
+
+    TextButtonView(
+        title = localized("Examples"),
+        action = { presenting = true }
+    )
+    Sheet(
+        isPresented = presenting,
+        onDismissRequest = { presenting = false }
+    ) {
+        Form(
+            title = "Examples",
+            toolbar = {
+                CloseToolbar(
+                    presenting = presenting,
+                    onPresentingChange = { presenting = it }
+                )
+            }
+        ) {
+            examples.forEach { example ->
+                key(example.second) {
+                    Section(header = example.first) {
+                        UrlCopyView(url = example.second)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun UrlSettingsView(
     disabled: Boolean,
     url: String,
@@ -54,7 +86,6 @@ fun UrlSettingsView(
     var changed by remember { mutableStateOf(false) }
     var submitted by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    var presentingHelp by remember { mutableStateOf(false) }
 
     fun submitUrl() {
         if (submitted) {
@@ -100,35 +131,14 @@ fun UrlSettingsView(
             )
         }
         Section {
-            TextButtonView(
-                title = localized("Examples"),
-                action = { presentingHelp = true }
-            )
-        }
-    }
-
-    if (presentingHelp) {
-        Sheet(onDismissRequest = { presentingHelp = false }) {
-            Form(
-                title = "Examples",
-                toolbar = {
-                    CloseToolbar(
-                        presenting = presentingHelp,
-                        onPresentingChange = { presentingHelp = it }
-                    )
-                }
-            ) {
-                examples.forEach { example ->
-                    key(example.second) {
-                        Section(header = example.first) {
-                            UrlCopyView(url = example.second)
-                        }
-                    }
-                }
-            }
+            UrlExamplesButtonView(examples = examples)
         }
     }
 }
+
+val rtspExamples: List<Pair<String, String>> = listOf(
+    "TP-Link" to "rtsp://username:password@192.168.1.83/stream1"
+)
 
 @Composable
 fun RtspClientStreamSettingsView(
@@ -188,9 +198,7 @@ fun RtspClientStreamSettingsViewDestination(
                         value = stream.url,
                         placeholder = "rtsp://192.168.1.83/stream1",
                         allowedSchemes = listOf("rtsp"),
-                        examples = listOf(
-                            "TP-Link" to "rtsp://username:password@192.168.1.83/stream1"
-                        ),
+                        examples = rtspExamples,
                         onSubmitted = { model.reloadRtspClient() },
                         onDismiss = rememberDismiss()
                     )

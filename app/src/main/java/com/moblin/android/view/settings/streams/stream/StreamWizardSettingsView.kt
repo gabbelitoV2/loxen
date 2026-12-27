@@ -22,6 +22,7 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.utils.isMac
 import com.moblin.android.view.settings.streams.stream.wizard.StreamWizardMobcamSettingsView
 import com.moblin.android.view.settings.streams.stream.wizard.custom.StreamWizardCustomSettingsView
+import com.moblin.android.view.settings.streams.stream.wizard.platform.StreamWizardDoinkSettingsView
 import com.moblin.android.view.settings.streams.stream.wizard.platform.StreamWizardKickSettingsView
 import com.moblin.android.view.settings.streams.stream.wizard.platform.StreamWizardObsSettingsView
 import com.moblin.android.view.settings.streams.stream.wizard.platform.StreamWizardSoopSettingsView
@@ -122,6 +123,15 @@ fun StreamWizardSettingsView(
                 )
             }) {
                 ObsLogoAndNameView()
+            }
+            NavigationLink(destination = {
+                StreamWizardDoinkSettingsView(
+                    model = model,
+                    createStreamWizard = createStreamWizard,
+                    stream = createStreamWizard.doinkStream
+                )
+            }) {
+                DoinkLogoAndNameView()
             }
         }
         if (!isMac()) {

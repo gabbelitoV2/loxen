@@ -38,7 +38,6 @@ private fun submitMaximumAge(chat: SettingsChat, value: String) {
 @Composable
 private fun ChatSettingsGeneralView(
     model: Model = LocalModel.current,
-    database: Database,
     chat: SettingsChat,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
@@ -75,35 +74,33 @@ private fun ChatSettingsGeneralView(
             Text(localized("Text to speech"))
         }
     }
-    if (database.showAllSettings) {
-        ChatFiltersSettingsView(chat = chat)
-        ChatNicknamesSettingsView(model = model, nicknames = chat.nicknames)
-        NavigationLink(
-            destination = {
-                TextEditView(
-                    title = localized("Maximum age"),
-                    value = chat.maximumAge.toString(),
-                    footers = listOf(localized("Maximum message age in seconds.")),
-                    onSubmit = { value ->
-                        submitMaximumAge(chat, value)
-                    },
-                )
-            },
+    ChatFiltersSettingsView(chat = chat)
+    ChatNicknamesSettingsView(model = model, nicknames = chat.nicknames)
+    NavigationLink(
+        destination = {
+            TextEditView(
+                title = localized("Maximum age"),
+                value = chat.maximumAge.toString(),
+                footers = listOf(localized("Maximum message age in seconds.")),
+                onSubmit = { value ->
+                    submitMaximumAge(chat, value)
+                },
+            )
+        },
+    ) {
+        Toggle(
+            isOn = chat.maximumAgeEnabled,
+            onChange = { value -> chat.maximumAgeEnabled = value },
         ) {
-            Toggle(
-                isOn = chat.maximumAgeEnabled,
-                onChange = { value -> chat.maximumAgeEnabled = value },
-            ) {
-                TextItemLocalizedView(
-                    name = localized("Maximum age"),
-                    value = chat.maximumAge.toString(),
-                )
-            }
+            TextItemLocalizedView(
+                name = localized("Maximum age"),
+                value = chat.maximumAge.toString(),
+            )
         }
-        Toggle(localized("Show deleted messages"), isOn = chat.showDeletedMessages) { value ->
-            chat.showDeletedMessages = value
-            model.reloadChatMessages()
-        }
+    }
+    Toggle(localized("Show deleted messages"), isOn = chat.showDeletedMessages) { value ->
+        chat.showDeletedMessages = value
+        model.reloadChatMessages()
     }
 }
 
@@ -127,27 +124,24 @@ fun ChatSettingsView(
                 title = localized("Activity feed"),
                 isOn = binding({ chat.activityFeed }) { chat.activityFeed = it },
             )
-            ChatSettingsAppearanceView(model = model, database = database, chat = chat)
+            ChatSettingsAppearanceView(model = model, chat = chat)
             ChatSettingsLayoutView(model = model, database = database, chat = chat)
             ChatSettingsGeneralView(
                 model = model,
-                database = database,
                 chat = chat,
                 onNavigate = onNavigate,
             )
         }
-        if (database.showAllSettings) {
-            Section(
-                footer = localized(
-                    "Enable to keep chat alive when the app is in background mode, " +
-                        "even if not streaming."
-                ),
-            ) {
-                Toggle(
-                    title = localized("Background chat"),
-                    isOn = binding({ chat.background }) { chat.background = it },
-                )
-            }
+        Section(
+            footer = localized(
+                "Enable to keep chat alive when the app is in background mode, " +
+                    "even if not streaming."
+            ),
+        ) {
+            Toggle(
+                title = localized("Background chat"),
+                isOn = binding({ chat.background }) { chat.background = it },
+            )
         }
         if (chat.enabled) {
             Section(

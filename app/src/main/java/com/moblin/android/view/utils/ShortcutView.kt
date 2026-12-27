@@ -12,10 +12,12 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.various.settings.SettingsWidget
+import com.moblin.android.various.utils.isMac
 import com.moblin.android.view.settings.ingests.IngestsSettingsView
 import com.moblin.android.view.settings.remotecontrol.RemoteControlSettingsWebView
 import com.moblin.android.view.settings.remotecontrol.RemoteControlStreamersView
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetSettingsView
+import com.moblin.android.view.settings.screencapture.ScreenCapturesSettingsView
 import com.moblin.android.view.settings.streams.stream.StreamPlatformsSettingsView
 
 @Composable
@@ -107,5 +109,24 @@ fun IngestsShortcutView(
         },
     ) {
         Label("Ingests", systemImage = "server.rack")
+    }
+}
+
+@Composable
+fun ScreenCapturesShortcutView(
+    model: Model = LocalModel.current,
+    onNavigate: (String) -> Unit = LocalOnNavigate.current,
+) {
+    if (isMac()) {
+        NavigationLink(
+            destination = {
+                ScreenCapturesSettingsView(
+                    model = model,
+                    screenCaptures = model.database.screenCaptures,
+                )
+            },
+        ) {
+            Label("Screen captures", systemImage = "rectangle.dashed.badge.record")
+        }
     }
 }

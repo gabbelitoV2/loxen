@@ -16,7 +16,7 @@ import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetSlideshow
 import com.moblin.android.various.settings.SettingsWidgetSlideshowSlide
 import com.moblin.android.view.settings.scenes.autoswitchers.SwitcherTimePickerView
-import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardSelectScenesNavigationView
+import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
 import com.moblin.android.view.settings.scenes.widgets.widget.slideshow.WidgetSlideshowSlidePickerView
 import com.moblin.android.view.settings.scenes.widgets.widget.slideshow.WidgetSlideshowSlideSummaryView
@@ -127,9 +127,8 @@ fun WidgetWizardSlideshowSettingsView(
             onChangePresentingCreateWizard = onChangePresentingCreateWizard,
             onNavigate = onNavigate,
         )
-        WidgetWizardSelectScenesNavigationView(
+        WidgetWizardCreateButtonView(
             model = model,
-            database = database,
             createWidgetWizard = createWidgetWizard,
             presentingCreateWizard = presentingCreateWizard,
             onPresentingCreateWizardChange = onChangePresentingCreateWizard,

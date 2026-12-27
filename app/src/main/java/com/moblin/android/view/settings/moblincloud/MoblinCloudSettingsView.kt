@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -28,6 +29,7 @@ import com.moblin.android.platform.uikit.UIApplication
 import com.moblin.android.platform.uikit.open
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.moblinCloudApiUrl
+import com.moblin.android.various.model.moblinCloudLoadPlaces
 import com.moblin.android.various.model.moblinCloudMediaShareWidgetUpdated
 import com.moblin.android.various.model.moblinCloudSendWheelOfLuck
 import com.moblin.android.various.model.reloadMoblinCloud
@@ -36,6 +38,7 @@ import com.moblin.android.various.settings.SettingsMoblinCloud
 import com.moblin.android.various.settings.SettingsWidgetBrowser
 import com.moblin.android.various.settings.SettingsWidgetBrowserMode
 import com.moblin.android.various.settings.SettingsWidgetType
+import com.moblin.android.view.controlbar.quickbutton.QuickButtonLivePlaceView
 import com.moblin.android.view.utils.TextEditNavigationView
 import java.util.UUID
 import com.moblin.android.LocalModel
@@ -120,6 +123,11 @@ fun MoblinCloudSettingsView(model: Model = LocalModel.current, database: Databas
                 },
                 sensitive = true
             )
+        }
+        if (moblinCloud.enabled) {
+            Section {
+                QuickButtonLivePlaceView(model = model, places = model.moblinCloudPlaces)
+            }
         }
         val alertsWidgets = database.widgets.filter { it.type == SettingsWidgetType.alerts }
         val alertsOptions: List<UUID?> = listOf<UUID?>(null) + alertsWidgets.map { it.id }
@@ -216,6 +224,10 @@ fun MoblinCloudSettingsView(model: Model = LocalModel.current, database: Databas
                     model.reloadMoblinCloud()
                 }
             )
+        }
+        DisposableEffect(Unit) {
+            model.moblinCloudLoadPlaces()
+            onDispose {}
         }
     }
 }

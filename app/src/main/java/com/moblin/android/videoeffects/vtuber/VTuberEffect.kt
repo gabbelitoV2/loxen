@@ -13,8 +13,7 @@ import com.moblin.android.various.settings.SettingsSensitivity
 import com.moblin.android.various.utils.TimeStampRebaser
 import com.moblin.android.videoeffects.EffectImage
 import com.moblin.android.videoeffects.WidgetShape
-import com.moblin.android.videoeffects.move
-import com.moblin.android.videoeffects.resizeMirror
+import com.moblin.android.videoeffects.resizeMirrorMove
 import com.moblin.android.videoeffects.resizeMirrorMoveComposited
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -97,8 +96,7 @@ open class VTuberEffect : VideoEffect() {
             return image
         }
         return renderedImage
-            .resizeMirror(sceneWidget.layout, image.extent.size, mirror)
-            .move(sceneWidget.layout, image.extent.size)
+            .resizeMirrorMove(sceneWidget.layout, image.extent.size, mirror)
             .cropped(to = image.extent)
             .composited(over = image)
     }

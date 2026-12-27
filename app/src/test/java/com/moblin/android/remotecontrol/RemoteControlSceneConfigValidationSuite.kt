@@ -1,8 +1,8 @@
 package com.moblin.android.remotecontrol
 
 import com.moblin.android.common.various.RgbColor
+import com.moblin.android.common.various.rtmpCamera
 import com.moblin.android.platform.codable.codableJson
-import com.moblin.android.platform.core.uuidString
 import com.moblin.android.various.model.CameraId
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsAlignment
@@ -13,6 +13,8 @@ import com.moblin.android.various.settings.SettingsColorLutType
 import com.moblin.android.various.settings.SettingsMicsMic
 import com.moblin.android.various.settings.SettingsControllerFunction
 import com.moblin.android.various.settings.SettingsScene
+import com.moblin.android.various.settings.SettingsSceneCameraPosition
+import com.moblin.android.various.settings.SettingsSceneMicMode
 import com.moblin.android.various.settings.SettingsSceneWidget
 import com.moblin.android.various.settings.SettingsVideoEffect
 import com.moblin.android.various.settings.SettingsVideoEffectMaskEffectPoint
@@ -20,14 +22,16 @@ import com.moblin.android.various.settings.SettingsVideoEffectType
 import com.moblin.android.various.settings.SettingsVideoSource
 import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.various.settings.SettingsWidgetAlertsChatBotCommand
-import com.moblin.android.various.settings.SettingsWidgetCrop
+import com.moblin.android.various.settings.SettingsWidgetBrowserSource
 import com.moblin.android.various.settings.SettingsWidgetGolfScoreboardPlayer
+import com.moblin.android.various.settings.SettingsWidgetLayoutCrop
 import com.moblin.android.various.settings.SettingsWidgetScoreboardPlayer
 import com.moblin.android.various.settings.SettingsWidgetScoreboardSport
 import com.moblin.android.various.settings.SettingsWidgetSlideshowSlide
 import com.moblin.android.various.settings.SettingsWidgetTextTimer
 import com.moblin.android.various.settings.SettingsWidgetType
 import com.moblin.android.various.settings.SettingsWidgetWheelOfLuckOption
+import com.moblin.android.various.settings.builtInSceneMicId
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import org.junit.Test
@@ -156,9 +160,6 @@ class RemoteControlSceneConfigValidationSuite {
                 SettingsWidgetType.scene -> {
                     widget.scene.sceneId = targetScene.id
                 }
-                SettingsWidgetType.crop -> {
-                    widget.crop.sourceWidgetId = browser.id
-                }
                 else -> {}
             }
             return widget
@@ -253,9 +254,6 @@ class RemoteControlSceneConfigValidationSuite {
                 widget.text.formatString = "{timer}"
                 widget.text.timers = mutableListOf(timer(15))
             },
-            WidgetCase("Crop of text widget", SettingsWidgetType.crop) { fixture, widget ->
-                widget.crop.sourceWidgetId = fixture.mainText.id
-            },
             WidgetCase("Slide of browser widget", SettingsWidgetType.slideshow) { fixture, widget ->
                 widget.slideshow.slides[0].widgetId = fixture.browser.id
             },
@@ -282,8 +280,9 @@ class RemoteControlSceneConfigValidationSuite {
     fun createIsAccepted() {
         val testCases = listOf(
             WidgetCase("Default padel players", SettingsWidgetType.scoreboard),
-            WidgetCase("Crop of unknown widget", SettingsWidgetType.crop) { _, widget ->
-                widget.crop.sourceWidgetId = UUID.randomUUID()
+            WidgetCase("Browser files without URL", SettingsWidgetType.browser) { _, widget ->
+                widget.browser.source = SettingsWidgetBrowserSource.files
+                widget.browser.url = ""
             },
             WidgetCase("Unknown scene", SettingsWidgetType.scene) { _, widget ->
                 widget.scene.sceneId = UUID.randomUUID()
@@ -312,12 +311,6 @@ class RemoteControlSceneConfigValidationSuite {
     @Test
     fun updateIsRejected() {
         val testCases = listOf(
-            WidgetCase("Crop of text widget", SettingsWidgetType.crop) { fixture, widget ->
-                widget.crop.sourceWidgetId = fixture.mainText.id
-            },
-            WidgetCase("Crop of unknown widget", SettingsWidgetType.crop) { _, widget ->
-                widget.crop.sourceWidgetId = UUID.randomUUID()
-            },
             WidgetCase("Unknown scene", SettingsWidgetType.scene) { _, widget ->
                 widget.scene.sceneId = UUID.randomUUID()
             },
@@ -348,23 +341,17 @@ class RemoteControlSceneConfigValidationSuite {
             WidgetCase("Browser FPS", SettingsWidgetType.browser) { _, widget ->
                 widget.browser.baseFps = 16f
             },
-            WidgetCase("Crop x", SettingsWidgetType.crop) { _, widget ->
-                widget.crop.x = -1
-            },
-            WidgetCase("Crop width", SettingsWidgetType.crop) { _, widget ->
-                widget.crop.width = 0
-            },
             WidgetCase("Snapshot showtime", SettingsWidgetType.snapshot) { _, widget ->
                 widget.snapshot.showtime = 7
-            },
-            WidgetCase("Chat height", SettingsWidgetType.chat) { _, widget ->
-                widget.chat.height = 2f
             },
             WidgetCase("Chat font size", SettingsWidgetType.chat) { _, widget ->
                 widget.chat.fontSize = 100f
             },
             WidgetCase("Chat messages", SettingsWidgetType.chat) { _, widget ->
-                widget.chat.maximumNumberOfMessages = 6
+                widget.chat.maximumNumberOfMessages = 11
+            },
+            WidgetCase("Chat maximum age", SettingsWidgetType.chat) { _, widget ->
+                widget.chat.maximumAge = 0
             },
             WidgetCase("Map size", SettingsWidgetType.map) { _, widget ->
                 widget.map.size = 100.0
@@ -386,9 +373,6 @@ class RemoteControlSceneConfigValidationSuite {
             },
             WidgetCase("Pomodoro break", SettingsWidgetType.pomodoroTimer) { _, widget ->
                 widget.pomodoroTimer.breakDuration = 4
-            },
-            WidgetCase("Pomodoro width", SettingsWidgetType.pomodoroTimer) { _, widget ->
-                widget.pomodoroTimer.width = 6.0
             },
             WidgetCase("Golf holes", SettingsWidgetType.scoreboard) { _, widget ->
                 widget.scoreboard.golf.numberOfHoles = 10
@@ -418,6 +402,12 @@ class RemoteControlSceneConfigValidationSuite {
             WidgetCase("Video source camera", SettingsWidgetType.videoSource) { _, widget ->
                 widget.videoSource.videoSource = widget.videoSource.videoSource
                     .updatingCameraId(SettingsCameraId.Rtmp(UUID.randomUUID()))
+            },
+            WidgetCase("Video source screen capture", SettingsWidgetType.videoSource) { _, widget ->
+                widget.videoSource.videoSource = widget.videoSource.videoSource.copy(
+                    cameraPosition = SettingsSceneCameraPosition.screenCapture,
+                    screenCaptureCameraId = UUID.randomUUID(),
+                )
             },
             WidgetCase("No wheel of luck options", SettingsWidgetType.wheelOfLuck) { _, widget ->
                 widget.wheelOfLuck.options = mutableListOf()
@@ -539,11 +529,6 @@ class RemoteControlSceneConfigValidationSuite {
     @Test
     fun updateIsAccepted() {
         val testCases = listOf(
-            WidgetCase("Crop of other browser widget", SettingsWidgetType.crop) { fixture, widget ->
-                val browser = fixture.makeWidget(SettingsWidgetType.browser)
-                fixture.database.widgets.add(browser)
-                widget.crop.sourceWidgetId = browser.id
-            },
             WidgetCase("Other scene", SettingsWidgetType.scene) { fixture, widget ->
                 widget.scene.sceneId = fixture.mainScene.id
             },
@@ -566,6 +551,9 @@ class RemoteControlSceneConfigValidationSuite {
             },
             WidgetCase("Browser URL", SettingsWidgetType.browser) { _, widget ->
                 widget.browser.url = "https://example.org/"
+            },
+            WidgetCase("Browser source", SettingsWidgetType.browser) { _, widget ->
+                widget.browser.source = SettingsWidgetBrowserSource.files
             },
             WidgetCase("Snapshot showtime", SettingsWidgetType.snapshot) { _, widget ->
                 widget.snapshot.showtime = 10
@@ -673,9 +661,6 @@ class RemoteControlSceneConfigValidationSuite {
     @Test
     fun danglingReferenceIsKeptOnEcho() {
         val testCases = listOf(
-            WidgetCase("Crop of unknown widget", SettingsWidgetType.crop) { _, widget ->
-                widget.crop.sourceWidgetId = UUID.randomUUID()
-            },
             WidgetCase("Slide of unknown widget", SettingsWidgetType.slideshow) { _, widget ->
                 widget.slideshow.slides[0].widgetId = UUID.randomUUID()
             },
@@ -850,6 +835,135 @@ class RemoteControlSceneConfigValidationSuite {
     }
 
     @Test
+    fun sceneWidgetCropOutsideContentIsRejected() {
+        val testCases = listOf(
+            listOf(-0.1, 0.0, 0.5, 0.5),
+            listOf(0.0, -0.1, 0.5, 0.5),
+            listOf(0.0, 0.0, 0.0, 0.5),
+            listOf(0.0, 0.0, 0.5, 0.0),
+            listOf(0.6, 0.0, 0.5, 0.5),
+            listOf(0.0, 0.6, 0.5, 0.5),
+        )
+        for (args in testCases) {
+            val x = args[0]
+            val y = args[1]
+            val width = args[2]
+            val height = args[3]
+            val fixture = Fixture()
+            assertFalse(
+                isValidRemoteControlSceneUpdate(
+                    scene = fixture.targetScene,
+                    new = modified(fixture.targetScene) {
+                        val cropped = sceneWidget(fixture.browser.id)
+                        cropped.layout = cropped.layout.copy(
+                            crop = SettingsWidgetLayoutCrop(
+                                x = x,
+                                y = y,
+                                width = width,
+                                height = height,
+                            ),
+                        )
+                        it.widgets.add(cropped)
+                    },
+                    database = fixture.database,
+                    cameras = fixture.cameras,
+                ),
+            )
+        }
+    }
+
+    @Test
+    fun sceneWidgetWidthOrHeightOutsideRangeIsRejected() {
+        val testCases = listOf(
+            0.9 to 50.0,
+            50.0 to 0.9,
+            101.0 to 50.0,
+            50.0 to 101.0,
+        )
+        for ((width, height) in testCases) {
+            val fixture = Fixture()
+            assertFalse(
+                isValidRemoteControlSceneUpdate(
+                    scene = fixture.mainScene,
+                    new = modified(fixture.mainScene) {
+                        it.widgets[0].layout = it.widgets[0].layout.copy(
+                            width = width,
+                            height = height,
+                        )
+                    },
+                    database = fixture.database,
+                    cameras = fixture.cameras,
+                ),
+            )
+        }
+    }
+
+    @Test
+    fun sceneWidgetWidthAndHeightInsideRangeIsAccepted() {
+        val testCases = listOf(
+            1.0 to 100.0,
+            100.0 to 1.0,
+        )
+        for ((width, height) in testCases) {
+            val fixture = Fixture()
+            assertTrue(
+                isValidRemoteControlSceneUpdate(
+                    scene = fixture.mainScene,
+                    new = modified(fixture.mainScene) {
+                        it.widgets[0].layout = it.widgets[0].layout.copy(
+                            width = width,
+                            height = height,
+                        )
+                    },
+                    database = fixture.database,
+                    cameras = fixture.cameras,
+                ),
+            )
+        }
+    }
+
+    @Test
+    fun sceneWidgetCropInsideContentIsAccepted() {
+        val fixture = Fixture()
+        assertTrue(
+            isValidRemoteControlSceneUpdate(
+                scene = fixture.targetScene,
+                new = modified(fixture.targetScene) {
+                    val cropped = sceneWidget(fixture.browser.id)
+                    cropped.layout = cropped.layout.copy(
+                        crop = SettingsWidgetLayoutCrop(
+                            x = 0.5,
+                            y = 0.5,
+                            width = 0.5,
+                            height = 0.5,
+                        ),
+                    )
+                    it.widgets.add(cropped)
+                },
+                database = fixture.database,
+                cameras = fixture.cameras,
+            ),
+        )
+    }
+
+    @Test
+    fun sceneWidgetCropOfWidgetWithoutCropIsRejected() {
+        val fixture = Fixture()
+        assertFalse(
+            isValidRemoteControlSceneUpdate(
+                scene = fixture.mainScene,
+                new = modified(fixture.mainScene) {
+                    it.widgets[0].layout = it.widgets[0].layout.copy(
+                        crop = it.widgets[0].layout.crop.copy(width = 0.5),
+                    )
+                },
+                database = fixture.database,
+                cameras = fixture.cameras,
+            ),
+        )
+    }
+
+    @Test
     fun sceneWidgetAtCanvasEdgeIsAccepted() {
         val fixture = Fixture()
         assertTrue(
@@ -900,6 +1014,21 @@ class RemoteControlSceneConfigValidationSuite {
             SceneCase("Unknown mic", "Target") { _, scene ->
                 scene.micId = "Unknown mic"
             },
+            SceneCase("Unknown built-in mic", "Target") { _, scene ->
+                scene.builtInMicId = "Unknown mic"
+            },
+            SceneCase("Ingest mic as built-in mic", "Target") { fixture, scene ->
+                val mic = SettingsMicsMic(
+                    name = rtmpCamera(name = "Mic"),
+                    inputUid = "Mic",
+                    connected = true,
+                )
+                fixture.database.mics._mics.value = listOf(mic)
+                scene.builtInMicId = mic.id
+            },
+            SceneCase("Unknown mic mode", "Target") { _, scene ->
+                scene.micModes = mutableMapOf("Unknown mic" to SettingsSceneMicMode.on)
+            },
             SceneCase("Unknown camera", "Target") { _, scene ->
                 scene.videoSource = scene.videoSource
                     .updatingCameraId(SettingsCameraId.Rtmp(UUID.randomUUID()))
@@ -939,6 +1068,23 @@ class RemoteControlSceneConfigValidationSuite {
                 mic.inputUid = "Mic"
                 fixture.database.mics._mics.value = listOf(mic)
                 scene.micId = mic.id
+            },
+            SceneCase("Known built-in mic", "Target") { fixture, scene ->
+                val mic = SettingsMicsMic(name = "USB", inputUid = "USB", connected = true)
+                fixture.database.mics._mics.value = listOf(mic)
+                scene.builtInMicId = mic.id
+            },
+            SceneCase("Mic states", "Target") { fixture, scene ->
+                val mic = SettingsMicsMic(
+                    name = rtmpCamera(name = "Mic"),
+                    inputUid = "Mic",
+                    connected = true,
+                )
+                fixture.database.mics._mics.value = listOf(mic)
+                scene.micModes = mutableMapOf(
+                    mic.id to SettingsSceneMicMode.on,
+                    builtInSceneMicId to SettingsSceneMicMode.off,
+                )
             },
             SceneCase("Mirror, fill frame, stabilization and color", "Target") { _, scene ->
                 scene.mirror = true
@@ -991,12 +1137,6 @@ class RemoteControlSceneConfigValidationSuite {
                 duplicate.widgetId = fixture.targetText.id
                 scene.widgets.add(duplicate)
             },
-            SceneCase("Add widget shown by nested scene", "Main") { fixture, scene ->
-                scene.widgets.add(sceneWidget(fixture.targetText.id))
-            },
-            SceneCase("Add widget of scene shown in other scene", "Target") { fixture, scene ->
-                scene.widgets.add(sceneWidget(fixture.mainText.id))
-            },
         )
         for (testCase in testCases) {
             val fixture = Fixture()
@@ -1020,6 +1160,12 @@ class RemoteControlSceneConfigValidationSuite {
             SceneCase("Remove widgets", "Main") { _, scene ->
                 scene.widgets.clear()
             },
+            SceneCase("Add widget shown by nested scene", "Main") { fixture, scene ->
+                scene.widgets.add(sceneWidget(fixture.targetText.id))
+            },
+            SceneCase("Add widget of scene shown in other scene", "Target") { fixture, scene ->
+                scene.widgets.add(sceneWidget(fixture.mainText.id))
+            },
             SceneCase("Show scene that shows this scene", "Target") { fixture, scene ->
                 scene.widgets.add(sceneWidget(fixture.mainInTarget.id))
             },
@@ -1035,6 +1181,21 @@ class RemoteControlSceneConfigValidationSuite {
                 ),
             )
         }
+    }
+
+    @Test
+    fun addingSceneWidgetShowingItsSceneIsRejected() {
+        val fixture = Fixture()
+        val new = modified(fixture.mainScene) {
+            it.widgets.add(sceneWidget(fixture.mainInTarget.id))
+        }
+        assertFalse(
+            isValidRemoteControlScene(
+                scene = new,
+                scenes = replacing(fixture.database.scenes, new),
+                database = fixture.database,
+            ),
+        )
     }
 
     @Test
@@ -1095,18 +1256,6 @@ class RemoteControlSceneConfigValidationSuite {
     }
 
     @Test
-    fun partialCropDecodesDefaults() {
-        val sourceWidgetId = UUID.randomUUID()
-        val json = """{"sourceWidgetId": "${sourceWidgetId.uuidString}", "x": 5}"""
-        val crop = codableJson.decodeFromString<SettingsWidgetCrop>(json)
-        assertEquals(sourceWidgetId, crop.sourceWidgetId)
-        assertEquals(5, crop.x)
-        assertEquals(0, crop.y)
-        assertEquals(200, crop.width)
-        assertEquals(200, crop.height)
-    }
-
-    @Test
     fun createWidgetInScenes() {
         val testCases = listOf(
             WidgetScenesCase("No scenes", SettingsWidgetType.text, listOf(), true),
@@ -1116,7 +1265,7 @@ class RemoteControlSceneConfigValidationSuite {
                 "Scene and its nested scene",
                 SettingsWidgetType.text,
                 listOf("Main", "Target"),
-                false,
+                true,
             ),
             WidgetScenesCase("Same scene twice", SettingsWidgetType.text, listOf("Target", "Target"), false),
             WidgetScenesCase(

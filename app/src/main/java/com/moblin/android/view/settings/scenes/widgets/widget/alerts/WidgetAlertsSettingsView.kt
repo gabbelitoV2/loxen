@@ -1,8 +1,6 @@
 package com.moblin.android.view.settings.scenes.widgets.widget.alerts
 
 import android.graphics.BitmapFactory
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -42,6 +40,7 @@ import com.moblin.android.platform.swiftui.Label
 import com.moblin.android.platform.swiftui.NavigationLink
 import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
+import com.moblin.android.platform.swiftui.Sheet
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.SettingsOpenAi
@@ -58,6 +57,8 @@ import com.moblin.android.view.settings.scenes.widgets.widget.videosource.drawPo
 import com.moblin.android.view.settings.streams.stream.GrayTextView
 import com.moblin.android.view.settings.streams.stream.KickLogoAndNameView
 import com.moblin.android.view.settings.streams.stream.TwitchLogoAndNameView
+import com.moblin.android.view.utils.AnimatedImageView
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.OpenAiSettingsView
 import com.moblin.android.view.utils.TextItemLocalizedView
 import com.moblin.android.view.utils.VoicesView
@@ -65,18 +66,6 @@ import java.io.File
 import java.util.UUID
 
 val alertTestNames = listOf("Mark", "Natasha", "Pedro", "Anna")
-
-@Composable
-fun AlertPickerView(model: Model = LocalModel.current, type: String) {
-    val launcher = com.moblin.android.platform.DocumentPicker.rememberLauncher(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            com.moblin.android.platform.DocumentPicker.copy(uri) { url -> model.onDocumentPickerUrl?.invoke(url) }
-        }
-    }
-    LaunchedEffect(Unit) {
-        launcher.launch(com.moblin.android.platform.DocumentPicker.contentTypes(type))
-    }
-}
 
 @Composable
 fun AlertTextToSpeechView(
@@ -148,18 +137,6 @@ private fun getImageName(model: Model, id: UUID?): String {
 }
 
 @Composable
-private fun VideoPickerView(model: Model = LocalModel.current) {
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            com.moblin.android.platform.DocumentPicker.copy(uri) { url -> model.onDocumentPickerUrl?.invoke(url) }
-        }
-    }
-    LaunchedEffect(Unit) {
-        launcher.launch(arrayOf("video/*"))
-    }
-}
-
-@Composable
 private fun VideoView(model: Model = LocalModel.current, alert: SettingsWidgetAlertsAlert) {
     var showPicker by remember { mutableStateOf(false) }
 
@@ -173,17 +150,9 @@ private fun VideoView(model: Model = LocalModel.current, alert: SettingsWidgetAl
         }
     }
 
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        showPicker = false
-        if (uri != null) {
-            com.moblin.android.platform.DocumentPicker.copy(uri) { url -> model.onDocumentPickerUrl?.invoke(url) }
-        }
-    }
-
     NavigationLink(
         destination = {
             Form(title = "Video") {
-                val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> com.moblin.android.platform.DocumentPicker.copy(uri) { url -> model.onDocumentPickerUrl?.invoke(url) } }
                 Section {
                     FormButton(
                         title = if (alert.videoName.isEmpty()) "Select video" else alert.videoName,
@@ -191,7 +160,9 @@ private fun VideoView(model: Model = LocalModel.current, alert: SettingsWidgetAl
                     ) {
                         showPicker = true
                         model.onDocumentPickerUrl = onUrl
-                        launcher.launch(arrayOf("video/*"))
+                    }
+                    Sheet(isPresented = showPicker, onDismissRequest = { showPicker = false }) {
+                        DocumentPickerView(model = model, types = listOf("movie"))
                     }
                 }
             }
@@ -323,17 +294,12 @@ private fun AlertPositionFaceView(model: Model = LocalModel.current, alert: Sett
         }
         val image = loadAlertImage(model = model, imageId = alert.imageId)
         if (image != null) {
-            val bitmap = remember(image) { BitmapFactory.decodeByteArray(image, 0, image.size) }
-            if (bitmap != null) {
-                Image(
-                    bitmap = bitmap.asImageBitmap(),
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .offset(x = imageOffset.width.dp, y = imageOffset.height.dp)
-                        .size(imageWidth.dp, imageHeight.dp),
-                )
-            }
+            AnimatedImageView(
+                data = image,
+                modifier = Modifier
+                    .offset(x = imageOffset.width.dp, y = imageOffset.height.dp)
+                    .size(imageWidth.dp, imageHeight.dp),
+            )
         }
         Canvas(
             modifier = Modifier

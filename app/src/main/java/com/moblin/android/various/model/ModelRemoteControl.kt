@@ -13,13 +13,13 @@ import com.moblin.android.common.various.formatAudioLevelChannels
 import com.moblin.android.common.various.formatBytes
 import com.moblin.android.common.various.noValue
 import com.moblin.android.platform.core.uuidString
-import com.moblin.android.remotecontrol.RemoteControlAppAttest
 import com.moblin.android.remotecontrol.RemoteControlAssistant
 import com.moblin.android.remotecontrol.RemoteControlAssistantDelegate
 import com.moblin.android.remotecontrol.RemoteControlChatMessage
 import com.moblin.android.remotecontrol.RemoteControlEditorOptions
 import com.moblin.android.remotecontrol.RemoteControlFilter
 import com.moblin.android.remotecontrol.RemoteControlGolfScoreboard
+import com.moblin.android.remotecontrol.RemoteControlJsonValue
 import com.moblin.android.remotecontrol.RemoteControlMacro
 import com.moblin.android.remotecontrol.RemoteControlMusicCommand
 import com.moblin.android.remotecontrol.RemoteControlMusicFoundSong
@@ -71,8 +71,10 @@ import com.moblin.android.various.ChatHighlight
 import com.moblin.android.various.Variables
 import com.moblin.android.various.makeChatPostTextSegments
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
+import com.moblin.android.various.settings.SettingsChat
 import com.moblin.android.various.settings.SettingsGimbalMotion
 import com.moblin.android.various.settings.SettingsHttpHeader
+import com.moblin.android.various.settings.SettingsMacrosMacro
 import com.moblin.android.various.settings.SettingsQuickButtonType
 import com.moblin.android.various.settings.SettingsScene
 import com.moblin.android.various.settings.SettingsStream
@@ -237,7 +239,7 @@ fun Model.updateRemoteControlStatus() {
     }
 }
 
-fun Model.isRemoteControlStreamerConfigured(): Boolean {
+private fun Model.isRemoteControlStreamerConfigured(): Boolean {
     val streamer = database.remoteControl.streamer
     return streamer.enabled && streamer.url.isNotEmpty() && database.remoteControl.password.isNotEmpty()
 }
@@ -469,11 +471,11 @@ fun Model.remoteControlAssistantStopStatus() {
     remoteControlAssistant?.stopStatus()
 }
 
-fun Model.remoteControlAssistantStartStats(filter: RemoteControlStartStatsFilter? = null) {
+private fun Model.remoteControlAssistantStartStats(filter: RemoteControlStartStatsFilter? = null) {
     remoteControlAssistant?.startStats(filter = filter)
 }
 
-fun Model.remoteControlAssistantStopStats() {
+private fun Model.remoteControlAssistantStopStats() {
     remoteControlAssistant?.stopStats()
 }
 
@@ -495,7 +497,7 @@ fun Model.reloadRemoteControlRelay() {
     remoteControlRelay?.start()
 }
 
-fun Model.isRemoteControlRelayConfigured(): Boolean {
+private fun Model.isRemoteControlRelayConfigured(): Boolean {
     val relay = database.remoteControl.assistant.relay
     return relay.enabled && relay.baseUrl.isNotEmpty() && isRemoteControlAssistantConfigured()
 }
@@ -556,7 +558,7 @@ private fun Model.createRemoteControlStatusTopLeft(): RemoteControlStatusTopLeft
         topLeft.stream = RemoteControlStatusItem(message = statusTopLeft.streamText.value)
     }
     topLeft.camera = RemoteControlStatusItem(message = statusTopLeft.statusCameraText.value)
-    topLeft.mic = RemoteControlStatusItem(message = mic.current.value.name)
+    topLeft.mic = RemoteControlStatusItem(message = mic.statusText(isMixing = database.debug.audioMixer.value))
     if (zoom.hasZoom.value) {
         topLeft.zoom = RemoteControlStatusItem(message = zoom.level.statusText())
     }
@@ -896,42 +898,82 @@ fun Model.remoteControlStreamerGetSettings(): RemoteControlSettings {
     return remoteControlGetSettings()
 }
 
-fun Model.remoteControlSetStream(id: UUID) {
+fun Model.remoteControlSetStream(id: UUID): Boolean {
     val stream = findStream(id = id)
-    if (stream == null || stream.enabled || isLive.value || isRecording.value) {
-        return
+    if (stream == null) {
+        return false
+    }
+    if (stream.enabled) {
+        return true
+    }
+    if (isLive.value || isRecording.value) {
+        return false
     }
     setCurrentStream(stream = stream)
     reloadStreamIfEnabled(stream = stream)
+    return true
 }
 
-fun Model.remoteControlStreamerSetStream(id: UUID) {
-    remoteControlSetStream(id = id)
-}
-
-fun Model.remoteControlStreamerSetScene(id: UUID) {
+fun Model.remoteControlSetScene(id: UUID): Boolean {
+    if (!enabledScenes.any { it.id == id }) {
+        return false
+    }
     selectScene(id = id)
+    return true
+}
+
+fun Model.remoteControlSetMic(id: String): Boolean {
+    if (getMicById(id = id) == null) {
+        return false
+    }
+    manualSelectMicById(id = id)
+    return true
+}
+
+fun Model.remoteControlStreamerSetStream(id: UUID): Boolean {
+    return remoteControlSetStream(id = id)
+}
+
+fun Model.remoteControlStreamerSetScene(id: UUID): Boolean {
+    return remoteControlSetScene(id = id)
 }
 
 fun Model.remoteControlStreamerSetAutoSceneSwitcher(id: UUID?) {
     setAutoSceneSwitcher(id = id)
 }
 
-fun Model.remoteControlStreamerSetMic(id: String) {
-    manualSelectMicById(id = id)
+fun Model.remoteControlStreamerSetMic(id: String): Boolean {
+    return remoteControlSetMic(id = id)
 }
 
 fun Model.remoteControlStreamerSetTalkbackMic(id: String) {
     setTalkbackMic(id = id)
 }
 
-fun Model.remoteControlSetBitratePreset(id: UUID) {
-    val preset = database.bitratePresets.firstOrNull { preset -> preset.id == id } ?: return
+fun Model.remoteControlSetBitratePreset(id: UUID): Boolean {
+    val preset = database.bitratePresets.firstOrNull { preset -> preset.id == id } ?: return false
     setBitrate(bitrate = preset.bitrate.toInt())
+    return true
 }
 
-fun Model.remoteControlStreamerSetBitratePreset(id: UUID) {
-    remoteControlSetBitratePreset(id = id)
+fun Model.remoteControlStartMacro(id: UUID): Boolean {
+    if (!database.macros.macros.any { it.id == id }) {
+        return false
+    }
+    startMacro(id = id)
+    return true
+}
+
+fun Model.remoteControlStopMacro(id: UUID): Boolean {
+    if (!database.macros.macros.any { it.id == id }) {
+        return false
+    }
+    stopMacro(id = id)
+    return true
+}
+
+fun Model.remoteControlStreamerSetBitratePreset(id: UUID): Boolean {
+    return remoteControlSetBitratePreset(id = id)
 }
 
 fun Model.remoteControlSetRecord(on: Boolean) {
@@ -1280,12 +1322,12 @@ fun Model.remoteControlStreamerStopStats() {
     startTextVariableManagers()
 }
 
-fun Model.remoteControlStreamerStartMacro(id: UUID) {
-    startMacro(id = id)
+fun Model.remoteControlStreamerStartMacro(id: UUID): Boolean {
+    return remoteControlStartMacro(id = id)
 }
 
-fun Model.remoteControlStreamerStopMacro(id: UUID) {
-    stopMacro(id = id)
+fun Model.remoteControlStreamerStopMacro(id: UUID): Boolean {
+    return remoteControlStopMacro(id = id)
 }
 
 fun Model.isRemoteControlRequestAlreadyHandled(requestId: String?): Boolean {
@@ -1310,13 +1352,6 @@ fun Model.remoteControlStreamerTip(
     requestId: String
 ) {
     moblinCloudTip(name = name, message = message, kind = kind, requestId = requestId)
-}
-
-fun Model.remoteControlStreamerAppAttest(
-    challenge: ByteArray,
-    onCompleted: (RemoteControlAppAttest?) -> Unit
-) {
-    onCompleted(null)
 }
 
 fun Model.remoteControlStreamerGetScoreboardSports(): List<String> {
@@ -1432,6 +1467,10 @@ fun Model.remoteControlStreamerUpdateScene(scene: SettingsScene): Boolean {
     return remoteControlUpdateScene(scene = scene)
 }
 
+fun Model.remoteControlStreamerPatchScene(id: UUID, patch: RemoteControlJsonValue): Boolean {
+    return remoteControlPatchScene(id = id, patch = patch)
+}
+
 fun Model.remoteControlStreamerDeleteScene(id: UUID): Boolean {
     return remoteControlDeleteScene(id = id)
 }
@@ -1448,8 +1487,48 @@ fun Model.remoteControlStreamerUpdateStream(stream: SettingsStream, secrets: Boo
     return remoteControlUpdateStream(stream = stream, secrets = secrets)
 }
 
+fun Model.remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean {
+    return remoteControlPatchStream(id = id, patch = patch)
+}
+
 fun Model.remoteControlStreamerDeleteStream(id: UUID): Boolean {
     return remoteControlDeleteStream(id = id)
+}
+
+fun Model.remoteControlStreamerGetChat(secrets: Boolean): SettingsChat? {
+    return remoteControlGetChat(secrets = secrets)
+}
+
+fun Model.remoteControlStreamerUpdateChat(chat: SettingsChat, secrets: Boolean): Boolean {
+    return remoteControlUpdateChat(chat = chat, secrets = secrets)
+}
+
+fun Model.remoteControlStreamerPatchChat(patch: RemoteControlJsonValue): Boolean {
+    return remoteControlPatchChat(patch = patch)
+}
+
+fun Model.remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
+    return remoteControlGetMacros()
+}
+
+fun Model.remoteControlStreamerCreateMacro(macro: SettingsMacrosMacro): Boolean {
+    return remoteControlCreateMacro(macro = macro)
+}
+
+fun Model.remoteControlStreamerUpdateMacro(macro: SettingsMacrosMacro): Boolean {
+    return remoteControlUpdateMacro(macro = macro)
+}
+
+fun Model.remoteControlStreamerDeleteMacro(id: UUID): Boolean {
+    return remoteControlDeleteMacro(id = id)
+}
+
+fun Model.remoteControlStreamerSetMacrosOrder(ids: List<UUID>): Boolean {
+    return remoteControlSetMacrosOrder(ids = ids)
+}
+
+fun Model.remoteControlStreamerPatchMacro(id: UUID, patch: RemoteControlJsonValue): Boolean {
+    return remoteControlPatchMacro(id = id, patch = patch)
 }
 
 fun Model.remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {
@@ -1458,6 +1537,10 @@ fun Model.remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: Li
 
 fun Model.remoteControlStreamerUpdateWidget(widget: SettingsWidget, secrets: Boolean): Boolean {
     return remoteControlUpdateWidget(widget = widget, secrets = secrets)
+}
+
+fun Model.remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean {
+    return remoteControlPatchWidget(id = id, patch = patch)
 }
 
 fun Model.remoteControlStreamerDeleteWidget(id: UUID): Boolean {
@@ -1657,11 +1740,11 @@ fun Model.remoteControlWebSetAutoSceneSwitcher(id: UUID?) {
 }
 
 fun Model.remoteControlWebSetMic(id: String) {
-    remoteControlStreamerSetMic(id = id)
+    remoteControlSetMic(id = id)
 }
 
 fun Model.remoteControlWebSetBitratePreset(id: UUID) {
-    remoteControlStreamerSetBitratePreset(id = id)
+    remoteControlSetBitratePreset(id = id)
 }
 
 fun Model.remoteControlWebSetRecord(on: Boolean) {
@@ -1876,28 +1959,28 @@ private class RemoteControlStreamerDelegateAdapter(
         return model.remoteControlStreamerGetSettings()
     }
 
-    override fun remoteControlStreamerSetStream(id: UUID) {
-        model.remoteControlStreamerSetStream(id = id)
+    override fun remoteControlStreamerSetStream(id: UUID): Boolean {
+        return model.remoteControlStreamerSetStream(id = id)
     }
 
-    override fun remoteControlStreamerSetScene(id: UUID) {
-        model.remoteControlStreamerSetScene(id = id)
+    override fun remoteControlStreamerSetScene(id: UUID): Boolean {
+        return model.remoteControlStreamerSetScene(id = id)
     }
 
     override fun remoteControlStreamerSetAutoSceneSwitcher(id: UUID?) {
         model.remoteControlStreamerSetAutoSceneSwitcher(id = id)
     }
 
-    override fun remoteControlStreamerSetMic(id: String) {
-        model.remoteControlStreamerSetMic(id = id)
+    override fun remoteControlStreamerSetMic(id: String): Boolean {
+        return model.remoteControlStreamerSetMic(id = id)
     }
 
     override fun remoteControlStreamerSetTalkbackMic(id: String) {
         model.remoteControlStreamerSetTalkbackMic(id = id)
     }
 
-    override fun remoteControlStreamerSetBitratePreset(id: UUID) {
-        model.remoteControlStreamerSetBitratePreset(id = id)
+    override fun remoteControlStreamerSetBitratePreset(id: UUID): Boolean {
+        return model.remoteControlStreamerSetBitratePreset(id = id)
     }
 
     override fun remoteControlStreamerSetRecord(on: Boolean) {
@@ -2084,6 +2167,10 @@ private class RemoteControlStreamerDelegateAdapter(
         return model.remoteControlStreamerUpdateScene(scene = scene)
     }
 
+    override fun remoteControlStreamerPatchScene(id: UUID, patch: RemoteControlJsonValue): Boolean {
+        return model.remoteControlStreamerPatchScene(id = id, patch = patch)
+    }
+
     override fun remoteControlStreamerDeleteScene(id: UUID): Boolean {
         return model.remoteControlStreamerDeleteScene(id = id)
     }
@@ -2100,8 +2187,48 @@ private class RemoteControlStreamerDelegateAdapter(
         return model.remoteControlStreamerUpdateStream(stream = stream, secrets = secrets)
     }
 
+    override fun remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean {
+        return model.remoteControlStreamerPatchStream(id = id, patch = patch)
+    }
+
     override fun remoteControlStreamerDeleteStream(id: UUID): Boolean {
         return model.remoteControlStreamerDeleteStream(id = id)
+    }
+
+    override fun remoteControlStreamerGetChat(secrets: Boolean): SettingsChat? {
+        return model.remoteControlStreamerGetChat(secrets = secrets)
+    }
+
+    override fun remoteControlStreamerUpdateChat(chat: SettingsChat, secrets: Boolean): Boolean {
+        return model.remoteControlStreamerUpdateChat(chat = chat, secrets = secrets)
+    }
+
+    override fun remoteControlStreamerPatchChat(patch: RemoteControlJsonValue): Boolean {
+        return model.remoteControlStreamerPatchChat(patch = patch)
+    }
+
+    override fun remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
+        return model.remoteControlStreamerGetMacros()
+    }
+
+    override fun remoteControlStreamerCreateMacro(macro: SettingsMacrosMacro): Boolean {
+        return model.remoteControlStreamerCreateMacro(macro = macro)
+    }
+
+    override fun remoteControlStreamerUpdateMacro(macro: SettingsMacrosMacro): Boolean {
+        return model.remoteControlStreamerUpdateMacro(macro = macro)
+    }
+
+    override fun remoteControlStreamerDeleteMacro(id: UUID): Boolean {
+        return model.remoteControlStreamerDeleteMacro(id = id)
+    }
+
+    override fun remoteControlStreamerSetMacrosOrder(ids: List<UUID>): Boolean {
+        return model.remoteControlStreamerSetMacrosOrder(ids = ids)
+    }
+
+    override fun remoteControlStreamerPatchMacro(id: UUID, patch: RemoteControlJsonValue): Boolean {
+        return model.remoteControlStreamerPatchMacro(id = id, patch = patch)
     }
 
     override fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {
@@ -2110,6 +2237,10 @@ private class RemoteControlStreamerDelegateAdapter(
 
     override fun remoteControlStreamerUpdateWidget(widget: SettingsWidget, secrets: Boolean): Boolean {
         return model.remoteControlStreamerUpdateWidget(widget = widget, secrets = secrets)
+    }
+
+    override fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean {
+        return model.remoteControlStreamerPatchWidget(id = id, patch = patch)
     }
 
     override fun remoteControlStreamerDeleteWidget(id: UUID): Boolean {
@@ -2160,12 +2291,12 @@ private class RemoteControlStreamerDelegateAdapter(
         model.remoteControlStreamerStopStats()
     }
 
-    override fun remoteControlStreamerStartMacro(id: UUID) {
-        model.remoteControlStreamerStartMacro(id = id)
+    override fun remoteControlStreamerStartMacro(id: UUID): Boolean {
+        return model.remoteControlStreamerStartMacro(id = id)
     }
 
-    override fun remoteControlStreamerStopMacro(id: UUID) {
-        model.remoteControlStreamerStopMacro(id = id)
+    override fun remoteControlStreamerStopMacro(id: UUID): Boolean {
+        return model.remoteControlStreamerStopMacro(id = id)
     }
 
     override fun remoteControlStreamerSendMessage(name: String?, text: String) {
@@ -2191,13 +2322,6 @@ private class RemoteControlStreamerDelegateAdapter(
             kind = kind,
             requestId = requestId
         )
-    }
-
-    override fun remoteControlStreamerAppAttest(
-        challenge: ByteArray,
-        onCompleted: (RemoteControlAppAttest?) -> Unit
-    ) {
-        model.remoteControlStreamerAppAttest(challenge = challenge, onCompleted = onCompleted)
     }
 }
 

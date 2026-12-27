@@ -23,6 +23,7 @@ data class VideoSourceEffectSettings(
     var trackFaceEnabled: Boolean = false,
     var trackFaceZoom: Double = 2.2,
     var mirror: Boolean = false,
+    var faceEffectsEnabled: Boolean = false,
 )
 
 open class PositionInterpolator {
@@ -195,7 +196,7 @@ class VideoSourceEffect : VideoEffect() {
 
     override fun execute(backgroundImage: CIImage, info: VideoEffectInfo): CIImage {
         val sceneWidget = this.sceneWidget ?: return backgroundImage
-        var widgetImage = info.getCiImage(videoSourceId) ?: return backgroundImage
+        var widgetImage = info.getCiImage(videoSourceId, settings.faceEffectsEnabled) ?: return backgroundImage
         if (settings.trackFaceEnabled) {
             widgetImage = cropFace(
                 widgetImage,
@@ -215,7 +216,7 @@ class VideoSourceEffect : VideoEffect() {
 
     override fun executeMetalPetal(backgroundImage: MTIImage, info: VideoEffectInfo): MTIImage {
         val sceneWidget = this.sceneWidget ?: return backgroundImage
-        val widgetImage = info.getMetalPetalImage(videoSourceId) ?: return backgroundImage
+        val widgetImage = info.getMetalPetalImage(videoSourceId, settings.faceEffectsEnabled) ?: return backgroundImage
         var shape = WidgetShape(contentRegion = widgetImage.extent)
         if (settings.trackFaceEnabled) {
             shape.contentRegion = calcFaceCropRegion(

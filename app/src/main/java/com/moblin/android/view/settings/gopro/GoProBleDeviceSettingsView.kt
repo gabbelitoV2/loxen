@@ -12,8 +12,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +35,7 @@ import com.moblin.android.platform.swiftui.FormButton
 import com.moblin.android.platform.swiftui.NavigationLink
 import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
+import com.moblin.android.platform.swiftui.Sheet
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.move
 import com.moblin.android.platform.swiftui.rememberDismiss
@@ -48,12 +51,13 @@ import com.moblin.android.various.settings.SettingsGoProLens
 import com.moblin.android.various.settings.SettingsRtmpServer
 import com.moblin.android.various.settings.SettingsWiFi
 import com.moblin.android.various.settings.goProDeviceBitrates
-import com.moblin.android.various.utils.makeUniqueName
 import com.moblin.android.view.settings.djidevices.rtmpServerStreamUrl
 import com.moblin.android.view.settings.ingests.rtmpserver.RtmpServerSettingsView
 import com.moblin.android.view.settings.streams.stream.GrayTextView
+import com.moblin.android.view.utils.CloseToolbar
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.CreateButtonView
+import com.moblin.android.view.utils.CreateNameSectionView
 import com.moblin.android.view.utils.DraggableItemPrefixView
 import com.moblin.android.view.utils.HCenter
 import com.moblin.android.view.utils.NameEditView
@@ -62,6 +66,8 @@ import com.moblin.android.view.utils.TextButtonView
 import com.moblin.android.view.utils.TextEditNavigationView
 import com.moblin.android.view.utils.TextItemLocalizedView
 import com.moblin.android.view.utils.WiFiSsidEditView
+import com.moblin.android.view.utils.makeCreateName
+import com.moblin.android.view.utils.nameInUseError
 import com.moblin.android.LocalModel
 import com.moblin.android.LocalOnNavigate
 import java.util.UUID
@@ -447,11 +453,56 @@ fun GoProBleDeviceSettingsView(model: Model = LocalModel.current, device: Settin
 }
 
 @Composable
+private fun CreateGoProDeviceView(goPro: SettingsGoPro, presenting: MutableState<Boolean>) {
+    val device = remember { SettingsGoProDevice() }
+    val existingNames = remember { mutableStateOf<List<String>>(emptyList()) }
+    val name = remember { mutableStateOf("") }
+    fun create() {
+        device.name = makeCreateName(
+            name = name.value,
+            baseName = SettingsGoProDevice.baseName,
+            existingNames = goPro.devices,
+        )
+        goPro.devices.add(device)
+        presenting.value = false
+    }
+    Form(
+        title = localized("Create GoPro device"),
+        toolbar = {
+            CloseToolbar(
+                presenting = presenting.value,
+                onPresentingChange = { presenting.value = it },
+            )
+        },
+    ) {
+        LaunchedEffect(Unit) {
+            existingNames.value = goPro.devices.map { it.name }
+        }
+        CreateNameSectionView(
+            name = name,
+            baseName = SettingsGoProDevice.baseName,
+            existingNames = existingNames.value,
+        )
+        GoProDeviceSelectionSection(device = device)
+        Section {
+            TextButtonView("Create") {
+                if (nameInUseError(name = name.value.trim(), existingNames = existingNames.value) == null &&
+                    device.bluetoothPeripheralId != null
+                ) {
+                    create()
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun GoProBleDevicesSettingsSection(
     model: Model = LocalModel.current,
     goPro: SettingsGoPro,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
+    val presentingCreate = remember { mutableStateOf(false) }
     Section(
         header = localized("Devices"),
         footer = localized(
@@ -495,12 +546,10 @@ fun GoProBleDevicesSettingsSection(
             }
         }
         CreateButtonView {
-            val device = SettingsGoProDevice()
-            device.name = makeUniqueName(
-                name = SettingsGoProDevice.baseName,
-                existingNames = goPro.devices,
-            )
-            goPro.devices.add(device)
+            presentingCreate.value = true
+        }
+        Sheet(isPresented = presentingCreate) {
+            CreateGoProDeviceView(goPro = goPro, presenting = presentingCreate)
         }
     }
 }

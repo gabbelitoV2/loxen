@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter
 
 const val adaptiveBitrateStart: Long = 1_000_000
 
-const val adaptiveBitrateTransportMinimum: Long = adaptiveBitrateStart
+private const val adaptiveBitrateTransportMinimum: Long = adaptiveBitrateStart
 
 interface AdaptiveBitrateDelegate {
     fun adaptiveBitrateSetVideoStreamBitrate(bitrate: Int)

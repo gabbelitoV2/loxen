@@ -87,6 +87,8 @@ fun Model.startRecorderIfNeeded() {
         videoBitrate = if (bitrate != 0) bitrate else null,
         keyFrameInterval = if (keyFrameInterval != 0) keyFrameInterval else null,
         audioBitrate = if (audioBitrate != 0) audioBitrate else null,
+        audioSampleRate = if (database.debug.audioMixer.value) database.audio
+            .effectiveMixerSampleRate(codec = stream.value.audioCodec).rawValue else 48000,
         hdr = database.color.space == SettingsColorSpace.hlgBt2020
     )
 }

@@ -221,6 +221,20 @@ private fun ResultView(result: WheelOfLuckSpinResult) {
 }
 
 @Composable
+private fun RecentResultsView(wheelOfLuck: SettingsWidgetWheelOfLuck) {
+    ForEach(wheelOfLuck.results.take(3), id = { it.id }) { result ->
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("")
+            Text("", modifier = Modifier.width(iconWidth.dp))
+            ResultView(result = result)
+        }
+    }
+}
+
+@Composable
 fun WidgetWheelOfLuckQuickButtonControlsView(
     model: Model = LocalModel.current,
     widget: SettingsWidget,
@@ -233,6 +247,7 @@ fun WidgetWheelOfLuckQuickButtonControlsView(
             indented = true,
         )
     }
+    RecentResultsView(wheelOfLuck = widget.wheelOfLuck)
 }
 
 @Composable

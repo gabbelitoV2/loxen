@@ -28,10 +28,13 @@ private data class Live2DLoaded(
     val model: AyagamiModel,
     val renderer: Live2DRenderer,
     val pool: CVPixelBufferPool,
+    val size: CGSize,
 )
 
-class VTuberLive2DEffect(directory: File) : VTuberEffect() {
+class VTuberLive2DEffect(directory: File, onLoaded: () -> Unit) : VTuberEffect() {
     private var loaded: Live2DLoaded? = null
+    var contentSize: CGSize? = null
+        private set
     private var renderedPixelBuffer: com.moblin.android.platform.video.CVPixelBuffer? = null
 
     init {
@@ -39,6 +42,10 @@ class VTuberLive2DEffect(directory: File) : VTuberEffect() {
             val newLoaded = load(directory) ?: return@launch
             processorPipelineQueue.launch {
                 loaded = newLoaded
+            }
+            CoroutineScope(Dispatchers.Main).launch {
+                contentSize = newLoaded.size
+                onLoaded()
             }
         }
     }
@@ -72,7 +79,7 @@ class VTuberLive2DEffect(directory: File) : VTuberEffect() {
                 kCVPixelBufferHeightKey to height,
             )
             val pool = CVPixelBufferPoolCreate(attributes) ?: return null
-            return Live2DLoaded(model = model, renderer = renderer, pool = pool)
+            return Live2DLoaded(model = model, renderer = renderer, pool = pool, size = CGSize(width = width, height = height))
         }
 
         private fun findModel3(directory: File): File? {

@@ -2,15 +2,11 @@ package com.moblin.android.view.settings.scenes.widgets.widget
 
 import android.util.Size
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,25 +14,32 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moblin.android.LocalModel
 import com.moblin.android.platform.SystemImage
+import com.moblin.android.platform.coregraphics.CGSize
 import com.moblin.android.platform.swiftui.Button
 import com.moblin.android.platform.swiftui.Divider
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.Section
-import com.moblin.android.platform.swiftui.Toggle
+import com.moblin.android.platform.swiftui.binding
 import com.moblin.android.various.model.Model
+import com.moblin.android.various.model.sceneEditorLayoutChangeEnded
+import com.moblin.android.various.model.sceneEditorLayoutChangeStarted
+import com.moblin.android.various.model.sceneEditorSetWidgetAlignment
+import com.moblin.android.various.model.sceneEditorWidgetWidth
 import com.moblin.android.various.model.sceneUpdated
 import com.moblin.android.various.model.sceneUpdatedThrottled
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsAlignment
+import com.moblin.android.various.settings.SettingsSceneWidget
 import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.various.settings.SettingsWidgetLayout
+import com.moblin.android.various.settings.SettingsWidgetLayoutCrop
 import com.moblin.android.various.settings.SettingsWidgetType
+import com.moblin.android.various.settings.widgetLayoutWidthAndHeightRange
 import com.moblin.android.view.settings.scenes.widgets.widget.alerts.WidgetAlertsSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.bingocard.WidgetBingoCardSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.browser.WidgetBrowserSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.chat.WidgetChatSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.chatemotecombo.WidgetChatEmoteComboSettingsView
-import com.moblin.android.view.settings.scenes.widgets.widget.crop.WidgetCropSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.image.WidgetImageSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.map.WidgetMapSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.pngtuber.WidgetPngTuberSettingsView
@@ -54,77 +57,109 @@ import com.moblin.android.view.utils.HCenter
 import com.moblin.android.view.utils.NameEditView
 import com.moblin.android.view.utils.PositionEditView
 import com.moblin.android.view.utils.SizeEditView
+import com.moblin.android.view.utils.ValueEditCompactView
 
 @Composable
-fun AlignmentOptionView(layout: MutableState<SettingsWidgetLayout>, alignment: SettingsAlignment) {
+fun AlignmentOptionView(
+    selected: SettingsAlignment,
+    alignment: SettingsAlignment,
+    onChange: (SettingsAlignment) -> Unit,
+) {
     Button(
         action = {
-            layout.value = layout.value.copy(alignment = alignment)
-            if (alignment.isHorizontalOrVerticalCenter()) {
-                layout.value = layout.value.copy(positioningLock = false)
-            }
+            onChange(alignment)
         },
     ) {
         SystemImage(
-            name = if (layout.value.alignment == alignment) "square.fill" else "square",
+            name = if (selected == alignment) "square.fill" else "square",
             fontSize = 28.sp,
         )
     }
 }
 
 @Composable
-fun AlignmentPickerView(layout: MutableState<SettingsWidgetLayout>) {
+fun AlignmentPickerView(alignment: SettingsAlignment, onChange: (SettingsAlignment) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.topLeft)
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.topCenter)
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.topRight)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.topLeft, onChange = onChange)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.topCenter, onChange = onChange)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.topRight, onChange = onChange)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.leftCenter)
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.center)
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.rightCenter)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.leftCenter, onChange = onChange)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.center, onChange = onChange)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.rightCenter, onChange = onChange)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.bottomLeft)
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.bottomCenter)
-            AlignmentOptionView(layout = layout, alignment = SettingsAlignment.bottomRight)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.bottomLeft, onChange = onChange)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.bottomCenter, onChange = onChange)
+            AlignmentOptionView(selected = alignment, alignment = SettingsAlignment.bottomRight, onChange = onChange)
         }
     }
 }
 
 @Composable
-fun SaveLoadLayoutView(
+fun CopyLayoutButtonView(
     model: Model = LocalModel.current,
     layout: MutableState<SettingsWidgetLayout>,
 ) {
+    Button(
+        action = {
+            model.layout.value = layout.value
+        },
+    ) {
+        HCenter {
+            Text("Copy layout")
+        }
+    }
+}
+
+@Composable
+fun PasteLayoutButtonView(
+    model: Model = LocalModel.current,
+    layout: MutableState<SettingsWidgetLayout>,
+    hasCrop: Boolean,
+    onEditing: (Boolean) -> Unit = {},
+) {
+    Button(
+        action = {
+            onEditing(true)
+            paste(model, layout, hasCrop)
+            onEditing(false)
+            model.sceneUpdated()
+        },
+        enabled = model.layout.value != null,
+    ) {
+        Row {
+            Text("")
+            Spacer(Modifier.weight(1f))
+            Text("Paste layout")
+            Spacer(Modifier.weight(1f))
+            Text("")
+        }
+    }
+}
+
+private fun paste(model: Model, layout: MutableState<SettingsWidgetLayout>, hasCrop: Boolean) {
+    var newLayout = model.layout.value ?: return
+    if (!hasCrop) {
+        newLayout = newLayout.copy(crop = SettingsWidgetLayoutCrop())
+    }
+    layout.value = newLayout
+}
+
+@Composable
+fun CopyPasteLayoutView(
+    model: Model = LocalModel.current,
+    layout: MutableState<SettingsWidgetLayout>,
+    hasCrop: Boolean,
+    onEditing: (Boolean) -> Unit = {},
+) {
     Column(horizontalAlignment = Alignment.Start) {
         Spacer(Modifier.weight(1f))
-        Button(
-            action = {
-                model.layout.value = layout.value
-            },
-        ) {
-            HCenter {
-                Text("Save layout")
-            }
-        }
+        CopyLayoutButtonView(model = model, layout = layout)
         Spacer(Modifier.weight(1f))
-        Button(
-            action = {
-                layout.value = model.layout.value ?: layout.value
-                model.sceneUpdated()
-            },
-            enabled = model.layout.value != null,
-        ) {
-            Row {
-                Text("")
-                Spacer(Modifier.weight(1f))
-                Text("Load layout")
-                Spacer(Modifier.weight(1f))
-                Text("")
-            }
-        }
+        PasteLayoutButtonView(model = model, layout = layout, hasCrop = hasCrop, onEditing = onEditing)
         Spacer(Modifier.weight(1f))
     }
 }
@@ -132,160 +167,135 @@ fun SaveLoadLayoutView(
 private fun dimensions(model: Model): Size =
     model.stream.value.resolution.dimensions(portrait = model.stream.value.portrait)
 
-private fun horizontalIncrement(model: Model): Double = 100 / dimensions(model).width.toDouble()
-
-private fun verticalIncrement(model: Model): Double = 100 / dimensions(model).height.toDouble()
-
-private fun setXBasedOnYIfLocked(model: Model, layout: MutableState<SettingsWidgetLayout>) {
-    if (!layout.value.positioningLock) {
-        return
+private fun editingChanged(model: Model, sceneWidget: SettingsSceneWidget, editing: Boolean) {
+    if (editing) {
+        model.sceneEditorLayoutChangeStarted(sceneWidget = sceneWidget)
+    } else {
+        model.sceneEditorLayoutChangeEnded()
     }
-    layout.value = layout.value.copy(
-        x = layout.value.y * horizontalIncrement(model) / verticalIncrement(model),
-    ).updatingXString()
 }
 
-private fun setYBasedOnXIfLocked(model: Model, layout: MutableState<SettingsWidgetLayout>) {
-    if (!layout.value.positioningLock) {
-        return
-    }
-    layout.value = layout.value.copy(
-        y = layout.value.x * verticalIncrement(model) / horizontalIncrement(model),
-    ).updatingYString()
+private fun width(
+    model: Model,
+    widget: SettingsWidget,
+    layout: SettingsWidgetLayout,
+    size: Double,
+): Double {
+    val dimensions = dimensions(model)
+    return model.sceneEditorWidgetWidth(
+        widget = widget,
+        layout = layout,
+        size = size,
+        canvasSize = CGSize(
+            width = dimensions.width.toDouble(),
+            height = dimensions.height.toDouble(),
+        ),
+    )
 }
 
 @Composable
 private fun generalAndAlignmentPicker(
     model: Model = LocalModel.current,
+    sceneWidget: SettingsSceneWidget,
     widget: SettingsWidget,
-    layout: MutableState<SettingsWidgetLayout>,
+    size: CGSize,
 ) {
     Row {
         Row {
-            SaveLoadLayoutView(model = model, layout = layout)
+            CopyPasteLayoutView(
+                model = model,
+                layout = binding(get = { sceneWidget.layout }, set = { sceneWidget.layout = it }),
+                hasCrop = widget.hasCrop(),
+                onEditing = { editingChanged(model, sceneWidget, it) },
+            )
             Spacer(Modifier.weight(1f))
         }
-        if (widget.hasAlignment()) {
-            Divider()
-            AlignmentPickerView(layout = layout)
-            LaunchedEffect(layout.value.alignment) {
-                model.sceneUpdated()
-            }
-        }
-    }
-}
-
-@Composable
-private fun horizontalAndVerticalPositioning(
-    model: Model = LocalModel.current,
-    layout: MutableState<SettingsWidgetLayout>,
-    numericInput: MutableState<Boolean>,
-) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column {
-            Box(modifier = Modifier.padding(bottom = 10.dp)) {
-                PositionEditView(
-                    number = layout.value.x,
-                    onNumberChange = { layout.value = layout.value.copy(x = it) },
-                    value = layout.value.xString,
-                    onValueChange = { layout.value = layout.value.copy(xString = it) },
-                    onSubmit = {
-                        setYBasedOnXIfLocked(model, layout)
-                        model.sceneUpdatedThrottled()
-                    },
-                    numericInput = numericInput.value,
-                    onNumericInputChange = { numericInput.value = it },
-                    incrementImageName = "arrow.forward.circle",
-                    decrementImageName = "arrow.backward.circle",
-                    mirror = layout.value.alignment.mirrorPositionHorizontally(),
-                    increment = horizontalIncrement(model),
+        Divider()
+        AlignmentPickerView(
+            alignment = sceneWidget.layout.alignment,
+            onChange = { alignment ->
+                model.sceneEditorSetWidgetAlignment(
+                    sceneWidget = sceneWidget,
+                    size = size,
+                    alignment = alignment,
                 )
-            }
-            PositionEditView(
-                number = layout.value.y,
-                onNumberChange = { layout.value = layout.value.copy(y = it) },
-                value = layout.value.yString,
-                onValueChange = { layout.value = layout.value.copy(yString = it) },
-                onSubmit = {
-                    setXBasedOnYIfLocked(model, layout)
-                    model.sceneUpdatedThrottled()
-                },
-                numericInput = numericInput.value,
-                onNumericInputChange = { numericInput.value = it },
-                incrementImageName = "arrow.down.circle",
-                decrementImageName = "arrow.up.circle",
-                mirror = layout.value.alignment.mirrorPositionVertically(),
-                increment = verticalIncrement(model),
-            )
-        }
-        Button(
-            action = {
-                layout.value = layout.value.copy(positioningLock = !layout.value.positioningLock)
-                setYBasedOnXIfLocked(model, layout)
             },
-        ) {
-            SystemImage(
-                name = if (layout.value.positioningLock) "lock" else "lock.open",
-                fontSize = 28.sp,
-                modifier = Modifier.width(35.dp),
-            )
-        }
+        )
     }
 }
 
 @Composable
 private fun horizontalPositioning(
     model: Model = LocalModel.current,
-    layout: MutableState<SettingsWidgetLayout>,
-    numericInput: MutableState<Boolean>,
+    sceneWidget: SettingsSceneWidget,
 ) {
     PositionEditView(
-        number = layout.value.x,
-        onNumberChange = { layout.value = layout.value.copy(x = it) },
-        value = layout.value.xString,
-        onValueChange = { layout.value = layout.value.copy(xString = it) },
+        title = "X",
+        number = sceneWidget.layout.x,
+        onNumberChange = { sceneWidget.layout = sceneWidget.layout.copy(x = it) },
         onSubmit = {
             model.sceneUpdatedThrottled()
         },
-        numericInput = numericInput.value,
-        onNumericInputChange = { numericInput.value = it },
         incrementImageName = "arrow.forward.circle",
         decrementImageName = "arrow.backward.circle",
-        mirror = layout.value.alignment.mirrorPositionHorizontally(),
-        increment = horizontalIncrement(model),
+        mirror = sceneWidget.layout.alignment.mirrorPositionHorizontally(),
+        total = dimensions(model).width.toDouble(),
+        onEditing = { editingChanged(model, sceneWidget, it) },
+    )
+}
+
+@Composable
+private fun widthOrHeightEdit(
+    model: Model = LocalModel.current,
+    sceneWidget: SettingsSceneWidget,
+    title: String,
+    number: Double,
+    onNumberChange: (Double) -> Unit,
+    total: Int,
+) {
+    ValueEditCompactView(
+        title = title,
+        number = number,
+        onNumberChange = onNumberChange,
+        minimum = widgetLayoutWidthAndHeightRange.start,
+        maximum = widgetLayoutWidthAndHeightRange.endInclusive,
+        total = total.toDouble(),
+        onSubmit = {
+            model.sceneUpdatedThrottled()
+        },
+        incrementImageName = "plus.circle",
+        decrementImageName = "minus.circle",
+        mirror = false,
+        onEditing = { editingChanged(model, sceneWidget, it) },
     )
 }
 
 @Composable
 private fun verticalPositioning(
     model: Model = LocalModel.current,
-    layout: MutableState<SettingsWidgetLayout>,
-    numericInput: MutableState<Boolean>,
+    sceneWidget: SettingsSceneWidget,
 ) {
     PositionEditView(
-        number = layout.value.y,
-        onNumberChange = { layout.value = layout.value.copy(y = it) },
-        value = layout.value.yString,
-        onValueChange = { layout.value = layout.value.copy(yString = it) },
+        title = "Y",
+        number = sceneWidget.layout.y,
+        onNumberChange = { sceneWidget.layout = sceneWidget.layout.copy(y = it) },
         onSubmit = {
             model.sceneUpdatedThrottled()
         },
-        numericInput = numericInput.value,
-        onNumericInputChange = { numericInput.value = it },
         incrementImageName = "arrow.down.circle",
         decrementImageName = "arrow.up.circle",
-        mirror = layout.value.alignment.mirrorPositionVertically(),
-        increment = verticalIncrement(model),
+        mirror = sceneWidget.layout.alignment.mirrorPositionVertically(),
+        total = dimensions(model).height.toDouble(),
+        onEditing = { editingChanged(model, sceneWidget, it) },
     )
 }
 
 @Composable
 fun WidgetLayoutView(
     model: Model = LocalModel.current,
-    database: Database,
-    layout: MutableState<SettingsWidgetLayout>,
+    sceneWidget: SettingsSceneWidget,
     widget: SettingsWidget,
-    numericInput: MutableState<Boolean>,
+    size: CGSize,
 ) {
     if (widget.hasAlignment() || widget.hasPosition() || widget.hasSize()) {
         Section(
@@ -294,40 +304,60 @@ fun WidgetLayoutView(
             },
             footerContent = {
                 Text(
-                    "Use save/load layout to position a widget in the same place in multiple " +
+                    "Use copy/paste layout to position a widget in the same place in multiple " +
                         "scenes. Alternatively, use a Scene widget to easily show the same widgets " +
                         "in multiple scenes.",
                 )
             },
         ) {
-            generalAndAlignmentPicker(model, widget, layout)
-            if (widget.hasPosition()) {
-                if (!layout.value.alignment.isHorizontalCenter() && !layout.value.alignment.isVerticalCenter()) {
-                    horizontalAndVerticalPositioning(model, layout, numericInput)
-                } else if (!layout.value.alignment.isHorizontalCenter()) {
-                    horizontalPositioning(model, layout, numericInput)
-                } else if (!layout.value.alignment.isVerticalCenter()) {
-                    verticalPositioning(model, layout, numericInput)
+            if (widget.hasAlignment()) {
+                generalAndAlignmentPicker(model, sceneWidget, widget, size)
+            } else {
+                Row {
+                    val layout = binding(get = { sceneWidget.layout }, set = { sceneWidget.layout = it })
+                    CopyLayoutButtonView(model = model, layout = layout)
+                    PasteLayoutButtonView(
+                        model = model,
+                        layout = layout,
+                        hasCrop = widget.hasCrop(),
+                        onEditing = { editingChanged(model, sceneWidget, it) },
+                    )
                 }
+            }
+            if (widget.hasPosition()) {
+                horizontalPositioning(model, sceneWidget)
+                verticalPositioning(model, sceneWidget)
             }
             if (widget.hasSize()) {
                 SizeEditView(
-                    number = layout.value.size,
-                    onNumberChange = { layout.value = layout.value.copy(size = it) },
-                    value = layout.value.sizeString,
-                    onValueChange = { layout.value = layout.value.copy(sizeString = it) },
+                    number = sceneWidget.layout.size,
+                    onNumberChange = { sceneWidget.layout = sceneWidget.layout.copy(size = it) },
+                    zero = width(model, widget, sceneWidget.layout, 0.0),
+                    total = width(model, widget, sceneWidget.layout, 100.0),
                     onSubmit = {
                         model.sceneUpdatedThrottled()
                     },
-                    numericInput = numericInput.value,
-                    onNumericInputChange = { numericInput.value = it },
+                    onEditing = { editingChanged(model, sceneWidget, it) },
                 )
             }
-            Toggle(
-                title = "Numeric input",
-                isOn = database.sceneNumericInput,
-                onChange = { database.sceneNumericInput = it },
-            )
+            if (widget.hasWidthAndHeight()) {
+                widthOrHeightEdit(
+                    model = model,
+                    sceneWidget = sceneWidget,
+                    title = "Width",
+                    number = sceneWidget.layout.width,
+                    onNumberChange = { sceneWidget.layout = sceneWidget.layout.copy(width = it) },
+                    total = dimensions(model).width,
+                )
+                widthOrHeightEdit(
+                    model = model,
+                    sceneWidget = sceneWidget,
+                    title = "Height",
+                    number = sceneWidget.layout.height,
+                    onNumberChange = { sceneWidget.layout = sceneWidget.layout.copy(height = it) },
+                    total = dimensions(model).height,
+                )
+            }
         }
     }
 }
@@ -360,8 +390,6 @@ fun WidgetSettingsSectionsView(
             WidgetBrowserSettingsView(model = model, widget = widget, browser = widget.browser)
         SettingsWidgetType.text ->
             WidgetTextSettingsView(widget = widget, text = widget.text)
-        SettingsWidgetType.crop ->
-            WidgetCropSettingsView(widget = widget)
         SettingsWidgetType.map ->
             WidgetMapSettingsView(
                 widget = widget,
@@ -369,7 +397,7 @@ fun WidgetSettingsSectionsView(
                 initialSize = widget.map.size,
             )
         SettingsWidgetType.scene ->
-            WidgetSceneSettingsView(widget = widget, scene = widget.scene)
+            WidgetSceneSettingsView(scene = widget.scene)
         SettingsWidgetType.slideshow ->
             WidgetSlideshowSettingsView(widget = widget)
         SettingsWidgetType.qrCode ->
@@ -406,7 +434,7 @@ fun WidgetSettingsSectionsView(
         SettingsWidgetType.snapshot ->
             WidgetSnapshotSettingsView(model = model, widget = widget, snapshot = widget.snapshot)
         SettingsWidgetType.chat ->
-            WidgetChatSettingsView(model = model, database = database, widget = widget, chat = widget.chat)
+            WidgetChatSettingsView(model = model, widget = widget, chat = widget.chat)
         SettingsWidgetType.chatEmoteCombo ->
             WidgetChatEmoteComboSettingsView(
                 model = model,

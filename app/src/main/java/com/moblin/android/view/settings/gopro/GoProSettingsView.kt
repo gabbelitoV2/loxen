@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.Dp
 import com.moblin.android.LocalModel
 import com.moblin.android.LocalOnNavigate
+import com.moblin.android.common.various.isValidNonEmpty
 import com.moblin.android.common.various.personalHotspotLocalAddress
 import com.moblin.android.integrations.gopro.GoPro
 import com.moblin.android.localized
@@ -22,6 +23,7 @@ import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.NavigationLink
 import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
+import com.moblin.android.platform.swiftui.Sheet
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.move
 import com.moblin.android.platform.swiftui.rememberDismiss
@@ -35,24 +37,48 @@ import com.moblin.android.various.settings.SettingsGoProLaunchLiveStreamResoluti
 import com.moblin.android.various.settings.SettingsGoProRtmpUrl
 import com.moblin.android.various.settings.SettingsGoProWifiCredentials
 import com.moblin.android.various.utils.makeOffsets
-import com.moblin.android.various.utils.makeUniqueName
 import com.moblin.android.view.settings.catprinters.IntegrationImageView
 import com.moblin.android.view.settings.djidevices.rtmpServerStreamUrl
 import com.moblin.android.view.settings.ingests.rtmpserver.RtmpServerSettingsView
+import com.moblin.android.view.utils.CloseToolbar
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.CreateButtonView
+import com.moblin.android.view.utils.CreateNameSectionView
 import com.moblin.android.view.utils.DraggableItemTextView
 import com.moblin.android.view.utils.NameEditView
 import com.moblin.android.view.utils.QrCodeImageView
 import com.moblin.android.view.utils.ShortcutSectionView
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
+import com.moblin.android.view.utils.TextButtonView
 import com.moblin.android.view.utils.TextEditNavigationView
 import com.moblin.android.view.utils.TextEditView
 import com.moblin.android.view.utils.TextItemLocalizedView
 import com.moblin.android.view.utils.WiFiSsidEditView
+import com.moblin.android.view.utils.makeCreateName
+import com.moblin.android.view.utils.nameInUseError
 import com.moblin.android.various.model.getRtmpStream
 
 fun qrCodeHeight(metrics: Dp): Double = metrics.value * 0.5
+
+@Composable
+private fun GoProLaunchLiveStreamSection(
+    launchLiveStream: SettingsGoProLaunchLiveStream,
+) {
+    Section {
+        Toggle(
+            title = "HERO 12/13",
+            isOn = launchLiveStream.isHero12Or13,
+            onChange = { launchLiveStream.isHero12Or13 = it },
+        )
+        Picker(
+            title = "Resolution",
+            selection = launchLiveStream.resolution,
+            options = SettingsGoProLaunchLiveStreamResolution.entries,
+            text = { it.rawValue },
+            onChange = { launchLiveStream.resolution = it },
+        )
+    }
+}
 
 @Composable
 private fun GoProLaunchLiveStreamSettingsView(
@@ -69,6 +95,7 @@ private fun GoProLaunchLiveStreamSettingsView(
     }
 
     LaunchedEffect(Unit) { generate() }
+    LaunchedEffect(launchLiveStream.isHero12Or13, launchLiveStream.resolution) { generate() }
 
     BoxWithConstraints {
         val metrics = maxWidth
@@ -80,26 +107,7 @@ private fun GoProLaunchLiveStreamSettingsView(
                     onNameChange = { launchLiveStream.name = it },
                 )
             }
-            Section {
-                Toggle(
-                    title = "HERO 12/13",
-                    isOn = launchLiveStream.isHero12Or13,
-                    onChange = { value ->
-                        launchLiveStream.isHero12Or13 = value
-                        generate()
-                    },
-                )
-                Picker(
-                    title = "Resolution",
-                    selection = launchLiveStream.resolution,
-                    options = SettingsGoProLaunchLiveStreamResolution.entries,
-                    text = { it.rawValue },
-                    onChange = { resolution ->
-                        launchLiveStream.resolution = resolution
-                        generate()
-                    },
-                )
-            }
+            GoProLaunchLiveStreamSection(launchLiveStream = launchLiveStream)
             qrCode?.let { code ->
                 Section {
                     QrCodeImageView(image = code.asImageBitmap(), height = qrCodeHeight(metrics))
@@ -128,6 +136,42 @@ private fun GoProLaunchLiveStreamSettingsEntryView(
 }
 
 @Composable
+private fun GoProWifiCredentialsSection(
+    wifiCredentials: SettingsGoProWifiCredentials,
+) {
+    Section {
+        NavigationLink(
+            destination = {
+                WiFiSsidEditView(
+                    value = wifiCredentials.ssid,
+                    onValueChange = { wifiCredentials.ssid = it },
+                    required = true,
+                    onSubmit = { wifiCredentials.ssid = it },
+                    onDismiss = rememberDismiss(),
+                )
+            },
+        ) {
+            TextItemLocalizedView(name = "SSID", value = wifiCredentials.ssid)
+        }
+        NavigationLink(
+            destination = {
+                TextEditView(
+                    title = localized("Password"),
+                    value = wifiCredentials.password,
+                    onSubmit = { wifiCredentials.password = it },
+                )
+            },
+        ) {
+            TextItemLocalizedView(
+                name = "Password",
+                value = wifiCredentials.password,
+                sensitive = true,
+            )
+        }
+    }
+}
+
+@Composable
 private fun GoProWifiCredentialsSettingsView(
     goPro: SettingsGoPro,
     wifiCredentials: SettingsGoProWifiCredentials,
@@ -143,6 +187,7 @@ private fun GoProWifiCredentialsSettingsView(
     }
 
     LaunchedEffect(Unit) { generate() }
+    LaunchedEffect(wifiCredentials.ssid, wifiCredentials.password) { generate() }
 
     BoxWithConstraints {
         val metrics = maxWidth
@@ -154,41 +199,7 @@ private fun GoProWifiCredentialsSettingsView(
                     onNameChange = { wifiCredentials.name = it },
                 )
             }
-            Section {
-                NavigationLink(
-                    destination = {
-                        WiFiSsidEditView(
-                            value = wifiCredentials.ssid,
-                            onValueChange = { wifiCredentials.ssid = it },
-                            onSubmit = {
-                                wifiCredentials.ssid = it
-                                generate()
-                            },
-                            onDismiss = rememberDismiss(),
-                        )
-                    },
-                ) {
-                    TextItemLocalizedView(name = "SSID", value = wifiCredentials.ssid)
-                }
-                NavigationLink(
-                    destination = {
-                        TextEditView(
-                            title = localized("Password"),
-                            value = wifiCredentials.password,
-                            onSubmit = {
-                                wifiCredentials.password = it
-                                generate()
-                            },
-                        )
-                    },
-                ) {
-                    TextItemLocalizedView(
-                        name = "Password",
-                        value = wifiCredentials.password,
-                        sensitive = true,
-                    )
-                }
-            }
+            GoProWifiCredentialsSection(wifiCredentials = wifiCredentials)
             qrCode?.let { code ->
                 Section {
                     QrCodeImageView(image = code.asImageBitmap(), height = qrCodeHeight(metrics))
@@ -217,26 +228,11 @@ private fun GoProWifiCredentialsSettingsEntryView(
 }
 
 @Composable
-private fun GoProRtmpUrlSettingsView(
+private fun GoProRtmpUrlSection(
     model: Model = LocalModel.current,
-    goPro: SettingsGoPro,
     status: StatusOther,
     rtmpUrl: SettingsGoProRtmpUrl,
-    onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
-    var qrCode by remember { mutableStateOf<Bitmap?>(null) }
-
-    val generate: () -> Unit = {
-        when (rtmpUrl.type) {
-            SettingsDjiDeviceUrlType.server -> {
-                qrCode = GoPro.generateRtmpUrlQrCode(url = rtmpUrl.serverUrl)
-            }
-            SettingsDjiDeviceUrlType.custom -> {
-                qrCode = GoPro.generateRtmpUrlQrCode(url = rtmpUrl.customUrl)
-            }
-        }
-    }
-
     val serverUrls: () -> List<String> = ports@{
         val stream = model.getRtmpStream(rtmpUrl.serverStreamId) ?: return@ports emptyList()
         val urls = mutableListOf<String>()
@@ -280,9 +276,79 @@ private fun GoProRtmpUrlSettingsView(
         }
     }
 
-    LaunchedEffect(rtmpUrl.serverUrl, rtmpUrl.customUrl) {
-        generate()
+    Section(
+        header = "RTMP",
+        footer = "Select ${localized("Server")} if you want the GoPro camera to stream to " +
+            "Moblin's RTMP server on this device. Select ${localized("Custom")} to " +
+            "make the GoPro camera stream to any destination.",
+    ) {
+        Picker(
+            title = "Type",
+            selection = rtmpUrl.type,
+            options = SettingsDjiDeviceUrlType.entries,
+            text = { it.toString() },
+            onChange = { type -> rtmpUrl.type = type },
+        )
+        if (rtmpUrl.type == SettingsDjiDeviceUrlType.server) {
+            val streams = model.database.rtmpServer.streams
+            if (streams.isEmpty()) {
+                Text(localized("No RTMP server streams exists"))
+            } else {
+                Picker(
+                    title = "Stream",
+                    selection = rtmpUrl.serverStreamId,
+                    options = streams.map { it.id },
+                    text = { id -> streams.firstOrNull { it.id == id }?.name ?: "" },
+                    onChange = { id ->
+                        rtmpUrl.serverStreamId = id
+                        rtmpUrl.serverUrl = serverUrls().firstOrNull() ?: ""
+                    },
+                )
+                Picker(
+                    title = "URL",
+                    selection = rtmpUrl.serverUrl,
+                    options = serverUrls(),
+                    onChange = { url -> rtmpUrl.serverUrl = url },
+                )
+                if (!model.database.rtmpServer.enabled) {
+                    Text(localized("⚠️ The RTMP server is not enabled"))
+                }
+            }
+        } else if (rtmpUrl.type == SettingsDjiDeviceUrlType.custom) {
+            TextEditNavigationView(
+                title = localized("URL"),
+                value = rtmpUrl.customUrl,
+                onChange = { isValidNonEmpty(it) },
+                onSubmit = { rtmpUrl.customUrl = it },
+            )
+        }
     }
+}
+
+@Composable
+private fun GoProRtmpUrlSettingsView(
+    model: Model = LocalModel.current,
+    goPro: SettingsGoPro,
+    status: StatusOther,
+    rtmpUrl: SettingsGoProRtmpUrl,
+    onNavigate: (String) -> Unit = LocalOnNavigate.current,
+) {
+    var qrCode by remember { mutableStateOf<Bitmap?>(null) }
+
+    val generate: () -> Unit = {
+        when (rtmpUrl.type) {
+            SettingsDjiDeviceUrlType.server -> {
+                qrCode = GoPro.generateRtmpUrlQrCode(url = rtmpUrl.serverUrl)
+            }
+            SettingsDjiDeviceUrlType.custom -> {
+                qrCode = GoPro.generateRtmpUrlQrCode(url = rtmpUrl.customUrl)
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) { generate() }
+    LaunchedEffect(rtmpUrl.type) { generate() }
+    LaunchedEffect(rtmpUrl.serverUrl, rtmpUrl.customUrl) { generate() }
 
     BoxWithConstraints {
         val metrics = maxWidth
@@ -294,55 +360,11 @@ private fun GoProRtmpUrlSettingsView(
                     onNameChange = { rtmpUrl.name = it },
                 )
             }
-            Section(
-                header = "RTMP",
-                footer = "Select ${localized("Server")} if you want the GoPro camera to stream to " +
-                    "Moblin's RTMP server on this device. Select ${localized("Custom")} to " +
-                    "make the GoPro camera stream to any destination.",
-            ) {
-                Picker(
-                    title = "Type",
-                    selection = rtmpUrl.type,
-                    options = SettingsDjiDeviceUrlType.entries,
-                    text = { it.toString() },
-                    onChange = { type ->
-                        rtmpUrl.type = type
-                        generate()
-                    },
-                )
-                if (rtmpUrl.type == SettingsDjiDeviceUrlType.server) {
-                    val streams = model.database.rtmpServer.streams
-                    if (streams.isEmpty()) {
-                        Text(localized("No RTMP server streams exists"))
-                    } else {
-                        Picker(
-                            title = "Stream",
-                            selection = rtmpUrl.serverStreamId,
-                            options = streams.map { it.id },
-                            text = { id -> streams.firstOrNull { it.id == id }?.name ?: "" },
-                            onChange = { id ->
-                                rtmpUrl.serverStreamId = id
-                                rtmpUrl.serverUrl = serverUrls().firstOrNull() ?: ""
-                            },
-                        )
-                        Picker(
-                            title = "URL",
-                            selection = rtmpUrl.serverUrl,
-                            options = serverUrls(),
-                            onChange = { url -> rtmpUrl.serverUrl = url },
-                        )
-                        if (!model.database.rtmpServer.enabled) {
-                            Text(localized("⚠️ The RTMP server is not enabled"))
-                        }
-                    }
-                } else if (rtmpUrl.type == SettingsDjiDeviceUrlType.custom) {
-                    TextEditNavigationView(
-                        title = localized("URL"),
-                        value = rtmpUrl.customUrl,
-                        onSubmit = { rtmpUrl.customUrl = it },
-                    )
-                }
-            }
+            GoProRtmpUrlSection(
+                model = model,
+                status = status,
+                rtmpUrl = rtmpUrl,
+            )
             ShortcutSectionView {
                 RtmpServerSettingsView(rtmpServer = model.database.rtmpServer)
             }
@@ -376,11 +398,62 @@ private fun GoProRtmpUrlSettingsEntryView(
 }
 
 @Composable
+private fun GoProCreateLaunchLiveStreamView(
+    goPro: SettingsGoPro,
+    presenting: Boolean,
+    onPresentingChange: (Boolean) -> Unit,
+    onCreate: (SettingsGoProLaunchLiveStream) -> Unit,
+) {
+    val launchLiveStream = remember { SettingsGoProLaunchLiveStream() }
+    var existingNames by remember { mutableStateOf<List<String>>(emptyList()) }
+    val name = remember { mutableStateOf("") }
+
+    val create: () -> Unit = {
+        launchLiveStream.name = makeCreateName(
+            name = name.value,
+            baseName = SettingsGoProLaunchLiveStream.baseName,
+            existingNames = goPro.launchLiveStream,
+        )
+        onPresentingChange(false)
+        onCreate(launchLiveStream)
+    }
+
+    LaunchedEffect(Unit) {
+        existingNames = goPro.launchLiveStream.map { it.name }
+    }
+
+    Form(
+        title = "Create launch live stream",
+        toolbar = {
+            CloseToolbar(
+                presenting = presenting,
+                onPresentingChange = onPresentingChange,
+            )
+        },
+    ) {
+        CreateNameSectionView(
+            name = name,
+            baseName = SettingsGoProLaunchLiveStream.baseName,
+            existingNames = existingNames,
+        )
+        GoProLaunchLiveStreamSection(launchLiveStream = launchLiveStream)
+        Section {
+            TextButtonView(title = "Create") {
+                if (nameInUseError(name = name.value.trim(), existingNames = existingNames) == null) {
+                    create()
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun GoProLaunchLiveStream(
     goPro: SettingsGoPro,
     goProState: GoProState,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
+    var presentingCreate by remember { mutableStateOf(false) }
     val deleteLaunchLiveStream: (List<Int>) -> Unit = { offsets ->
         offsets.sortedDescending().forEach { goPro.launchLiveStream.removeAt(it) }
         if (goPro.launchLiveStream.none { it.id == goPro.selectedLaunchLiveStream }) {
@@ -419,16 +492,76 @@ private fun GoProLaunchLiveStream(
             }
         }
         CreateButtonView {
-            val launchLiveStream = SettingsGoProLaunchLiveStream()
-            launchLiveStream.name = makeUniqueName(
-                name = SettingsGoProLaunchLiveStream.baseName,
-                existingNames = goPro.launchLiveStream,
+            presentingCreate = true
+        }
+        Sheet(
+            isPresented = presentingCreate,
+            onDismissRequest = { presentingCreate = false },
+        ) {
+            GoProCreateLaunchLiveStreamView(
+                goPro = goPro,
+                presenting = presentingCreate,
+                onPresentingChange = { presentingCreate = it },
+                onCreate = { launchLiveStream ->
+                    if (goPro.launchLiveStream.isEmpty()) {
+                        goPro.selectedLaunchLiveStream = launchLiveStream.id
+                        goProState.launchLiveStreamSelection.value = goPro.selectedLaunchLiveStream
+                    }
+                    goPro.launchLiveStream.add(launchLiveStream)
+                },
             )
-            if (goPro.launchLiveStream.isEmpty()) {
-                goPro.selectedLaunchLiveStream = launchLiveStream.id
-                goProState.launchLiveStreamSelection.value = goPro.selectedLaunchLiveStream
+        }
+    }
+}
+
+@Composable
+private fun GoProCreateWifiCredentialsView(
+    goPro: SettingsGoPro,
+    presenting: Boolean,
+    onPresentingChange: (Boolean) -> Unit,
+    onCreate: (SettingsGoProWifiCredentials) -> Unit,
+) {
+    val wifiCredentials = remember { SettingsGoProWifiCredentials() }
+    var existingNames by remember { mutableStateOf<List<String>>(emptyList()) }
+    val name = remember { mutableStateOf("") }
+
+    val create: () -> Unit = {
+        wifiCredentials.name = makeCreateName(
+            name = name.value,
+            baseName = SettingsGoProWifiCredentials.baseName,
+            existingNames = goPro.wifiCredentials,
+        )
+        onPresentingChange(false)
+        onCreate(wifiCredentials)
+    }
+
+    LaunchedEffect(Unit) {
+        existingNames = goPro.wifiCredentials.map { it.name }
+    }
+
+    Form(
+        title = "Create WiFi credentials",
+        toolbar = {
+            CloseToolbar(
+                presenting = presenting,
+                onPresentingChange = onPresentingChange,
+            )
+        },
+    ) {
+        CreateNameSectionView(
+            name = name,
+            baseName = SettingsGoProWifiCredentials.baseName,
+            existingNames = existingNames,
+        )
+        GoProWifiCredentialsSection(wifiCredentials = wifiCredentials)
+        Section {
+            TextButtonView(title = "Create") {
+                if (nameInUseError(name = name.value.trim(), existingNames = existingNames) == null &&
+                    isValidNonEmpty(wifiCredentials.ssid) == null
+                ) {
+                    create()
+                }
             }
-            goPro.launchLiveStream.add(launchLiveStream)
         }
     }
 }
@@ -439,6 +572,7 @@ private fun GoProWifiCredentials(
     goProState: GoProState,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
+    var presentingCreate by remember { mutableStateOf(false) }
     val deleteWifiCredentials: (List<Int>) -> Unit = { offsets ->
         offsets.sortedDescending().forEach { goPro.wifiCredentials.removeAt(it) }
         if (goPro.wifiCredentials.none { it.id == goPro.selectedWifiCredentials }) {
@@ -477,16 +611,89 @@ private fun GoProWifiCredentials(
             }
         }
         CreateButtonView {
-            val wifiCredentials = SettingsGoProWifiCredentials()
-            wifiCredentials.name = makeUniqueName(
-                name = SettingsGoProWifiCredentials.baseName,
-                existingNames = goPro.wifiCredentials,
+            presentingCreate = true
+        }
+        Sheet(
+            isPresented = presentingCreate,
+            onDismissRequest = { presentingCreate = false },
+        ) {
+            GoProCreateWifiCredentialsView(
+                goPro = goPro,
+                presenting = presentingCreate,
+                onPresentingChange = { presentingCreate = it },
+                onCreate = { wifiCredentials ->
+                    if (goPro.wifiCredentials.isEmpty()) {
+                        goPro.selectedWifiCredentials = wifiCredentials.id
+                        goProState.wifiCredentialsSelection.value = goPro.selectedWifiCredentials
+                    }
+                    goPro.wifiCredentials.add(wifiCredentials)
+                },
             )
-            if (goPro.wifiCredentials.isEmpty()) {
-                goPro.selectedWifiCredentials = wifiCredentials.id
-                goProState.wifiCredentialsSelection.value = goPro.selectedWifiCredentials
+        }
+    }
+}
+
+@Composable
+private fun GoProCreateRtmpUrlView(
+    goPro: SettingsGoPro,
+    status: StatusOther,
+    presenting: Boolean,
+    onPresentingChange: (Boolean) -> Unit,
+    onCreate: (SettingsGoProRtmpUrl) -> Unit,
+) {
+    val rtmpUrl = remember { SettingsGoProRtmpUrl() }
+    var existingNames by remember { mutableStateOf<List<String>>(emptyList()) }
+    val name = remember { mutableStateOf("") }
+
+    val createDisabled: () -> Boolean = {
+        if (nameInUseError(name = name.value.trim(), existingNames = existingNames) != null) {
+            true
+        } else {
+            when (rtmpUrl.type) {
+                SettingsDjiDeviceUrlType.server -> rtmpUrl.serverUrl.isEmpty()
+                SettingsDjiDeviceUrlType.custom -> isValidNonEmpty(rtmpUrl.customUrl) != null
             }
-            goPro.wifiCredentials.add(wifiCredentials)
+        }
+    }
+
+    val create: () -> Unit = {
+        rtmpUrl.name = makeCreateName(
+            name = name.value,
+            baseName = SettingsGoProRtmpUrl.baseName,
+            existingNames = goPro.rtmpUrls,
+        )
+        onPresentingChange(false)
+        onCreate(rtmpUrl)
+    }
+
+    LaunchedEffect(Unit) {
+        existingNames = goPro.rtmpUrls.map { it.name }
+    }
+
+    Form(
+        title = "Create RTMP URL",
+        toolbar = {
+            CloseToolbar(
+                presenting = presenting,
+                onPresentingChange = onPresentingChange,
+            )
+        },
+    ) {
+        CreateNameSectionView(
+            name = name,
+            baseName = SettingsGoProRtmpUrl.baseName,
+            existingNames = existingNames,
+        )
+        GoProRtmpUrlSection(
+            status = status,
+            rtmpUrl = rtmpUrl,
+        )
+        Section {
+            TextButtonView(title = "Create") {
+                if (!createDisabled()) {
+                    create()
+                }
+            }
         }
     }
 }
@@ -498,6 +705,7 @@ private fun GoProRtmpUrls(
     goProState: GoProState,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
+    var presentingCreate by remember { mutableStateOf(false) }
     val deleteRtmpUrl: (List<Int>) -> Unit = { offsets ->
         offsets.sortedDescending().forEach { goPro.rtmpUrls.removeAt(it) }
         if (goPro.rtmpUrls.none { it.id == goPro.selectedRtmpUrl }) {
@@ -537,16 +745,25 @@ private fun GoProRtmpUrls(
             }
         }
         CreateButtonView {
-            val rtmpUrl = SettingsGoProRtmpUrl()
-            rtmpUrl.name = makeUniqueName(
-                name = SettingsGoProRtmpUrl.baseName,
-                existingNames = goPro.rtmpUrls,
+            presentingCreate = true
+        }
+        Sheet(
+            isPresented = presentingCreate,
+            onDismissRequest = { presentingCreate = false },
+        ) {
+            GoProCreateRtmpUrlView(
+                goPro = goPro,
+                status = status,
+                presenting = presentingCreate,
+                onPresentingChange = { presentingCreate = it },
+                onCreate = { rtmpUrl ->
+                    if (goPro.rtmpUrls.isEmpty()) {
+                        goPro.selectedRtmpUrl = rtmpUrl.id
+                        goProState.rtmpUrlSelection.value = goPro.selectedRtmpUrl
+                    }
+                    goPro.rtmpUrls.add(rtmpUrl)
+                },
             )
-            if (goPro.rtmpUrls.isEmpty()) {
-                goPro.selectedRtmpUrl = rtmpUrl.id
-                goProState.rtmpUrlSelection.value = goPro.selectedRtmpUrl
-            }
-            goPro.rtmpUrls.add(rtmpUrl)
         }
     }
 }

@@ -35,6 +35,7 @@ import com.moblin.android.various.settings.SettingsStreamProtocol
 import com.moblin.android.various.utils.isMac
 import com.moblin.android.view.settings.streams.stream.audio.StreamAudioSettingsView
 import com.moblin.android.view.settings.streams.stream.chat.StreamEmotesSettingsView
+import com.moblin.android.view.settings.streams.stream.doink.StreamDoinkSettingsView
 import com.moblin.android.view.settings.streams.stream.golivenotification.GoLiveNotificationSettingsView
 import com.moblin.android.view.settings.streams.stream.kick.StreamKickSettingsView
 import com.moblin.android.view.settings.streams.stream.mobcam.StreamMobcamSettingsView
@@ -121,6 +122,11 @@ fun SoopLogoAndNameView(channel: String = "") {
 }
 
 @Composable
+fun DoinkLogoAndNameView() {
+    PlatformLogoAndNameView(logo = "DoinkLogo", name = "doink.tv")
+}
+
+@Composable
 fun ObsLogoAndNameView() {
     PlatformLogoAndNameView(logo = "ObsLogo", name = localized("OBS"))
 }
@@ -151,6 +157,15 @@ fun GithubLogoAndNameView() {
     PlatformLogoAndNameView(
         logo = if (darkTheme) "GithubWhiteLogo" else "GithubLogo",
         name = localized("Github"),
+    )
+}
+
+@Composable
+fun MoblinShopLogoAndNameView() {
+    PlatformLogoAndNameView(
+        logo = "MoblinShopLogo",
+        name = localized("Moblin shop"),
+        scale = 1.4,
     )
 }
 
@@ -208,6 +223,15 @@ fun StreamPlatformsSettingsView(
         StreamOpenStreamingPlatformSettingsView(stream = stream)
     }) {
         OpenStreamingPlatformLogoAndNameView()
+    }
+    NavigationLink(destination = {
+        StreamDoinkSettingsView(stream = stream)
+    }) {
+        DoinkLogoAndNameView()
+        Spacer(Modifier.weight(1f))
+        if (!stream.doinkAccessToken.isEmpty()) {
+            GrayTextView(text = stream.doinkChannelName)
+        }
     }
 }
 
@@ -284,45 +308,43 @@ fun StreamSettingsView(
             }) {
                 TextItemLocalizedView(name = "URL", value = stream.url, sensitive = true)
             }
-            if (database.showAllSettings) {
-                when (stream.getProtocol()) {
-                    SettingsStreamProtocol.srt -> NavigationLink(destination = {
-                        StreamSrtSettingsView(stream = stream, srt = stream.srt)
-                    }) {
-                        Text(localized("SRT(LA)"))
-                    }
-                    SettingsStreamProtocol.rtmp -> {
-                        NavigationLink(destination = {
-                            StreamRtmpSettingsView(stream = stream)
-                        }) {
-                            Text(localized("RTMP"))
-                        }
-                        StreamMultiStreamingSettingsView(
-                            stream = stream,
-                            multiStreaming = stream.multiStreaming,
-                        )
-                    }
-                    SettingsStreamProtocol.rist -> NavigationLink(destination = {
-                        StreamRistSettingsView(stream = stream)
-                    }) {
-                        Text(localized("RIST"))
-                    }
-                    SettingsStreamProtocol.whip -> NavigationLink(destination = {
-                        StreamWhipSettingsView(
-                            model = model,
-                            stream = stream,
-                            whip = stream.whip,
-                        )
-                    }) {
-                        Text(localized("WHIP"))
-                    }
-                    SettingsStreamProtocol.mobcam -> NavigationLink(destination = {
-                        StreamMobcamSettingsView(stream = stream)
-                    }) {
-                        Text(localized("Mobcam"))
-                    }
-                    else -> Unit
+            when (stream.getProtocol()) {
+                SettingsStreamProtocol.srt -> NavigationLink(destination = {
+                    StreamSrtSettingsView(stream = stream, srt = stream.srt)
+                }) {
+                    Text(localized("SRT(LA)"))
                 }
+                SettingsStreamProtocol.rtmp -> NavigationLink(destination = {
+                    StreamRtmpSettingsView(stream = stream)
+                }) {
+                    Text(localized("RTMP"))
+                }
+                SettingsStreamProtocol.rist -> NavigationLink(destination = {
+                    StreamRistSettingsView(stream = stream)
+                }) {
+                    Text(localized("RIST"))
+                }
+                SettingsStreamProtocol.whip -> NavigationLink(destination = {
+                    StreamWhipSettingsView(
+                        model = model,
+                        stream = stream,
+                        whip = stream.whip,
+                    )
+                }) {
+                    Text(localized("WHIP"))
+                }
+                SettingsStreamProtocol.mobcam -> NavigationLink(destination = {
+                    StreamMobcamSettingsView(stream = stream)
+                }) {
+                    Text(localized("Mobcam"))
+                }
+                else -> Unit
+            }
+            if (stream.getProtocol() != SettingsStreamProtocol.mobcam) {
+                StreamMultiStreamingSettingsView(
+                    stream = stream,
+                    multiStreaming = stream.multiStreaming,
+                )
             }
         }
         Section(header = localized("Media")) {
@@ -331,40 +353,40 @@ fun StreamSettingsView(
             }) {
                 Text(localized("Video"))
             }
-            if (database.showAllSettings) {
-                NavigationLink(destination = {
-                    StreamAudioSettingsView(
-                        stream = stream,
-                    )
-                }) {
-                    Text(localized("Audio"))
-                }
-                NavigationLink(destination = {
-                    StreamRecordingSettingsView(stream = stream, recording = stream.recording)
-                }) {
-                    IconAndTextSettingView(image = "record.circle", text = "Recording")
-                }
+            NavigationLink(destination = {
+                StreamAudioSettingsView(
+                    stream = stream,
+                )
+            }) {
+                Text(localized("Audio"))
+            }
+            NavigationLink(destination = {
+                StreamRecordingSettingsView(stream = stream, recording = stream.recording)
+            }) {
+                IconAndTextSettingView(image = "record.circle", text = "Recording")
             }
             NavigationLink(destination = {
                 StreamReplaySettingsView(
-                    database = database,
                     stream = stream,
                     replay = stream.replay,
                 )
             }) {
                 IconAndTextSettingView(image = "play", text = "Replay")
             }
-            if (database.showAllSettings) {
-                NavigationLink(destination = {
-                    StreamSnapshotSettingsView(model = model, stream = stream, recording = stream.recording)
-                }) {
-                    IconAndTextSettingView(image = "camera.aperture", text = "Snapshot")
-                }
-                NavigationLink(destination = {
-                    StreamPreviewStreamSettingsView(previewStream = stream.previewStream)
-                }) {
-                    IconAndTextSettingView(image = "video.circle", text = "Preview stream")
-                }
+            NavigationLink(destination = {
+                StreamSnapshotSettingsView(model = model, stream = stream, recording = stream.recording)
+            }) {
+                IconAndTextSettingView(image = "camera.aperture", text = "Snapshot")
+            }
+            NavigationLink(destination = {
+                StreamPreviewStreamSettingsView(
+                    stream = stream,
+                    previewStream = stream.previewStream,
+                    debug = model.database.debug,
+                    audio = model.database.audio,
+                )
+            }) {
+                IconAndTextSettingView(image = "video.circle", text = "Preview stream")
             }
             if (!isMac()) {
                 Toggle(
@@ -415,26 +437,24 @@ fun StreamSettingsView(
                     },
                 )
             }
-            if (database.showAllSettings) {
-                NavigationLink(destination = {
-                    GoLiveNotificationSettingsView(stream = stream)
-                }) {
-                    Text(localized("Go live notification"))
-                }
-                NavigationLink(destination = {
-                    StreamRealtimeIrlSettingsView(model = model, stream = stream)
-                }) {
-                    Text(localized("RealtimeIRL"), modifier = Modifier.weight(1f))
-                    IosSwitch(
-                        checked = stream.realtimeIrlEnabled,
-                        onCheckedChange = { value ->
-                            stream.realtimeIrlEnabled = value
-                            if (stream.enabled) {
-                                model.reloadLocation()
-                            }
-                        },
-                    )
-                }
+            NavigationLink(destination = {
+                GoLiveNotificationSettingsView(stream = stream)
+            }) {
+                Text(localized("Go live notification"))
+            }
+            NavigationLink(destination = {
+                StreamRealtimeIrlSettingsView(model = model, stream = stream)
+            }) {
+                Text(localized("RealtimeIRL"), modifier = Modifier.weight(1f))
+                IosSwitch(
+                    checked = stream.realtimeIrlEnabled,
+                    onCheckedChange = { value ->
+                        stream.realtimeIrlEnabled = value
+                        if (stream.enabled) {
+                            model.reloadLocation()
+                        }
+                    },
+                )
             }
             NavigationLink(destination = {
                 StreamEmotesSettingsView(stream = stream)
@@ -442,30 +462,28 @@ fun StreamSettingsView(
                 Text(localized("Emotes"))
             }
         }
-        if (database.showAllSettings) {
-            Section(
-                footer = localized(
-                    "Estimated viewer delay, for example used to make it easier to take " +
-                        "snapshots using the chat bot. It does not delay the stream."
+        Section(
+            footer = localized(
+                "Estimated viewer delay, for example used to make it easier to take " +
+                    "snapshots using the chat bot. It does not delay the stream."
+            )
+        ) {
+            NavigationLink(destination = {
+                TextEditView(
+                    title = localized("Estimated viewer delay"),
+                    value = formatOneDecimal(stream.estimatedViewerDelay),
+                    onSubmit = { value ->
+                        val latency = value.toFloatOrNull()
+                        if (latency != null && latency >= 0.0f && latency <= 15.0f) {
+                            stream.estimatedViewerDelay = latency
+                        }
+                    },
                 )
-            ) {
-                NavigationLink(destination = {
-                    TextEditView(
-                        title = localized("Estimated viewer delay"),
-                        value = formatOneDecimal(stream.estimatedViewerDelay),
-                        onSubmit = { value ->
-                            val latency = value.toFloatOrNull()
-                            if (latency != null && latency >= 0.0f && latency <= 15.0f) {
-                                stream.estimatedViewerDelay = latency
-                            }
-                        },
-                    )
-                }) {
-                    TextItemLocalizedView(
-                        name = "Estimated viewer delay",
-                        value = formatShortDuration(stream.estimatedViewerDelay.toInt()),
-                    )
-                }
+            }) {
+                TextItemLocalizedView(
+                    name = "Estimated viewer delay",
+                    value = formatShortDuration(stream.estimatedViewerDelay.toInt()),
+                )
             }
         }
     }

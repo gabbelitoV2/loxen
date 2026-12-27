@@ -114,7 +114,7 @@ private fun PostView(
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                     if (!compactEvents) {
-                        HighlightMessageView(style = style, highlight = highlight)
+                        HighlightMessageView(style = style.highlightTitleStyle(), highlight = highlight)
                     }
                     LineView(
                         deleted = deleted,

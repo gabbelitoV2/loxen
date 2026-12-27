@@ -6,12 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.model.loadControlBarBackgroundImage
-import com.moblin.android.various.model.loadFaceBackgroundImage
-import com.moblin.android.various.model.loadStealthModeImage
-import com.moblin.android.various.model.reloadStream
-import com.moblin.android.various.model.resetSelectedScene
-import com.moblin.android.various.model.setCurrentStream
+import com.moblin.android.various.model.resetSettings
 import com.moblin.android.platform.swiftui.*
 import com.moblin.android.LocalModel
 
@@ -28,14 +23,7 @@ fun SettingsResetView(model: Model = LocalModel.current) {
         titleVisibility = Visibility.visible,
     ) {
         Button("Reset settings", role = ButtonRole.destructive) {
-            model.settings.reset()
-            model.setCurrentStream()
-            model.reloadStream()
-            model.resetSelectedScene()
-            model.updateQuickButtonPairs()
-            model.loadStealthModeImage()
-            model.loadControlBarBackgroundImage()
-            model.loadFaceBackgroundImage()
+            model.resetSettings()
         }
     }
 }

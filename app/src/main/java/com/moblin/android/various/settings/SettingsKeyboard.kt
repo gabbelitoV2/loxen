@@ -15,12 +15,14 @@ class SettingsKeyboardKey {
     var id: UUID = UUID.randomUUID()
 
     var key: String by Published("")
+    var global: Boolean by Published(false)
     var function: SettingsControllerFunction by Published(SettingsControllerFunction.UNUSED)
     var functionData: SettingsControllerFunctionData by Published(SettingsControllerFunctionData())
 
     fun encode(): JsonObject = encodeContainer {
         encode("id", id)
         encode("key", key)
+        encode("global", global)
         encode("function", function)
         encode("sceneId", functionData.sceneId)
         encode("widgetId", functionData.widgetId)
@@ -36,6 +38,7 @@ class SettingsKeyboardKey {
             val key = SettingsKeyboardKey()
             key.id = container.decode("id", UUID.randomUUID())
             key.key = container.decode("key", "")
+            key.global = container.decode("global", false)
             key.function = container.decode("function", SettingsControllerFunction.UNUSED)
             key.functionData = SettingsControllerFunctionData(
                 sceneId = container.decode<UUID?>("sceneId", null),
@@ -60,15 +63,27 @@ class SettingsKeyboardKey {
 @Serializable(with = SettingsKeyboard.Serializer::class)
 class SettingsKeyboard {
     var keys: List<SettingsKeyboardKey> by Published(emptyList())
+    var globalControl: Boolean by Published(true)
+    var globalOption: Boolean by Published(true)
+    var globalShift: Boolean by Published(false)
+    var globalCommand: Boolean by Published(true)
 
     fun encode(): JsonObject = encodeContainer {
         encode("keys", keys)
+        encode("globalControl", globalControl)
+        encode("globalOption", globalOption)
+        encode("globalShift", globalShift)
+        encode("globalCommand", globalCommand)
     }
 
     companion object {
         fun decode(container: JsonObject): SettingsKeyboard {
             val keyboard = SettingsKeyboard()
             keyboard.keys = container.decode("keys", ListSerializer(SettingsKeyboardKey.serializer()), emptyList())
+            keyboard.globalControl = container.decode("globalControl", true)
+            keyboard.globalOption = container.decode("globalOption", true)
+            keyboard.globalShift = container.decode("globalShift", false)
+            keyboard.globalCommand = container.decode("globalCommand", true)
             return keyboard
         }
     }

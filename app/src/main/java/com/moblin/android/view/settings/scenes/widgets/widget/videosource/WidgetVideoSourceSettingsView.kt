@@ -31,7 +31,7 @@ import com.moblin.android.view.settings.scenes.scene.startScreenCatptureHelp
 import com.moblin.android.view.settings.scenes.widgets.widget.effects.WidgetEffectsView
 import com.moblin.android.view.settings.streams.stream.GrayTextView
 import com.moblin.android.view.utils.InlinePickerItem
-import com.moblin.android.view.utils.InlinePickerView
+import com.moblin.android.view.utils.VideoSourcePickerView
 import com.moblin.android.view.utils.VideoSourceRotationView
 import com.moblin.android.localized
 import com.moblin.android.various.model.cameraIdToSettingsCameraId
@@ -40,6 +40,7 @@ import com.moblin.android.various.model.getCameraPositionName
 import com.moblin.android.various.model.isScreenCaptureCamera
 import com.moblin.android.various.model.videoSourceWidgetSetCamera
 import com.moblin.android.various.model.videoSourceWidgetSettingsChanged
+import com.moblin.android.various.model.sceneUpdated
 
 enum class AnchorPoint {
     topLeft,
@@ -224,8 +225,8 @@ fun WidgetVideoSourceSettingsView(
         Section {
             NavigationLink(
                 destination = {
-                    InlinePickerView(
-                        title = "Video source",
+                    VideoSourcePickerView(
+                        model = model,
                         onChange = { cameraId -> onCameraChange(cameraId) },
                         items = videoSources.all().map {
                             InlinePickerItem(id = it.id, text = it.name)
@@ -287,6 +288,19 @@ fun WidgetVideoSourceSettingsView(
                     modifier = Modifier.weight(1f),
                 )
             }
+        }
+        Section(
+            header = "Face effects",
+            footer = "Show reactions, face effects, beauty and face positioned alerts on this video source.",
+        ) {
+            Toggle(
+                title = "Enabled",
+                isOn = videoSource.faceEffectsEnabled,
+                onChange = {
+                    videoSource.faceEffectsEnabled = it
+                    model.sceneUpdated()
+                },
+            )
         }
         WidgetEffectsView(model = model, widget = widget)
     }

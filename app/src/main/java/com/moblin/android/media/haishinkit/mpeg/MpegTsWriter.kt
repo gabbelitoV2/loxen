@@ -36,10 +36,10 @@ class MpegTsWriter(timecodesEnabled: Boolean, private val newSrt: Boolean) :
     VideoEncoderDelegate, com.moblin.android.media.haishinkit.media.AudioVideoEncoderDelegate
 {
     companion object {
-        val programAssociationTablePacketId: UShort = 0u
-        val programMappingTablePacketId: UShort = 4095u
-        val audioPacketId: UShort = 257u
-        val videoPacketId: UShort = 256u
+        private val programAssociationTablePacketId: UShort = 0u
+        private val programMappingTablePacketId: UShort = 4095u
+        private val audioPacketId: UShort = 257u
+        private val videoPacketId: UShort = 256u
         private val audioStreamId: UByte = 192u
         private val videoStreamId: UByte = 224u
         private val segmentDuration: Long = 2_000_000L

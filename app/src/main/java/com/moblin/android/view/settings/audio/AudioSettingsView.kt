@@ -36,6 +36,7 @@ import com.moblin.android.various.model.setInputGainIfSupported
 import com.moblin.android.various.model.updateAudioGain
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsAudio
+import com.moblin.android.various.settings.SettingsAudioMixerChannels
 import com.moblin.android.various.settings.SettingsDebug
 import com.moblin.android.various.settings.SettingsMics
 import com.moblin.android.various.settings.SettingsStream
@@ -61,7 +62,7 @@ private fun MicView(
         SystemImage(name = "music.mic", fontSize = 17.sp, modifier = Modifier.width(iconWidth.dp))
         Text(localized("Mic"))
         Spacer(modifier = Modifier.weight(1f))
-        GrayTextView(text = currentMic.name)
+        GrayTextView(text = mic.statusText(isMixing = false))
     }
 }
 
@@ -73,17 +74,27 @@ fun AudioSettingsView(
     mic: Mic,
     debug: SettingsDebug,
     audio: SettingsAudio,
+    showingAudioMixerShortcut: Boolean = true,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
-    val showAllSettings = database.showAllSettings
     val inputGain by mic.inputGain.collectAsState()
     val gainDb by audio.gainDb.collectAsState()
     val bluetoothOutputOnly by debug.bluetoothOutputOnly.collectAsState()
     val preferStereoMic by audio.preferStereoMic.collectAsState()
+    val audioMixer by debug.audioMixer.collectAsState()
+    val mixerChannels by audio.mixerChannels.collectAsState()
     val isLive by model.isLive.collectAsState()
     val isRecording by model.isRecording.collectAsState()
     val currentMic by mic.current.collectAsState()
     val inputGainSettable by mic.inputGainSettable.collectAsState()
+
+    fun isShowingStreamShortcut(): Boolean {
+        return stream !== fallbackStream
+    }
+
+    fun isShowingAudioMixerShortcut(): Boolean {
+        return audioMixer && showingAudioMixerShortcut
+    }
 
     fun changeOutputChannel(value: String): String? {
         return if (value.toIntOrNull() != null) {
@@ -106,27 +117,44 @@ fun AudioSettingsView(
     }
 
     Form(title = "Audio") {
-        if (showAllSettings && stream !== fallbackStream) {
+        if (isShowingStreamShortcut() || isShowingAudioMixerShortcut()) {
             ShortcutSectionView {
-                NavigationLink(
-                    destination = {
-                        StreamAudioSettingsView(
-                            stream = stream,
-                        )
-                    },
-                ) {
-                    Label("Audio", systemImage = "dot.radiowaves.left.and.right")
+                if (isShowingStreamShortcut()) {
+                    NavigationLink(
+                        destination = {
+                            StreamAudioSettingsView(
+                                stream = stream,
+                            )
+                        },
+                    ) {
+                        Label("Audio", systemImage = "dot.radiowaves.left.and.right")
+                    }
+                }
+                if (isShowingAudioMixerShortcut()) {
+                    NavigationLink(
+                        destination = {
+                            MicMixerView(
+                                model = model,
+                                audio = audio,
+                                mics = database.mics,
+                                sceneSelector = model.sceneSelector,
+                                showingAudioShortcut = false,
+                            )
+                        },
+                    ) {
+                        Label("Audio mixer", systemImage = "slider.vertical.3")
+                    }
                 }
             }
         }
-        Section {
-            MicView(
-                model = model,
-                mics = database.mics,
-                mic = mic,
-                onNavigate = onNavigate,
-            )
-            if (showAllSettings) {
+        if (!audioMixer) {
+            Section {
+                MicView(
+                    model = model,
+                    mics = database.mics,
+                    mic = mic,
+                    onNavigate = onNavigate,
+                )
                 NavigationLink("Delays") {
                     MicsDelaySettingsView(model = model, mics = database.mics)
                 }
@@ -135,29 +163,29 @@ fun AudioSettingsView(
                 }
             }
         }
-        if (showAllSettings) {
-            Section(
-                header = "Input gain",
-                footer = "Typically only supported by external mics.",
+        Section(
+            header = "Input gain",
+            footer = "Typically only supported by external mics.",
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    SystemImage(name = "speaker.fill", fontSize = 17.sp)
-                    FormSlider(
-                        value = inputGain,
-                        onValueChange = {
-                            mic.inputGain.value = it
-                            model.setInputGainIfSupported(inputGain = it)
-                        },
-                        modifier = Modifier.weight(1f),
-                        valueRange = 0.0f..1.0f,
-                        enabled = !(currentMic.isAudioSession() && !inputGainSettable),
-                    )
-                    SystemImage(name = "speaker.wave.3.fill", fontSize = 17.sp)
-                }
+                SystemImage(name = "speaker.fill", fontSize = 17.sp)
+                FormSlider(
+                    value = inputGain,
+                    onValueChange = {
+                        mic.inputGain.value = it
+                        model.setInputGainIfSupported(inputGain = it)
+                    },
+                    modifier = Modifier.weight(1f),
+                    valueRange = 0.0f..1.0f,
+                    enabled = !(currentMic.isAudioSession() && !inputGainSettable),
+                )
+                SystemImage(name = "speaker.wave.3.fill", fontSize = 17.sp)
             }
+        }
+        if (!audioMixer) {
             Section(
                 header = "Output gain",
                 footer = "0.0 dB by default, leaving the input level unchanged.",
@@ -192,42 +220,45 @@ fun AudioSettingsView(
                 model.reloadAudioSession()
             }
         }
-        if (showAllSettings) {
-            Section(footerContent = {
-                Column(
-                    horizontalAlignment = Alignment.Start,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(localized("Only works when front or back mic is selected."))
+        Section(footerContent = {
+            Column(
+                horizontalAlignment = Alignment.Start,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(localized("Only works when front or back mic is selected."))
+                if (!audioMixer) {
                     Text("")
                     Text(localized("Switching between mono and stereo mics may not work."))
                 }
-            }) {
-                Toggle("Prefer stereo mic", isOn = preferStereoMic) {
-                    audio._preferStereoMic.value = it
-                    if (currentMic.isAudioSession()) {
-                        model.reloadAudioSession()
-                        model.selectMicDefault(mic = currentMic)
-                    }
+            }
+        }) {
+            Toggle("Prefer stereo mic", isOn = preferStereoMic) {
+                audio._preferStereoMic.value = it
+                if (currentMic.isAudioSession()) {
+                    model.reloadAudioSession()
+                    model.selectMicDefault(mic = currentMic)
                 }
             }
-            Section(
-                header = "Input to output channel mapping",
-                footer = "Mono audio only uses output channel 1. Stereo audio uses both output channels.",
-            ) {
-                TextEditNavigationView(
-                    title = localized("Output channel 1"),
-                    value = (audio.outputToInputChannelsMap.channel1 + 1).toString(),
-                    onChange = { changeOutputChannel(it) },
-                    onSubmit = { submitOutputChannel1(it) },
-                )
-                TextEditNavigationView(
-                    title = localized("Output channel 2"),
-                    value = (audio.outputToInputChannelsMap.channel2 + 1).toString(),
-                    onChange = { changeOutputChannel(it) },
-                    onSubmit = { submitOutputChannel2(it) },
-                )
+            if (audioMixer && preferStereoMic && mixerChannels == SettingsAudioMixerChannels.mono) {
+                Text(localized("⚠️ Mixer output is mono."))
             }
+        }
+        Section(
+            header = "Input to output channel mapping",
+            footer = "Mono audio only uses output channel 1. Stereo audio uses both output channels.",
+        ) {
+            TextEditNavigationView(
+                title = localized("Output channel 1"),
+                value = (audio.outputToInputChannelsMap.channel1 + 1).toString(),
+                onChange = { changeOutputChannel(it) },
+                onSubmit = { submitOutputChannel1(it) },
+            )
+            TextEditNavigationView(
+                title = localized("Output channel 2"),
+                value = (audio.outputToInputChannelsMap.channel2 + 1).toString(),
+                onChange = { changeOutputChannel(it) },
+                onSubmit = { submitOutputChannel2(it) },
+            )
         }
     }
 }

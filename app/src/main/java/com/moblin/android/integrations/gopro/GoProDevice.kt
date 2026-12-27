@@ -74,6 +74,7 @@ class GoProDevice : CBCentralManagerDelegate, CBPeripheralDelegate {
     private var pendingWrites: MutableList<PendingWrite> = mutableListOf()
     private var writeInProgress = false
     private var state: GoProDeviceState = GoProDeviceState.idle
+    internal fun getState(): GoProDeviceState = state
     private var didBeginSetup = false
     private var didScheduleShutterStart = false
     private var waitingForShutterOffBeforeConfigure = false
@@ -131,10 +132,6 @@ class GoProDevice : CBCentralManagerDelegate, CBPeripheralDelegate {
         } else {
             reset()
         }
-    }
-
-    fun getState(): GoProDeviceState {
-        return state
     }
 
     fun getBatteryPercentage(): Int? {

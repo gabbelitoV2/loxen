@@ -438,6 +438,10 @@ fun QuickButtonsInnerView(
         model.toggleShowingPanel(type = SettingsQuickButtonType.widgets, panel = ShowingPanel.sceneWidgets)
     }
 
+    fun widgetControlsAction() {
+        model.toggleShowingPanel(type = SettingsQuickButtonType.widgetControls, panel = ShowingPanel.widgetControls)
+    }
+
     fun lutsAction() {
         model.toggleShowingPanel(type = SettingsQuickButtonType.luts, panel = ShowingPanel.luts)
         model.updateLutsButtonState()
@@ -533,12 +537,8 @@ fun QuickButtonsInnerView(
         model.toggleMoblinInMouth()
     }
 
-    fun glassesAction() {
-        model.triggerGlasses()
-    }
-
-    fun sparkleAction() {
-        model.triggerSparkle()
+    fun reactionsAction() {
+        model.toggleShowingPanel(type = SettingsQuickButtonType.reactions, panel = ShowingPanel.reactions)
     }
 
     fun beautyAction() {
@@ -824,6 +824,12 @@ fun QuickButtonsInnerView(
                             stopFilteringUnlessPresentingDialog()
                         }
                     }
+                    SettingsQuickButtonType.widgetControls -> {
+                        QuickButtonImage(model, quickButtonsSettings, button, size) {
+                            widgetControlsAction()
+                            stopFilteringUnlessPresentingDialog()
+                        }
+                    }
                     SettingsQuickButtonType.luts -> {
                         QuickButtonImage(model, quickButtonsSettings, button, size) {
                             lutsAction()
@@ -882,6 +888,12 @@ fun QuickButtonsInnerView(
                     SettingsQuickButtonType.soundBoard -> {
                         QuickButtonImage(model, quickButtonsSettings, button, size) {
                             soundBoardAction()
+                            stopFilteringUnlessPresentingDialog()
+                        }
+                    }
+                    SettingsQuickButtonType.reactions -> {
+                        QuickButtonImage(model, quickButtonsSettings, button, size) {
+                            reactionsAction()
                             stopFilteringUnlessPresentingDialog()
                         }
                     }
@@ -1020,33 +1032,6 @@ fun QuickButtonsInnerView(
                         QuickButtonImage(model, quickButtonsSettings, button, size) {
                             privacyAction()
                             stopFilteringUnlessPresentingDialog()
-                        }
-                    }
-                    SettingsQuickButtonType.glasses -> {
-                        QuickButtonImage(model, quickButtonsSettings, button, size) {
-                            glassesAction()
-                            stopFilteringUnlessPresentingDialog()
-                        }
-                    }
-                    SettingsQuickButtonType.sparkle -> {
-                        Box(contentAlignment = Alignment.Center) {
-                            QuickButtonImage(model, quickButtonsSettings, button, size) {
-                                sparkleAction()
-                                stopFilteringUnlessPresentingDialog()
-                            }
-                            Box(
-                                modifier = Modifier.size(size.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                SystemImage(
-                                    name = "sparkle",
-                                    fontSize = 18.sp,
-                                    modifier = Modifier
-                                        .offset(x = 11.dp, y = 0.dp)
-                                        .rotate(70.0f),
-                                    tint = Color.White,
-                                )
-                            }
                         }
                     }
                     SettingsQuickButtonType.beauty -> {

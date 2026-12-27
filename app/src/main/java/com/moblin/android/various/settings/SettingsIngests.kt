@@ -1,5 +1,6 @@
 package com.moblin.android.various.settings
 
+import com.moblin.android.common.various.mobcamCamera
 import com.moblin.android.common.various.ristCamera
 import com.moblin.android.common.various.rtmpCamera
 import com.moblin.android.common.various.rtspCamera
@@ -128,6 +129,7 @@ class SettingsSrtlaServerStream : Named {
             stream.id = container.decode("id", UUID.randomUUID())
             stream.name = container.decode("name", baseName)
             stream.streamId = container.decode("streamId", "")
+            stream.srtPort = container.decode<UShort?>("srtPort", null)?.toInt()
             return stream
         }
     }
@@ -135,11 +137,13 @@ class SettingsSrtlaServerStream : Named {
     var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var streamId: String by Published("")
+    var srtPort: Int? by Published(null)
 
     fun encode(): JsonObject = encodeContainer {
         encode("id", id)
         encode("name", name)
         encode("streamId", streamId)
+        encode("srtPort", srtPort)
     }
 
     fun camera(): String {
@@ -151,6 +155,7 @@ class SettingsSrtlaServerStream : Named {
         new.id = id
         new.name = name
         new.streamId = streamId
+        new.srtPort = srtPort
         return new
     }
 
@@ -632,6 +637,136 @@ class SettingsWhepClient {
 
     object Serializer : KSerializer<SettingsWhepClient> by JsonObjectSerializer(
         "SettingsWhepClient",
+        { it.encode() },
+        { decode(it) },
+    )
+}
+
+@Serializable(with = SettingsMobcamClientStream.Serializer::class)
+class SettingsMobcamClientStream : Named {
+    companion object {
+        val baseName: String = localized("My stream")
+
+        fun decode(container: JsonObject): SettingsMobcamClientStream {
+            val stream = SettingsMobcamClientStream()
+            stream.id = container.decode("id", UUID.randomUUID())
+            stream.name = container.decode("name", baseName)
+            stream.serial = container.decode("serial", "")
+            stream.port = container.decode<UShort>("port", DefaultTcpPorts.mobcamStream.toUShort()).toInt()
+            stream.enabled = container.decode("enabled", false)
+            stream.latency = container.decode("latency", 100)
+            return stream
+        }
+    }
+
+    var id: UUID = UUID.randomUUID()
+    override var name: String by Published(baseName)
+    var serial: String by Published("")
+    var port: Int by Published(DefaultTcpPorts.mobcamStream.toInt())
+    var enabled: Boolean by Published(false)
+    var latency: Int by Published(100)
+
+    fun latencySeconds(): Double {
+        return latency.toDouble() / 1000
+    }
+
+    fun encode(): JsonObject = encodeContainer {
+        encode("id", id)
+        encode("name", name)
+        encode("serial", serial)
+        encode("port", port)
+        encode("enabled", enabled)
+        encode("latency", latency)
+    }
+
+    fun camera(): String {
+        return mobcamCamera(name)
+    }
+
+    object Serializer : KSerializer<SettingsMobcamClientStream> by JsonObjectSerializer(
+        "SettingsMobcamClientStream",
+        { it.encode() },
+        { decode(it) },
+    )
+}
+
+@Serializable(with = SettingsMobcamClientDevice.Serializer::class)
+class SettingsMobcamClientDevice {
+    companion object {
+        fun decode(container: JsonObject): SettingsMobcamClientDevice {
+            val device = SettingsMobcamClientDevice("", "")
+            device.serial = container.decode("serial", "")
+            device.name = container.decode("name", "")
+            return device
+        }
+    }
+
+    var serial: String = ""
+    var name: String = ""
+
+    fun encode(): JsonObject = encodeContainer {
+        encode("serial", serial)
+        encode("name", name)
+    }
+
+    constructor(serial: String, name: String) {
+        this.serial = serial
+        this.name = name
+    }
+
+    object Serializer : KSerializer<SettingsMobcamClientDevice> by JsonObjectSerializer(
+        "SettingsMobcamClientDevice",
+        { it.encode() },
+        { decode(it) },
+    )
+}
+
+@Serializable(with = SettingsMobcamClient.Serializer::class)
+class SettingsMobcamClient {
+    var streams: MutableList<SettingsMobcamClientStream> by PublishedList()
+    var knownDevices: MutableList<SettingsMobcamClientDevice> by PublishedList()
+
+    fun encode(): JsonObject = encodeContainer {
+        encode("streams", streams)
+        encode("knownDevices", knownDevices)
+    }
+
+    fun rememberDevice(serial: String, name: String) {
+        val device = knownDevices.firstOrNull { it.serial == serial }
+        if (device != null) {
+            if (device.name == name) {
+                return
+            }
+            device.name = name
+            knownDevices = knownDevices.toMutableList()
+        } else {
+            knownDevices.add(SettingsMobcamClientDevice(serial, name))
+        }
+    }
+
+    fun deviceName(serial: String): String? {
+        return knownDevices.firstOrNull { it.serial == serial }?.name
+    }
+
+    companion object {
+        fun decode(container: JsonObject): SettingsMobcamClient {
+            val client = SettingsMobcamClient()
+            client.streams = container.decode(
+                "streams",
+                ListSerializer(SettingsMobcamClientStream.serializer()),
+                emptyList(),
+            ).toMutableList()
+            client.knownDevices = container.decode(
+                "knownDevices",
+                ListSerializer(SettingsMobcamClientDevice.serializer()),
+                emptyList(),
+            ).toMutableList()
+            return client
+        }
+    }
+
+    object Serializer : KSerializer<SettingsMobcamClient> by JsonObjectSerializer(
+        "SettingsMobcamClient",
         { it.encode() },
         { decode(it) },
     )

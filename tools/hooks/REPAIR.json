@@ -51,6 +51,194 @@
       "old": "                toPixels(layoutSize.height, size.height),",
       "new": "                toPixels(layoutSize, size.height),",
       "occurrence": 1
+    },
+    {
+      "id": "HREP.8",
+      "file": "various/settings/SettingsScreenCapture.kt",
+      "scope": "class SettingsScreenCapture",
+      "op": "replace",
+      "old": "    fun setType(type: SettingsScreenCaptureType) {",
+      "new": "    @JvmName(\"updateType\") fun setType(type: SettingsScreenCaptureType) {",
+      "occurrence": 1
+    },
+    {
+      "id": "HREP.9",
+      "file": "various/model/Model.kt",
+      "op": "replace",
+      "old": "private val flameRedSubMessage = localized(\"Your device is hot and may overheat.\")",
+      "new": "internal val flameRedSubMessage = localized(\"Your device is hot and may overheat.\")",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.10",
+      "file": "various/model/Model.kt",
+      "op": "replace",
+      "old": "    private var inServiceBackground = false",
+      "new": "    internal var inServiceBackground = false",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.12",
+      "file": "various/model/Model.kt",
+      "op": "replace",
+      "old": "    private fun startGForceManager(drawnWidgets: List<SettingsWidget>) {",
+      "new": "    internal fun startGForceManager(drawnWidgets: List<SettingsWidget>) {",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.13",
+      "file": "various/settings/SettingsRemoteControl.kt",
+      "op": "replace",
+      "old": "    private var hasMigratedAssistant: Boolean = true,",
+      "new": "    internal var hasMigratedAssistant: Boolean = true,",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.14",
+      "file": "various/settings/SettingsGimbal.kt",
+      "op": "replace",
+      "old": "        private const val zoomSpeedDefault: Float = 50f",
+      "new": "        internal const val zoomSpeedDefault: Float = 50f",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.15",
+      "file": "various/settings/SettingsStream.kt",
+      "op": "replace",
+      "old": "    private var twitchShowFollows: Boolean? = null,",
+      "new": "    internal var twitchShowFollows: Boolean? = null,",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.16",
+      "file": "various/settings/SettingsScene.kt",
+      "op": "replace",
+      "old": "    private var verticalAlignment: SettingsVerticalAlignment by Published(verticalAlignment)",
+      "new": "    internal var verticalAlignment: SettingsVerticalAlignment by Published(verticalAlignment)",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.17",
+      "file": "various/settings/SettingsScene.kt",
+      "op": "replace",
+      "old": "    private val externalCameraName: String = \"\"",
+      "new": "    internal val externalCameraName: String = \"\"",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.18",
+      "file": "various/settings/SettingsScene.kt",
+      "scope": "class SettingsWidgetModularScoreboard",
+      "op": "replace",
+      "old": "        private const val baseTitle = \"⚽️\"",
+      "new": "        internal const val baseTitle = \"⚽️\"",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.19",
+      "file": "various/settings/Settings.kt",
+      "op": "replace",
+      "old": "    private var diskLuts: List<SettingsColorLut> by Published(diskLuts)",
+      "new": "    internal var diskLuts: List<SettingsColorLut> by Published(diskLuts)",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.20",
+      "file": "various/settings/Settings.kt",
+      "op": "replace",
+      "old": "private val defaultWheelCircumference = 2105",
+      "new": "internal val defaultWheelCircumference = 2105",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.21",
+      "file": "various/settings/Settings.kt",
+      "op": "replace",
+      "old": "    private var srtlaRelay: SettingsMoblink = SettingsMoblink(),",
+      "new": "    internal var srtlaRelay: SettingsMoblink = SettingsMoblink(),",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.22",
+      "file": "various/settings/Settings.kt",
+      "op": "replace",
+      "old": "    private var cyclingPowerDevicesMigrated: Boolean = false,",
+      "new": "    internal var cyclingPowerDevicesMigrated: Boolean = false,",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.23",
+      "file": "integrations/blacksharkcooler/BlackSharkCoolerDevice.kt",
+      "op": "replace",
+      "old": "    private fun adjustCoolerProfilePro4(thermalState: ProcessInfo.ThermalState) {",
+      "new": "    internal fun adjustCoolerProfilePro4(thermalState: ProcessInfo.ThermalState) {",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.24",
+      "file": "integrations/blacksharkcooler/BlackSharkCoolerDevice.kt",
+      "op": "replace",
+      "old": "    private fun setCustomModePro5(intensity: Int) {",
+      "new": "    internal fun setCustomModePro5(intensity: Int) {",
+      "occurrence": 1,
+      "note": "Private in Swift; the Android unit tests read it."
+    },
+    {
+      "id": "HREP.25",
+      "file": "integrations/gopro/GoProDevice.kt",
+      "scope": "class GoProDevice",
+      "op": "insert_after",
+      "anchor": "    private var state: GoProDeviceState = GoProDeviceState.idle",
+      "new": "    internal fun getState(): GoProDeviceState = state",
+      "note": "The Android unit tests read the state."
+    },
+    {
+      "id": "HREP.26",
+      "file": "remotecontrol/RemoteControlChatConfigValidation.kt",
+      "op": "replace",
+      "old": "        isValidChange(chat.textToSpeechSayVolume, new.textToSpeechSayVolume) { it.toDouble() in 0.3..1.0 } &&",
+      "new": "        isValidChange(chat.textToSpeechSayVolume, new.textToSpeechSayVolume) { it in 0.3f..1.0f } &&",
+      "note": "Swift compares a Float against a Float range; widening 0.6f to Double puts it above 0.6."
+    },
+    {
+      "id": "HREP.27",
+      "file": "remotecontrol/RemoteControlChatConfigValidation.kt",
+      "op": "replace",
+      "old": "        isValidChange(chat.textToSpeechRate, new.textToSpeechRate) { it.toDouble() in 0.3..0.6 } &&",
+      "new": "        isValidChange(chat.textToSpeechRate, new.textToSpeechRate) { it in 0.3f..0.6f } &&",
+      "note": "Swift compares a Float against a Float range; widening 0.6f to Double puts it above 0.6."
+    },
+    {
+      "id": "HREP.28",
+      "file": "media/haishinkit/media/audio/AudioUnit.kt",
+      "scope": "fun renderMixer",
+      "op": "replace",
+      "old": "            val sampleBuffer = block.buffer.replacePresentationTimeStamp(presentationTimeStamp)",
+      "new": "            val sampleBuffer = block.buffer.replacePresentationTimeStamp(presentationTimeStamp).also { it.data = it.data.copyOf() }",
+      "note": "Swift makeSampleBuffer copies the samples. The mixer writes its next block into the same array."
+    },
+    {
+      "id": "HREP.29",
+      "file": "various/settings/SettingsStream.kt",
+      "scope": "class SettingsStreamReplay",
+      "op": "insert_after",
+      "anchor": "            if (!replay.centerOffsetMigrated) {",
+      "new": "                replay.layout = replay.layout.resettingCenterOffsets()",
+      "note": "Swift calls layout.resetCenterOffsets() here; the translation drops the line because the Kotlin layout is immutable."
     }
   ]
 }

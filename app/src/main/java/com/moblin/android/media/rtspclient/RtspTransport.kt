@@ -18,8 +18,6 @@ private val rtspEndOfHeaders = byteArrayOf(0xD, 0xA, 0xD, 0xA)
 interface RtspTransportDelegate {
     fun rtspTransportConnected()
 
-    fun rtspTransportDisconnected()
-
     fun rtspTransportReceivedRtspMessage(header: ByteArray, content: ByteArray?)
 
     fun rtspTransportReceivedRtpPacket(packet: ByteArray)

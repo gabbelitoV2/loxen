@@ -380,6 +380,9 @@ fun StreamWizardNetworkSetupDirectSettingsView(
                 }
             }
 
+            WizardPlatform.doink -> {
+            }
+
             WizardPlatform.custom -> {
             }
 

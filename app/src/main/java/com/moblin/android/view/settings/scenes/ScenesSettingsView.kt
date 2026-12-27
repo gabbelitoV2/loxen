@@ -335,23 +335,21 @@ fun ScenesSettingsView(
         ScenesListView(model = model, database = database, onNavigate = onNavigate)
         OpenSceneEditorButtonView(model = model)
         WidgetsSettingsView(database = database)
-        if (database.showAllSettings) {
-            SceneSwitching(
-                model = model,
-                database = database,
-                debug = database.debug,
-                onNavigate = onNavigate,
-            )
-            AutoSwitchersSettingsView(
-                autoSceneSwitchers = database.autoSceneSwitchers,
-                showSelector = true,
-            )
-            DisconnectProtectionSettingsView(
-                database = database,
-                disconnectProtection = database.disconnectProtection,
-            )
-            RemoteSceneView(model = model)
-            GraphicsView(model = model, database = database, onNavigate = onNavigate)
-        }
+        SceneSwitching(
+            model = model,
+            database = database,
+            debug = database.debug,
+            onNavigate = onNavigate,
+        )
+        AutoSwitchersSettingsView(
+            autoSceneSwitchers = database.autoSceneSwitchers,
+            showSelector = true,
+        )
+        DisconnectProtectionSettingsView(
+            database = database,
+            disconnectProtection = database.disconnectProtection,
+        )
+        RemoteSceneView(model = model)
+        GraphicsView(model = model, database = database, onNavigate = onNavigate)
     }
 }

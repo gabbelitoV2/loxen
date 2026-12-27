@@ -14,10 +14,10 @@ import com.moblin.android.media.haishinkit.media.processorPipelineQueue
 import com.moblin.android.media.haishinkit.media.video.VideoEffect
 import com.moblin.android.media.haishinkit.media.video.VideoEffectDetectionsMode
 import com.moblin.android.media.haishinkit.media.video.VideoEffectInfo
+import com.moblin.android.media.haishinkit.media.video.VideoEffectVideoSource
 import com.moblin.android.platform.avfoundation.AVSpeechSynthesisVoice
 import com.moblin.android.platform.avfoundation.AVSpeechUtterance
 import com.moblin.android.platform.core.ContinuousClock
-import com.moblin.android.platform.coregraphics.CGAffineTransform
 import com.moblin.android.platform.coregraphics.CGPoint
 import com.moblin.android.platform.coregraphics.CGRect
 import com.moblin.android.platform.coregraphics.CGSize
@@ -46,12 +46,7 @@ import com.moblin.android.streamingplatforms.twitch.TwitchEventSubNotificationCh
 import com.moblin.android.streamingplatforms.twitch.TwitchEventSubNotificationChannelSubscriptionUpgradeEvent
 import com.moblin.android.various.ChatPostSegment
 import com.moblin.android.various.TextToSpeechVoice
-import com.moblin.android.various.calcBoundingBox
-import com.moblin.android.various.calcFaceAngle
 import com.moblin.android.various.makeChatPostTextSegments
-import com.moblin.android.various.rotateFace
-import com.moblin.android.various.rotatePoint
-import com.moblin.android.various.stableBoundingBox
 import com.moblin.android.various.settings.SettingsAlertsMediaGalleryItem
 import com.moblin.android.various.settings.SettingsFontDesign
 import com.moblin.android.various.settings.SettingsFontWeight
@@ -80,7 +75,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.moblin.android.various.AudioPlayer
 import com.moblin.android.various.SpeechSynthesizer
-import com.moblin.android.videoeffects.scaled
 import com.moblin.android.videoeffects.translated
 import com.moblin.android.common.various.uiColor
 
@@ -131,8 +125,6 @@ sealed class AlertsEffectAlert {
     data class ChatBotCommand(val command: String, val name: String) : AlertsEffectAlert()
 
     data class SpeechToTextString(val id: UUID) : AlertsEffectAlert()
-
-    object QuickButton : AlertsEffectAlert()
 }
 
 interface AlertsEffectDelegate {
@@ -167,8 +159,6 @@ private class Pipeline {
     }
 }
 
-private data class FacePlacement(val center: CGPoint, val height: Double, val rotation: Double)
-
 class AlertsEffect(
     private var settings: SettingsWidgetAlerts,
     delegate: AlertsEffectDelegate,
@@ -198,9 +188,9 @@ class AlertsEffect(
     private var moblinCloudTipMedia = AlertsEffectMedia()
     private var chatBotCommandsMedias: MutableList<AlertsEffectMedia> = mutableListOf()
     private var speechToTextStringsMedias: MutableList<AlertsEffectMedia> = mutableListOf()
-    private var quickButtonMedias = AlertsEffectMedia()
     private var aiBaseUrl: URI? = null
     private var pipeline = Pipeline()
+    private var faceAlertImage: EffectImageCiImage? = null
     private var messageLineView: ChatLineUiView? = null
 
     init {
@@ -209,7 +199,7 @@ class AlertsEffect(
 
     override fun needsFaceDetections(interval: Double): VideoEffectDetectionsMode {
         return if (pipeline.landmarkSettings != null) {
-            VideoEffectDetectionsMode.Now(null)
+            videoSourcesDetectionsMode()
         } else {
             VideoEffectDetectionsMode.Off
         }
@@ -217,17 +207,13 @@ class AlertsEffect(
 
     override fun execute(image: CIImage, info: VideoEffectInfo): CIImage {
         val (alertImage, messageImage) = getNext(info.presentationTimeStamp / 1_000_000.0)
+        faceAlertImage = null
         if (alertImage == null || messageImage == null) {
             return image
         }
-        val landmarkSettings = pipeline.landmarkSettings
-        return if (landmarkSettings != null) {
-            executePositionFace(
-                image,
-                info.sceneFaceDetections(),
-                alertImage.getCiImage(),
-                landmarkSettings,
-            )
+        return if (pipeline.landmarkSettings != null) {
+            faceAlertImage = alertImage
+            super.execute(image, info)
         } else {
             executePositionScene(
                 image,
@@ -240,17 +226,13 @@ class AlertsEffect(
 
     override fun executeMetalPetal(image: MTIImage, info: VideoEffectInfo): MTIImage {
         val (alertImage, messageImage) = getNext(info.presentationTimeStamp / 1_000_000.0)
+        faceAlertImage = null
         if (alertImage == null || messageImage == null) {
             return image
         }
-        val landmarkSettings = pipeline.landmarkSettings
-        return if (landmarkSettings != null) {
-            executePositionFaceMetalPetal(
-                image,
-                info.sceneFaceDetections(),
-                alertImage.getMetalPetalImage(),
-                landmarkSettings,
-            )
+        return if (pipeline.landmarkSettings != null) {
+            faceAlertImage = alertImage
+            super.executeMetalPetal(image, info)
         } else {
             executePositionSceneMetalPetal(
                 image,
@@ -259,6 +241,36 @@ class AlertsEffect(
                 pipeline.layout,
             )
         }
+    }
+
+    override fun executeVideoSource(
+        image: CIImage,
+        videoSource: VideoEffectVideoSource,
+        info: VideoEffectInfo,
+    ): CIImage {
+        val alertImage = faceAlertImage ?: return image
+        val landmarkSettings = pipeline.landmarkSettings ?: return image
+        return executePositionFace(
+            image,
+            info.faceDetections(videoSource.id),
+            alertImage.getCiImage(),
+            landmarkSettings,
+        )
+    }
+
+    override fun executeVideoSourceMetalPetal(
+        image: MTIImage,
+        videoSource: VideoEffectVideoSource,
+        info: VideoEffectInfo,
+    ): MTIImage {
+        val alertImage = faceAlertImage ?: return image
+        val landmarkSettings = pipeline.landmarkSettings ?: return image
+        return executePositionFaceMetalPetal(
+            image,
+            info.faceDetections(videoSource.id),
+            alertImage.getMetalPetalImage(),
+            landmarkSettings,
+        )
     }
 
     override fun isEnabled(): Boolean {
@@ -271,7 +283,6 @@ class AlertsEffect(
         setMoblinCloudSettings(moblinCloud = settings.moblinCloud)
         setChatBotSettings(settings = settings)
         setSpeechToTextSettings(settings = settings)
-        setQuickButtonSettings(alert = settings.quickButton)
         aiBaseUrl = runCatching { URI(settings.ai.baseUrl) }.getOrNull()
         this.settings = settings
     }
@@ -287,18 +298,8 @@ class AlertsEffect(
     }
 
     fun play(alert: AlertsEffectAlert) {
-        if (!shouldAppendAlert(alert = alert)) {
-            return
-        }
         alertsQueue.addLast(alert)
         tryPlayNextAlert()
-    }
-
-    private fun shouldAppendAlert(alert: AlertsEffectAlert): Boolean {
-        if (alert !is AlertsEffectAlert.QuickButton) {
-            return true
-        }
-        return !isPlaying
     }
 
     private fun setChatBotSettings(settings: SettingsWidgetAlerts) {
@@ -351,7 +352,6 @@ class AlertsEffect(
             is AlertsEffectAlert.ChatBotCommand ->
                 playChatBotCommand(command = alert.command, name = alert.name)
             is AlertsEffectAlert.SpeechToTextString -> playSpeechToTextString(id = alert.id)
-            is AlertsEffectAlert.QuickButton -> playQuickButton()
         }
     }
 
@@ -580,7 +580,7 @@ class AlertsEffect(
         if (existing != null) {
             return existing
         }
-        val lineView = ChatLineUiView(AppDelegate.context)
+        val lineView = ChatLineUiView(AppDelegate.context, imageScale = 1f)
         val weakSelf = java.lang.ref.WeakReference(this)
         lineView.onImageLoaded = { weakSelf.get()?.updateMessageImage() }
         messageLineView = lineView
@@ -606,53 +606,14 @@ class AlertsEffect(
         }
     }
 
-    private fun isInRectangle(
-        x: Double,
-        y: Double,
-        rectangle: AlertsEffectBackgroundLandmarkRectangle,
-    ): Boolean {
-        return x > rectangle.topLeftX && x < rectangle.bottomRightX && y > rectangle.topLeftY &&
-            y < rectangle.bottomRightY
-    }
-
-    private fun calculateLandmark(settings: SettingsWidgetAlertsAlert): AlertsEffectFaceLandmark {
-        val centerX = settings.facePosition.x + settings.facePosition.width / 2
-        val centerY = settings.facePosition.y + settings.facePosition.height / 2
-        return if (isInRectangle(centerX, centerY, alertsEffectBackgroundLeftEyeRectangle)) {
-            AlertsEffectFaceLandmark.leftEye
-        } else if (isInRectangle(centerX, centerY, alertsEffectBackgroundRightEyeRectangle)) {
-            AlertsEffectFaceLandmark.rightEye
-        } else if (isInRectangle(centerX, centerY, alertsEffectBackgroundMouthRectangle)) {
-            AlertsEffectFaceLandmark.mouth
-        } else {
-            AlertsEffectFaceLandmark.face
-        }
-    }
-
     private fun calculateLandmarkSettings(
         settings: SettingsWidgetAlertsAlert,
     ): AlertsEffectLandmarkSettings? {
-        if (settings.positionType != SettingsWidgetAlertPositionType.face) {
-            return null
+        return if (settings.positionType == SettingsWidgetAlertPositionType.face) {
+            calculateAlertsEffectLandmarkSettings(facePosition = settings.facePosition)
+        } else {
+            null
         }
-        val landmark = calculateLandmark(settings = settings)
-        val centerX = settings.facePosition.x + settings.facePosition.width / 2
-        val centerY = settings.facePosition.y + settings.facePosition.height / 2
-        val landmarkRectangle = when (landmark) {
-            AlertsEffectFaceLandmark.face -> alertsEffectBackgroundFaceRectangle
-            AlertsEffectFaceLandmark.leftEye -> alertsEffectBackgroundLeftEyeRectangle
-            AlertsEffectFaceLandmark.rightEye -> alertsEffectBackgroundRightEyeRectangle
-            AlertsEffectFaceLandmark.mouth -> alertsEffectBackgroundMouthRectangle
-        }
-        val x = (centerX - landmarkRectangle.topLeftX) / landmarkRectangle.width()
-        val y = (centerY - landmarkRectangle.topLeftY) / landmarkRectangle.height()
-        val height = settings.facePosition.height / alertsEffectBackgroundFaceRectangle.height()
-        return AlertsEffectLandmarkSettings(
-            landmark = landmark,
-            height = height,
-            centerX = x,
-            centerY = y,
-        )
     }
 
     private fun getNext(
@@ -678,68 +639,6 @@ class AlertsEffect(
         }
     }
 
-    private fun calcFacePlacement(
-        detection: VNFaceObservation,
-        imageSize: CGSize,
-        landmarkSettings: AlertsEffectLandmarkSettings,
-    ): FacePlacement? {
-        val rotationAngle = detection.calcFaceAngle(imageSize = imageSize)
-        val boundingBox = rotationAngle?.let {
-            detection.stableBoundingBox(imageSize = imageSize, rotationAngle = it)
-        }
-        if (rotationAngle == null || boundingBox == null) {
-            return null
-        }
-        val faceMinX = boundingBox.minX
-        val faceMaxY = boundingBox.maxY
-        val faceWidth = boundingBox.width
-        val faceHeight = boundingBox.height
-        val alertImageHeight = faceHeight * landmarkSettings.height
-        var centerX = 0.0
-        var centerY = 0.0
-        when (landmarkSettings.landmark) {
-            AlertsEffectFaceLandmark.face -> {
-                centerX = faceMinX + landmarkSettings.centerX * faceWidth
-                centerY = faceMaxY - landmarkSettings.centerY * faceHeight
-            }
-            AlertsEffectFaceLandmark.leftEye -> {
-                val leftEye = detection.landmarks?.leftEye ?: return null
-                val points = rotateFace(
-                    allPoints = leftEye.pointsInImage(imageSize = imageSize),
-                    rotationAngle = -rotationAngle,
-                )
-                val eyeBoundingBox = calcBoundingBox(points = points) ?: return null
-                centerX = eyeBoundingBox.minX + landmarkSettings.centerX * eyeBoundingBox.width
-                centerY = eyeBoundingBox.minY - landmarkSettings.centerY * eyeBoundingBox.height
-            }
-            AlertsEffectFaceLandmark.rightEye -> {
-                val rightEye = detection.landmarks?.rightEye ?: return null
-                val points = rotateFace(
-                    allPoints = rightEye.pointsInImage(imageSize = imageSize),
-                    rotationAngle = -rotationAngle,
-                )
-                val eyeBoundingBox = calcBoundingBox(points = points) ?: return null
-                centerX = eyeBoundingBox.minX + landmarkSettings.centerX * eyeBoundingBox.width
-                centerY = eyeBoundingBox.minY - landmarkSettings.centerY * eyeBoundingBox.height
-            }
-            AlertsEffectFaceLandmark.mouth -> {
-                val outerLips = detection.landmarks?.outerLips ?: return null
-                val points = rotateFace(
-                    allPoints = outerLips.pointsInImage(imageSize = imageSize),
-                    rotationAngle = -rotationAngle,
-                )
-                val lipsBoundingBox = calcBoundingBox(points = points) ?: return null
-                centerX = lipsBoundingBox.minX + landmarkSettings.centerX * lipsBoundingBox.width
-                centerY = lipsBoundingBox.minY - landmarkSettings.centerY * lipsBoundingBox.height
-            }
-        }
-        return FacePlacement(
-            center = CGPoint(x = centerX, y = centerY),
-            height = alertImageHeight,
-            rotation = rotationAngle,
-        )
-    }
-
     private fun executePositionFace(
         image: CIImage,
         faceDetections: List<VNFaceObservation>?,
@@ -751,24 +650,12 @@ class AlertsEffect(
         }
         var outputImage = image
         for (detection in faceDetections) {
-            val placement = calcFacePlacement(
+            val placement = calcAlertsEffectFacePlacement(
                 detection = detection,
                 imageSize = image.extent.size,
                 landmarkSettings = landmarkSettings,
             ) ?: continue
-            val scale = placement.height / alertImage.extent.height
-            val moblinImage = alertImage.scaled(x = scale, y = scale)
-            val centerPoint = rotatePoint(
-                point = CGPoint(
-                    x = placement.center.x - moblinImage.extent.midX,
-                    y = placement.center.y - moblinImage.extent.midY,
-                ),
-                alpha = placement.rotation,
-            )
-            outputImage = moblinImage
-                .transformed(by = CGAffineTransform(rotationAngle = placement.rotation))
-                .translated(x = centerPoint.x, y = centerPoint.y)
-                .composited(over = outputImage)
+            outputImage = compositeAlertsEffectFaceImage(alertImage, placement, outputImage)
         }
         return outputImage.cropped(to = image.extent)
     }
@@ -784,34 +671,12 @@ class AlertsEffect(
         }
         val imageSize = image.extent.size
         val layers: List<MTILayer> = faceDetections.mapNotNull { detection ->
-            val placement = calcFacePlacement(
+            val placement = calcAlertsEffectFacePlacement(
                 detection = detection,
                 imageSize = imageSize,
                 landmarkSettings = landmarkSettings,
             ) ?: return@mapNotNull null
-            val scale = placement.height / alertImage.extent.height
-            val size = CGSize(width = alertImage.extent.width * scale, height = placement.height)
-            val centerPoint = rotatePoint(
-                point = CGPoint(
-                    x = placement.center.x - size.width / 2,
-                    y = placement.center.y - size.height / 2,
-                ),
-                alpha = placement.rotation,
-            )
-            val rotatedCenter = rotatePoint(
-                point = CGPoint(x = size.width / 2, y = size.height / 2),
-                alpha = placement.rotation,
-            )
-            val center = CGPoint(
-                x = rotatedCenter.x + centerPoint.x,
-                y = rotatedCenter.y + centerPoint.y,
-            )
-            MTILayer(
-                content = alertImage,
-                position = CGPoint(x = center.x, y = imageSize.height - center.y),
-                size = size,
-                rotation = (-placement.rotation).toFloat(),
-            )
+            makeAlertsEffectFaceLayer(alertImage, imageSize, placement)
         }
         if (layers.isEmpty()) {
             return image
@@ -1185,23 +1050,6 @@ class AlertsEffect(
             username = name,
             message = text,
             settings = settings.moblinCloud.tips,
-        )
-    }
-
-    private fun setQuickButtonSettings(alert: SettingsWidgetAlertsAlert) {
-        quickButtonMedias.update(alert, mediaStorage, bundledImages, bundledSounds)
-    }
-
-    private fun playQuickButton() {
-        if (!settings.quickButton.enabled) {
-            return
-        }
-        play(
-            media = quickButtonMedias,
-            username = "",
-            message = "",
-            settings = settings.quickButton,
-            delayAfterPlaying = 0.0,
         )
     }
 }

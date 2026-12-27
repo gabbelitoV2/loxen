@@ -22,13 +22,12 @@ private class BlackSharkCoolerDeviceDelegateImpl(private val model: Model) : Bla
 private val mainScope = CoroutineScope(Dispatchers.Main)
 
 fun Model.enableBlackSharkDevice(device: SettingsBlackSharkCoolerDevice) {
-    val peripheralId = device.bluetoothPeripheralId ?: return
-    if (!blackSharkCoolerDevices.containsKey(peripheralId)) {
+    if (!blackSharkCoolerDevices.containsKey(device.id)) {
         val blackSharkCoolerDevice = BlackSharkCoolerDevice()
         blackSharkCoolerDevice.delegate = BlackSharkCoolerDeviceDelegateImpl(this)
-        blackSharkCoolerDevices[peripheralId] = blackSharkCoolerDevice
+        blackSharkCoolerDevices[device.id] = blackSharkCoolerDevice
     }
-    blackSharkCoolerDevices[peripheralId]?.start(deviceId = peripheralId)
+    blackSharkCoolerDevices[device.id]?.start(deviceId = device.bluetoothPeripheralId)
 }
 
 fun Model.disableBlackSharkCoolerDevice(device: SettingsBlackSharkCoolerDevice) {

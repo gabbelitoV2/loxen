@@ -19,10 +19,10 @@ import com.moblin.android.platform.swiftui.*
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.SettingsWhepClient
 import com.moblin.android.various.settings.SettingsWhepClientStream
-import com.moblin.android.various.utils.makeUniqueName
 import com.moblin.android.view.settings.streams.stream.GrayTextView
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.CreateButtonView
+import com.moblin.android.view.utils.CreateNameUrlSheetView
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
 import com.moblin.android.various.model.reloadWhepClient
 import com.moblin.android.various.model.updateWhepVideoSourcesAndMics
@@ -80,6 +80,7 @@ fun WhepClientSettingsDestinationView(
     whepClient: SettingsWhepClient,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
+    val presentingCreate = remember { mutableStateOf(false) }
     Form(title = "WHEP client") {
         Section {
             Text(
@@ -118,13 +119,24 @@ fun WhepClientSettingsDestinationView(
                 }
             }
             CreateButtonView {
-                val stream = SettingsWhepClientStream()
-                stream.name = makeUniqueName(
-                    name = SettingsWhepClientStream.baseName,
-                    existingNames = whepClient.streams,
-                )
-                whepClient.streams.add(stream)
-                model.updateWhepVideoSourcesAndMics()
+                presentingCreate.value = true
+            }
+            Sheet(isPresented = presentingCreate) {
+                CreateNameUrlSheetView(
+                    title = "Create stream",
+                    existingItems = whepClient.streams,
+                    baseName = SettingsWhepClientStream.baseName,
+                    placeholder = "http://foo.com/whep",
+                    allowedSchemes = listOf("http", "https"),
+                    examples = emptyList(),
+                    presenting = presentingCreate,
+                ) { name, url ->
+                    val stream = SettingsWhepClientStream()
+                    stream.name = name
+                    stream.url = url
+                    whepClient.streams.add(stream)
+                    model.updateWhepVideoSourcesAndMics()
+                }
             }
         }
     }

@@ -15,6 +15,7 @@ open class SrtServer(
     private val colorRange: SettingsStreamColorRange,
     private val port: Int,
     private val srtlaPatches: Boolean,
+    private val streamId: String? = null,
 ) {
     var srtlaServer: SrtlaServer? = null
 
@@ -55,10 +56,21 @@ open class SrtServer(
         while (true) {
             Log.i(TAG, "srt-server: $port: Waiting for client to connect.")
             val clientSocket = accept()
-            val streamId = getStreamId(clientSocket)
+            val streamId = this.streamId ?: getStreamId(clientSocket)
             val srtlaServer = this.srtlaServer
-            val stream = srtlaServer?.settings?.streams?.firstOrNull { it.streamId == streamId }
-            if (srtlaServer == null || stream == null || srtlaServer.connectedStreamIds.value.contains(streamId)) {
+            val stream = srtlaServer?.settings?.streams?.firstOrNull {
+                it.streamId == streamId && (it.srtPort == null || it.srtPort == port)
+            }
+            var inserted = false
+            if (srtlaServer != null && stream != null) {
+                srtlaServer.connectedStreamIds.mutate {
+                    if (!it.value.contains(streamId)) {
+                        it.value = it.value + streamId
+                        inserted = true
+                    }
+                }
+            }
+            if (srtlaServer == null || stream == null || !inserted) {
                 SrtNative.srt_close(clientSocket)
                 Log.i(TAG, "srt-server: $port: Client with stream id '$streamId' denied.")
                 continue
@@ -67,7 +79,6 @@ open class SrtServer(
             val cameraId = stream.id
             val name = stream.camera()
             startBlockingThread(name = "com.eerimoq.Moblin.SrtClient") {
-                srtlaServer.connectedStreamIds.mutate { it.value = it.value + streamId }
                 srtlaServer.clientConnected(cameraId = cameraId, name = name)
                 SrtServerClient(
                     server = this@SrtServer,
@@ -76,7 +87,7 @@ open class SrtServer(
                     softwareDecoding = softwareDecoding,
                     colorRange = colorRange,
                 ).run(clientSocket = clientSocket)
-                srtlaServer.connectedStreamIds.mutate { it.value = it.value.filterNot { id -> id == streamId } }
+                srtlaServer.connectedStreamIds.mutate { it.value = it.value - streamId }
                 srtlaServer.clientDisconnected(cameraId = cameraId, name = name)
                 Log.i(TAG, "srt-server: $port: Closed client.")
             }

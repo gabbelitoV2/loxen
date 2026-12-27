@@ -6,35 +6,23 @@ import androidx.compose.runtime.Composable
 fun SizeEditView(
     number: Double,
     onNumberChange: (Double) -> Unit,
-    value: String,
-    onValueChange: (String) -> Unit,
+    zero: Double = 0.0,
+    total: Double,
     onSubmit: () -> Unit,
-    numericInput: Boolean,
-    onNumericInputChange: (Boolean) -> Unit,
+    onEditing: (Boolean) -> Unit = { _ -> },
 ) {
-    fun submit(value: String): String {
-        val parsed = value.toDoubleOrNull()
-        if (parsed != null) {
-            val clamped = parsed.coerceIn(1.0, 100.0)
-            onSubmit()
-            return clamped.toString()
-        }
-        return value
-    }
-
     ValueEditCompactView(
+        title = "Size",
         number = number,
         onNumberChange = onNumberChange,
-        value = value,
-        onValueChange = onValueChange,
         minimum = 1.0,
         maximum = 100.0,
-        onSubmit = { submit(it) },
-        numericInput = numericInput,
-        onNumericInputChange = onNumericInputChange,
+        zero = zero,
+        total = total,
+        onSubmit = onSubmit,
         incrementImageName = "square.resize.up",
         decrementImageName = "square.resize.down",
         mirror = false,
-        increment = 1.0 / 15.0,
+        onEditing = onEditing,
     )
 }

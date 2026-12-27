@@ -222,7 +222,7 @@ class ControlsCodableSuite {
         assertEquals(
             """{"id":"${upper(action.id)}","function":null,"sceneId":null,"sceneIds":[],""" +
                 """"autoSceneSwitcherId":null,"zoomX":1.0,"gimbalPresetId":null,"chatMessage":"",""" +
-                """"notificationMessage":"","delay":3.0,"macroId":null,"djiDevices":[],"filters":[],"record":true,"mute":true,""" +
+                """"notificationMessage":"","soundId":null,"delay":3.0,"macroId":null,"djiDevices":[],"filters":[],"record":true,"mute":true,""" +
                 """"torch":true,"reaction":{"fireworks":{}},"ifValue":"","ifComparison":"=",""" +
                 """"ifOtherValue":"","ifRunCount":1,"event":"Twitch follow","eventMinimumAmount":0,""" +
                 """"eventText":"","eventSceneId":null}""",
@@ -254,8 +254,8 @@ class ControlsCodableSuite {
         val key = SettingsKeyboardKey()
         key.key = "k"
         assertEquals(
-            """{"id":"${upper(key.id)}","key":"k","function":"Unused","sceneId":null,"widgetId":null,""" +
-                """"gimbalPresetId":null,"gimbalMotion":{"kapow":{}},"macroId":null,"streamDeckLayoutId":null}""",
+            """{"id":"${upper(key.id)}","key":"k","global":false,"function":"Unused","sceneId":null,"widgetId":null,""" +
+                """"gimbalPresetId":null,"gimbalMotion":{"kapow":{}},"macroId":null,"streamDeckLayoutId":null,"soundId":null}""",
             toJson(SettingsKeyboardKey.serializer(), key),
         )
         val controller = SettingsGameController()
@@ -843,6 +843,7 @@ class ControlsCodableSuite {
                 "gimbalMotion",
                 "macroId",
                 "streamDeckLayoutId",
+                "soundId",
             ),
             keysOf(SettingsStreamDeckKey.serializer(), SettingsStreamDeckKey()),
         )
@@ -850,7 +851,7 @@ class ControlsCodableSuite {
             listOf("id", "name", "model", "keys"),
             keysOf(SettingsStreamDeckLayout.serializer(), SettingsStreamDeckLayout()),
         )
-        assertEquals(listOf("keys"), keysOf(SettingsKeyboard.serializer(), SettingsKeyboard()))
+        assertEquals(listOf("keys", "globalControl", "globalOption", "globalShift", "globalCommand"), keysOf(SettingsKeyboard.serializer(), SettingsKeyboard()))
         assertEquals(
             listOf("id", "name", "enabled", "port", "relay"),
             keysOf(SettingsRemoteControlAssistant.serializer(), SettingsRemoteControlAssistant()),

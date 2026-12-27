@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import com.moblin.android.platform.video.CVPixelBuffer as Image
 import android.media.MediaFormat
 import com.moblin.android.platform.log.Log
+import com.moblin.android.platform.coregraphics.CGSize
 import android.util.Size
 import com.moblin.android.media.MediaSample
 import com.moblin.android.media.haishinkit.codec.audio.AudioEncoder
@@ -12,6 +13,8 @@ import com.moblin.android.media.haishinkit.codec.audio.AudioEncoderSettings
 import com.moblin.android.media.haishinkit.codec.video.VideoEncoder
 import com.moblin.android.media.haishinkit.codec.video.VideoEncoderDelegate
 import com.moblin.android.media.haishinkit.codec.video.VideoEncoderSettings
+import com.moblin.android.media.haishinkit.media.audio.AudioMixerSettings
+import com.moblin.android.media.haishinkit.media.audio.AudioMixerStatus
 import com.moblin.android.media.haishinkit.media.audio.AudioUnit
 import com.moblin.android.media.haishinkit.media.audio.AudioUnitAttachParams
 import com.moblin.android.media.haishinkit.media.video.PreviewView
@@ -31,11 +34,13 @@ import kotlinx.coroutines.launch
 
 interface ProcessorDelegate {
     fun streamAudioLevel(audioLevel: Float, numberOfAudioChannels: Int, sampleRate: Double)
+    fun streamAudioMixerStatus(status: AudioMixerStatus)
     fun streamLowFpsImage(lowFpsImage: ByteArray?, frameNumber: Long)
     fun streamVideoAttachCameraError()
     fun streamVideoCaptureSessionError(message: String)
     fun streamVideoBufferedVideoReady(cameraId: UUID)
     fun streamVideoBufferedVideoRemoved(cameraId: UUID)
+    fun streamVideoBufferedVideoSize(cameraId: UUID, size: CGSize)
     fun streamVideoFps(fps: Int)
     fun streamVideoEncoderResolution(resolution: Size)
     fun streamRecorderInitSegment(data: ByteArray)
@@ -66,10 +71,14 @@ class Processor(val delegate: ProcessorDelegate, colorRange: SettingsStreamColor
     VideoEncoderDelegate,
     RecorderDelegate {
     val audio = AudioUnit()
+    private var audioMixerSettings: AudioMixerSettings? = null
     val video: VideoUnit
     val recorder = Recorder()
     private val streams = mutableListOf<Stream>()
     private val driftTrackers = mutableMapOf<UUID, DriftTracker>()
+    private var macScreenCaptures = mutableMapOf<UUID, MacScreenCapturing>()
+    private var sceneMacScreenCaptureTargets: List<MacScreenCaptureTarget> = emptyList()
+    private var micMacScreenCaptureTargets: List<MacScreenCaptureTarget> = emptyList()
 
     init {
         video = VideoUnit(colorRange = colorRange)
@@ -128,19 +137,30 @@ class Processor(val delegate: ProcessorDelegate, colorRange: SettingsStreamColor
     }
 
     fun setHasAudio(value: Boolean) {
-        processorControlQueue.launch {
-            audio.muted = !value
-        }
+        audio.setMuted(muted = !value)
     }
 
     fun setAudioGain(gain: Float) {
-        processorControlQueue.launch {
-            audio.gain = gain
-        }
+        audio.setGain(gain = gain)
     }
 
     fun setAudioDelay(delay: Double) {
         audio.setDelay(delay)
+    }
+
+    fun setAudioMixer(settings: AudioMixerSettings?) {
+        if (settings == audioMixerSettings) {
+            return
+        }
+        audioMixerSettings = settings
+        audio.setAudioMixer(settings)
+    }
+
+    fun setMacScreenCaptureMics(targets: List<MacScreenCaptureTarget>) {
+        processorControlQueue.launch {
+            micMacScreenCaptureTargets = targets
+            updateMacScreenCaptures()
+        }
     }
 
     fun setAudioEncoderSettings(settings: AudioEncoderSettings) {
@@ -403,7 +423,12 @@ class Processor(val delegate: ProcessorDelegate, colorRange: SettingsStreamColor
     }
 
     private fun attachCameraInternal(params: VideoUnitAttachParams) {
+        sceneMacScreenCaptureTargets = emptyList()
+        updateMacScreenCaptures()
         video.attach(params)
+    }
+
+    private fun updateMacScreenCaptures() {
     }
 
     private fun attachAudioInternal(params: AudioUnitAttachParams) {

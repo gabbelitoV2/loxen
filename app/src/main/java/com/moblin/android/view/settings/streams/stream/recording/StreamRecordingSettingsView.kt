@@ -38,25 +38,12 @@ import com.moblin.android.various.settings.SettingsStreamRecording
 import com.moblin.android.various.settings.SettingsStreamResolution
 import com.moblin.android.various.utils.makeRecordingPath
 import com.moblin.android.view.settings.streams.stream.GrayTextView
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.HCenter
 import com.moblin.android.view.utils.TextEditView
 import com.moblin.android.view.utils.TextItemLocalizedView
 import com.moblin.android.various.model.reloadStreamIfEnabled
 import com.moblin.android.various.model.setCleanRecordings
-
-@Composable
-private fun PickerView(model: Model = LocalModel.current) {
-    val launcher = com.moblin.android.platform.DocumentPicker.rememberLauncher(
-        contract = ActivityResultContracts.OpenDocumentTree(),
-    ) { uri ->
-        if (uri != null) {
-            model.onDocumentPickerUrl?.invoke(uri.toString())
-        }
-    }
-    LaunchedEffect(Unit) {
-        launcher.launch(null)
-    }
-}
 
 private fun getRecordingPath(recordingPath: ByteArray): String {
     return makeRecordingPath(recordingPath = recordingPath) ?: localized("Disk not connected?")
@@ -119,7 +106,7 @@ fun RecordingPathFormView(recording: SettingsStreamRecording, model: Model = Loc
     }
     if (showPicker) {
         Sheet(onDismissRequest = { showPicker = false }) {
-            PickerView(model = model)
+            DocumentPickerView(model = model, types = listOf("folder"), asCopy = false)
         }
     }
 }

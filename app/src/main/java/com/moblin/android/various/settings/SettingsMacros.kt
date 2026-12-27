@@ -64,9 +64,20 @@ enum class SettingsReaction(val rawValue: String) {
     SPARKLE("sparkle"),
     POPE("pope"),
     PIZZA_CHEF("pizzachef"),
-    POOP("poop");
+    CLOWN("clown"),
+    POOP("poop"),
+    DRAGON("dragon"),
+    MEGA_COOK("megacook"),
+    SWARM_IT("swarmit");
 
     fun toSystem(): Any? = null
+
+    fun isApple(): Boolean {
+        return when (this) {
+            FIREWORKS, BALLOONS, HEARTS, CONFETTI, LASERS, RAIN -> true
+            else -> false
+        }
+    }
 
     override fun toString(): String {
         return when (this) {
@@ -80,7 +91,31 @@ enum class SettingsReaction(val rawValue: String) {
             SPARKLE -> localized("Sparkle")
             POPE -> localized("Pope")
             PIZZA_CHEF -> localized("Pizza chef")
+            CLOWN -> localized("Clown")
             POOP -> localized("Poop")
+            DRAGON -> localized("Dragon")
+            MEGA_COOK -> localized("Mega cook")
+            SWARM_IT -> localized("Swarm it")
+        }
+    }
+
+    fun image(): String {
+        return when (this) {
+            FIREWORKS -> "ReactionFireworks"
+            BALLOONS -> "ReactionBalloons"
+            HEARTS -> "ReactionHearts"
+            CONFETTI -> "ReactionConfetti"
+            LASERS -> "ReactionLasers"
+            RAIN -> "ReactionRain"
+            GLASSES -> "ReactionGlasses"
+            SPARKLE -> "ReactionSparkle"
+            POPE -> "ReactionPope"
+            PIZZA_CHEF -> "ReactionPizzaChef"
+            CLOWN -> "ReactionClown"
+            POOP -> "ReactionPoop"
+            DRAGON -> "ReactionDragon"
+            MEGA_COOK -> "ReactionMegaCook"
+            SWARM_IT -> "ReactionSwarmIt"
         }
     }
 

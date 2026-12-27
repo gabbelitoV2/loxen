@@ -287,6 +287,10 @@ enum class ModActionType {
             unvip -> "crown"
         }
     }
+
+    fun imageSlashed(): Boolean {
+        return this == unvip
+    }
 }
 
 @Composable
@@ -396,7 +400,11 @@ fun UserModerationItemView(
         }
     }
 
-    NavigationLinkView(text = action.title(), image = action.image()) {
+    NavigationLinkView(
+        text = action.title(),
+        image = action.image(),
+        imageSlashed = action.imageSlashed(),
+    ) {
         Section(header = localized("Username")) {
             FormRow {
                 FormTextField(
@@ -681,6 +689,7 @@ fun EmotesOnlyView(
 fun NavigationLinkView(
     text: String,
     image: String,
+    imageSlashed: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     NavigationLink(
@@ -690,7 +699,7 @@ fun NavigationLinkView(
             }
         },
     ) {
-        IconAndTextLocalizedView(image = image, text = text)
+        IconAndTextLocalizedView(image = image, text = text, imageSlashed = imageSlashed)
     }
 }
 

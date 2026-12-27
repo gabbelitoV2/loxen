@@ -6,38 +6,54 @@ import com.moblin.android.platform.coregraphics.CGPoint
 import com.moblin.android.platform.coregraphics.CGRect
 import com.moblin.android.platform.coregraphics.CGSize
 import com.moblin.android.platform.coregraphics.toCGSize
+import com.moblin.android.videoeffects.WidgetShape
 import com.moblin.android.videoeffects.layoutPosition
 import com.moblin.android.videoeffects.layoutScale
 import com.moblin.android.videoeffects.toPixels
+import com.moblin.android.videoeffects.vtuber.VTuberLive2DEffect
 import com.moblin.android.various.settings.*
 import com.moblin.android.view.controlbar.quickbutton.sceneeditor.sceneEditorAlignedLayout
+import com.moblin.android.view.controlbar.quickbutton.sceneeditor.sceneEditorCroppedLayout
 import com.moblin.android.view.controlbar.quickbutton.sceneeditor.sceneEditorLayout
+import com.moblin.android.view.controlbar.quickbutton.sceneeditor.sceneEditorVideoSourceSize
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 
 data class WidgetOutline(
+    val scene: SettingsScene,
     val sceneWidget: SettingsSceneWidget,
     val widget: SettingsWidget,
+    val parentSceneWidgetId: UUID?,
     val rect: CGRect,
     val alignment: SettingsAlignment,
     val sized: Boolean,
     val inScene: Boolean,
     val enabled: Boolean,
+    val front: Boolean,
 ) {
     val id: UUID
         get() = sceneWidget.id
 }
 
+data class SceneEditorUndo(
+    val sceneWidget: SettingsSceneWidget,
+    val layout: SettingsWidgetLayout,
+)
+
 class SceneEditor {
     val sceneId = MutableStateFlow<UUID?>(null)
+    val undos = MutableStateFlow<List<SceneEditorUndo>>(emptyList())
+    var layoutChangeUndo: SceneEditorUndo? = null
     val enabled = MutableStateFlow(false)
     val outlines = MutableStateFlow<List<WidgetOutline>>(emptyList())
     val canvasSize = MutableStateFlow(CGSize(width = 1920.0, height = 1080.0))
     var imageSizes: MutableMap<UUID, CGSize?> = mutableMapOf()
+    var videoSourceSizes: MutableMap<UUID, CGSize> = mutableMapOf()
 }
 
 fun Model.sceneEditorPresentationChanged() {
     sceneEditor.sceneId.value = null
+    sceneEditor.undos.value = emptyList()
     media.setShowCameraPreview(updateShowCameraPreview())
     setSceneEditorWidgetOutlinesEnabled(presentingSceneEditor.value)
     updateWidgetOutlines()
@@ -53,6 +69,9 @@ fun Model.sceneEditorScene(): SettingsScene? {
 
 fun Model.sceneEditorSelectScene(id: UUID) {
     val scene = database.findScene(id = id) ?: return
+    if (scene !== sceneEditorScene()) {
+        sceneEditor.undos.value = emptyList()
+    }
     if (scene.enabled) {
         sceneEditor.sceneId.value = null
         selectScene(id = id)
@@ -60,6 +79,41 @@ fun Model.sceneEditorSelectScene(id: UUID) {
         sceneEditor.sceneId.value = id
     }
     updateWidgetOutlines()
+}
+
+fun Model.sceneEditorToggleSceneEnabled(scene: SettingsScene) {
+    scene.enabled = !scene.enabled
+    sceneEnabledChanged(scene = scene)
+    sceneEditorSelectScene(id = scene.id)
+}
+
+fun Model.sceneEditorLayoutChangeStarted(sceneWidget: SettingsSceneWidget) {
+    sceneEditor.layoutChangeUndo = SceneEditorUndo(sceneWidget = sceneWidget, layout = sceneWidget.layout)
+}
+
+fun Model.sceneEditorLayoutChangeEnded() {
+    val undo = sceneEditor.layoutChangeUndo ?: return
+    sceneEditor.layoutChangeUndo = null
+    if (undo.sceneWidget.layout == undo.layout) {
+        return
+    }
+    val undos = sceneEditor.undos.value.toMutableList()
+    undos.add(undo)
+    if (undos.size > 50) {
+        undos.removeAt(0)
+    }
+    sceneEditor.undos.value = undos
+}
+
+fun Model.sceneEditorUndo() {
+    val undos = sceneEditor.undos.value.toMutableList()
+    if (undos.isEmpty()) {
+        return
+    }
+    val undo = undos.removeAt(undos.size - 1)
+    sceneEditor.undos.value = undos
+    undo.sceneWidget.layout = undo.layout
+    sceneUpdated()
 }
 
 fun Model.sceneEditorMoveWidget(sceneWidget: SettingsSceneWidget, rect: CGRect) {
@@ -76,19 +130,52 @@ fun Model.sceneEditorSetWidgetAlignment(
     size: CGSize,
     alignment: SettingsAlignment,
 ) {
+    sceneEditorLayoutChangeStarted(sceneWidget = sceneWidget)
     sceneWidget.layout = sceneEditorAlignedLayout(
         sceneWidget.layout,
         alignment,
         size,
         sceneEditor.canvasSize.value,
     )
+    sceneEditorLayoutChangeEnded()
     sceneUpdated()
 }
 
-fun Model.sceneEditorResizeWidget(sceneWidget: SettingsSceneWidget, size: Double) {
-    sceneWidget.layout = sceneWidget.layout.copy(
+fun Model.sceneEditorResizeWidget(sceneWidget: SettingsSceneWidget, size: Double, rect: CGRect) {
+    val layout = sceneEditorLayout(
+        sceneWidget.layout,
+        rect,
+        sceneEditor.canvasSize.value,
+    ).copy(
         size = size.coerceIn(1.0, 100.0),
-    ).updatingSizeString()
+    )
+    sceneWidget.layout = layout
+    sceneUpdatedThrottled()
+}
+
+fun Model.sceneEditorResizeWidgetWidthAndHeight(sceneWidget: SettingsSceneWidget, rect: CGRect) {
+    val canvasSize = sceneEditor.canvasSize.value
+    val layout = sceneEditorLayout(
+        sceneWidget.layout,
+        rect,
+        canvasSize,
+    )
+    sceneWidget.layout = layout.copy(
+        width = (100 * rect.width / layout.crop.width / canvasSize.width)
+            .coerceIn(widgetLayoutWidthAndHeightRange),
+        height = (100 * rect.height / layout.crop.height / canvasSize.height)
+            .coerceIn(widgetLayoutWidthAndHeightRange),
+    )
+    sceneUpdatedThrottled()
+}
+
+fun Model.sceneEditorCropWidget(sceneWidget: SettingsSceneWidget, rect: CGRect, uncroppedRect: CGRect) {
+    sceneWidget.layout = sceneEditorCroppedLayout(
+        sceneWidget.layout,
+        rect,
+        uncroppedRect,
+        sceneEditor.canvasSize.value,
+    )
     sceneUpdatedThrottled()
 }
 
@@ -100,7 +187,7 @@ fun Model.sceneEditorToggleWidgetEnabled(widget: SettingsWidget) {
 
 fun Model.sceneEditorRemoveWidget(scene: SettingsScene, sceneWidget: SettingsSceneWidget) {
     var attachCamera = false
-    if (scene.id == getSelectedScene()?.id) {
+    if (isSceneShownInSelectedScene(scene = scene)) {
         val widget = findWidget(id = sceneWidget.widgetId)
         if (widget != null) {
             attachCamera = isCaptureDeviceWidget(widget = widget)
@@ -120,19 +207,22 @@ private fun Model.sceneEditorDrawOrderTargetIndex(
     if (index == -1) {
         return null
     }
-    val shownSceneWidgetIds = sceneEditor.outlines.value
-        .filter { it.inScene }
-        .map { it.id }
-        .toSet()
     val step = if (up) 1 else -1
     var newIndex = index + step
-    while (newIndex in scene.widgets.indices && !shownSceneWidgetIds.contains(scene.widgets[newIndex].id)) {
+    while (newIndex in scene.widgets.indices &&
+        !hasSceneEditorOutline(widgetId = scene.widgets[newIndex].widgetId)
+    ) {
         newIndex += step
     }
     if (newIndex !in scene.widgets.indices) {
         return null
     }
     return newIndex
+}
+
+private fun Model.hasSceneEditorOutline(widgetId: UUID): Boolean {
+    val widget = findWidget(id = widgetId) ?: return false
+    return widget.type == SettingsWidgetType.scene || widget.hasPosition()
 }
 
 fun Model.sceneEditorCanMoveWidgetInDrawOrder(
@@ -157,7 +247,7 @@ fun Model.sceneEditorMoveWidgetInDrawOrder(
     sceneSettingsPanelSceneId.value += 1
 }
 
-fun Model.setSceneEditorWidgetOutlinesEnabled(enabled: Boolean) {
+private fun Model.setSceneEditorWidgetOutlinesEnabled(enabled: Boolean) {
     if (enabled == sceneEditor.enabled.value) {
         return
     }
@@ -188,41 +278,45 @@ fun Model.updateWidgetOutlines(resolver: SceneResolver? = null) {
     val outlines = mutableListOf<WidgetOutline>()
     val usedResolver = resolver ?: makeSceneResolver()
     val resolved = usedResolver.resolve(scene, includeRemote = true, includeDisabledSceneWidgets = true)
-    for (drawnWidget in resolved.firstWidgets().filter { it.widget.type == SettingsWidgetType.scene }) {
-        if (!scene.widgets.any { it === drawnWidget.sceneWidget }) {
-            continue
-        }
+    val sceneWidgets = resolved.uniqueSceneWidgets()
+    for (resolvedWidget in sceneWidgets.filter { it.widget.type == SettingsWidgetType.scene }) {
         outlines.add(
             WidgetOutline(
-                sceneWidget = drawnWidget.sceneWidget,
-                widget = drawnWidget.widget,
+                scene = resolvedWidget.scene,
+                sceneWidget = resolvedWidget.sceneWidget,
+                widget = resolvedWidget.widget,
+                parentSceneWidgetId = resolvedWidget.parentSceneWidget?.id,
                 rect = CGRect(origin = CGPoint.zero, size = canvasSize),
-                alignment = drawnWidget.sceneWidget.layout.alignment,
+                alignment = resolvedWidget.sceneWidget.layout.alignment,
                 sized = true,
-                inScene = true,
-                enabled = drawnWidget.widget.enabled,
+                inScene = resolvedWidget.scene === scene,
+                enabled = resolvedWidget.enabled,
+                front = resolvedWidget.front,
             ),
         )
     }
-    for (drawnWidget in resolved.firstWidgets()) {
-        val widget = drawnWidget.widget
+    for (resolvedWidget in sceneWidgets) {
+        val widget = resolvedWidget.widget
         if (!widget.hasPosition()) {
             continue
         }
-        val layout = drawnWidget.sceneWidget.layout
+        val layout = resolvedWidget.sceneWidget.layout
         val size = widgetOutlineSize(widget = widget, layout = layout, canvasSize = canvasSize)
         outlines.add(
             WidgetOutline(
-                sceneWidget = drawnWidget.sceneWidget,
+                scene = resolvedWidget.scene,
+                sceneWidget = resolvedWidget.sceneWidget,
                 widget = widget,
+                parentSceneWidgetId = resolvedWidget.parentSceneWidget?.id,
                 rect = CGRect(
                     origin = layoutPosition(layout, size ?: CGSize.zero, canvasSize),
                     size = size ?: CGSize.zero,
                 ),
                 alignment = layout.alignment,
                 sized = size != null,
-                inScene = drawnWidget.scene === scene,
-                enabled = drawnWidget.enabled,
+                inScene = resolvedWidget.scene === scene,
+                enabled = resolvedWidget.enabled,
+                front = resolvedWidget.front,
             ),
         )
     }
@@ -231,7 +325,41 @@ fun Model.updateWidgetOutlines(resolver: SceneResolver? = null) {
     }
 }
 
+fun Model.sceneEditorWidgetWidth(
+    widget: SettingsWidget,
+    layout: SettingsWidgetLayout,
+    size: Double,
+    canvasSize: CGSize,
+): Double {
+    val resizedLayout = layout.copy(size = size)
+    val outlineSize = widgetOutlineSize(widget = widget, layout = resizedLayout, canvasSize = canvasSize)
+        ?: return toPixels(size, canvasSize.width)
+    return outlineSize.width
+}
+
 private fun Model.widgetOutlineSize(
+    widget: SettingsWidget,
+    layout: SettingsWidgetLayout,
+    canvasSize: CGSize,
+): CGSize? {
+    if (!widget.hasCrop() || layout.crop.isFull()) {
+        return widgetContentOutlineSize(widget = widget, layout = layout, canvasSize = canvasSize)
+    }
+    if (widget.hasWidthAndHeight()) {
+        return CGSize(
+            width = layout.crop.width * toPixels(layout.width, canvasSize.width),
+            height = layout.crop.height * toPixels(layout.height, canvasSize.height),
+        )
+    }
+    val fullSizeLayout = layout.copy(size = 100.0)
+    val size = widgetContentOutlineSize(widget = widget, layout = fullSizeLayout, canvasSize = canvasSize)
+        ?: return null
+    val shape = WidgetShape(contentRegion = CGRect(origin = CGPoint.zero, size = size))
+    shape.crop(layout.crop, false)
+    return shape.unsnappedSize(layout, canvasSize)
+}
+
+private fun Model.widgetContentOutlineSize(
     widget: SettingsWidget,
     layout: SettingsWidgetLayout,
     canvasSize: CGSize,
@@ -244,14 +372,23 @@ private fun Model.widgetOutlineSize(
     return when (widget.type) {
         SettingsWidgetType.map, SettingsWidgetType.qrCode -> CGSize(width = side, height = side)
         SettingsWidgetType.bingoCard -> CGSize(width = side + 10, height = side + 10)
-        SettingsWidgetType.browser -> fitInLayout(
-            CGSize(
-                width = widget.browser.width.toDouble(),
-                height = widget.browser.height.toDouble(),
-            ),
-            layout,
-            canvasSize,
-        ) ?: box
+        SettingsWidgetType.browser -> {
+            if (widget.browser.matchSceneSize) {
+                CGSize(
+                    width = toPixels(layout.width, canvasSize.width),
+                    height = toPixels(layout.height, canvasSize.height),
+                )
+            } else {
+                fitInLayout(
+                    CGSize(
+                        width = widget.browser.width.toDouble(),
+                        height = widget.browser.height.toDouble(),
+                    ),
+                    layout,
+                    canvasSize,
+                ) ?: box
+            }
+        }
         SettingsWidgetType.image -> {
             val imageSize = widgetImageSize(widget = widget)
             if (imageSize == null) {
@@ -261,28 +398,38 @@ private fun Model.widgetOutlineSize(
             }
         }
         SettingsWidgetType.chatEmoteCombo -> CGSize(width = 2 * side, height = side)
-        SettingsWidgetType.pomodoroTimer -> CGSize(
-            width = widget.pomodoroTimer.width * side,
-            height = 0.64 * side,
+        SettingsWidgetType.wheelOfLuck -> CGSize(width = side + 0.3 * side / 12, height = side)
+        SettingsWidgetType.chat, SettingsWidgetType.pomodoroTimer -> CGSize(
+            width = toPixels(layout.width, canvasSize.width),
+            height = toPixels(layout.height, canvasSize.height),
         )
-        SettingsWidgetType.wheelOfLuck -> {
-            val wheelSide = 400 * canvasSize.width / 1920
-            CGSize(width = wheelSide + 0.3 * wheelSide / 12, height = wheelSide)
+        SettingsWidgetType.vTuber -> when (widget.vTuber.type) {
+            SettingsWidgetVTuberType.vrm -> CGSize(width = side, height = side)
+            SettingsWidgetVTuberType.live2D -> {
+                val image = (vTuberEffects[widget.id] as? VTuberLive2DEffect)
+                    ?.renderModel(time = 0.0, size = canvasSize)
+                val contentSize = if (image != null) image.getCiImage().extent.size else null
+                if (contentSize == null) {
+                    null
+                } else {
+                    fitInLayout(contentSize, layout, canvasSize) ?: box
+                }
+            }
+            else -> null
         }
-        SettingsWidgetType.chat -> CGSize(
-            width = 20 * widget.chat.fontSize.toDouble(),
-            height = widget.chat.height.toDouble() * canvasSize.height,
-        )
-        SettingsWidgetType.videoSource,
-        SettingsWidgetType.snapshot,
-        SettingsWidgetType.slideshow,
-        SettingsWidgetType.vTuber,
-        SettingsWidgetType.pngTuber,
-        -> box
+        SettingsWidgetType.pngTuber -> {
+            val contentSize = pngTuberEffects[widget.id]?.contentSize
+            if (contentSize == null) {
+                box
+            } else {
+                fitInLayout(contentSize, layout, canvasSize) ?: box
+            }
+        }
+        SettingsWidgetType.videoSource -> videoSourceWidgetOutlineSize(widget.videoSource, layout, canvasSize) ?: box
+        SettingsWidgetType.snapshot, SettingsWidgetType.slideshow -> box
         SettingsWidgetType.text,
         SettingsWidgetType.alerts,
         SettingsWidgetType.scoreboard,
-        SettingsWidgetType.crop,
         SettingsWidgetType.scene,
         -> null
         else -> null
@@ -299,6 +446,32 @@ private fun Model.fitInLayout(
     }
     val scale = layoutScale(layout = layout, size = size, streamSize = canvasSize)
     return CGSize(width = size.width * scale, height = size.height * scale)
+}
+
+fun Model.sceneEditorVideoSourceSizeChanged(videoSourceId: UUID, size: CGSize?) {
+    if (size == null) {
+        sceneEditor.videoSourceSizes.remove(videoSourceId)
+    } else {
+        sceneEditor.videoSourceSizes[videoSourceId] = size
+    }
+    updateWidgetOutlines()
+}
+
+private fun Model.videoSourceWidgetOutlineSize(
+    widget: SettingsWidgetVideoSource,
+    layout: SettingsWidgetLayout,
+    canvasSize: CGSize,
+): CGSize? {
+    if (widget.trackFaceEnabled) {
+        val side = toPixels(layout.size, canvasSize.minimum())
+        return CGSize(width = side, height = side)
+    }
+    val videoSourceId = getVideoSourceId(cameraId = widget.toCameraId())
+    val size = videoSourceId?.let { sceneEditor.videoSourceSizes[it] }
+    if (videoSourceId == null || size == null) {
+        return sceneEditorVideoSourceSize(canvasSize, widget.rotation, layout, canvasSize)
+    }
+    return sceneEditorVideoSourceSize(size, widget.rotation, layout, canvasSize)
 }
 
 fun Model.imageWidgetUpdated(id: UUID) {
@@ -345,8 +518,10 @@ private fun Model.widgetOutlinesEqual(
         return false
     }
     return first.zip(second).all { (a, b) ->
-        a.sceneWidget === b.sceneWidget &&
+        a.scene === b.scene &&
+            a.sceneWidget === b.sceneWidget &&
             a.widget === b.widget &&
+            a.parentSceneWidgetId == b.parentSceneWidgetId &&
             a.rect.origin.x == b.rect.origin.x &&
             a.rect.origin.y == b.rect.origin.y &&
             a.rect.size.width == b.rect.size.width &&
@@ -354,6 +529,7 @@ private fun Model.widgetOutlinesEqual(
             a.alignment == b.alignment &&
             a.sized == b.sized &&
             a.inScene == b.inScene &&
-            a.enabled == b.enabled
+            a.enabled == b.enabled &&
+            a.front == b.front
     }
 }

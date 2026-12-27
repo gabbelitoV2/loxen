@@ -219,7 +219,7 @@ private class RtcTrack(private val trackId: Int) {
         return result >= 0
     }
 
-    fun handleRemb(bitrate: UInt) {
+    private fun handleRemb(bitrate: UInt) {
         Log.i(TAG, "whip: $trackId: Got estimated maximum bitrate: $bitrate")
     }
 

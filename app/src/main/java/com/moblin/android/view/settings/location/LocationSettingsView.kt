@@ -31,7 +31,6 @@ import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.various.managers.Location
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.fallbackStream
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsLocation
 import com.moblin.android.various.settings.SettingsLocationDesiredAccuracy
 import com.moblin.android.various.settings.SettingsLocationDistanceFilter
@@ -90,7 +89,6 @@ private fun PrivacyRegionView(
 @Composable
 fun LocationSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
     location: SettingsLocation,
     locationManager: Location,
     stream: SettingsStream,
@@ -103,7 +101,6 @@ fun LocationSettingsView(
     val distanceFilter by location.distanceFilterFlow.collectAsState()
     val resetWhenGoingLive by location.resetWhenGoingLiveFlow.collectAsState()
     val privacyRegions by location.privacyRegionsFlow.collectAsState()
-    val showAllSettings = database.showAllSettings
     val realtimeIrlEnabled = stream.realtimeIrlEnabled
 
     fun deletePrivacyRegion(offsets: List<Int>) {
@@ -133,27 +130,25 @@ fun LocationSettingsView(
                 Text(localized("⚠️ Allow Moblin to access your location in iOS Settings to use location."))
             }
         }
-        if (showAllSettings) {
-            Section {
-                Picker(
-                    title = localized("Desired accuracy"),
-                    selection = desiredAccuracy,
-                    options = SettingsLocationDesiredAccuracy.entries,
-                    onChange = {
-                        location.desiredAccuracy = it
-                        model.reloadLocation()
-                    },
-                )
-                Picker(
-                    title = localized("Distance filter"),
-                    selection = distanceFilter,
-                    options = SettingsLocationDistanceFilter.entries,
-                    onChange = {
-                        location.distanceFilter = it
-                        model.reloadLocation()
-                    },
-                )
-            }
+        Section {
+            Picker(
+                title = localized("Desired accuracy"),
+                selection = desiredAccuracy,
+                options = SettingsLocationDesiredAccuracy.entries,
+                onChange = {
+                    location.desiredAccuracy = it
+                    model.reloadLocation()
+                },
+            )
+            Picker(
+                title = localized("Distance filter"),
+                selection = distanceFilter,
+                options = SettingsLocationDistanceFilter.entries,
+                onChange = {
+                    location.distanceFilter = it
+                    model.reloadLocation()
+                },
+            )
         }
         Section(
             header = localized("Location data"),
@@ -175,7 +170,7 @@ fun LocationSettingsView(
                 }
             }
         }
-        if (showAllSettings && stream !== fallbackStream) {
+        if (stream !== fallbackStream) {
             ShortcutSectionView {
                 NavigationLink(destination = {
                     StreamRealtimeIrlSettingsView(model = model, stream = stream)

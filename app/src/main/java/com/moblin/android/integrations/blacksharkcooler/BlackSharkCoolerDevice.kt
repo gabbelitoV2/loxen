@@ -211,7 +211,7 @@ open class BlackSharkCoolerDevice : CBCentralManagerDelegate, CBPeripheralDelega
         )
     }
 
-    open fun adjustCoolerProfilePro4(thermalState: ProcessInfo.ThermalState) {
+    internal fun adjustCoolerProfilePro4(thermalState: ProcessInfo.ThermalState) {
         val peripheral = this.peripheral ?: return
         val writeCharacteristic = this.writeCharacteristic ?: return
         val model = this.model ?: return
@@ -265,7 +265,7 @@ open class BlackSharkCoolerDevice : CBCentralManagerDelegate, CBPeripheralDelega
         )
     }
 
-    open fun setCustomModePro5(intensity: Int) {
+    internal fun setCustomModePro5(intensity: Int) {
         val peripheral = this.peripheral ?: return
         val writeCharacteristic = this.writeCharacteristic ?: return
         if (intensity == 0) {
@@ -303,7 +303,7 @@ open class BlackSharkCoolerDevice : CBCentralManagerDelegate, CBPeripheralDelega
         )
     }
 
-    open fun adjustCoolerProfilePro5(thermalState: ProcessInfo.ThermalState) {
+    private fun adjustCoolerProfilePro5(thermalState: ProcessInfo.ThermalState) {
         when (thermalState) {
             ProcessInfo.ThermalState.nominal -> setCustomModePro5(0)
             ProcessInfo.ThermalState.fair -> setCustomModePro5(1)
@@ -313,7 +313,7 @@ open class BlackSharkCoolerDevice : CBCentralManagerDelegate, CBPeripheralDelega
         }
     }
 
-    open fun adjustCoolerProfile() {
+    private fun adjustCoolerProfile() {
         val model = this.model ?: return
         val thermalState = ProcessInfo.processInfo.thermalState
         when (model) {

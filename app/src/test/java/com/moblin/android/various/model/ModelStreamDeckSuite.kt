@@ -30,7 +30,6 @@ class ModelStreamDeckSuite {
         val model = Model()
         model.updateIsStreamDeckDeviceDriverInstalled()
         assertFalse(model.streamDeck.isDeviceDriverInstalled.value)
-        model.database.showAllSettings = true
         rule.setContent {
             CompositionLocalProvider(LocalModel provides model) {
                 SettingsView(model = model, database = model.database)

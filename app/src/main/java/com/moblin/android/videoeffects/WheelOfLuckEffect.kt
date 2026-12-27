@@ -144,9 +144,11 @@ class WheelOfLuckEffect(
     private val showBeforeSpin: Double = 1.5
     private var onlyShowWhenSpinning = false
     private var sceneWidget: SettingsSceneWidget = SettingsSceneWidget(widgetId = UUID.randomUUID())
+    private var layoutSize: Double = 37.0
     private val canvasSize: CGSize = canvasSize.toCGSize()
 
     fun setSceneWidget(sceneWidget: SettingsSceneWidget) {
+        layoutSize = sceneWidget.layout.size
         processorPipelineQueue.launch {
             this@WheelOfLuckEffect.sceneWidget = sceneWidget
         }
@@ -195,7 +197,7 @@ class WheelOfLuckEffect(
         }
     }
 
-    private fun getSize(): Double = wheelSize * (canvasSize.width / 1920)
+    private fun getSize(): Double = toPixels(layoutSize, canvasSize.minimum())
 
     override fun execute(image: CIImage, info: VideoEffectInfo): CIImage {
         val wheel = this.wheel?.getCiImage() ?: return image

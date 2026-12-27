@@ -15,8 +15,7 @@ import com.moblin.android.platform.avfoundation.AVNumberOfChannelsKey
 import com.moblin.android.platform.avfoundation.AVSampleRateKey
 import com.moblin.android.platform.avfoundation.kAudioFormatLinearPCM
 import com.moblin.android.platform.coreimage.CIImage
-import com.moblin.android.platform.sdwebimage.SDAnimatedImage
-import com.moblin.android.platform.uikit.cgImage
+import com.moblin.android.various.AnimatedImageSource
 import com.moblin.android.various.settings.SettingsAlertsMediaGalleryItem
 import com.moblin.android.various.settings.SettingsWidgetAlertsAlert
 import com.moblin.android.various.settings.SettingsWidgetAlertsAlertMediaType
@@ -32,8 +31,6 @@ sealed class AlertsEffectMediaItem {
     data class BundledName(val name: String) : AlertsEffectMediaItem()
 
     data class CustomUrl(val url: String) : AlertsEffectMediaItem()
-
-    data class Image(val image: CIImage) : AlertsEffectMediaItem()
 }
 
 data class AlertsEffectGifImage(val image: EffectImageCiImage, val timeOffset: Double)
@@ -113,14 +110,11 @@ open class AlertsEffectMedia {
                 is AlertsEffectMediaItem.BundledName -> {
                     val url = Bundle.url("Alerts.bundle/${image.name}", "gif")
                     if (url != null) {
-                        images = loadGifImages(url = url, loopCount = loopCount)
+                        images = loadAlertsEffectGifImages(url = url, loopCount = loopCount)
                     }
                 }
                 is AlertsEffectMediaItem.CustomUrl -> {
-                    images = loadGifImages(url = image.url, loopCount = loopCount)
-                }
-                is AlertsEffectMediaItem.Image -> {
-                    images = loadGifImages(image = image.image, loopCount = loopCount)
+                    images = loadAlertsEffectGifImages(url = image.url, loopCount = loopCount)
                 }
             }
             alertsMainScope.launch {
@@ -156,43 +150,30 @@ open class AlertsEffectMedia {
                     soundUrl = null
                 }
             }
-            is AlertsEffectMediaItem.Image -> {
-            }
         }
     }
+}
 
-    private fun loadGifImages(url: String, loopCount: Int): ArrayDeque<AlertsEffectGifImage> {
-        val images = ArrayDeque<AlertsEffectGifImage>()
-        val data = runCatching { File(url).readBytes() }.getOrNull() ?: return images
-        val animatedImage = SDAnimatedImage(data = data) ?: return images
-        val frames = mutableListOf<Pair<EffectImageCiImage, Double>>()
-        for (index in 0 until animatedImage.animatedImageFrameCount) {
-            val cgImage = animatedImage.animatedImageFrame(at = index)?.cgImage
-            if (cgImage != null) {
-                val image = CIImage(cgImage = cgImage).toEffectImage(isOpaque = false)
-                frames.add(image to animatedImage.animatedImageDuration(at = index))
-            }
+fun loadAlertsEffectGifImages(url: String, loopCount: Int): ArrayDeque<AlertsEffectGifImage> {
+    val images = ArrayDeque<AlertsEffectGifImage>()
+    val data = runCatching { File(url).readBytes() }.getOrNull() ?: return images
+    val source = AnimatedImageSource(data = data) ?: return images
+    val frames = mutableListOf<Pair<EffectImageCiImage, Double>>()
+    for ((index, duration) in source.durations.withIndex()) {
+        val cgImage = source.frame(index)
+        if (cgImage != null) {
+            val image = CIImage(cgImage = cgImage).toEffectImage(isOpaque = false)
+            frames.add(image to duration)
         }
-        var timeOffset = 0.0
-        repeat(loopCount) {
-            for (frame in frames) {
-                timeOffset += frame.second
-                images.addLast(AlertsEffectGifImage(image = frame.first, timeOffset = timeOffset))
-            }
-        }
-        return images
     }
-
-    private fun loadGifImages(image: CIImage, loopCount: Int): ArrayDeque<AlertsEffectGifImage> {
-        var timeOffset = 0.0
-        val images = ArrayDeque<AlertsEffectGifImage>()
-        val effectImage = image.toEffectImage(isOpaque = false)
-        repeat(loopCount) {
-            timeOffset += 1
-            images.addLast(AlertsEffectGifImage(image = effectImage, timeOffset = timeOffset))
+    var timeOffset = 0.0
+    repeat(loopCount) {
+        for (frame in frames) {
+            timeOffset += frame.second
+            images.addLast(AlertsEffectGifImage(image = frame.first, timeOffset = timeOffset))
         }
-        return images
     }
+    return images
 }
 
 interface AlertsEffectImages {

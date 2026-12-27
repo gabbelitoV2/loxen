@@ -15,6 +15,7 @@ import com.moblin.android.various.settings.SettingsNetworkInterfaceName
 import com.moblin.android.various.settings.SettingsStreamSrtConnectionPriorities
 import com.moblin.android.various.settings.SettingsStreamSrtConnectionPriority
 import com.moblin.android.various.settings.SettingsStreamSrtImplementation
+import com.moblin.android.various.settings.SettingsStreamSrtlaImplementation
 import java.net.URI
 import java.util.UUID
 import java.util.concurrent.Executors
@@ -71,6 +72,7 @@ class SrtlaClient(
     networkInterfaceNames: List<SettingsNetworkInterfaceName>,
     connectionPriorities: SettingsStreamSrtConnectionPriorities,
     srtImplementation: SettingsStreamSrtImplementation,
+    srtlaImplementation: SettingsStreamSrtlaImplementation,
 ) : RemoteConnectionDelegate {
     private var remoteConnections: MutableList<RemoteConnection> = mutableListOf()
     private var localListener: LocalListener? = null
@@ -95,7 +97,9 @@ class SrtlaClient(
     private var networkInterfaces: SrtlaNetworkInterfaces = SrtlaNetworkInterfaces()
     private var connectionPriorities: MutableList<SettingsStreamSrtConnectionPriority> = mutableListOf()
     private var latestFlushDataPacketsTime = System.nanoTime()
+    private var srtAckDeduplicator = SrtAckDeduplicator()
     private val srtImplementation: SettingsStreamSrtImplementation = srtImplementation
+    private val srtlaImplementation: SettingsStreamSrtlaImplementation = srtlaImplementation
     private var numberOfStops = 0
 
     init {
@@ -154,6 +158,7 @@ class SrtlaClient(
                 networkPathMonitor.start(queue = srtlaClientQueue)
             }
             totalByteCount = 0
+            srtAckDeduplicator = SrtAckDeduplicator()
             this@SrtlaClient.host = host
             this@SrtlaClient.port = port
             Log.i(TAG, "srtla: Using destination address $host and port $port")
@@ -519,15 +524,21 @@ class SrtlaClient(
         totalByteCount += packet.size.toLong()
     }
 
-    override fun remoteConnectionOnSrtAck(sn: UInt) {
+    override fun remoteConnectionOnSrtAck(number: UInt, sn: UInt): Boolean {
+        if (srtlaImplementation == SettingsStreamSrtlaImplementation.experimental &&
+            srtAckDeduplicator.isDuplicate(number = number, sn = sn)
+        ) {
+            return false
+        }
         for (connection in remoteConnections) {
             connection.handleSrtAckSn(sn = sn)
         }
+        return true
     }
 
     override fun remoteConnectionOnSrtNak(sn: UInt) {
         for (connection in remoteConnections) {
-            connection.handleSrtNakSn(sn = sn)
+            connection.handleSrtNakSn(sn = sn, implementation = srtlaImplementation)
         }
     }
 

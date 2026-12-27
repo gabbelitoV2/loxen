@@ -6,9 +6,9 @@
       "file": "various/model/Model.kt",
       "scope": "class Model",
       "op": "replace",
-      "old": "    var bluetoothCentralManger: BluetoothAdapter? = null",
-      "new": "    var bluetoothCentralManger: com.moblin.android.platform.corebluetooth.CBCentralManager? = null",
-      "note": "Swift var bluetoothCentralManger: CBCentralManager?."
+      "old": "    private var bluetoothCentralManger: com.moblin.android.platform.corebluetooth.CBCentralManager? = null",
+      "new": "    internal var bluetoothCentralManger: com.moblin.android.platform.corebluetooth.CBCentralManager? = null",
+      "note": "Swift private var bluetoothCentralManger: CBCentralManager?. The Android unit tests read it."
     },
     {
       "id": "HBLE.2",

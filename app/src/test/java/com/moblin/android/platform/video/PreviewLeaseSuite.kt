@@ -163,6 +163,7 @@ class PreviewLeaseSuite {
         onPipeline { view.enqueue(frames.next()!!, isFirstAfterAttach = false) }
         runMainThread()
         assertSame(frames.sent[0].imageBuffer, shownBuffer(view))
+        view.isMirrored = true
         onPipeline { view.enqueue(frames.next()!!, isFirstAfterAttach = false) }
         onPipeline { view.enqueue(frames.next()!!, isFirstAfterAttach = true) }
         runMainThread()

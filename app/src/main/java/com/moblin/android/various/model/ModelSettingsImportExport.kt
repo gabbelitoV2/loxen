@@ -18,7 +18,7 @@ fun Model.importSettingsWithConfirmation(action: () -> Unit) {
 }
 
 fun Model.importSettingsFromFile(url: String, completion: (Boolean) -> Unit) {
-    cleanupBeforeImport()
+    cleanupBeforeSettingsReplaced()
     settings.importFromFile(File(url).toURI()) { message ->
         completion(message == null)
         importDone(message)
@@ -71,7 +71,7 @@ fun Model.importSettingsFromClipboard(context: Context, completion: () -> Unit) 
             }
         }
     } else if (clipboardText != null) {
-        cleanupBeforeImport()
+        cleanupBeforeSettingsReplaced()
         settings.importFromClipboard(clipboardText) { message ->
             completion()
             importDone(message)
@@ -86,7 +86,13 @@ fun Model.exportToFile(completion: (String?) -> Unit) {
     settings.exportToFile { uri -> completion(uri?.path) }
 }
 
-private fun Model.cleanupBeforeImport() {
+fun Model.resetSettings() {
+    cleanupBeforeSettingsReplaced()
+    settings.reset()
+    reloadAfterSettingsReplaced()
+}
+
+private fun Model.cleanupBeforeSettingsReplaced() {
     stopAllMacros()
 }
 
@@ -99,6 +105,11 @@ private fun Model.importDone(message: String?) {
 }
 
 private fun Model.importSucceeded() {
+    reloadAfterSettingsReplaced()
+    makeToast(localized("Settings imported"))
+}
+
+private fun Model.reloadAfterSettingsReplaced() {
     setDebugLogging(database.debug.debugLogging.value)
     setExternalCameraVideoRange()
     setPhotosImageQuality()
@@ -121,7 +132,8 @@ private fun Model.importSucceeded() {
     reloadDjiDevicesAfterSettingsImport()
     reloadGoProDevicesAfterSettingsImport()
     reloadHttpProxyServer()
-    makeToast(localized("Settings imported"))
+    updateShowTaps()
+    updateMacGlobalHotkeys()
 }
 
 private fun Model.importFailed(message: String) {

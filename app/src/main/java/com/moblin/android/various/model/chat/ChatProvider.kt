@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 class ChatProvider {
     var newPosts: ArrayDeque<ChatPost> = ArrayDeque()
-    var pausedPosts: ArrayDeque<ChatPost> = ArrayDeque()
+    private var pausedPosts: ArrayDeque<ChatPost> = ArrayDeque()
     val posts = MutableStateFlow<List<ChatPost>>(emptyList())
     val pausedPostsCount = MutableStateFlow(0)
     val paused = MutableStateFlow(false)
@@ -83,6 +83,26 @@ class ChatProvider {
                 appendPost(newPosts.removeFirst())
             }
         }
+    }
+
+    fun recentSenderNames(maximum: Int): List<String> {
+        val users = mutableSetOf<String>()
+        val names = mutableListOf<String>()
+        for (post in posts.value.reversed()) {
+            if (names.size >= maximum) {
+                break
+            }
+            val user = post.user
+            val displayName = post.displayName
+            if (user == null || displayName == null || post.state.deleted.value) {
+                continue
+            }
+            if (!users.add(user)) {
+                continue
+            }
+            names.add(displayName)
+        }
+        return names
     }
 
     fun pause() {

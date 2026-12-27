@@ -2,12 +2,12 @@ package com.moblin.android.view.settings.scenes.widgets.widget
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.layout.LayoutInfo
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.hasAnySibling
-import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.moblin.android.LocalModel
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.various.Media
@@ -16,7 +16,6 @@ import com.moblin.android.various.model.Model
 import java.lang.reflect.Proxy
 import com.moblin.android.view.settings.scenes.widgets.WidgetsSettingsView
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -29,19 +28,6 @@ import org.robolectric.annotation.GraphicsMode
 class WidgetWizardSelectScenesSuite {
     @get:Rule
     val rule = createComposeRule()
-
-    private fun images(node: LayoutInfo): Int {
-        val getChildren = node.javaClass.methods.first { it.name.startsWith("getChildren") && it.parameterCount == 0 }
-        val children = getChildren.invoke(node) as List<*>
-        val painters = node.getModifierInfo().count { it.modifier.javaClass.name.contains("Painter") }
-        return painters + children.sumOf { images(it as LayoutInfo) }
-    }
-
-    private fun sceneNode(sceneName: String) = rule.onNode(hasText(sceneName) and hasAnySibling(hasText("PiP")))
-
-    private fun checkmarks(sceneName: String): Int {
-        return images(sceneNode(sceneName).fetchSemanticsNode().layoutInfo)
-    }
 
     private fun setContent(content: @Composable (Model) -> Unit): Model {
         val model = Model()
@@ -72,68 +58,61 @@ class WidgetWizardSelectScenesSuite {
         } as MediaDelegate
     }
 
-    private fun assertSelectedSceneIsCheckedAndTapToggles() {
-        assertEquals(1, checkmarks("Front"))
-        assertEquals(0, checkmarks("Rear"))
-        sceneNode("Rear").performClick()
-        rule.waitForIdle()
-        assertEquals(1, checkmarks("Rear"))
-        sceneNode("Front").performClick()
-        rule.waitForIdle()
-        assertEquals(0, checkmarks("Front"))
-    }
-
-    @Test
-    fun selectScenes() {
-        setContent { model ->
-            WidgetWizardSelectScenesNavigationView(
-                database = model.database,
-                createWidgetWizard = model.createWidgetWizard,
-                presentingCreateWizard = true,
-                onPresentingCreateWizardChange = {},
-            )
-        }
-        rule.onNodeWithText("Next").performClick()
-        rule.waitForIdle()
-        assertSelectedSceneIsCheckedAndTapToggles()
-    }
-
-    @Test
-    fun selectScenesInCreateWizardSheet() {
-        setContent { model ->
-            WidgetsSettingsView(database = model.database)
-        }
-        rule.onNodeWithText("Create").performClick()
-        rule.waitForIdle()
-        rule.onNodeWithText("Next").performClick()
-        rule.waitForIdle()
-        rule.onNodeWithText("Next").performClick()
-        rule.waitForIdle()
-        assertSelectedSceneIsCheckedAndTapToggles()
-    }
-
-    @Test
-    fun createAddsTheWidgetOnlyToTheCheckedScenes() {
-        val model = setContent { model ->
-            WidgetWizardSelectScenesNavigationView(
-                database = model.database,
-                createWidgetWizard = model.createWidgetWizard,
-                presentingCreateWizard = true,
-                onPresentingCreateWizardChange = {},
-            )
-        }
-        model.media = Media(delegate = mediaDelegate())
-        rule.onNodeWithText("Next").performClick()
-        rule.waitForIdle()
-        sceneNode("Rear").performClick()
-        sceneNode("Front").performClick()
-        rule.waitForIdle()
-        rule.onNodeWithText("Create").performClick()
-        rule.waitForIdle()
+    private fun assertWidgetIsOnlyIn(model: Model, sceneName: String) {
         val widget = model.createWidgetWizard.widget
         assertTrue(model.database.widgets.any { it === widget })
-        val scenes = model.database.scenes
-        assertTrue(scenes.first { it.name == "Rear" }.widgets.any { it.widgetId == widget.id })
-        assertFalse(scenes.first { it.name == "Front" }.widgets.any { it.widgetId == widget.id })
+        val scenes = model.database.scenes.filter { scene -> scene.widgets.any { it.widgetId == widget.id } }
+        assertEquals(listOf(sceneName), scenes.map { it.name })
+    }
+
+    private fun create(model: Model) {
+        model.media = Media(delegate = mediaDelegate())
+        rule.onNodeWithText("Create").performClick()
+        rule.waitForIdle()
+    }
+
+    private fun createButton(model: Model): @Composable () -> Unit = {
+        WidgetWizardCreateButtonView(
+            model = model,
+            createWidgetWizard = model.createWidgetWizard,
+            presentingCreateWizard = true,
+            onPresentingCreateWizardChange = {},
+        )
+    }
+
+    @Test
+    fun createAddsTheWidgetOnlyToTheSelectedScene() {
+        val model = setContent { model ->
+            createButton(model)()
+        }
+        create(model)
+        assertWidgetIsOnlyIn(model, "Front")
+    }
+
+    @Test
+    fun createAddsTheWidgetOnlyToTheSceneOfTheWizard() {
+        val model = setContent { model ->
+            createButton(model)()
+        }
+        model.createWidgetWizard.sceneId = model.database.scenes.first { it.name == "Rear" }.id
+        create(model)
+        assertWidgetIsOnlyIn(model, "Rear")
+    }
+
+    @Test
+    fun createInCreateWizardSheetAddsTheWidgetToTheSelectedScene() {
+        val model = setContent { model ->
+            WidgetsSettingsView(database = model.database)
+        }
+        model.media = Media(delegate = mediaDelegate())
+        rule.onNodeWithText("Create").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Next").performClick()
+        rule.waitForIdle()
+        model.createWidgetWizard.widget.text.formatString = "Hello"
+        rule.waitForIdle()
+        rule.onAllNodesWithText("Create").onLast().performScrollTo().performClick()
+        rule.waitForIdle()
+        assertWidgetIsOnlyIn(model, "Front")
     }
 }

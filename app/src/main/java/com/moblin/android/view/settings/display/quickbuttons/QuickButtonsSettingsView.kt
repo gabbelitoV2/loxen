@@ -34,7 +34,7 @@ import com.moblin.android.view.utils.IconAndTextView
 import com.moblin.android.various.FeatureVideo
 
 @Composable
-private fun AppearanceSettingsView(database: Database, quickButtons: SettingsQuickButtons) {
+private fun AppearanceSettingsView(quickButtons: SettingsQuickButtons) {
     val enableScroll by quickButtons.enableScroll.collectAsState()
     val twoColumns by quickButtons.twoColumns.collectAsState()
     val bigButtons by quickButtons.bigButtons.collectAsState()
@@ -43,18 +43,16 @@ private fun AppearanceSettingsView(database: Database, quickButtons: SettingsQui
         header = "Appearance",
         footer = "Names are not shown in portrait mode.",
     ) {
-        if (database.showAllSettings) {
-            Toggle(
-                "Scroll",
-                isOn = enableScroll,
-                onChange = { quickButtons.enableScroll.value = it },
-            )
-            Toggle(
-                "Two columns",
-                isOn = twoColumns,
-                onChange = { quickButtons.twoColumns.value = it },
-            )
-        }
+        Toggle(
+            "Scroll",
+            isOn = enableScroll,
+            onChange = { quickButtons.enableScroll.value = it },
+        )
+        Toggle(
+            "Two columns",
+            isOn = twoColumns,
+            onChange = { quickButtons.twoColumns.value = it },
+        )
         Toggle(
             "Big buttons",
             isOn = bigButtons,
@@ -180,7 +178,6 @@ fun QuickButtonsSettingsView(
 ) {
     Form(title = "Quick buttons") {
         AppearanceSettingsView(
-            database = model.database,
             quickButtons = model.database.quickButtonsGeneral,
         )
         FeatureVideosSectionView(videos = listOf(FeatureVideo.findQuickButtons))

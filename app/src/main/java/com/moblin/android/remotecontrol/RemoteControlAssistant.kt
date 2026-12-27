@@ -755,6 +755,13 @@ class RemoteControlAssistant(
                 )
 
                 is RemoteControlMessageToAssistant.Ping -> handlePing()
+                is RemoteControlMessageToAssistant.Request -> send(
+                    RemoteControlMessageToStreamer.Response(
+                        id = parsed.id,
+                        result = RemoteControlResult.UnknownRequest,
+                        data = null
+                    )
+                )
             }
         } catch (e: Exception) {
             Log.d(assistantLogTag, "remote-control-assistant: Failed to process message with error $e")

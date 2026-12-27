@@ -97,6 +97,7 @@ import com.moblin.android.view.settings.watch.display.WatchDisplaySettingsView
 import com.moblin.android.view.settings.workoutdevices.WorkoutDevicesSettingsView
 import java.text.BreakIterator
 import java.text.Normalizer
+import com.moblin.android.view.settings.screencapture.ScreenCapturesSettingsView
 
 data class SettingsSearchItem(
     val title: String,
@@ -186,7 +187,6 @@ private class SettingsSearchItemsBuilder {
 
 fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchItem> {
     val builder = SettingsSearchItemsBuilder()
-    val showAll = database.showAllSettings
     val stream = model.stream.value
     val streams = localized("Streams")
     val scenes = localized("Scenes")
@@ -202,7 +202,11 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         streams,
         emptyList(),
         streamImage,
-        searchKeywords("Stream", "Platform", "Server", "Destination") + listOf("url"),
+        searchKeywords("Stream", "Platform", "Server", "Destination", "Multi streaming") + listOf(
+            "url",
+            "multistreaming",
+            "restreaming",
+        ),
     ) {
         StreamsSettingsView(createStreamWizard = model.createStreamWizard, database = database)
     }
@@ -225,76 +229,74 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         ) {
             StreamVideoSettingsView(database = database, stream = stream)
         }
-        if (showAll) {
-            builder.add(
-                localized("Audio"),
-                streamPath,
-                streamImage,
-                searchKeywords("Audio bitrate", "Codec") + listOf("aac", "opus"),
-            ) {
-                StreamAudioSettingsView(stream = stream)
-            }
-            when (stream.getProtocol()) {
-                SettingsStreamProtocol.srt -> {
-                    builder.add(
-                        localized("SRT(LA)"),
-                        streamPath,
-                        streamImage,
-                        searchKeywords("Latency", "Bonding", "Adaptive bitrate") + listOf("srt", "srtla"),
-                    ) {
-                        StreamSrtSettingsView(stream = stream, srt = stream.srt)
-                    }
-                }
-                SettingsStreamProtocol.rtmp -> {
-                    builder.add(localized("RTMP"), streamPath, streamImage, listOf("rtmp", "rtmps")) {
-                        StreamRtmpSettingsView(stream = stream)
-                    }
-                }
-                SettingsStreamProtocol.rist -> {
-                    builder.add(
-                        localized("RIST"),
-                        streamPath,
-                        streamImage,
-                        searchKeywords("Bonding") + listOf("rist"),
-                    ) {
-                        StreamRistSettingsView(stream = stream)
-                    }
-                }
-                SettingsStreamProtocol.whip -> {
-                    builder.add(localized("WHIP"), streamPath, streamImage, listOf("whip", "webrtc")) {
-                        StreamWhipSettingsView(model = model, stream = stream, whip = stream.whip)
-                    }
-                }
-                SettingsStreamProtocol.mobcam -> {
-                    builder.add(localized("Mobcam"), streamPath, streamImage, listOf("mobcam")) {
-                        StreamMobcamSettingsView(stream = stream)
-                    }
+        builder.add(
+            localized("Audio"),
+            streamPath,
+            streamImage,
+            searchKeywords("Audio bitrate", "Codec") + listOf("aac", "opus"),
+        ) {
+            StreamAudioSettingsView(stream = stream)
+        }
+        when (stream.getProtocol()) {
+            SettingsStreamProtocol.srt -> {
+                builder.add(
+                    localized("SRT(LA)"),
+                    streamPath,
+                    streamImage,
+                    searchKeywords("Latency", "Bonding", "Adaptive bitrate") + listOf("srt", "srtla"),
+                ) {
+                    StreamSrtSettingsView(stream = stream, srt = stream.srt)
                 }
             }
-            builder.add(
-                localized("Recording"),
-                streamPath,
-                streamImage,
-                searchKeywords("Record", "Save", "Quality"),
-            ) {
-                StreamRecordingSettingsView(stream = stream, recording = stream.recording)
+            SettingsStreamProtocol.rtmp -> {
+                builder.add(localized("RTMP"), streamPath, streamImage, listOf("rtmp", "rtmps")) {
+                    StreamRtmpSettingsView(stream = stream)
+                }
             }
-            builder.add(
-                localized("Snapshot"),
-                streamPath,
-                streamImage,
-                searchKeywords("Photo", "Screenshot"),
-            ) {
-                StreamSnapshotSettingsView(model = model, stream = stream, recording = stream.recording)
+            SettingsStreamProtocol.rist -> {
+                builder.add(
+                    localized("RIST"),
+                    streamPath,
+                    streamImage,
+                    searchKeywords("Bonding") + listOf("rist"),
+                ) {
+                    StreamRistSettingsView(stream = stream)
+                }
             }
-            builder.add(
-                localized("Go live notification"),
-                streamPath,
-                streamImage,
-                searchKeywords("Announce") + listOf("discord"),
-            ) {
-                GoLiveNotificationSettingsView(stream = stream)
+            SettingsStreamProtocol.whip -> {
+                builder.add(localized("WHIP"), streamPath, streamImage, listOf("whip", "webrtc")) {
+                    StreamWhipSettingsView(model = model, stream = stream, whip = stream.whip)
+                }
             }
+            SettingsStreamProtocol.mobcam -> {
+                builder.add(localized("Mobcam"), streamPath, streamImage, listOf("mobcam")) {
+                    StreamMobcamSettingsView(stream = stream)
+                }
+            }
+        }
+        builder.add(
+            localized("Recording"),
+            streamPath,
+            streamImage,
+            searchKeywords("Record", "Save", "Quality"),
+        ) {
+            StreamRecordingSettingsView(stream = stream, recording = stream.recording)
+        }
+        builder.add(
+            localized("Snapshot"),
+            streamPath,
+            streamImage,
+            searchKeywords("Photo", "Screenshot"),
+        ) {
+            StreamSnapshotSettingsView(model = model, stream = stream, recording = stream.recording)
+        }
+        builder.add(
+            localized("Go live notification"),
+            streamPath,
+            streamImage,
+            searchKeywords("Announce") + listOf("discord"),
+        ) {
+            GoLiveNotificationSettingsView(stream = stream)
         }
         builder.add(
             localized("Replay"),
@@ -302,7 +304,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
             streamImage,
             searchKeywords("Instant replay", "Clip"),
         ) {
-            StreamReplaySettingsView(database = database, stream = stream, replay = stream.replay)
+            StreamReplaySettingsView(stream = stream, replay = stream.replay)
         }
         builder.add(
             localized("Twitch"),
@@ -373,23 +375,21 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
     ) {
         ScenesSettingsView(model = model, database = database)
     }
-    if (showAll) {
-        builder.add(
-            localized("Auto scene switchers"),
-            listOf(scenes),
-            scenesImage,
-            searchKeywords("Rotate"),
-        ) {
-            ScenesSettingsView(model = model, database = database)
-        }
-        builder.add(
-            localized("Disconnect protection"),
-            listOf(scenes),
-            scenesImage,
-            searchKeywords("Be right back", "Fallback", "Offline") + listOf("brb"),
-        ) {
-            ScenesSettingsView(model = model, database = database)
-        }
+    builder.add(
+        localized("Auto scene switchers"),
+        listOf(scenes),
+        scenesImage,
+        searchKeywords("Rotate"),
+    ) {
+        ScenesSettingsView(model = model, database = database)
+    }
+    builder.add(
+        localized("Disconnect protection"),
+        listOf(scenes),
+        scenesImage,
+        searchKeywords("Be right back", "Fallback", "Offline") + listOf("brb"),
+    ) {
+        ScenesSettingsView(model = model, database = database)
     }
     val chatImage = "message"
     builder.add(
@@ -421,15 +421,13 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
             elevenLabs = database.chat.elevenLabs,
         )
     }
-    if (showAll) {
-        builder.add(
-            localized("Filters"),
-            listOf(chat),
-            chatImage,
-            searchKeywords("Filter", "Block", "Hide", "Nicknames"),
-        ) {
-            ChatSettingsView(model = model, database = database, chat = database.chat, stream = stream)
-        }
+    builder.add(
+        localized("Filters"),
+        listOf(chat),
+        chatImage,
+        searchKeywords("Filter", "Block", "Hide", "Nicknames"),
+    ) {
+        ChatSettingsView(model = model, database = database, chat = database.chat, stream = stream)
     }
     val displayImage = "rectangle.inset.topright.fill"
     builder.add(
@@ -498,23 +496,21 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
             DisplaySettingsView(database = database)
         }
     }
-    if (showAll) {
-        builder.add(
-            localized("Network interface names"),
-            listOf(display),
-            displayImage,
-            searchKeywords("Cellular", "Ethernet", "Bonding") + listOf("wifi"),
-        ) {
-            LocalOverlaysNetworkInterfaceNamesSettingsView(model = model, database = database)
-        }
-        builder.add(
-            localized("Low bitrate warning"),
-            listOf(display),
-            displayImage,
-            searchKeywords("Recording confirmations"),
-        ) {
-            DisplaySettingsView(database = database)
-        }
+    builder.add(
+        localized("Network interface names"),
+        listOf(display),
+        displayImage,
+        searchKeywords("Cellular", "Ethernet", "Bonding") + listOf("wifi"),
+    ) {
+        LocalOverlaysNetworkInterfaceNamesSettingsView(model = model, database = database)
+    }
+    builder.add(
+        localized("Low bitrate warning"),
+        listOf(display),
+        displayImage,
+        searchKeywords("Recording confirmations"),
+    ) {
+        DisplaySettingsView(database = database)
     }
     val cameraImage = "camera"
     builder.add(
@@ -533,73 +529,82 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
     ) {
         CameraSettingsView(database = database, stream = stream, color = database.color)
     }
-    if (showAll) {
+    builder.add(
+        localized("Zoom"),
+        listOf(camera),
+        cameraImage,
+        searchKeywords("Zoom", "Presets", "Lens"),
+    ) {
+        ZoomSettingsView(zoom = database.zoom)
+    }
+    builder.add(
+        localized("Tap screen to focus"),
+        listOf(camera),
+        cameraImage,
+        searchKeywords(
+            "Focus",
+            "Exposure",
+            "Fixed horizon",
+            "Camera controls",
+            "Volume",
+            "Buttons",
+        ),
+    ) {
+        CameraSettingsView(database = database, stream = stream, color = database.color)
+    }
+    builder.add(
+        localized("LUTs"),
+        listOf(camera),
+        cameraImage,
+        searchKeywords("Color", "Grading", "Filter") + listOf("lut", "cube"),
+    ) {
+        CameraSettingsLutsView(color = database.color)
+    }
+    if (model.supportsAppleLog || model.supportsAppleLog2) {
         builder.add(
-            localized("Zoom"),
+            localized("Apple Log LUT"),
             listOf(camera),
             cameraImage,
-            searchKeywords("Zoom", "Presets", "Lens"),
+            searchKeywords("Color space") + listOf("apple log", "hdr"),
         ) {
-            ZoomSettingsView(zoom = database.zoom)
-        }
-        builder.add(
-            localized("Tap screen to focus"),
-            listOf(camera),
-            cameraImage,
-            searchKeywords(
-                "Focus",
-                "Exposure",
-                "Fixed horizon",
-                "Camera controls",
-                "Volume",
-                "Buttons",
-            ),
-        ) {
-            CameraSettingsView(database = database, stream = stream, color = database.color)
-        }
-        builder.add(
-            localized("LUTs"),
-            listOf(camera),
-            cameraImage,
-            searchKeywords("Color", "Grading", "Filter") + listOf("lut", "cube"),
-        ) {
-            CameraSettingsLutsView(color = database.color)
-        }
-        if (model.supportsAppleLog || model.supportsAppleLog2) {
-            builder.add(
-                localized("Apple Log LUT"),
-                listOf(camera),
-                cameraImage,
-                searchKeywords("Color space") + listOf("apple log", "hdr"),
-            ) {
-                CameraSettingsAppleLogLutView(model = model, color = database.color)
-            }
+            CameraSettingsAppleLogLutView(model = model, color = database.color)
         }
     }
-    if (showAll) {
-        val audioImage = "waveform"
-        builder.add(
-            audio,
-            emptyList(),
-            audioImage,
-            searchKeywords("Sound", "Microphone", "Bluetooth", "Stereo"),
-        ) {
-            AudioSettingsView(
-                database = database,
-                stream = stream,
-                mic = model.mic,
-                debug = database.debug,
-                audio = database.audio,
-            )
-        }
-        builder.add(
-            localized("Mic"),
-            listOf(audio),
-            audioImage,
-            searchKeywords("Microphone", "Input") + listOf("usb"),
-        ) {
-            QuickButtonMicView(model = model, mics = database.mics, modelMic = model.mic)
-        }
+    val audioImage = "waveform"
+    builder.add(
+        audio,
+        emptyList(),
+        audioImage,
+        searchKeywords("Sound", "Microphone", "Bluetooth", "Stereo"),
+    ) {
+        AudioSettingsView(
+            database = database,
+            stream = stream,
+            mic = model.mic,
+            debug = database.debug,
+            audio = database.audio,
+        )
+    }
+    builder.add(
+        if (database.debug.audioMixer.value) localized("Audio mixer") else localized("Mic"),
+        listOf(audio),
+        audioImage,
+        searchKeywords("Microphone", "Input")
+            + (if (database.debug.audioMixer.value) searchKeywords(
+                "Mic",
+                "Delay",
+                "Sync",
+                "Gain",
+                "Volume",
+                "Loudness",
+                "Channels",
+                "Sample rate",
+            ) else emptyList())
+            + listOf("usb"),
+    ) {
+        QuickButtonMicView(model = model, mics = database.mics, modelMic = model.mic)
+    }
+    if (!database.debug.audioMixer.value) {
         builder.add(
             localized("Delays"),
             listOf(audio),
@@ -616,14 +621,14 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         ) {
             MicsGainSettingsView(model = model, mics = database.mics)
         }
-        builder.add(
-            localized("Macros"),
-            emptyList(),
-            "increase.indent",
-            searchKeywords("Automation", "Actions"),
-        ) {
-            MacrosSettingsView(model = model, database = database, macros = database.macros)
-        }
+    }
+    builder.add(
+        localized("Macros"),
+        emptyList(),
+        "increase.indent",
+        searchKeywords("Automation", "Actions"),
+    ) {
+        MacrosSettingsView(model = model, database = database, macros = database.macros)
     }
     builder.add(
         localized("Location"),
@@ -632,7 +637,6 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         searchKeywords("Map", "Speed", "Altitude", "Privacy") + listOf("gps"),
     ) {
         LocationSettingsView(
-            database = database,
             location = database.location,
             locationManager = model.locationManager,
             stream = model.stream.value,
@@ -642,29 +646,27 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         localized("Store (support us) ❤️"),
         emptyList(),
         "cart",
-        searchKeywords("Donate", "Buy", "Icon"),
+        searchKeywords("Donate", "Buy", "Icon", "Merch", "Shop"),
     ) {
         StoreSettingsView(model = model, store = model.store)
     }
-    if (showAll) {
-        val ingestsImage = "server.rack"
-        builder.add(
-            ingests,
-            emptyList(),
-            ingestsImage,
-            searchKeywords("Server", "Receive", "Input")
-                + listOf("rtmp", "srt", "srtla", "rist", "whip", "rtsp", "whep"),
-        ) {
-            IngestsSettingsView(model = model, database = database)
-        }
-        builder.add(
-            localized("Talkback"),
-            emptyList(),
-            "speaker.wave.2.bubble.left",
-            searchKeywords("Intercom", "Producer"),
-        ) {
-            TalkbackSettingsView(model = model, mics = database.mics, talkback = database.talkback)
-        }
+    val ingestsImage = "server.rack"
+    builder.add(
+        ingests,
+        emptyList(),
+        ingestsImage,
+        searchKeywords("Server", "Receive", "Input")
+            + listOf("rtmp", "srt", "srtla", "rist", "whip", "rtsp", "whep", "mobcam"),
+    ) {
+        IngestsSettingsView(model = model, database = database)
+    }
+    builder.add(
+        localized("Talkback"),
+        emptyList(),
+        "speaker.wave.2.bubble.left",
+        searchKeywords("Intercom", "Producer"),
+    ) {
+        TalkbackSettingsView(model = model, mics = database.mics, talkback = database.talkback)
     }
     builder.add(
         localized("Moblink"),
@@ -674,142 +676,148 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
     ) {
         MoblinkSettingsView(status = model.statusOther, streamer = database.moblink.streamer)
     }
-    if (showAll) {
+    builder.add(
+        localized("Media players"),
+        emptyList(),
+        "play.rectangle.on.rectangle",
+        searchKeywords("Video", "Playlist", "Play"),
+    ) {
+        MediaPlayersSettingsView(model = model, mediaPlayers = database.mediaPlayers)
+    }
+    if (isMac()) {
         builder.add(
-            localized("Media players"),
+            localized("Screen captures"),
             emptyList(),
-            "play.rectangle.on.rectangle",
-            searchKeywords("Video", "Playlist", "Play"),
+            "rectangle.dashed.badge.record",
+            searchKeywords("Display", "Window", "Application"),
         ) {
-            MediaPlayersSettingsView(model = model, mediaPlayers = database.mediaPlayers)
+            ScreenCapturesSettingsView(model = model, screenCaptures = database.screenCaptures)
         }
+    }
+    builder.add(
+        localized("Apple Music"),
+        emptyList(),
+        "music.note",
+        searchKeywords("Music", "Song", "Playlist"),
+    ) {
+        AppleMusicSettingsView(model = model, musicPlaylist = model.musicPlaylist)
+    }
+    builder.add(
+        localized("Gimbal"),
+        emptyList(),
+        "iphone.dock.motorized.viewfinder",
+        searchKeywords("Stabilizer", "Tracking"),
+    ) {
+        GimbalSettingsView(model = model, gimbal = database.gimbal)
+    }
+    builder.add(
+        localized("Selfie stick"),
+        emptyList(),
+        "line.diagonal",
+        searchKeywords("Button", "Remote"),
+    ) {
+        SelfieStickSettingsView(model = model, selfieStick = database.selfieStick)
+    }
+    builder.add(
+        localized("Game controllers"),
+        emptyList(),
+        "gamecontroller",
+        searchKeywords("Gamepad", "Controller") + listOf("xbox", "playstation"),
+    ) {
+        GameControllersSettingsView(model = model, database = database)
+    }
+    builder.add(
+        localized("Keyboard"),
+        emptyList(),
+        "keyboard",
+        searchKeywords("Hotkeys", "Shortcuts"),
+    ) {
+        KeyboardSettingsView(model = model, keyboard = database.keyboard)
+    }
+    if (isPad()) {
         builder.add(
-            localized("Apple Music"),
+            localized("Stream decks"),
             emptyList(),
-            "music.note",
-            searchKeywords("Music", "Song", "Playlist"),
+            "square.grid.3x3.square",
+            searchKeywords("Buttons") + listOf("elgato"),
         ) {
-            AppleMusicSettingsView(model = model, musicPlaylist = model.musicPlaylist)
-        }
-        builder.add(
-            localized("Gimbal"),
-            emptyList(),
-            "iphone.dock.motorized.viewfinder",
-            searchKeywords("Stabilizer", "Tracking"),
-        ) {
-            GimbalSettingsView(model = model, gimbal = database.gimbal)
-        }
-        builder.add(
-            localized("Selfie stick"),
-            emptyList(),
-            "line.diagonal",
-            searchKeywords("Button", "Remote"),
-        ) {
-            SelfieStickSettingsView(model = model, selfieStick = database.selfieStick)
-        }
-        builder.add(
-            localized("Game controllers"),
-            emptyList(),
-            "gamecontroller",
-            searchKeywords("Gamepad", "Controller") + listOf("xbox", "playstation"),
-        ) {
-            GameControllersSettingsView(model = model, database = database)
-        }
-        builder.add(
-            localized("Keyboard"),
-            emptyList(),
-            "keyboard",
-            searchKeywords("Hotkeys", "Shortcuts"),
-        ) {
-            KeyboardSettingsView(model = model, keyboard = database.keyboard)
-        }
-        if (isPad()) {
-            builder.add(
-                localized("Stream decks"),
-                emptyList(),
-                "square.grid.3x3.square",
-                searchKeywords("Buttons") + listOf("elgato"),
-            ) {
-                StreamDecksSettingsView(
-                    model = model,
-                    streamDeck = model.streamDeck,
-                    streamDecks = database.streamDecks,
-                )
-            }
-        }
-        builder.add(
-            localized("Remote control"),
-            emptyList(),
-            "appletvremote.gen1",
-            searchKeywords("Assistant", "Streamer", "Relay", "Web"),
-        ) {
-            RemoteControlSettingsView(
-                database = database,
-                stream = model.stream.value,
-                onStreamChange = { model.stream.value = it },
-            )
-        }
-        if (!isMac()) {
-            builder.add(
-                localized("Moblin Cloud"),
-                emptyList(),
-                "cloud",
-                searchKeywords("Account", "Server"),
-            ) {
-                MoblinCloudSettingsView(model = model, database = database, moblinCloud = database.moblinCloud)
-            }
-        }
-        builder.add(
-            localized("DJI devices"),
-            emptyList(),
-            "appletvremote.gen1",
-            searchKeywords("Action camera", "Pocket") + listOf("dji", "osmo"),
-        ) {
-            DjiDevicesSettingsView(model = model, djiDevices = database.djiDevices)
-        }
-        builder.add(
-            localized("GoPro"),
-            emptyList(),
-            "appletvremote.gen1",
-            searchKeywords("Action camera", "QR code"),
-        ) {
-            GoProSettingsView()
-        }
-        builder.add(
-            localized("Cat printers"),
-            emptyList(),
-            "pawprint",
-            searchKeywords("Print", "Thermal"),
-        ) {
-            CatPrintersSettingsView(model = model, catPrinters = database.catPrinters)
-        }
-        builder.add(
-            localized("Tesla"),
-            emptyList(),
-            "car.side",
-            searchKeywords("Car", "Vehicle"),
-        ) {
-            TeslaSettingsView(tesla = model.tesla)
-        }
-        builder.add(
-            localized("Workout devices"),
-            emptyList(),
-            "figure.walk.motion",
-            searchKeywords("Heart rate", "Cycling", "Bluetooth"),
-        ) {
-            WorkoutDevicesSettingsView(model = model, workoutDevices = database.workoutDevices)
-        }
-        builder.add(
-            localized("Black Shark coolers"),
-            emptyList(),
-            "fan",
-            searchKeywords("Cooler", "Fan", "Temperature", "Thermal", "Overheating"),
-        ) {
-            BlackSharkCoolerDevicesSettingsView(
+            StreamDecksSettingsView(
                 model = model,
-                blackSharkCoolerDevices = database.blackSharkCoolerDevices,
+                streamDeck = model.streamDeck,
+                streamDecks = database.streamDecks,
             )
         }
+    }
+    builder.add(
+        localized("Remote control"),
+        emptyList(),
+        "appletvremote.gen1",
+        searchKeywords("Assistant", "Streamer", "Relay", "Web"),
+    ) {
+        RemoteControlSettingsView(
+            database = database,
+            stream = model.stream.value,
+            onStreamChange = { model.stream.value = it },
+        )
+    }
+    builder.add(
+        localized("Moblin Cloud"),
+        emptyList(),
+        "cloud",
+        searchKeywords("Account", "Server"),
+    ) {
+        MoblinCloudSettingsView(model = model, database = database, moblinCloud = database.moblinCloud)
+    }
+    builder.add(
+        localized("DJI devices"),
+        emptyList(),
+        "appletvremote.gen1",
+        searchKeywords("Action camera", "Pocket") + listOf("dji", "osmo"),
+    ) {
+        DjiDevicesSettingsView(model = model, djiDevices = database.djiDevices)
+    }
+    builder.add(
+        localized("GoPro"),
+        emptyList(),
+        "appletvremote.gen1",
+        searchKeywords("Action camera", "QR code"),
+    ) {
+        GoProSettingsView()
+    }
+    builder.add(
+        localized("Cat printers"),
+        emptyList(),
+        "pawprint",
+        searchKeywords("Print", "Thermal"),
+    ) {
+        CatPrintersSettingsView(model = model, catPrinters = database.catPrinters)
+    }
+    builder.add(
+        localized("Tesla"),
+        emptyList(),
+        "car.side",
+        searchKeywords("Car", "Vehicle"),
+    ) {
+        TeslaSettingsView(tesla = model.tesla)
+    }
+    builder.add(
+        localized("Workout devices"),
+        emptyList(),
+        "figure.walk.motion",
+        searchKeywords("Heart rate", "Cycling", "Bluetooth"),
+    ) {
+        WorkoutDevicesSettingsView(model = model, workoutDevices = database.workoutDevices)
+    }
+    builder.add(
+        localized("Black Shark coolers"),
+        emptyList(),
+        "fan",
+        searchKeywords("Cooler", "Fan", "Temperature", "Thermal", "Overheating"),
+    ) {
+        BlackSharkCoolerDevicesSettingsView(
+            model = model,
+            blackSharkCoolerDevices = database.blackSharkCoolerDevices,
+        )
     }
     builder.add(
         localized("Recordings"),
@@ -819,31 +827,29 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
     ) {
         RecordingsSettingsView(model = model)
     }
-    if (showAll) {
-        builder.add(
-            localized("Streaming history"),
-            emptyList(),
-            "text.book.closed",
-            searchKeywords("Statistics"),
-        ) {
-            StreamingHistorySettingsView(model = model)
+    builder.add(
+        localized("Streaming history"),
+        emptyList(),
+        "text.book.closed",
+        searchKeywords("Statistics"),
+    ) {
+        StreamingHistorySettingsView(model = model)
+    }
+    if (isPhone()) {
+        val watchImage = "applewatch"
+        builder.add(watch, emptyList(), watchImage, emptyList()) {
+            AppleWatchSettingsDestination(model = model, database = database)
         }
-        if (isPhone()) {
-            val watchImage = "applewatch"
-            builder.add(watch, emptyList(), watchImage, emptyList()) {
-                AppleWatchSettingsDestination(model = model, database = database)
-            }
-            builder.add(localized("Chat"), listOf(watch), watchImage, emptyList()) {
-                WatchChatSettingsView(model = model, chat = TODO("Watch chat settings are not implemented"))
-            }
-            builder.add(
-                localized("Display"),
-                listOf(watch),
-                watchImage,
-                emptyList(),
-            ) {
-                WatchDisplaySettingsView(show = decodeWatchSettings(database.watch).show)
-            }
+        builder.add(localized("Chat"), listOf(watch), watchImage, emptyList()) {
+            WatchChatSettingsView(model = model, chat = TODO("Watch chat settings are not implemented"))
+        }
+        builder.add(
+            localized("Display"),
+            listOf(watch),
+            watchImage,
+            emptyList(),
+        ) {
+            WatchDisplaySettingsView(show = decodeWatchSettings(database.watch).show)
         }
     }
     builder.add(
@@ -860,37 +866,35 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
     ) {
         HelpAndSupportSettingsView()
     }
-    if (showAll) {
-        builder.add(
-            localized("About"),
-            emptyList(),
-            "info.circle",
-            searchKeywords("Version", "License"),
-        ) {
-            AboutSettingsView()
-        }
-        builder.add(debug, emptyList(), "ladybug", searchKeywords("Log", "Logs", "Experimental")) {
-            DebugSettingsView(model = model, debug = database.debug)
-        }
-        builder.add(localized("HTTP proxy"), listOf(debug), "ladybug", listOf("http")) {
-            HttpProxySettingsView(model = model, status = model.statusOther, httpProxy = database.httpProxy)
-        }
-        builder.add(
-            localized("Import and export settings"),
-            emptyList(),
-            "gearshape",
-            searchKeywords("Backup", "Restore", "Export"),
-        ) {
-            ImportExportSettingsView(model = model)
-        }
-        builder.add(
-            localized("Deep link creator"),
-            emptyList(),
-            "link.badge.plus",
-            searchKeywords("QR code", "Share settings") + listOf("url"),
-        ) {
-            DeepLinkCreatorSettingsView(deepLinkCreator = database.deepLinkCreator)
-        }
+    builder.add(
+        localized("About"),
+        emptyList(),
+        "info.circle",
+        searchKeywords("Version", "License"),
+    ) {
+        AboutSettingsView(model = model)
+    }
+    builder.add(debug, emptyList(), "ladybug", searchKeywords("Log", "Logs", "Experimental")) {
+        DebugSettingsView(model = model, debug = database.debug)
+    }
+    builder.add(localized("HTTP proxy"), listOf(debug), "ladybug", listOf("http")) {
+        HttpProxySettingsView(model = model, status = model.statusOther, httpProxy = database.httpProxy)
+    }
+    builder.add(
+        localized("Import and export settings"),
+        emptyList(),
+        "gearshape",
+        searchKeywords("Backup", "Restore", "Export"),
+    ) {
+        ImportExportSettingsView(model = model)
+    }
+    builder.add(
+        localized("Deep link creator"),
+        emptyList(),
+        "link.badge.plus",
+        searchKeywords("QR code", "Share settings") + listOf("url"),
+    ) {
+        DeepLinkCreatorSettingsView(deepLinkCreator = database.deepLinkCreator)
     }
     return builder.items.filterNot { com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud && it.title == localized("Moblin Cloud") }
 }

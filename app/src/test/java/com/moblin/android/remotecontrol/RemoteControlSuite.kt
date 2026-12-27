@@ -5,6 +5,7 @@ import com.moblin.android.various.managers.GForce
 import com.moblin.android.various.settings.SettingsGimbalMotion
 import java.math.BigDecimal
 import java.time.Instant
+import java.time.ZoneId
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -27,6 +28,9 @@ import java.util.UUID
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import com.moblin.android.various.model.moblinCloudPlaceDay
+import com.moblin.android.various.settings.SettingsWidgetBrowser
+import java.util.TimeZone
 
 private val streamId = "3F2B8C1E-5A4D-4E7F-9B6A-1C2D3E4F5A6B"
 
@@ -92,6 +96,12 @@ class RemoteControlSuite {
         val encoded = json.encodeToString(settings)
         assertTrue(encoded.contains(""""currentStreamId":"$streamId""""))
     }
+
+    private fun encodeRequest(request: RemoteControlStreamerRequest): String =
+        formatJson(
+            RemoteControlMessageToAssistant.Request(id = 7, data = request).toJsonElement(),
+            prettyPrint = false
+        )
 
     private fun encode(request: RemoteControlRequest): String =
         formatJson(request.toJsonElement(), prettyPrint = false)
@@ -176,6 +186,99 @@ class RemoteControlSuite {
                      encode(RemoteControlRequest.AnimateGimbal(motion = SettingsGimbalMotion.KAPOW)))
         assertEquals("""{"saveGimbalPreset":{}}""",
                      encode(RemoteControlRequest.SaveGimbalPreset))
+    }
+
+    @Test
+    fun placeResponses() {
+        val message = RemoteControlMessageToStreamer.fromJson(
+            """{"response":{"id":3,"result":{"ok":{}},"data":{"getPlaces":{"places":[{"id":"a","name":"Stockholm","latitude":59.5,"longitude":18.25,"date":"2025-06-01","endDate":"2025-06-03","public":true},{"id":"b","name":"Someday","latitude":1.5,"longitude":-2.5,"public":false}],"more":true}}}}"""
+        )
+        val response = message as? RemoteControlMessageToStreamer.Response ?: fail("Not getPlaces")
+        assertEquals(3, response.id)
+        assertEquals(RemoteControlResult.Ok, response.result)
+        val places = response.data as? RemoteControlStreamerResponse.GetPlaces ?: fail("Not getPlaces")
+        assertEquals(
+            listOf(
+                RemoteControlPlace("a", "Stockholm", 59.5, 18.25, "2025-06-01", "2025-06-03", true),
+                RemoteControlPlace("b", "Someday", 1.5, -2.5, null, null, false)
+            ),
+            places.places
+        )
+        assertTrue(places.more)
+        assertNull(places.current)
+        val second = RemoteControlMessageToStreamer.fromJson(
+            """{"response":{"id":4,"result":{"ok":{}},"data":{"getPlaces":{"places":[],"more":false,"current":{"id":"a","name":"Stockholm","latitude":59.5,"longitude":18.25,"date":"2025-06-01","public":true}}}}}"""
+        )
+        val secondResponse = second as? RemoteControlMessageToStreamer.Response ?: fail("Not getPlaces")
+        assertEquals(4, secondResponse.id)
+        assertEquals(RemoteControlResult.Ok, secondResponse.result)
+        val secondPlaces = secondResponse.data as? RemoteControlStreamerResponse.GetPlaces ?: fail("Not getPlaces")
+        assertFalse(secondPlaces.more)
+        assertEquals(
+            RemoteControlPlace("a", "Stockholm", 59.5, 18.25, "2025-06-01", null, true),
+            secondPlaces.current
+        )
+        val empty = RemoteControlMessageToStreamer.fromJson(
+            """{"response":{"id":5,"result":{"ok":{}}}}"""
+        )
+        val emptyResponse = empty as? RemoteControlMessageToStreamer.Response ?: fail("Not an empty response")
+        assertEquals(5, emptyResponse.id)
+        assertEquals(RemoteControlResult.Ok, emptyResponse.result)
+        assertNull(emptyResponse.data)
+        val error = RemoteControlMessageToStreamer.fromJson(
+            """{"response":{"id":6,"result":{"error":{}},"data":{"error":{"message":"At most 500 places can be added."}}}}"""
+        )
+        val errorResponse = error as? RemoteControlMessageToStreamer.Response ?: fail("Not an error")
+        assertEquals(6, errorResponse.id)
+        assertEquals(RemoteControlResult.Error, errorResponse.result)
+        val errorData = errorResponse.data as? RemoteControlStreamerResponse.Error ?: fail("Not an error")
+        assertEquals("At most 500 places can be added.", errorData.message)
+    }
+
+    @Test
+    fun placeRequests() {
+        assertEquals(
+            """{"request":{"data":{"getPlaces":{"offset":25}},"id":7}}""",
+            encodeRequest(RemoteControlStreamerRequest.GetPlaces(offset = 25))
+        )
+        assertEquals(
+            """{"request":{"data":{"deletePlace":{"id":"a"}},"id":7}}""",
+            encodeRequest(RemoteControlStreamerRequest.DeletePlace(id = "a"))
+        )
+        assertEquals(
+            """{"request":{"data":{"createPlace":{"countryCode":"SE","date":"2025-06-04","endDate":"2025-06-06","latitude":57.5,"longitude":18.25,"name":"Visby","public":true}},"id":7}}""",
+            encodeRequest(RemoteControlStreamerRequest.CreatePlace(
+                "Visby", 57.5, 18.25, "2025-06-04", "2025-06-06", true, "SE"
+            ))
+        )
+        assertEquals(
+            """{"request":{"data":{"updatePlace":{"id":"a","latitude":0.5,"longitude":-0.5,"name":"Sea","public":false}},"id":7}}""",
+            encodeRequest(RemoteControlStreamerRequest.UpdatePlace(
+                "a", "Sea", 0.5, -0.5, null, null, false
+            ))
+        )
+    }
+
+    data class PlaceDayCase(val timeZone: String, val day: String) {
+        override fun toString(): String = timeZone
+    }
+
+    @Test
+    fun placeDayIsInTheTimeZone() {
+        val cases = listOf(
+            PlaceDayCase(timeZone = "UTC", day = "2025-06-04"),
+            PlaceDayCase(timeZone = "Asia/Tokyo", day = "2025-06-05"),
+            PlaceDayCase(timeZone = "America/Los_Angeles", day = "2025-06-04")
+        )
+        for (testCase in cases) {
+            assertEquals(
+                testCase.day,
+                moblinCloudPlaceDay(
+                    date = Instant.ofEpochSecond(1_749_078_000),
+                    timeZone = ZoneId.of(testCase.timeZone)
+                )
+            )
+        }
     }
 
     @Test
@@ -613,6 +716,46 @@ class RemoteControlSuite {
         scene.sceneId = UUID.randomUUID()
         val wire = RemoteControlRemoteSceneSettingsWidgetTypeScene(scene = scene)
         assertEquals(scene.sceneId, wire.toSettings().sceneId)
+    }
+
+    @Test
+    fun browserWidgetMatchSceneSizeOverRemoteControl() {
+        val browser = SettingsWidgetBrowser()
+        browser.matchSceneSize = true
+        val data = encode(RemoteControlRemoteSceneSettingsWidgetTypeBrowser(browser = browser), prettyPrint = false)
+        val decoded = json.decodeFromString<RemoteControlRemoteSceneSettingsWidgetTypeBrowser>(data)
+        assertTrue(decoded.toSettings().matchSceneSize)
+    }
+
+    @Test
+    fun browserWidgetFromOlderPeerOverRemoteControl() {
+        val data = """{"url":"https://example.com","width":500,"height":500,"mode":"audioOnly","fps":5,"styleSheet":""}"""
+        val decoded = json.decodeFromString<RemoteControlRemoteSceneSettingsWidgetTypeBrowser>(data)
+        assertFalse(decoded.toSettings().matchSceneSize)
+    }
+
+    @Test
+    fun macroRequestsDecode() {
+        val createMacro = decode("""{"createMacro":{"macro":{"id":"$streamId","name":"Intro"}}}""")
+            as? RemoteControlRequest.CreateMacro ?: fail("Not createMacro")
+        val createMacroValue = createMacro.macro
+        assertEquals(streamId, createMacroValue.id.toString().uppercase())
+        assertEquals("Intro", createMacroValue.name)
+        val updateMacro = decode("""{"updateMacro":{"macro":{"id":"$streamId","name":"Outro"}}}""")
+            as? RemoteControlRequest.UpdateMacro ?: fail("Not updateMacro")
+        val updateMacroValue = updateMacro.macro
+        assertEquals(streamId, updateMacroValue.id.toString().uppercase())
+        assertEquals("Outro", updateMacroValue.name)
+        val deleteMacro = decode("""{"deleteMacro":{"id":"$streamId"}}""")
+            as? RemoteControlRequest.DeleteMacro ?: fail("Not deleteMacro")
+        assertEquals(streamId, deleteMacro.id.toString().uppercase())
+    }
+
+    @Test
+    fun setMacrosOrderRequestDecodes() {
+        val setMacrosOrder = decode("""{"setMacrosOrder":{"ids":["$streamId"]}}""")
+            as? RemoteControlRequest.SetMacrosOrder ?: fail("Not setMacrosOrder")
+        assertEquals(listOf(streamId), setMacrosOrder.ids.map { it.toString().uppercase() })
     }
 
     private fun formatJson(element: JsonElement, prettyPrint: Boolean, indent: Int = 0): String = when (element) {

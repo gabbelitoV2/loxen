@@ -9,7 +9,7 @@ import com.moblin.android.platform.coreimage.internal.orientationTransform
 import com.moblin.android.various.settings.SettingsAlignment
 import com.moblin.android.various.settings.SettingsWidgetLayout
 import com.moblin.android.videoeffects.move
-import com.moblin.android.videoeffects.resizeMirror
+import com.moblin.android.videoeffects.resizeMirrorMove
 import com.moblin.android.videoeffects.scaled
 import com.moblin.android.videoeffects.translated
 import kotlin.math.PI
@@ -174,21 +174,21 @@ class CIImageExtentTest {
         val streamSize = CGSize(1920.0, 1080.0)
         val image = canvas(200.0, 100.0)
         val expected = mapOf(
-            SettingsAlignment.topLeft to CGRect(192.0, 1080.0 - 216.0 - 100.0 + 1, 200.0, 100.0),
-            SettingsAlignment.topCenter to CGRect(860.0, 1080.0 - 216.0 - 100.0 + 1, 200.0, 100.0),
-            SettingsAlignment.topRight to CGRect(1920.0 - 192.0 - 200.0 + 1, 1080.0 - 216.0 - 100.0 + 1, 200.0, 100.0),
-            SettingsAlignment.leftCenter to CGRect(192.0, 490.0, 200.0, 100.0),
-            SettingsAlignment.center to CGRect(860.0, 490.0, 200.0, 100.0),
-            SettingsAlignment.rightCenter to CGRect(1920.0 - 192.0 - 200.0 + 1, 490.0, 200.0, 100.0),
+            SettingsAlignment.topLeft to CGRect(192.0, 1080.0 - 216.0 - 100.0, 200.0, 100.0),
+            SettingsAlignment.topCenter to CGRect(1052.0, 1080.0 - 216.0 - 100.0, 200.0, 100.0),
+            SettingsAlignment.topRight to CGRect(1920.0 - 192.0 - 200.0, 1080.0 - 216.0 - 100.0, 200.0, 100.0),
+            SettingsAlignment.leftCenter to CGRect(192.0, 274.0, 200.0, 100.0),
+            SettingsAlignment.center to CGRect(1052.0, 274.0, 200.0, 100.0),
+            SettingsAlignment.rightCenter to CGRect(1920.0 - 192.0 - 200.0, 274.0, 200.0, 100.0),
             SettingsAlignment.bottomLeft to CGRect(192.0, 216.0, 200.0, 100.0),
-            SettingsAlignment.bottomCenter to CGRect(860.0, 216.0, 200.0, 100.0),
-            SettingsAlignment.bottomRight to CGRect(1920.0 - 192.0 - 200.0 + 1, 216.0, 200.0, 100.0),
+            SettingsAlignment.bottomCenter to CGRect(1052.0, 216.0, 200.0, 100.0),
+            SettingsAlignment.bottomRight to CGRect(1920.0 - 192.0 - 200.0, 216.0, 200.0, 100.0),
         )
         for ((alignment, rect) in expected) {
             assertEquals(rect, image.move(layout(alignment), streamSize).extent, alignment.name)
         }
         assertEquals(
-            CGRect(1721.0, 981.0, 200.0, 100.0),
+            CGRect(1720.0, 980.0, 200.0, 100.0),
             canvas(200.0, 100.0).move(layout(SettingsAlignment.topRight, 0.0, 0.0), streamSize).extent
         )
         val flush = canvas(200.0, 100.0).translated(x = 1720.0, y = 980.0)
@@ -210,10 +210,10 @@ class CIImageExtentTest {
         val widget = canvas(400.0, 300.0)
         for (mirror in listOf(false, true)) {
             val layout = layout(SettingsAlignment.topLeft, 0.0, 0.0).copy(size = 50.0)
-            val resized = widget.resizeMirror(layout, streamSize, mirror)
-            assertEquals(CGRect(0.0, 0.0, 720.0, 540.0), resized.extent)
-            val placed = resized.move(layout, streamSize).cropped(to = background.extent)
-            assertEquals(CGRect(0.0, 541.0, 720.0, 539.0), placed.extent)
+            val resized = widget.resizeMirrorMove(layout, streamSize, mirror)
+            assertEquals(CGSize(720.0, 540.0), resized.extent.size)
+            val placed = resized.cropped(to = background.extent)
+            assertEquals(CGRect(0.0, 540.0, 720.0, 540.0), placed.extent)
             assertEquals(background.extent, placed.composited(over = background).extent)
         }
     }

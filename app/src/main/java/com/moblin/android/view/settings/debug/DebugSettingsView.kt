@@ -25,6 +25,10 @@ import com.moblin.android.platform.swiftui.*
 import com.moblin.android.various.model.LogEntry
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.clearLog
+import com.moblin.android.various.model.reloadAudio
+import com.moblin.android.various.model.reloadStreamIfEnabled
+import com.moblin.android.various.model.resetSelectedScene
+import com.moblin.android.various.model.setupAudio
 import com.moblin.android.various.settings.SettingsDebug
 import com.moblin.android.view.settings.httpproxy.HttpProxySettingsView
 import com.moblin.android.view.settings.recordings.FilesLocationView
@@ -32,6 +36,33 @@ import com.moblin.android.view.utils.TextButtonView
 import com.moblin.android.view.utils.TextEditNavigationView
 import com.moblin.android.various.model.updateDebugOverlay
 import com.moblin.android.various.model.updateShowTaps
+
+@Composable
+private fun AudioMixerView(
+    model: Model = LocalModel.current,
+    debug: SettingsDebug,
+) {
+    val audioMixer by debug.audioMixer.collectAsState()
+    val isLive by model.isLive.collectAsState()
+    val isRecording by model.isRecording.collectAsState()
+
+    Toggle(
+        "Audio mixer",
+        isOn = audioMixer,
+        enabled = !isLive && !isRecording,
+        onChange = {
+            debug.audioMixer.value = it
+            if (model.stream.value.enabled) {
+                model.reloadStreamIfEnabled(stream = model.stream.value)
+            } else {
+                model.reloadAudio()
+            }
+            if (!it) {
+                model.setupAudio()
+            }
+        },
+    )
+}
 
 @Composable
 fun DebugSettingsView(
@@ -73,6 +104,7 @@ fun DebugSettingsView(
     val builtinAudioAndVideoDelay by debug.builtinAudioAndVideoDelay.collectAsState()
     val enhancedMoblinSrt by debug.enhancedMoblinSrt.collectAsState()
     val packetPadding by debug.packetPadding.collectAsState()
+    val smoothMap by debug.smoothMap.collectAsState()
     val cameraManMoveVertically by debug.cameraManMoveVertically.collectAsState()
     val cameraManAlwaysMove by debug.cameraManAlwaysMove.collectAsState()
     val cameraManSpeed by debug.cameraManSpeed.collectAsState()
@@ -174,6 +206,7 @@ fun DebugSettingsView(
                         )
                     }
                 }
+                AudioMixerView(debug = debug)
                 Toggle(
                     "Enhanced Moblin SRT",
                     isOn = enhancedMoblinSrt,
@@ -192,6 +225,14 @@ fun DebugSettingsView(
                     "SRT(LA) packet padding",
                     isOn = packetPadding,
                     onChange = { debug.packetPadding.value = it },
+                )
+                Toggle(
+                    "Smooth map",
+                    isOn = smoothMap,
+                    onChange = {
+                        debug.smoothMap.value = it
+                        model.resetSelectedScene(changeScene = false)
+                    },
                 )
             }
             Section(header = "Camera man") {

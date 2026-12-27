@@ -7,6 +7,8 @@ import com.moblin.android.media.haishinkit.media.BufferedStats
 import com.moblin.android.media.haishinkit.media.DriftTracker
 import com.moblin.android.media.haishinkit.media.DriftTrackerMedia
 import com.moblin.android.media.haishinkit.media.Processor
+import com.moblin.android.platform.coregraphics.CGSize
+import com.moblin.android.platform.coregraphics.cgSize
 import java.util.UUID
 
 private const val TAG = "BufferedVideo"
@@ -30,6 +32,7 @@ class BufferedVideo(
     private var isInitialBuffering = true
     private var hasBufferBeenAppended = false
     private val stats = BufferedStats()
+    private var size: CGSize = CGSize.zero
 
     init {
         driftTracker?.addMedia(driftTrackerVideoMedia, targetFillLevel = latency)
@@ -41,8 +44,19 @@ class BufferedVideo(
         currentSampleBuffer = com.moblin.android.platform.video.swapLease(currentSampleBuffer, null)
     }
 
+    private fun updateSize(sampleBuffer: MediaSample?) {
+        val imageBuffer = sampleBuffer?.imageBuffer ?: return
+        val size = imageBuffer.cgSize
+        if (size.width == this.size.width && size.height == this.size.height) {
+            return
+        }
+        this.size = size
+        processor?.delegate?.streamVideoBufferedVideoSize(cameraId, size)
+    }
+
     fun appendSampleBuffer(sampleBuffer: MediaSample) {
         hasBufferBeenAppended = true
+        updateSize(sampleBuffer)
         com.moblin.android.platform.video.retainLease(sampleBuffer)
         val index = sampleBuffers.indexOfLast {
             it.presentationTimeUs < sampleBuffer.presentationTimeUs
@@ -162,6 +176,7 @@ class BufferedVideo(
     }
 
     fun setLatestSampleBuffer(sampleBuffer: MediaSample?) {
+        updateSize(sampleBuffer)
         currentSampleBuffer = com.moblin.android.platform.video.swapLease(currentSampleBuffer, sampleBuffer)
     }
 

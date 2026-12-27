@@ -18,11 +18,11 @@ import com.moblin.android.media.haishinkit.codec.video.VideoEncoderDelegate
 import com.moblin.android.media.haishinkit.codec.video.VideoEncoderSettings
 import com.moblin.android.media.haishinkit.media.MacScreenCapture
 import com.moblin.android.media.haishinkit.media.MacScreenCaptureDelegate
+import com.moblin.android.media.haishinkit.media.MacScreenCaptureTarget
 import com.moblin.android.media.haishinkit.media.Processor
 import com.moblin.android.media.haishinkit.media.processorControlQueue
 import com.moblin.android.media.haishinkit.media.processorPipelineQueue
 import com.moblin.android.various.SimpleTimer
-import com.moblin.android.various.model.screenCaptureCameraId
 import com.moblin.android.various.model.screenCaptureCameraName
 import com.moblin.android.various.settings.SettingsGraphicsImplementation
 import com.moblin.android.various.settings.SettingsStreamColorRange
@@ -62,7 +62,7 @@ data class VideoUnitAttachParams(
     val fillFrame: Boolean,
     val isLandscapeStreamAndPortraitUi: Boolean,
     val forceSceneTransition: Boolean,
-    val macScreenCapture: Boolean,
+    val macScreenCaptures: List<MacScreenCaptureTarget>,
     val attachPhotoShoot: Boolean
 ) {
     fun canQuickSwitchTo(other: VideoUnitAttachParams): Boolean {
@@ -97,7 +97,7 @@ data class VideoUnitAttachParams(
         if (forceSceneTransition) {
             return false
         }
-        if (macScreenCapture != other.macScreenCapture) {
+        if (macScreenCaptures != other.macScreenCaptures) {
             return false
         }
         if (attachPhotoShoot != other.attachPhotoShoot) {
@@ -135,7 +135,7 @@ class DetectionsCompletion(
     val detections: MutableMap<UUID, Detections> = mutableMapOf()
 }
 
-class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCaptureSessionDelegate, MacScreenCaptureDelegate, VideoEncoderControlDelegate {
+class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCaptureSessionDelegate, VideoEncoderControlDelegate {
     companion object {
         val defaultFrameRate: Double = 30.0
     }
@@ -202,7 +202,6 @@ class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCapture
     private var outputCounter: Long = -1
     private var startPresentationTimeStamp: Long = 0L
     private var currentAttachParams: VideoUnitAttachParams? = null
-    private var macScreenCaptureActive = false
 
     init {
         val effectsProcessor = VideoEffectsProcessor(colorRange = colorRange)
@@ -216,7 +215,6 @@ class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCapture
 
     fun dispose() {
         stopFrameTimer()
-        MacScreenCapture.shared.stop()
     }
 
     fun startRunning() {
@@ -521,7 +519,6 @@ class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCapture
 
     @Throws(Exception::class)
     private fun attachDefault(params: VideoUnitAttachParams) {
-        updateMacScreenCapture(enabled = params.macScreenCapture)
         captureSession.stopOutputtingSampleBuffers()
         processorPipelineQueue.launch {
             configuredIgnoreFramesAfterAttachSeconds = params.ignoreFramesAfterAttachSeconds
@@ -555,17 +552,6 @@ class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCapture
             effectsProcessor.prepareForAttach()
         }
         captureSession.attach(params)
-    }
-
-    private fun updateMacScreenCapture(enabled: Boolean) {
-        if (enabled && !macScreenCaptureActive) {
-            macScreenCaptureActive = true
-            MacScreenCapture.shared.delegate = this
-            MacScreenCapture.shared.start(fps = captureSession.getFps())
-        } else if (!enabled && macScreenCaptureActive) {
-            macScreenCaptureActive = false
-            MacScreenCapture.shared.stop()
-        }
     }
 
     private fun startFrameTimer() {
@@ -695,12 +681,12 @@ class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCapture
         return (getBufferedBufferPool(sampleBuffer) as? com.moblin.android.platform.video.CVPixelBufferPool)?.createPixelBuffer()
     }
 
-    private fun appendBufferedVideoSampleBufferInternal(cameraId: UUID, sampleBuffer: MediaSample) {
+    fun appendBufferedVideoSampleBufferInternal(cameraId: UUID, sampleBuffer: MediaSample) {
         val bufferedVideo = bufferedVideos[cameraId] ?: return
         bufferedVideo.appendSampleBuffer(sampleBuffer)
     }
 
-    private fun addBufferedVideoInternal(cameraId: UUID, name: String, latency: Double) {
+    fun addBufferedVideoInternal(cameraId: UUID, name: String, latency: Double) {
         bufferedVideos.put(cameraId, BufferedVideo(
             cameraId = cameraId,
             name = name,
@@ -711,7 +697,7 @@ class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCapture
         ))?.close()
     }
 
-    private fun removeBufferedVideoInternal(cameraId: UUID) {
+    fun removeBufferedVideoInternal(cameraId: UUID) {
         bufferedVideos.remove(cameraId)?.close()
         processor?.removeDriftTracker(cameraId = cameraId)
     }
@@ -874,8 +860,7 @@ class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCapture
                     ?.imageBuffer
             }
             if (videoSourceImageBuffer == null) {
-                detectionJobs.clear()
-                break
+                continue
             }
             detectionJobs.add(
                 DetectionJob(
@@ -971,22 +956,6 @@ class VideoUnit(private val colorRange: SettingsStreamColorRange) : VideoCapture
 
     override fun videoEncoderControlResolutionChanged(encoder: VideoEncoder, resolution: Size) {
         processor?.delegate?.streamVideoEncoderResolution(resolution = resolution)
-    }
-
-    override fun macScreenCaptureDidStart(latency: Double) {
-        addBufferedVideo(
-            cameraId = screenCaptureCameraId,
-            name = screenCaptureCameraName,
-            latency = latency
-        )
-    }
-
-    override fun macScreenCaptureDidStop() {
-        removeBufferedVideo(cameraId = screenCaptureCameraId)
-    }
-
-    override fun macScreenCaptureDidOutputSampleBuffer(sampleBuffer: MediaSample) {
-        appendBufferedVideoSampleBufferInternal(cameraId = screenCaptureCameraId, sampleBuffer)
     }
 }
 

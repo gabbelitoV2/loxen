@@ -18,6 +18,7 @@ import com.moblin.android.localized
 import com.moblin.android.platform.SystemImage
 import com.moblin.android.platform.swiftui.FormRow
 import com.moblin.android.platform.swiftui.NavigationLink
+import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.formFootnoteStyle
@@ -26,6 +27,7 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.various.settings.SettingsWidgetBrowser
 import com.moblin.android.various.settings.SettingsWidgetBrowserMode
+import com.moblin.android.various.settings.SettingsWidgetBrowserSource
 import com.moblin.android.view.settings.scenes.widgets.widget.effects.WidgetEffectsView
 import com.moblin.android.view.utils.InlinePickerItem
 import com.moblin.android.view.utils.InlinePickerView
@@ -33,6 +35,7 @@ import com.moblin.android.view.utils.MultiLineTextFieldNavigationView
 import com.moblin.android.view.utils.SliderView
 import com.moblin.android.view.utils.TextEditNavigationView
 import com.moblin.android.various.model.resetSelectedScene
+import com.moblin.android.various.model.browserWidgetMatchSceneSizeChanged
 
 private fun submitUrl(model: Model, browser: SettingsWidgetBrowser, value: String) {
     val trimmed = value.trim()
@@ -74,6 +77,10 @@ private fun submitHeight(model: Model, browser: SettingsWidgetBrowser, value: St
     model.resetSelectedScene(false)
 }
 
+private fun matchSceneSizeChanged(model: Model, widget: SettingsWidget) {
+    model.browserWidgetMatchSceneSizeChanged(widget = widget)
+}
+
 private fun submitFps(model: Model, browser: SettingsWidgetBrowser, value: Float) {
     browser.baseFps = value
     model.resetSelectedScene(false)
@@ -93,12 +100,39 @@ fun WidgetBrowserSettingsView(
     val interactiveBrowsers by model.interactiveBrowsers.collectAsState()
 
     Section {
-        TextEditNavigationView(
-            title = "URL",
-            value = browser.url,
-            onChange = { isValidHttpUrl(it) },
-            onSubmit = { submitUrl(model, browser, it) },
+        Picker(
+            title = "Source",
+            selection = browser.source,
+            options = SettingsWidgetBrowserSource.entries,
+            text = { it.toString() },
+            onChange = {
+                browser.source = it
+                model.resetSelectedScene(false)
+            },
         )
+        if (browser.source == SettingsWidgetBrowserSource.url) {
+            TextEditNavigationView(
+                title = "URL",
+                value = browser.url,
+                onChange = { isValidHttpUrl(it) },
+                onSubmit = { submitUrl(model, browser, it) },
+            )
+        }
+    }
+
+    if (browser.source == SettingsWidgetBrowserSource.files) {
+        WidgetBrowserFilesPickerView(model = model, browser = browser) {
+            model.resetSelectedScene(false)
+        }
+    }
+
+    Section(footerContent = {
+        Text(
+            "When \"Match size in scene\" is enabled, the webpage is rendered in the width and " +
+                "height the widget has in each scene, without scaling.",
+            style = formFootnoteStyle,
+        )
+    }) {
         MultiLineTextFieldNavigationView(
             title = localized("Style sheet"),
             placeholder = "body {}",
@@ -113,20 +147,30 @@ fun WidgetBrowserSettingsView(
                 "p {color: red;}",
             ),
         )
-        TextEditNavigationView(
-            title = localized("Width"),
-            value = browser.width.toString(),
-            onChange = { changeWidthHeight(it) },
-            onSubmit = { submitWidth(model, browser, it) },
-            keyboardType = KeyboardType.Number,
+        Toggle(
+            title = "Match size in scene",
+            isOn = browser.matchSceneSize,
+            onChange = {
+                browser.matchSceneSize = it
+                matchSceneSizeChanged(model, widget)
+            },
         )
-        TextEditNavigationView(
-            title = localized("Height"),
-            value = browser.height.toString(),
-            onChange = { changeWidthHeight(it) },
-            onSubmit = { submitHeight(model, browser, it) },
-            keyboardType = KeyboardType.Number,
-        )
+        if (!browser.matchSceneSize) {
+            TextEditNavigationView(
+                title = localized("Width"),
+                value = browser.width.toString(),
+                onChange = { changeWidthHeight(it) },
+                onSubmit = { submitWidth(model, browser, it) },
+                keyboardType = KeyboardType.Number,
+            )
+            TextEditNavigationView(
+                title = localized("Height"),
+                value = browser.height.toString(),
+                onChange = { changeWidthHeight(it) },
+                onSubmit = { submitHeight(model, browser, it) },
+                keyboardType = KeyboardType.Number,
+            )
+        }
     }
 
     Section {

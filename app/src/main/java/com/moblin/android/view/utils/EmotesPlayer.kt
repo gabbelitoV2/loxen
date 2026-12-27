@@ -2,10 +2,8 @@ package com.moblin.android.view.utils
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color as AndroidColor
-import android.graphics.Movie
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
@@ -14,7 +12,7 @@ import android.graphics.RectF
 import com.moblin.android.platform.log.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -30,7 +28,9 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import com.moblin.android.AppDelegate
+import com.moblin.android.various.AnimatedImageSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -40,11 +40,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import okhttp3.Cache
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
+import java.io.File
 import java.io.IOException
 import java.lang.ref.WeakReference
 import java.util.concurrent.TimeUnit
@@ -52,7 +54,6 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 private val maxFramesBytes = 256 * 1024 * 1024
-private const val animatedFrameRate = 15.0
 private const val emotesPlayerTag = "EmotesPlayer"
 private const val symbolRenderScale = 3f
 
@@ -82,15 +83,24 @@ private class WeakEmoteUiView(view: EmoteUiView) {
 
 private class BitmapCanvas(val bitmap: Bitmap, val canvas: Canvas)
 
-private class EmoteImage(val bitmap: Bitmap, val movie: Movie?) {
-    val width: Int
-        get() = movie?.width() ?: bitmap.width
+private class EmoteImage(val size: Size, val firstFrame: Bitmap?, val source: AnimatedImageSource?) {
+    constructor(image: Bitmap) : this(
+        Size(image.width.toFloat(), image.height.toFloat()),
+        image,
+        null,
+    )
 
-    val height: Int
-        get() = movie?.height() ?: bitmap.height
-
-    val size: Size
-        get() = Size(width.toFloat(), height.toFloat())
+    companion object {
+        fun fromData(data: ByteArray): EmoteImage? {
+            val source = AnimatedImageSource(data) ?: return null
+            val firstFrame = source.frame(0) ?: return null
+            return EmoteImage(
+                Size(source.size.width.toFloat(), source.size.height.toFloat()),
+                firstFrame,
+                source,
+            )
+        }
+    }
 }
 
 private fun makeBitmapContext(width: Int, height: Int): BitmapCanvas? {
@@ -128,8 +138,8 @@ private class AnimatedEmote(
     private val frames: MutableList<Bitmap?>
     private val startTimes: MutableList<Double>
     private val totalDuration: Double
-    private val movie: Movie?
-    private val sourceImage: Bitmap?
+    private val animatedSource: AnimatedImageSource?
+    private val firstFrame: Bitmap?
     private var currentIndex = -1
     private var views: MutableList<WeakEmoteUiView> = mutableListOf()
     private var contentContext: BitmapCanvas? = null
@@ -143,10 +153,10 @@ private class AnimatedEmote(
 
     init {
         val borderWidth = key.border?.width ?: 0
-        val imageHeight = image.height
-        val imageWidth = image.width
+        val imageHeight = image.size.height
+        val imageWidth = image.size.width
         val contentHeight = max(height - 2 * borderWidth, 1)
-        val aspectRatio = if (imageHeight > 0) imageWidth.toFloat() / imageHeight.toFloat() else 1f
+        val aspectRatio = if (imageHeight > 0f) imageWidth / imageHeight else 1f
         val contentWidth = max((contentHeight * aspectRatio).roundToInt(), 1)
         contentRect = RectF(
             borderWidth.toFloat(),
@@ -155,26 +165,22 @@ private class AnimatedEmote(
             (contentHeight + borderWidth).toFloat(),
         )
         width = contentWidth + 2 * borderWidth
-        val animatedMovie = if (key.animated) image.movie else null
-        if (animatedMovie != null && animatedMovie.duration() > 0) {
-            movie = animatedMovie
-            sourceImage = null
-            val durationMs = animatedMovie.duration()
-            val frameCount = max((durationMs / 1000.0 * animatedFrameRate).roundToInt(), 1)
-            val frameDuration = durationMs / 1000.0 / frameCount
-            val frameList = MutableList<Bitmap?>(frameCount) { null }
+        firstFrame = image.firstFrame
+        val source = if (key.animated) image.source else null
+        if (source != null && source.frameCount > 1) {
+            animatedSource = source
+            val frameList = MutableList<Bitmap?>(source.frameCount) { null }
             val timeList = mutableListOf<Double>()
             var time = 0.0
-            for (index in 0 until frameCount) {
+            for (duration in source.durations) {
                 timeList.add(time)
-                time += max(frameDuration, 0.01)
+                time += duration
             }
             frames = frameList
             startTimes = timeList
             totalDuration = time
         } else {
-            movie = null
-            sourceImage = image.bitmap
+            animatedSource = null
             frames = mutableListOf(null)
             startTimes = mutableListOf(0.0)
             totalDuration = 0.0
@@ -182,7 +188,7 @@ private class AnimatedEmote(
     }
 
     fun isAnimated(): Boolean {
-        return movie != null
+        return animatedSource != null
     }
 
     fun isUsed(): Boolean {
@@ -237,7 +243,7 @@ private class AnimatedEmote(
         if (cached != null) {
             return cached
         }
-        val sourceFrame = renderMovieFrame(index) ?: sourceImage
+        val sourceFrame = if (index == 0) firstFrame else animatedSource?.frame(index)
         val frame = render(sourceFrame)
         frames[index] = frame
         if (frame != null) {
@@ -250,23 +256,6 @@ private class AnimatedEmote(
             }
         }
         return frame
-    }
-
-    private fun renderMovieFrame(index: Int): Bitmap? {
-        val movie = movie ?: return null
-        if (index < 0 || index >= startTimes.size) {
-            return null
-        }
-        movie.setTime((startTimes[index] * 1000.0).toInt())
-        val movieWidth = movie.width()
-        val movieHeight = movie.height()
-        if (movieWidth <= 0 || movieHeight <= 0) {
-            return null
-        }
-        val context = makeBitmapContext(movieWidth, movieHeight) ?: return null
-        context.canvas.drawColor(AndroidColor.TRANSPARENT, PorterDuff.Mode.CLEAR)
-        movie.draw(context.canvas, 0f, 0f)
-        return context.bitmap
     }
 
     private fun render(sourceFrame: Bitmap?): Bitmap? {
@@ -332,13 +321,19 @@ class EmotesPlayer private constructor(private val context: Context) {
     private val pendingViews: MutableMap<EmoteKey, MutableList<WeakEmoteUiView>> = mutableMapOf()
     private val sizes: MutableMap<ChatImageSource, Size> = mutableMapOf()
     private val localImages: MutableMap<ChatImageSource, EmoteImage> = mutableMapOf()
+    private val urlImages: MutableMap<String, EmoteImage> = mutableMapOf()
     private val loadingHandlers: MutableMap<String, MutableList<(EmoteImage) -> Unit>> = mutableMapOf()
     private val failedUrls: MutableMap<String, Long> = mutableMapOf()
     private val mainScope = CoroutineScope(Dispatchers.Main)
     private var tickJob: Job? = null
-    private val httpClient = OkHttpClient.Builder()
-        .connectTimeout(30, TimeUnit.SECONDS)
-        .readTimeout(30, TimeUnit.SECONDS)
+    private val httpClient: OkHttpClient = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(15, TimeUnit.SECONDS)
+        .apply {
+            runCatching { Cache(File(context.cacheDir, "Emotes"), 500_000_000L) }
+                .getOrNull()
+                ?.let { cache(it) }
+        }
         .build()
 
     fun size(source: ChatImageSource, onLoaded: () -> Unit): Size? {
@@ -420,22 +415,23 @@ class EmotesPlayer private constructor(private val context: Context) {
             onLoaded(localImage)
             return
         }
-        val image = render(source) ?: return
+        val bitmap = render(source) ?: return
+        val image = EmoteImage(image = bitmap)
         localImages[source] = image
         onLoaded(image)
     }
 
-    private fun render(source: ChatImageSource): EmoteImage? {
+    private fun render(source: ChatImageSource): Bitmap? {
         return when (source) {
             is ChatImageSource.Url -> null
             is ChatImageSource.Asset -> {
-                com.moblin.android.platform.Bundle.image(source.name)?.let { EmoteImage(it, null) }
+                com.moblin.android.platform.Bundle.image(source.name)
             }
             is ChatImageSource.Symbol -> renderSymbol(source.name, source.size, source.color)
         }
     }
 
-    private fun renderSymbol(name: String, pointSize: Float, color: Color): EmoteImage? {
+    private fun renderSymbol(name: String, pointSize: Float, color: Color): Bitmap? {
         val resourceId = context.resources.getIdentifier(
             name.replace(".", "_"),
             "drawable",
@@ -453,10 +449,15 @@ class EmotesPlayer private constructor(private val context: Context) {
         val context = makeBitmapContext(width, height) ?: return null
         drawable.setBounds(0, 0, width, height)
         drawable.draw(context.canvas)
-        return EmoteImage(context.bitmap, null)
+        return context.bitmap
     }
 
     private fun load(url: String, onLoaded: (EmoteImage) -> Unit) {
+        val cachedImage = urlImages[url]
+        if (cachedImage != null) {
+            onLoaded(cachedImage)
+            return
+        }
         val existingHandlers = loadingHandlers[url]
         if (existingHandlers != null) {
             existingHandlers.add(onLoaded)
@@ -470,35 +471,37 @@ class EmotesPlayer private constructor(private val context: Context) {
         httpClient.newCall(Request.Builder().url(url).build()).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 mainScope.launch {
-                    loadingHandlers.remove(url)
-                    failedUrls[url] = System.nanoTime()
+                    handleLoaded(url, null)
                 }
             }
 
             override fun onResponse(call: Call, response: Response) {
-                val bytes = runCatching { response.use { it.body?.bytes() } }.getOrNull()
-                val image = bytes?.let { decodeEmoteImage(it) }
+                val image = response.use { res ->
+                    if (res.code == 200) {
+                        val bytes = runCatching { res.body?.bytes() }.getOrNull()
+                        bytes?.let { EmoteImage.fromData(it) }
+                    } else {
+                        null
+                    }
+                }
                 mainScope.launch {
-                    val handlers = loadingHandlers.remove(url) ?: return@launch
-                    if (image == null || image.width <= 0 || image.height <= 0) {
-                        failedUrls[url] = System.nanoTime()
-                        return@launch
-                    }
-                    failedUrls.remove(url)
-                    for (handler in handlers) {
-                        handler(image)
-                    }
+                    handleLoaded(url, image)
                 }
             }
         })
     }
 
-    private fun decodeEmoteImage(bytes: ByteArray): EmoteImage? {
-        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
-        val movie = runCatching { Movie.decodeByteArray(bytes, 0, bytes.size) }
-            .getOrNull()
-            ?.takeIf { it.duration() > 0 }
-        return EmoteImage(bitmap, movie)
+    private fun handleLoaded(url: String, image: EmoteImage?) {
+        val handlers = loadingHandlers.remove(url) ?: emptyList()
+        if (image == null) {
+            failedUrls[url] = System.nanoTime()
+            return
+        }
+        failedUrls.remove(url)
+        urlImages[url] = image
+        for (handler in handlers) {
+            handler(image)
+        }
     }
 
     private fun updateDisplayLink() {
@@ -559,6 +562,8 @@ class EmotesPlayer private constructor(private val context: Context) {
 
 class EmoteUiView {
     var onLoaded: (() -> Unit)? = null
+    var onFrame: (() -> Unit)? = null
+    var imageScale: Float? = null
     private var source: ChatImageSource? = null
     private var animated = true
     private var borderColor: Color? = null
@@ -596,7 +601,12 @@ class EmoteUiView {
 
     internal fun setFrame(image: Bitmap?) {
         _frame.value = image
-        if (image != null && !loaded) {
+        if (image == null) {
+            return
+        }
+        if (loaded) {
+            onFrame?.invoke()
+        } else {
             loaded = true
             onLoaded?.invoke()
         }
@@ -609,6 +619,10 @@ class EmoteUiView {
         updateKey()
     }
 
+    private fun pixelScale(): Float {
+        return imageScale ?: (if (displayScale > 0f) displayScale else 1f)
+    }
+
     private fun updateKey() {
         val source = source
         if (source == null) {
@@ -616,7 +630,7 @@ class EmoteUiView {
             setFrame(null)
             return
         }
-        val scale = if (displayScale > 0f) displayScale else 1f
+        val scale = pixelScale()
         val height = (boundsHeight * scale).roundToInt()
         if (height <= 0) {
             return
@@ -645,14 +659,18 @@ fun EmoteUiView(
     borderWidth: Float = 0f,
     modifier: Modifier = Modifier,
     onLoaded: (() -> Unit)? = null,
+    onFrame: (() -> Unit)? = null,
+    imageScale: Float? = null,
 ) {
     val view = remember { EmoteUiView() }
     val density = LocalDensity.current
     val frame by view.frame.collectAsState()
     SideEffect {
         view.onLoaded = onLoaded
+        view.onFrame = onFrame
     }
-    LaunchedEffect(source, animated, borderColor, borderWidth) {
+    LaunchedEffect(source, animated, borderColor, borderWidth, imageScale) {
+        view.imageScale = imageScale
         view.setEmote(source, animated, borderColor, borderWidth)
     }
     DisposableEffect(view) {
@@ -672,11 +690,15 @@ fun EmoteUiView(
     ) {
         val bitmap = frame
         if (bitmap != null) {
+            val scale = imageScale ?: (if (density.density > 0f) density.density else 1f)
             Image(
                 bitmap = bitmap.asImageBitmap(),
                 contentDescription = null,
                 contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.size(
+                    width = (bitmap.width / scale).dp,
+                    height = (bitmap.height / scale).dp,
+                ),
             )
         }
     }

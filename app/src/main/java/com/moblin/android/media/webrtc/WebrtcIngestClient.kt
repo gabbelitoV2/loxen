@@ -114,7 +114,7 @@ class WebrtcIngestClient(
     private val name: String,
     val streamId: UUID,
     private val latency: Double,
-    private val syncTimestamps: Boolean,
+    syncTimestamps: Boolean,
     private val softwareDecoding: Boolean,
     private val colorRange: SettingsStreamColorRange,
     private val iceServers: List<String>,

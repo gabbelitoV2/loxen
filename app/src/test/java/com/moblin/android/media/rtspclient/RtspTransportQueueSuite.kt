@@ -33,8 +33,6 @@ private class RecordingDelegate : RtspTransportDelegate {
 
     override fun rtspTransportConnected() = record("connected")
 
-    override fun rtspTransportDisconnected() = record("disconnected")
-
     override fun rtspTransportReceivedRtspMessage(header: ByteArray, content: ByteArray?) {
         val cSeq = Regex("CSeq: (\\d+)").find(header.toString(Charsets.UTF_8))?.groupValues?.get(1)
         record("rtsp $cSeq ${content?.toString(Charsets.UTF_8)}")

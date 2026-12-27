@@ -14,6 +14,9 @@ import com.moblin.android.platform.metalpetal.MTIMultilayerCompositingFilter
 import com.moblin.android.platform.video.CVPixelBuffer
 import com.moblin.android.various.settings.SettingsWidgetLayout
 import com.moblin.android.platform.coregraphics.CGRect
+import com.moblin.android.various.settings.SettingsWidgetLayoutCrop
+import kotlin.math.ceil
+import kotlin.math.floor
 
 @Volatile
 var highQualityDownsampling = false
@@ -29,6 +32,9 @@ class EffectImageCgImage(image: Bitmap) : EffectImage {
     private val source: Bitmap = image
     private var ciImage: CIImage? = null
     private var metalPetalImage: MTIImage? = null
+
+    val size: CGSize
+        get() = CGSize(width = source.width, height = source.height)
 
     override fun getCiImage(): CIImage {
         val cached = ciImage
@@ -130,16 +136,31 @@ fun layoutPosition(layout: SettingsWidgetLayout, size: CGSize, streamSize: CGSiz
             alignment.isTop()))
 }
 
+private fun swiftRounded(value: Double): Double =
+    if (value >= 0) floor(value + 0.5) else ceil(value - 0.5)
+
+fun snapToPixels(rect: CGRect): CGRect {
+    val minX = swiftRounded(rect.minX)
+    val minY = swiftRounded(rect.minY)
+    return CGRect(x = minX,
+        y = minY,
+        width = maxOf(swiftRounded(rect.maxX) - minX, 1.0),
+        height = maxOf(swiftRounded(rect.maxY) - minY, 1.0))
+}
+
+fun layoutRect(layout: SettingsWidgetLayout, size: CGSize, streamSize: CGSize): CGRect =
+    snapToPixels(CGRect(origin = layoutPosition(layout, size, streamSize), size = size))
+
 fun layoutCenter(layout: SettingsWidgetLayout, size: CGSize, streamSize: CGSize): CGPoint {
     val position = layoutPosition(layout = layout, size = size, streamSize = streamSize)
     return CGPoint(x = position.x + size.width / 2, y = position.y + size.height / 2)
 }
 
-fun MTIImage.moveComposited(layout: SettingsWidgetLayout, backgroundImage: MTIImage, contentRegion: CGRect? = null): MTIImage {
+fun MTIImage.moveComposited(layout: SettingsWidgetLayout, backgroundImage: MTIImage): MTIImage {
     return composited(layout = layout,
         mirror = false,
         backgroundImage = backgroundImage,
-        shape = WidgetShape(contentRegion = contentRegion ?: extent),
+        shape = WidgetShape(contentRegion = extent),
         resize = false)
 }
 
@@ -176,51 +197,54 @@ private fun MTIImage.composited(layout: SettingsWidgetLayout,
                 alpha = shape.borderColor.alpha.toFloat())))
     }
     layers.add(MTILayer(content = this,
-        contentRegion = shape.contentRegion,
+        contentRegion = shape.visibleContentRegion(placement),
         contentFlipOptions = if (mirror) shape.mirrorFlipOptions() else MTILayer.FlipOptions.donotFlip,
         position = placement.center,
         size = placement.size,
         rotation = rotation,
-        cornerRadius = MTICornerRadius(shape.cornerRadiusPixels(placement.size))))
+        cornerRadius = MTICornerRadius(shape.contentCornerRadiusPixels(placement))))
     val filter = MTIMultilayerCompositingFilter()
     filter.inputBackgroundImage = backgroundImage
     filter.layers = layers
     return filter.outputImage ?: backgroundImage
 }
 
-fun CIImage.resizeMirror(layout: SettingsWidgetLayout, streamSize: CGSize, mirror: Boolean, resize: Boolean = true): CIImage {
-    if (!resize) {
-        return this
-    }
-    val scale = layoutScale(layout = layout, size = extent.size, streamSize = streamSize)
-    val scaledImage = scaled(x = if (mirror) -scale else scale, y = scale)
-    if (mirror) {
-        return scaledImage.translated(x = scaledImage.extent.width, y = 0.0)
+fun CIImage.resized(to: CGSize, mirror: Boolean): CIImage {
+    val scaleX = to.width / extent.width
+    val scaleY = to.height / extent.height
+    val image = translated(x = -extent.minX, y = -extent.minY).clampedToExtent()
+    val scaledImage = if (mirror) {
+        image.scaled(x = -scaleX, y = scaleY).translated(x = to.width, y = 0.0)
     } else {
-        return scaledImage
+        image.scaled(x = scaleX, y = scaleY)
     }
+    return scaledImage.cropped(to = CGRect(origin = CGPoint.zero, size = to))
 }
 
-fun CIImage.move(layout: SettingsWidgetLayout, streamSize: CGSize): CIImage {
-    val alignment = layout.alignment
-    var x = layoutOffset(layout.x,
-        extent.width,
-        streamSize.width,
-        alignment.isHorizontalCenter(),
-        alignment.isLeft()) - extent.minX
-    var y = layoutOffset(if (alignment.isVerticalCenter()) -layout.y else layout.y,
-        extent.height,
-        streamSize.height,
-        alignment.isVerticalCenter(),
-        alignment.mirrorPositionVertically()) - extent.minY
-    if (alignment.mirrorPositionHorizontally() && x != 0.0) {
-        x += 1
+fun CIImage.cropped(crop: SettingsWidgetLayoutCrop, mirror: Boolean): CIImage {
+    if (crop.isFull()) {
+        return this
     }
-    if (alignment.isTop() && y != 0.0) {
-        y += 1
-    }
-    return translated(x = x, y = y)
+    val shape = WidgetShape(contentRegion = CGRect(origin = CGPoint.zero, size = extent.size))
+    shape.crop(crop, mirror)
+    val region = shape.contentRegion
+    val y = extent.height - region.maxY
+    return translated(x = -extent.minX, y = -extent.minY)
+        .cropped(to = CGRect(x = region.minX, y = y, width = region.width, height = region.height))
+        .translated(x = -region.minX, y = -y)
 }
+
+fun CIImage.placed(`in`: CGRect, streamSize: CGSize): CIImage =
+    translated(x = swiftRounded(`in`.midX - extent.midX),
+        y = swiftRounded(streamSize.height - `in`.midY - extent.midY))
+
+fun CIImage.resizeMirrorMove(layout: SettingsWidgetLayout, streamSize: CGSize, mirror: Boolean): CIImage {
+    val placement = WidgetShape(contentRegion = extent).placement(layout, streamSize)
+    return resized(to = placement.rect.size, mirror = mirror).placed(`in` = placement.rect, streamSize = streamSize)
+}
+
+fun CIImage.move(layout: SettingsWidgetLayout, streamSize: CGSize): CIImage =
+    placed(`in` = layoutRect(layout, extent.size, streamSize), streamSize = streamSize)
 
 fun CIImage.translated(x: Double, y: Double): CIImage = transformed(by = CGAffineTransform(translationX = x, y = y))
 

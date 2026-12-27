@@ -234,9 +234,9 @@ private fun saveNickname(
     val nickname = nicknameText.trim()
     val chat = model.database.chat
     if (nickname.isEmpty()) {
-        chat.nicknames.nicknames.removeAll { it.user == user }
+        chat.nicknames.nicknames.removeAll { it.isMatching(user = user) }
     } else {
-        val existingNickname = chat.nicknames.nicknames.firstOrNull { it.user == user }
+        val existingNickname = chat.nicknames.nicknames.firstOrNull { it.isMatching(user = user) }
         if (existingNickname != null) {
             existingNickname.nickname = nickname
         } else {

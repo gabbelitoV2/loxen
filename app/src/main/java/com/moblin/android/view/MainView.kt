@@ -148,9 +148,11 @@ import com.moblin.android.view.controlbar.quickbutton.QuickButtonLutsView
 import com.moblin.android.view.controlbar.quickbutton.QuickButtonMacrosView
 import com.moblin.android.view.controlbar.quickbutton.QuickButtonMicView
 import com.moblin.android.view.controlbar.quickbutton.QuickButtonObsView
+import com.moblin.android.view.controlbar.quickbutton.QuickButtonReactionsView
 import com.moblin.android.view.controlbar.quickbutton.QuickButtonSceneWidgetsView
 import com.moblin.android.view.controlbar.quickbutton.QuickButtonSoundBoardView
 import com.moblin.android.view.controlbar.quickbutton.QuickButtonStreamSwitcherView
+import com.moblin.android.view.controlbar.quickbutton.QuickButtonWidgetControlsView
 import com.moblin.android.view.controlbar.quickbutton.chat.PredefinedMessagesView
 import com.moblin.android.view.controlbar.quickbutton.chat.QuickButtonChatModerationView
 import com.moblin.android.view.controlbar.quickbutton.chat.QuickButtonChatView
@@ -373,6 +375,7 @@ private fun MenuView(model: Model = LocalModel.current) {
             obsQuickButton = model.obsQuickButton
         )
         ShowingPanel.sceneWidgets -> QuickButtonSceneWidgetsView(sceneSelector = model.sceneSelector)
+        ShowingPanel.widgetControls -> QuickButtonWidgetControlsView(sceneSelector = model.sceneSelector)
         ShowingPanel.store -> StoreSettingsView(model = model, store = model.store)
         ShowingPanel.chat -> QuickButtonChatView(
             model = model,
@@ -420,6 +423,7 @@ private fun MenuView(model: Model = LocalModel.current) {
             model = model,
             gallery = model.database.alertsMediaGallery
         )
+        ShowingPanel.reactions -> QuickButtonReactionsView(model = model)
         ShowingPanel.none -> {}
     }
 }
@@ -1110,12 +1114,21 @@ private fun streamArea(
     val showingRemoteControl by model.showingRemoteControl.collectAsState()
     val showingPanel by model.showingPanel.collectAsState()
     val panelHidden by model.panelHidden.collectAsState()
+    var pinchStartAmount by remember { mutableStateOf<Float?>(null) }
     Box(
         modifier = Modifier
             .fillMaxSize()
             .magnificationGesture(
-                onChanged = { amount -> model.changeZoomX(amount = amount) },
-                onEnded = { amount -> model.commitZoomX(amount = amount) }
+                onChanged = { amount ->
+                    if (pinchStartAmount == null) {
+                        pinchStartAmount = amount
+                    }
+                    model.changeZoomX(amount = amount / (pinchStartAmount ?: amount))
+                },
+                onEnded = { amount ->
+                    model.commitZoomX(amount = amount / (pinchStartAmount ?: amount))
+                    pinchStartAmount = null
+                }
             ),
         contentAlignment = Alignment.Center
     ) {

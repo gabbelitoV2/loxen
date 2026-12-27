@@ -150,7 +150,7 @@ private class CameraPreviewWidgetLayer(
             borderLayer.background = null
         }
         setFrame(contentLayer, borderWidth, borderWidth, placement.size.width, placement.size.height)
-        clipToRoundedRect(contentLayer, shape.cornerRadiusPixels(placement.size))
+        clipToRoundedRect(contentLayer, shape.contentCornerRadiusPixels(placement))
         if (previewLayer.parent !== contentLayer) {
             (previewLayer.parent as? ViewGroup)?.removeView(previewLayer)
             contentLayer.addView(previewLayer, FrameLayout.LayoutParams(0, 0))
@@ -158,8 +158,8 @@ private class CameraPreviewWidgetLayer(
         previewLayer.videoGravity = VideoGravity.resizeAspectFill
         setFrame(
             previewLayer,
-            -contentRegion.minX * scale,
-            -contentRegion.minY * scale,
+            -contentRegion.minX * scale - borderWidth,
+            -contentRegion.minY * scale - borderWidth,
             canvasSize.width * scale,
             canvasSize.height * scale,
         )

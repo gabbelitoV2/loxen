@@ -1,5 +1,7 @@
 package com.moblin.android.platform
 
+import com.moblin.android.streamingplatforms.doink.loadDoinkAccessTokenFromKeychain
+import com.moblin.android.streamingplatforms.doink.storeDoinkAccessTokenInKeychain
 import android.content.Context
 import android.util.Xml
 import com.moblin.android.AppDelegate
@@ -99,6 +101,29 @@ class FakeAndroidKeyStoreSpi : KeyStoreSpi() {
 
 private val fakeAndroidKeyStoreKeys: MutableMap<String, Key> = Collections.synchronizedMap(mutableMapOf())
 
+internal fun installFakeAndroidKeyStore() {
+    if (Security.getProvider("AndroidKeyStore") == null) {
+        Security.addProvider(FakeAndroidKeyStoreProvider())
+    }
+    fakeAndroidKeyStoreKeys.clear()
+    fakeAndroidKeyStoreKeys[masterKeyAlias] = SecretKeySpec(ByteArray(32).also { SecureRandom().nextBytes(it) }, "AES")
+    clearKeychainCache()
+}
+
+internal fun removeFakeAndroidKeyStore() {
+    Security.removeProvider("AndroidKeyStore")
+    fakeAndroidKeyStoreKeys.clear()
+    clearKeychainCache()
+}
+
+private fun clearKeychainCache() {
+    @Suppress("UNCHECKED_CAST")
+    val cache = Keychain::class.java.getMethod("access\$getPreferencesCache\$cp").invoke(null) as MutableMap<String, *>
+    synchronized(cache) {
+        cache.clear()
+    }
+}
+
 private class FakeAndroidKeyStoreProvider : Provider("AndroidKeyStore", 1.0, "Android Keystore stand-in for tests") {
     init {
         put("KeyStore.AndroidKeyStore", FakeAndroidKeyStoreSpi::class.java.name)
@@ -129,26 +154,7 @@ class BackupRulesSuite {
 
     @After
     fun tearDown() {
-        Security.removeProvider("AndroidKeyStore")
-        fakeAndroidKeyStoreKeys.clear()
-        clearKeychainCache()
-    }
-
-    private fun clearKeychainCache() {
-        @Suppress("UNCHECKED_CAST")
-        val cache = Keychain::class.java.getMethod("access\$getPreferencesCache\$cp").invoke(null) as MutableMap<String, *>
-        synchronized(cache) {
-            cache.clear()
-        }
-    }
-
-    private fun installKeystoreWithNewMasterKey() {
-        if (Security.getProvider("AndroidKeyStore") == null) {
-            Security.addProvider(FakeAndroidKeyStoreProvider())
-        }
-        fakeAndroidKeyStoreKeys.clear()
-        fakeAndroidKeyStoreKeys[masterKeyAlias] = SecretKeySpec(ByteArray(32).also { SecureRandom().nextBytes(it) }, "AES")
-        clearKeychainCache()
+        removeFakeAndroidKeyStore()
     }
 
     private fun sourceFile(path: String): File {
@@ -275,6 +281,7 @@ class BackupRulesSuite {
         storeTwitchAccessTokenInKeychain(streamId, "twitch-token")
         storeKickAccessTokenInKeychain(streamId, "kick-token")
         storeYouTubeAuthStateInKeychain(streamId, "youtube-state")
+        storeDoinkAccessTokenInKeychain(streamId, "doink-token")
     }
 
     private fun documentsFiles(): List<File> {
@@ -346,14 +353,14 @@ class BackupRulesSuite {
 
     @Test
     fun keychainAndDocumentsAreNotBackedUp() {
-        installKeystoreWithNewMasterKey()
+        installFakeAndroidKeyStore()
         val streamId = UUID.randomUUID()
         storeSecrets(streamId)
         assertEquals("twitch-token", loadTwitchAccessTokenFromKeychain(streamId))
         assertEquals("kick-token", loadKickAccessTokenFromKeychain(streamId))
         assertEquals("youtube-state", loadYouTubeAuthStateFromKeychain(streamId))
         val keychain = keychainFiles()
-        assertEquals(3, keychain.size, "$keychain")
+        assertEquals(4, keychain.size, "$keychain")
         val documents = documentsFiles()
         for (file in documents) {
             assertTrue(file.isFile, "$file")
@@ -372,7 +379,7 @@ class BackupRulesSuite {
 
     @Test
     fun restoredSettingsWithoutKeychainHaveEmptySecrets() {
-        installKeystoreWithNewMasterKey()
+        installFakeAndroidKeyStore()
         val storageDirectory = simpleStorageDirectory()
         val storageDataDirectory = checkNotNull(storageDirectory.parentFile?.parentFile)
         val streamId = UUID.randomUUID()
@@ -386,9 +393,11 @@ class BackupRulesSuite {
         val stream = beforeBackup.database.streams.single { it.id == streamId }
         assertEquals("twitch-token", stream.twitchAccessToken)
         assertEquals("kick-token", stream.kickAccessToken)
+        assertEquals("doink-token", stream.doinkAccessToken)
         val stored = File(storageDirectory, "settings").readText()
         assertFalse(stored.contains("twitch-token"))
         assertFalse(stored.contains("kick-token"))
+        assertFalse(stored.contains("doink-token"))
         documentsFiles()
         val rules = rules(BackupKind.cloudBackup)
         val deviceFiles = (dataDirectory.walkTopDown() + storageDirectory.walkTopDown())
@@ -402,7 +411,7 @@ class BackupRulesSuite {
         assertTrue(File(storageDirectory, "settings").canonicalFile in backup.keys)
         assertTrue(backup.keys.all { it.isInside(storageDirectory) }, "${backup.keys}")
         val keychain = keychainFiles().associateWith { it.readBytes() }
-        assertEquals(3, keychain.size)
+        assertEquals(4, keychain.size)
 
         for (name in File(dataDirectory, "shared_prefs").list().orEmpty()) {
             context.deleteSharedPreferences(name.removeSuffix(".xml"))
@@ -410,7 +419,7 @@ class BackupRulesSuite {
         for (file in deviceFiles) {
             file.delete()
         }
-        installKeystoreWithNewMasterKey()
+        installFakeAndroidKeyStore()
         for ((file, bytes) in backup) {
             file.parentFile?.mkdirs()
             file.writeBytes(bytes)
@@ -424,9 +433,11 @@ class BackupRulesSuite {
         assertEquals("srt://example.com:4000", restoredStream.url)
         assertEquals("", restoredStream.twitchAccessToken)
         assertEquals("", restoredStream.kickAccessToken)
+        assertEquals("", restoredStream.doinkAccessToken)
         assertNull(loadTwitchAccessTokenFromKeychain(streamId))
         assertNull(loadKickAccessTokenFromKeychain(streamId))
         assertNull(loadYouTubeAuthStateFromKeychain(streamId))
+        assertNull(loadDoinkAccessTokenFromKeychain(streamId))
         storeTwitchAccessTokenInKeychain(streamId, "new-twitch-token")
         assertEquals("new-twitch-token", loadTwitchAccessTokenFromKeychain(streamId))
 

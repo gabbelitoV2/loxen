@@ -6,8 +6,8 @@
       "file": "various/settings/SettingsScene.kt",
       "scope": "class SettingsVideoEffectShape",
       "op": "replace",
-      "old": "        borderColor = TODO(\"CIColor has no Android counterpart\"),",
-      "new": "        borderColor = com.moblin.android.platform.coreimage.CIColor(red = borderColor.red / 255.0, green = borderColor.green / 255.0, blue = borderColor.blue / 255.0),",
+      "old": "        borderColor = TODO(\"CIColor has no Android counterpart\")",
+      "new": "        borderColor = com.moblin.android.platform.coreimage.CIColor(red = borderColor.red / 255.0, green = borderColor.green / 255.0, blue = borderColor.blue / 255.0)",
       "occurrence": 1,
       "note": "ME1 line. The ME0 line was: borderColor = com.moblin.android.videoeffects.MTIColor(red = borderColor.red / 255f, green = borderColor.green / 255f, blue = borderColor.blue / 255f),"
     },

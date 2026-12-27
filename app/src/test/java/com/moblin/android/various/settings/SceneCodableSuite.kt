@@ -80,7 +80,7 @@ private fun swiftStyle(element: JsonElement): JsonElement = when (element) {
 private val swiftEncodedKeys: Map<String, List<String>> = mapOf(
     "SettingsVideoEffectRemoveBackground" to listOf("from", "to"),
     "SettingsVideoEffectShape" to listOf(
-        "cornerRadius", "borderWidth", "borderColor", "cropEnabled", "cropX", "cropY", "cropWidth", "cropHeight",
+        "cornerRadius", "borderWidth", "borderColor",
     ),
     "SettingsVideoEffectDewarp360" to listOf("pan", "tilt", "zoom"),
     "SettingsVideoEffectAnamorphicLens" to listOf("scale"),
@@ -104,9 +104,9 @@ private val swiftEncodedKeys: Map<String, List<String>> = mapOf(
         "needsGeography", "needsSubtitles", "subtitles", "checkboxes", "ratings", "lapTimes", "needsGForce",
         "widthEnabled", "width", "cornerRadius",
     ),
-    "SettingsWidgetCrop" to listOf("sourceWidgetId", "x", "y", "width", "height"),
     "SettingsWidgetBrowser" to listOf(
-        "url", "width", "height", "mode", "fps", "styleSheet", "moblinAccess", "speechToText", "localOnly",
+        "id", "source", "url", "fileName", "width", "height", "matchSceneSize", "mode", "fps", "styleSheet",
+        "moblinAccess", "speechToText", "localOnly",
     ),
     "SettingsWidgetMap" to listOf("northUp", "delay", "scale"),
     "SettingsWidgetScene" to listOf("sceneId"),
@@ -140,30 +140,32 @@ private val swiftEncodedKeys: Map<String, List<String>> = mapOf(
         "id", "fontSize", "fontFamily", "fontStyle", "usernameColor", "messageColor", "backgroundColor",
         "backgroundColorEnabled", "shadowColor", "shadowColorEnabled", "boldUsername", "boldMessage", "badges",
         "displayStyle",
-        "sharedChatIcons", "height", "maximumNumberOfMessages",
+        "sharedChatIcons", "animatedEmotes", "maximumNumberOfMessages", "maximumAge", "maximumAgeEnabled",
     ),
     "SettingsWidgetSlideshowSlide" to listOf("id", "widgetId", "time"),
     "SettingsWidgetSlideshow" to listOf("id", "slides"),
     "SettingsWidgetWheelOfLuckOption" to listOf(
         "id", "text", "weight", "function", "sceneId", "widgetId", "gimbalPresetId", "gimbalMotion", "macroId",
-        "streamDeckLayoutId",
+        "streamDeckLayoutId", "soundId",
     ),
-    "SettingsWidgetWheelOfLuck" to listOf("advanced", "onlyShowWhenSpinning", "options"),
+    "SettingsWidgetWheelOfLuck" to listOf("advanced", "onlyShowWhenSpinning", "options", "layoutMigrated"),
     "SettingsBingoCardSquare" to listOf("id", "text", "checked"),
     "SettingsWidgetBingoCard" to listOf("backgroundColor", "foregroundColor", "squares"),
     "SettingsWidgetPomodoroTimer" to listOf(
-        "focusDuration", "breakDuration", "width", "focusName", "breakName", "focusIcon", "breakIcon",
+        "focusDuration", "breakDuration", "focusName", "breakName", "focusIcon", "breakIcon",
         "backgroundColor", "foregroundColor", "focusColor", "breakColor", "focusToBreakSoundId",
-        "breakToFocusSoundId", "focusToBreakChatMessage", "breakToFocusChatMessage",
+        "breakToFocusSoundId", "focusToBreakChatMessage", "breakToFocusChatMessage", "layoutMigrated",
     ),
     "SettingsWidgetChatEmoteCombo" to listOf("minimumCombo", "resetAfter"),
     "SettingsWidget" to listOf("name", "id", "type", "text", "enabled", "effects"),
     "SettingsSceneWidget" to listOf(
-        "widgetId", "id", "x", "y", "size", "alignment", "positioningLock",
+        "widgetId", "id", "x", "y", "size", "width", "height", "alignment", "cropX", "cropY", "cropWidth",
+        "cropHeight", "centerOffsetMigrated", "widthAndHeightMigrated",
     ),
     "SettingsWidgetVideoSource" to listOf(
         "cornerRadius", "cameraPosition", "cropEnabled", "cropX", "cropY", "cropWidth", "cropHeight",
-        "rotation", "trackFaceEnabled", "trackFaceZoom", "mirror", "borderWidth", "borderColor",
+        "rotation", "trackFaceEnabled", "trackFaceZoom", "faceEffectsEnabled", "mirror", "borderWidth",
+        "borderColor",
     ),
     "SettingsWidgetScoreboardPlayer" to listOf("id", "name"),
     "SettingsWidgetScoreboardScore" to listOf("home", "away"),
@@ -187,8 +189,8 @@ private val swiftEncodedKeys: Map<String, List<String>> = mapOf(
     ),
     "SettingsScene" to listOf(
         "name", "id", "enabled", "cameraPosition", "widgets", "videoSourceRotation",
-        "videoStabilizationMode", "overrideVideoStabilizationMode", "fillFrame", "overrideMic", "micId",
-        "quickSwitchGroup", "mirror", "backgroundColor",
+        "videoStabilizationMode", "overrideVideoStabilizationMode", "fillFrame", "faceEffectsEnabled",
+        "overrideMic", "micId", "overrideBuiltInMic", "builtInMicId", "micModes", "quickSwitchGroup", "mirror", "backgroundColor",
     ),
     "SettingsAutoSceneSwitcherScene" to listOf("id", "sceneId", "time"),
     "SettingsAutoSceneSwitcher" to listOf("id", "name", "shuffle", "scenes"),
@@ -329,7 +331,7 @@ private val swiftRawValueEnums: List<RawValueEnum<*>> = listOf(
         SettingsSceneCameraPosition.entries,
         listOf(
             "Back", "Front", "RTMP", "External", "SRT(LA)", "SRT client", "RIST", "RTSP", "WHIP", "WHEP",
-            "Media player", "Screen capture", "Back triple", "Back dual", "Back wide dual", "None",
+            "Mobcam", "Media player", "Screen capture", "Back triple", "Back dual", "Back wide dual", "None",
         ),
         unknownDecodesTo = SettingsSceneCameraPosition.back,
     ),
@@ -355,7 +357,7 @@ private val swiftRawValueEnums: List<RawValueEnum<*>> = listOf(
         listOf(
             "Text", "Browser", "Video source", "Image", "Alerts", "Map", "Snapshot", "Chat", "Chat emote combo",
             "Scene", "Slideshow", "VTuber", "PNGTuber", "QR code", "Scoreboard", "Wheel of luck", "Bingo card",
-            "Crop", "Pomodoro timer",
+            "Pomodoro timer",
         ),
     ),
     RawValueEnum(
@@ -414,7 +416,6 @@ class SceneCodableSuite {
             SettingsWidgetTextLapTimes()
         }, synthesized = true),
         Case("SettingsWidgetText", SettingsWidgetText.serializer(), { SettingsWidgetText() }),
-        Case("SettingsWidgetCrop", SettingsWidgetCrop.serializer(), { SettingsWidgetCrop() }),
         Case("SettingsWidgetBrowser", SettingsWidgetBrowser.serializer(), { SettingsWidgetBrowser() }),
         Case("SettingsWidgetMap", SettingsWidgetMap.serializer(), { SettingsWidgetMap() }),
         Case("SettingsWidgetScene", SettingsWidgetScene.serializer(), { SettingsWidgetScene() }),
@@ -465,14 +466,22 @@ class SceneCodableSuite {
         Case("SettingsWidgetWheelOfLuckOption", SettingsWidgetWheelOfLuckOption.serializer(), {
             SettingsWidgetWheelOfLuckOption()
         }),
-        Case("SettingsWidgetWheelOfLuck", SettingsWidgetWheelOfLuck.serializer(), { SettingsWidgetWheelOfLuck() }),
+        Case(
+            "SettingsWidgetWheelOfLuck",
+            SettingsWidgetWheelOfLuck.serializer(),
+            { SettingsWidgetWheelOfLuck() },
+            fromEmpty = { SettingsWidgetWheelOfLuck().also { it.layoutMigrated = false } },
+        ),
         Case("SettingsBingoCardSquare", SettingsBingoCardSquare.serializer(), {
             SettingsBingoCardSquare(text = "", checked = false)
         }, synthesized = true),
         Case("SettingsWidgetBingoCard", SettingsWidgetBingoCard.serializer(), { SettingsWidgetBingoCard() }),
-        Case("SettingsWidgetPomodoroTimer", SettingsWidgetPomodoroTimer.serializer(), {
-            SettingsWidgetPomodoroTimer()
-        }),
+        Case(
+            "SettingsWidgetPomodoroTimer",
+            SettingsWidgetPomodoroTimer.serializer(),
+            { SettingsWidgetPomodoroTimer() },
+            fromEmpty = { SettingsWidgetPomodoroTimer().also { it.layoutMigrated = false } },
+        ),
         Case("SettingsWidgetChatEmoteCombo", SettingsWidgetChatEmoteCombo.serializer(), {
             SettingsWidgetChatEmoteCombo()
         }),
@@ -481,6 +490,11 @@ class SceneCodableSuite {
             "SettingsSceneWidget",
             SettingsSceneWidget.serializer(),
             { SettingsSceneWidget() },
+            fromEmpty = {
+                SettingsSceneWidget().also {
+                    it.widthAndHeightMigrated = false
+                }
+            },
         ),
         Case("SettingsWidgetVideoSource", SettingsWidgetVideoSource.serializer(), { SettingsWidgetVideoSource() }),
         Case("SettingsWidgetScoreboardPlayer", SettingsWidgetScoreboardPlayer.serializer(), {
@@ -548,7 +562,7 @@ class SceneCodableSuite {
 
     @Test
     fun everyClassIsCovered() {
-        assertEquals(63, cases.size)
+        assertEquals(62, cases.size)
         assertEquals(cases.size, cases.map { it.name }.toSet().size)
         assertEquals(swiftEncodedKeys.keys, cases.map { it.name }.toSet())
         assertEquals(22, swiftRawValueEnums.size)
@@ -591,20 +605,21 @@ class SceneCodableSuite {
         assertSwiftJson(
             SettingsSceneWidget.serializer(),
             SettingsSceneWidget(widgetId = uuid(id1), id = uuid(id2)),
-            """{"widgetId":"$id1","id":"$id2","x":0,"y":0,"size":100,
-               "alignment":"TopLeft","positioningLock":false}""",
+            """{"widgetId":"$id1","id":"$id2","x":0,"y":0,"size":100,"width":100,"height":100,
+               "alignment":"TopLeft","cropX":0,"cropY":0,"cropWidth":1,"cropHeight":1,
+               "centerOffsetMigrated":true,"widthAndHeightMigrated":true}""",
         )
         assertSwiftJson(
             SettingsWidgetBrowser.serializer(),
-            SettingsWidgetBrowser(),
-            """{"url":"","width":500,"height":500,"mode":"periodicAudioAndVideo","fps":5,"styleSheet":"",
+            SettingsWidgetBrowser(id = uuid(id1)),
+            """{"id":"$id1","source":"URL","url":"","fileName":"","width":500,"height":500,
+               "matchSceneSize":false,"mode":"periodicAudioAndVideo","fps":5,"styleSheet":"",
                "moblinAccess":false,"speechToText":false,"localOnly":false}""",
         )
         assertSwiftJson(
             SettingsVideoEffectShape.serializer(),
             SettingsVideoEffectShape(),
-            """{"cornerRadius":0.1,"borderWidth":0,"borderColor":{"red":0,"green":0,"blue":0},"cropEnabled":false,
-               "cropX":0.25,"cropY":0,"cropWidth":0.5,"cropHeight":1}""",
+            """{"cornerRadius":0.1,"borderWidth":0,"borderColor":{"red":0,"green":0,"blue":0}}""",
         )
         val name = SettingsWidgetModularScoreboard.baseName
         val title = SettingsWidgetModularScoreboard.baseTitle
@@ -622,12 +637,12 @@ class SceneCodableSuite {
         assertSwiftJson(
             SettingsWidgetPomodoroTimer.serializer(),
             SettingsWidgetPomodoroTimer(),
-            """{"focusDuration":30,"breakDuration":5,"width":1.6,"focusName":"Focus","breakName":"Break",
+            """{"focusDuration":30,"breakDuration":5,"focusName":"Focus","breakName":"Break",
                "focusIcon":"sun.max","breakIcon":"cup.and.saucer",
                "backgroundColor":{"red":0,"green":0,"blue":0,"opacity":0.75},
                "foregroundColor":{"red":255,"green":255,"blue":255},"focusColor":{"red":122,"green":181,"blue":255},
                "breakColor":{"red":103,"green":208,"blue":69},"focusToBreakSoundId":null,"breakToFocusSoundId":null,
-               "focusToBreakChatMessage":"","breakToFocusChatMessage":""}""",
+               "focusToBreakChatMessage":"","breakToFocusChatMessage":"","layoutMigrated":true}""",
         )
         assertSwiftJson(
             SettingsAutoSceneSwitcherScene.serializer(),
@@ -732,7 +747,7 @@ class SceneCodableSuite {
         val timersWrites = appliedWrites { text.timers = text.timers + SettingsWidgetTextTimer() }
         assertTrue(timersReads.any { it in timersWrites }, "timers reassignment is not observed")
         val videoSourceReads = observedReads { videoSource.videoSource.cameraPosition }
-        val videoSourceWrites = appliedWrites { videoSource.updateCameraId(SettingsCameraId.ScreenCapture) }
+        val videoSourceWrites = appliedWrites { videoSource.updateCameraId(SettingsCameraId.ScreenCapture(uuid(id1))) }
         assertTrue(videoSourceReads.any { it in videoSourceWrites }, "camera change is not observed")
         assertEquals(SettingsSceneCameraPosition.screenCapture, videoSource.videoSource.cameraPosition)
     }
@@ -752,7 +767,7 @@ class SceneCodableSuite {
         val expected = listOf(
             "Text", "Browser", "Video source", "Image", "Alerts", "Map", "Snapshot", "Chat",
             "Chat emote combo", "Scene", "Slideshow", "VTuber", "PNGTuber", "QR code", "Scoreboard",
-            "Wheel of luck", "Bingo card", "Crop", "Pomodoro timer",
+            "Wheel of luck", "Bingo card", "Pomodoro timer",
         )
         assertEquals(expected, SettingsWidgetType.entries.map { it.rawValue })
         for (type in SettingsWidgetType.entries) {
@@ -806,7 +821,8 @@ class SceneCodableSuite {
         val sceneWidget = SettingsSceneWidget(widgetId = uuid(id1), id = uuid(id2))
         assertEquals(
             listOf(
-                "widgetId", "id", "x", "y", "size", "alignment", "positioningLock",
+                "widgetId", "id", "x", "y", "size", "width", "height", "alignment", "cropX", "cropY", "cropWidth",
+                "cropHeight", "centerOffsetMigrated", "widthAndHeightMigrated",
             ),
             parse(codableJson.encodeToString(SettingsSceneWidget.serializer(), sceneWidget)).keys.toList(),
         )
@@ -848,12 +864,9 @@ class SceneCodableSuite {
         assertEquals(uuid(id3), first.widgetId)
         assertEquals(uuid(id2), first.id)
         assertEquals(10.5, first.layout.x)
-        assertEquals("10.5", first.layout.xString)
         assertEquals(20.0, first.layout.y)
         assertEquals(100.0, first.layout.size)
-        assertEquals("100.0", first.layout.sizeString)
         assertEquals(SettingsAlignment.bottomRight, first.layout.alignment)
-        assertTrue(first.layout.positioningLock)
         assertEquals(12.5, scene.widgets[1].layout.size)
         assertEquals(90.0, scene.videoSourceRotation)
         assertEquals(SettingsVideoStabilizationMode.cinematic, scene.videoStabilizationMode)
@@ -1191,8 +1204,6 @@ class SceneCodableSuite {
         )
         assertEquals(SettingsWidgetType.text, widget.type)
         assertTrue(widget.enabled)
-        assertEquals(1, widget.crop.x)
-        assertEquals(200, widget.crop.height)
         assertEquals("", widget.qrCode.message)
         assertEquals(uuid(id2), widget.scene.sceneId)
         assertTrue(widget.effects.isEmpty())

@@ -7,9 +7,13 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExecutorCoroutineDispatcher
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.MediaCodecInfoBuilder
+import org.robolectric.shadows.ShadowMediaCodecList
 import java.util.concurrent.Executors
 import kotlin.test.assertEquals
 
@@ -26,7 +30,25 @@ private class AudioEncoderTester : AudioEncoderDelegate {
 }
 
 @RunWith(RobolectricTestRunner::class)
+@Config(instrumentedPackages = ["com.moblin.android.media.haishinkit.codec.audio"])
 class AudioEncoderSuite {
+    @Before
+    fun registerEncoder() {
+        val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, 48000, 1)
+        ShadowMediaCodecList.addCodec(
+            MediaCodecInfoBuilder.newBuilder()
+                .setName("audio-encoder-suite-aac")
+                .setIsEncoder(true)
+                .setCapabilities(
+                    MediaCodecInfoBuilder.CodecCapabilitiesBuilder.newBuilder()
+                        .setMediaFormat(format)
+                        .setIsEncoder(true)
+                        .build(),
+                )
+                .build(),
+        )
+    }
+
     @Test
     fun sameInputSourceFormatKeepsConverter() {
         val tester = AudioEncoderTester()

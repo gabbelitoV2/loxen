@@ -49,14 +49,14 @@ import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.various.utils.makeOffsets
 import com.moblin.android.view.settings.camera.cameracontrols.CameraControlsView
 import com.moblin.android.view.settings.camera.fixedhorizon.FixedHorizonView
-import com.moblin.android.view.settings.camera.mirrorfrontcamera.MirrorFrontCameraOnStreamView
+import com.moblin.android.view.settings.camera.mirrorfrontcamera.MirrorFrontCameraView
 import com.moblin.android.view.settings.camera.tapscreentofocus.TapScreenToFocusSettingsView
 import com.moblin.android.view.settings.camera.videostabilization.VideoStabilizationSettingsView
 import com.moblin.android.view.settings.camera.zoom.ZoomSettingsView
-import com.moblin.android.view.settings.scenes.widgets.widget.alerts.AlertPickerView
 import com.moblin.android.view.settings.selfiestick.SelfieStickDoesNotWorkView
 import com.moblin.android.view.settings.streams.stream.video.StreamVideoSettingsView
 import com.moblin.android.view.utils.ContextMenuDeleteButton
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.HCenter
 import com.moblin.android.view.utils.NameEditView
 import com.moblin.android.view.utils.ShortcutSectionView
@@ -173,7 +173,7 @@ private fun CameraSettingsCubeLutsView(
         }
     }
     Sheet(isPresented = showPicker, onDismissRequest = { showPicker = false }) {
-        AlertPickerView(model = model, type = "item")
+        DocumentPickerView(model = model, types = listOf("item"))
     }
 }
 
@@ -346,78 +346,68 @@ fun CameraSettingsView(
             }
         }
         Section {
-            if (database.showAllSettings) {
-                NavigationLink(
-                    destination = {
-                        ZoomSettingsView(zoom = database.zoom)
-                    },
-                ) {
-                    Text("Zoom")
-                }
-            }
-            VideoStabilizationSettingsView(model = model, mode = database.videoStabilizationMode)
-            if (database.showAllSettings) {
-                FixedHorizonView(model = model, database = database)
-            }
-            MirrorFrontCameraOnStreamView(model = model, database = database)
-            SelfieStickDoesNotWorkView(database = database, selfieStick = database.selfieStick)
-        }
-        if (database.showAllSettings) {
-            Section(
-                footer = "⚠️ Does not work well when interactive chat is enabled.",
-            ) {
-                TapScreenToFocusSettingsView(model = model, database = database)
-            }
-        }
-        if (database.showAllSettings) {
-            Section(
-                footer = "⚠️ Hijacks volume buttons. You can only change volume in Control " +
-                    "Center when enabled.",
-            ) {
-                CameraControlsView(model = model, database = database)
-            }
-        }
-        if (database.showAllSettings) {
-            CameraPreviewSettingsView(model = model, database = database)
-            PhotoShootSettingsView(model = model, database = database)
-            Section(
-                footer = if (model.supportsAppleLog || model.supportsAppleLog2) {
-                    "The Apple Log LUT is only applied when the Apple Log color space " +
-                        "is selected."
-                } else {
-                    null
+            NavigationLink(
+                destination = {
+                    ZoomSettingsView(zoom = database.zoom)
                 },
             ) {
-                Picker(
-                    title = "Color space",
-                    selection = color.space,
-                    options = colorSpaces(model),
-                    enabled = !(isLive || isRecording),
-                    text = { it.rawValue },
-                ) { space ->
-                    color.space = space
-                    model.colorSpaceUpdated()
-                }
-                if (model.supportsAppleLog || model.supportsAppleLog2) {
-                    NavigationLink(
-                        destination = {
-                            CameraSettingsAppleLogLutView(model = model, color = color)
-                        },
-                    ) {
-                        Text("Apple Log LUT")
-                    }
-                }
+                Text("Zoom")
             }
-            Section(
-                footer = "LUTs modifies image colors when applied.",
-            ) {
+            VideoStabilizationSettingsView(model = model, mode = database.videoStabilizationMode)
+            FixedHorizonView(model = model, database = database)
+            MirrorFrontCameraView(model = model, database = database)
+            SelfieStickDoesNotWorkView(database = database, selfieStick = database.selfieStick)
+        }
+        Section(
+            footer = "⚠️ Does not work well when interactive chat is enabled.",
+        ) {
+            TapScreenToFocusSettingsView(model = model, database = database)
+        }
+        Section(
+            footer = "⚠️ Hijacks volume buttons. You can only change volume in Control " +
+                "Center when enabled.",
+        ) {
+            CameraControlsView(model = model, database = database)
+        }
+        CameraPreviewSettingsView(model = model, database = database)
+        PhotoShootSettingsView(model = model, database = database)
+        Section(
+            footer = if (model.supportsAppleLog || model.supportsAppleLog2) {
+                "The Apple Log LUT is only applied when the Apple Log color space " +
+                    "is selected."
+            } else {
+                null
+            },
+        ) {
+            Picker(
+                title = "Color space",
+                selection = color.space,
+                options = colorSpaces(model),
+                enabled = !(isLive || isRecording),
+                text = { it.rawValue },
+            ) { space ->
+                color.space = space
+                model.colorSpaceUpdated()
+            }
+            if (model.supportsAppleLog || model.supportsAppleLog2) {
                 NavigationLink(
                     destination = {
-                        CameraSettingsLutsView(color = color)
+                        CameraSettingsAppleLogLutView(model = model, color = color)
                     },
                 ) {
-                    Text("LUTs")
+                    Text("Apple Log LUT")
                 }
+            }
+        }
+        Section(
+            footer = "LUTs modifies image colors when applied.",
+        ) {
+            NavigationLink(
+                destination = {
+                    CameraSettingsLutsView(color = color)
+                },
+            ) {
+                Text("LUTs")
             }
         }
     }

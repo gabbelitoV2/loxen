@@ -4,14 +4,14 @@ import android.media.MediaFormat
 
 data class AdtsHeader(
     var sync: UByte = AdtsHeader.sync,
-    var protectionAbsent: Boolean = false,
+    private var protectionAbsent: Boolean = false,
     var profile: UByte = 0u,
-    var sampleFrequencyIndex: UByte = 0u,
-    var channelConfiguration: UByte = 0u,
+    private var sampleFrequencyIndex: UByte = 0u,
+    private var channelConfiguration: UByte = 0u,
     var originalOrCopy: Boolean = false,
     var home: Boolean = false,
-    var copyrightIdBit: Boolean = false,
-    var copyrightIdStart: Boolean = false,
+    private var copyrightIdBit: Boolean = false,
+    private var copyrightIdStart: Boolean = false,
     var aacFrameLength: UShort = 0u,
 ) {
     companion object {

@@ -7,8 +7,8 @@ import java.nio.charset.CodingErrorAction
 
 class ByteReader(data: ByteArray) {
     companion object {
-        const val sizeOfInt8: Int = 1
-        const val sizeOfDouble: Int = 8
+        private const val sizeOfInt8: Int = 1
+        private const val sizeOfDouble: Int = 8
     }
 
     private sealed class Error : Exception() {

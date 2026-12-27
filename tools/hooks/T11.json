@@ -363,15 +363,6 @@
       "note": "Swift pngTuberStorage.makePath(id:); the generated PngTuberStorage has no makePath, so the FileStorage it wraps is used directly. Positional, so it survives the parameter rename of the ME1 PngTuberEffect translation."
     },
     {
-      "id": "R11.8",
-      "file": "various/model/Model.kt",
-      "scope": "fun triggerQuickButtonEffect",
-      "op": "replace",
-      "old": "        effect?.play(alert = TODO(\"no Android counterpart for AlertsEffectAlert.quickButton\"))",
-      "new": "        effect?.play(alert = com.moblin.android.videoeffects.alerts.AlertsEffectAlert.QuickButton)",
-      "occurrence": 1
-    },
-    {
       "id": "R11.7",
       "file": "various/model/Model.kt",
       "scope": "var faceBackgroundImage",

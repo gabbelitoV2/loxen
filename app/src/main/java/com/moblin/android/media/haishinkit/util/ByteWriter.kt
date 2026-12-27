@@ -8,26 +8,10 @@ class ByteWriter {
         private set
     private var position = 0
 
-    var length: Int
-        get() = data.size
-        set(newValue) {
-            if (newValue > data.size) {
-                data = data + ByteArray(newValue - data.size)
-            } else if (newValue < data.size) {
-                data = data.copyOfRange(0, newValue)
-            }
-        }
-
     constructor()
 
     constructor(data: ByteArray) {
         this.data = data
-    }
-
-    operator fun get(i: Int): UByte = data[i].toUByte()
-
-    operator fun set(i: Int, value: UByte) {
-        data[i] = value.toByte()
     }
 
     fun writeUInt8(value: UByte) {
@@ -113,31 +97,5 @@ class ByteWriter {
         val bytes = ByteArray(remaining)
         value.duplicate().get(bytes)
         writeBytes(bytes)
-    }
-
-    fun sequence(length: Int, lambda: (ByteWriter) -> Unit) {
-        val r = (data.size - position) % length
-        var index = position
-        while (index < data.size - r) {
-            lambda(ByteWriter(data.copyOfRange(index, index + length)))
-            index += length
-        }
-        if (r > 0) {
-            lambda(ByteWriter(data.copyOfRange(data.size - r, data.size)))
-        }
-    }
-
-    fun toUInt32(): List<UInt> {
-        val size = 4
-        if ((data.size - position) % size != 0) {
-            return emptyList()
-        }
-        val result = mutableListOf<UInt>()
-        var index = position
-        while (index < data.size) {
-            result.add(ByteBuffer.wrap(data, index, size).order(ByteOrder.BIG_ENDIAN).int.toUInt())
-            index += size
-        }
-        return result
     }
 }

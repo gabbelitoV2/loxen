@@ -11,9 +11,13 @@ private fun copied(value: SettingsStream): SettingsStream = SettingsStream.decod
 
 private fun copied(value: SettingsWidget): SettingsWidget = SettingsWidget.decode(value.encode())
 
+private fun copied(value: SettingsChat): SettingsChat = SettingsChat.decode(value.encode())
+
 private fun encoded(value: SettingsStream): String = value.encode().toString()
 
 private fun encoded(value: SettingsWidget): String = value.encode().toString()
+
+private fun encoded(value: SettingsChat): String = value.encode().toString()
 
 private fun destination(name: String, url: String): SettingsStreamMultiStreamingDestination {
     val destination = SettingsStreamMultiStreamingDestination()
@@ -55,6 +59,15 @@ private fun makePhoneWidget(): SettingsWidget {
     return widget
 }
 
+private fun makePhoneChat(): SettingsChat {
+    val chat = SettingsChat()
+    chat.ttsMonster.apiToken = "chat-tts-monster-token-secret"
+    chat.elevenLabs.apiKey = "chat-eleven-labs-key-secret"
+    chat.botCommandAi.baseUrl = "https://ai.example.com/chat-ai-url-secret"
+    chat.botCommandAi.apiKey = "chat-ai-api-key-secret"
+    return chat
+}
+
 private fun headers(stream: SettingsStream): String {
     return stream.whip.headers.joinToString(", ") { "${it.name}: ${it.value}" }
 }
@@ -87,8 +100,21 @@ private val widgetSecrets = listOf(
     "tts-monster-token-secret",
 )
 
+private val chatSecrets = listOf(
+    "chat-tts-monster-token-secret",
+    "chat-eleven-labs-key-secret",
+    "chat-ai-url-secret",
+    "chat-ai-api-key-secret",
+)
+
 @RunWith(RobolectricTestRunner::class)
 class SettingsSecretsSuite {
+    data class ChatCase(
+        val testDescription: String,
+        val expected: String,
+        val value: (SettingsChat) -> String,
+    )
+
     data class StreamCase(
         val testDescription: String,
         val expected: String,
@@ -288,6 +314,40 @@ class SettingsSecretsSuite {
             val widget = makePhoneWidget()
             widget.keepSecrets(SettingsWidget(name = ""))
             assertEquals(testCase.expected, testCase.value(widget))
+        }
+    }
+
+    @Test
+    fun removedChatSecretsAreNotEncoded() {
+        for (secret in chatSecrets) {
+            val chat = copied(makePhoneChat())
+            chat.removeSecrets()
+            assertFalse(encoded(chat).contains(secret))
+        }
+    }
+
+    @Test
+    fun keptChatSecretsAreThePhones() {
+        val testCases = listOf(
+            ChatCase("TTS.Monster token", "chat-tts-monster-token-secret") {
+                it.ttsMonster.apiToken
+            },
+            ChatCase("ElevenLabs key", "chat-eleven-labs-key-secret") {
+                it.elevenLabs.apiKey
+            },
+            ChatCase("AI base URL", "https://ai.example.com/chat-ai-url-secret") {
+                it.botCommandAi.baseUrl
+            },
+            ChatCase("AI API key", "chat-ai-api-key-secret") {
+                it.botCommandAi.apiKey
+            },
+        )
+        for (testCase in testCases) {
+            val phone = makePhoneChat()
+            val request = copied(phone)
+            request.removeSecrets()
+            request.keepSecrets(phone)
+            assertEquals(testCase.expected, testCase.value(request))
         }
     }
 }

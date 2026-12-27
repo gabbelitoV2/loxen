@@ -464,31 +464,29 @@ fun StreamVideoSettingsView(
         FpsSettingsView(model = model, stream = stream)
         LowLightBoostSettingsView(model = model, stream = stream)
         CodecSettingsView(model = model, stream = stream)
-        if (database.showAllSettings) {
-            RateControlView(model = model, stream = stream)
-            BitrateSettingsView(
-                model = model,
-                database = database,
-                stream = stream,
-                onNavigate = onNavigate,
-            )
-            KeyFrameIntervalSettingsView(
-                model = model,
-                stream = stream,
-                onNavigate = onNavigate,
-            )
-            BFramesSettingsView(model = model, stream = stream)
-            ColorRangeSettingsView(model = model, stream = stream)
-            AdaptiveResolutionSettingsView(
-                model = model,
-                stream = stream,
-                onNavigate = onNavigate,
-            )
-            StreamTimecodesSettingsView(
-                model = model,
-                stream = stream,
-                onNavigate = onNavigate,
-            )
-        }
+        RateControlView(model = model, stream = stream)
+        BitrateSettingsView(
+            model = model,
+            database = database,
+            stream = stream,
+            onNavigate = onNavigate,
+        )
+        KeyFrameIntervalSettingsView(
+            model = model,
+            stream = stream,
+            onNavigate = onNavigate,
+        )
+        BFramesSettingsView(model = model, stream = stream)
+        ColorRangeSettingsView(model = model, stream = stream)
+        AdaptiveResolutionSettingsView(
+            model = model,
+            stream = stream,
+            onNavigate = onNavigate,
+        )
+        StreamTimecodesSettingsView(
+            model = model,
+            stream = stream,
+            onNavigate = onNavigate,
+        )
     }
 }

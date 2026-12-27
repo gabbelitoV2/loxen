@@ -21,6 +21,7 @@ import com.moblin.android.platform.network.NWEndpoint
 import com.moblin.android.platform.network.NWInterface
 import com.moblin.android.platform.network.NWParameters
 import com.moblin.android.various.SimpleTimer
+import com.moblin.android.various.settings.SettingsStreamSrtlaImplementation
 import java.util.UUID
 import kotlin.random.Random
 
@@ -48,7 +49,7 @@ interface RemoteConnectionDelegate {
 
     fun remoteConnectionPacketHandler(packet: ByteArray)
 
-    fun remoteConnectionOnSrtAck(sn: UInt)
+    fun remoteConnectionOnSrtAck(number: UInt, sn: UInt): Boolean
 
     fun remoteConnectionOnSrtNak(sn: UInt)
 
@@ -89,6 +90,7 @@ class RemoteConnection(
     private val keepaliveTimer = SimpleTimer(queue = srtlaClientQueue)
     private var latestReceivedTime = System.nanoTime()
     private var packetsInFlight: HashSet<UInt> = HashSet()
+    private var nakedPacketsInFlightCount = 0
     private var windowSize: Int = 0
     private var hasFullGroupId: Boolean = false
     private var groupId = ByteArray(0)
@@ -178,7 +180,7 @@ class RemoteConnection(
         } else if (priority == 0f) {
             return -1
         } else {
-            val score = windowSize / (packetsInFlight.size + 1)
+            val score = windowSize / (packetsInFlightCount() + 1)
             if (windowSize > windowStableMaximum * windowMultiply) {
                 return (score.toFloat() * priority).toInt()
             } else if (windowSize > windowStableMinimum * windowMultiply) {
@@ -231,17 +233,21 @@ class RemoteConnection(
     fun handleSrtAckSn(sn: UInt) {
         val ackSn = sn
         packetsInFlight.retainAll { packetSn -> !isSrtSnAcked(sn = packetSn, ackSn = ackSn) }
+        nakedPacketsInFlightCount = 0
     }
 
-    fun handleSrtNakSn(sn: UInt) {
+    fun handleSrtNakSn(sn: UInt, implementation: SettingsStreamSrtlaImplementation) {
         if (!packetsInFlight.remove(sn)) {
             return
+        }
+        if (implementation == SettingsStreamSrtlaImplementation.experimental) {
+            nakedPacketsInFlightCount += 1
         }
         windowSize = maxOf(windowSize - windowDecrement, windowMinimum * windowMultiply)
     }
 
     fun handleSrtlaAckSn(sn: UInt) {
-        if (packetsInFlight.remove(sn) && packetsInFlight.size * windowMultiply > windowSize) {
+        if (packetsInFlight.remove(sn) && packetsInFlightCount() * windowMultiply > windowSize) {
             windowSize += windowIncrement - 1
         }
         windowSize = minOf(windowSize + 1, windowMaximum * windowMultiply)
@@ -254,7 +260,7 @@ class RemoteConnection(
         if (type != null) {
             Log.d(
                 TAG,
-                "srtla: $typeString: Score: ${score()}, In flight: ${packetsInFlight.size}, " +
+                "srtla: $typeString: Score: ${score()}, In flight: ${packetsInFlightCount()}, " +
                     "Window size: $windowSize, Priority: $priority",
             )
         }
@@ -269,6 +275,10 @@ class RemoteConnection(
         } finally {
             totalDataSentByteCount = 0
         }
+    }
+
+    private fun packetsInFlightCount(): Int {
+        return packetsInFlight.size + nakedPacketsInFlightCount
     }
 
     private fun cancelAllTimers() {
@@ -290,6 +300,7 @@ class RemoteConnection(
                 }
                 latestReceivedTime = System.nanoTime()
                 packetsInFlight.clear()
+                nakedPacketsInFlightCount = 0
                 totalDataSentByteCount = 0
                 windowSize = windowDefault * windowMultiply
                 if (type == null) {
@@ -395,11 +406,13 @@ class RemoteConnection(
         return (System.nanoTime() - keepAliveSendBaseTime) / 1_000_000L
     }
 
-    private fun handleSrtAck(packet: ByteArray) {
+    private fun handleSrtAck(packet: ByteArray): Boolean {
         if (packet.size < 20) {
-            return
+            return true
         }
-        delegate?.remoteConnectionOnSrtAck(sn = getSrtSequenceNumber(packet = packet.copyOfRange(16, 20)))
+        val number = packet.getUInt32Be(offset = 4)
+        val sn = packet.getUInt32Be(offset = 16)
+        return delegate?.remoteConnectionOnSrtAck(number = number, sn = sn) ?: true
     }
 
     private fun handleSrtNak(packet: ByteArray) {
@@ -486,14 +499,17 @@ class RemoteConnection(
         }
     }
 
-    private fun handleSrtControlPacket(type: SrtPacketType, packet: ByteArray) {
+    private fun handleSrtControlPacket(type: SrtPacketType, packet: ByteArray): Boolean {
         if (packet.size < 16) {
-            return
+            return true
         }
         when (type) {
-            SrtPacketType.ack -> handleSrtAck(packet = packet)
-            SrtPacketType.nak -> handleSrtNak(packet = packet)
-            else -> Unit
+            SrtPacketType.ack -> return handleSrtAck(packet = packet)
+            SrtPacketType.nak -> {
+                handleSrtNak(packet = packet)
+                return true
+            }
+            else -> return true
         }
     }
 
@@ -505,7 +521,9 @@ class RemoteConnection(
         } else {
             val srtPacketType = SrtPacketType.fromRawValue(type)
             if (srtPacketType != null) {
-                handleSrtControlPacket(type = srtPacketType, packet = packet)
+                if (!handleSrtControlPacket(type = srtPacketType, packet = packet)) {
+                    return
+                }
             }
             delegate?.remoteConnectionPacketHandler(packet = packet)
         }

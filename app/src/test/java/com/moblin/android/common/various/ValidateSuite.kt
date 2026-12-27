@@ -15,6 +15,20 @@ class ValidateSuite {
     }
 
     @Test
+    fun validSrtlaPort() {
+        for (value in listOf("1", "65534")) {
+            assertNull(isValidSrtlaPort(value))
+        }
+    }
+
+    @Test
+    fun invalidSrtlaPort() {
+        for (value in listOf("", "a", "0", "65535", "65536")) {
+            assertNotNull(isValidSrtlaPort(value))
+        }
+    }
+
+    @Test
     fun mobcamUrlValidation() {
         assertNull(isValidUrl("mobcam://localhost:7790"))
         assertNull(isValidUrl("mobcam://127.0.0.1:7790"))

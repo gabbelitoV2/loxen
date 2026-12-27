@@ -318,11 +318,10 @@ class DocumentPickersSuite {
 
     @Test
     fun replayStingerIsCopiedOffTheMainThreadAndStoredUnderItsId() {
-        model.database.showAllSettings = true
         val stream = SettingsStream(name = "Stream")
         val replay = stream.replay
         replay.transitionType = SettingsStreamReplayTransitionType.stingers
-        show { StreamReplaySettingsView(model = model, database = model.database, stream = stream, replay = replay) }
+        show { StreamReplaySettingsView(model = model, stream = stream, replay = replay) }
         rule.onNodeWithText("In video").performScrollTo().performClick()
         rule.waitForIdle()
         pick(PickerDocuments.add("My stinger.mov", "stinger"), "Select video")

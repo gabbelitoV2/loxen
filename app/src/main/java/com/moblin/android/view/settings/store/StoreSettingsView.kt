@@ -36,11 +36,15 @@ import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.platform.uikit.UIApplication
 import com.moblin.android.platform.uikit.setAlternateIconName
+import com.moblin.android.platform.swiftui.formPalette
+import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.various.model.moblinCloudSendIcon
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.Store
 import com.moblin.android.various.model.purchaseProduct
 import com.moblin.android.various.model.restorePurchases
+import com.moblin.android.view.settings.streams.stream.MoblinShopLogoAndNameView
+import com.moblin.android.view.utils.ExternalUrlButtonView
 import com.moblin.android.view.utils.TextButtonView
 import kotlinx.coroutines.launch
 
@@ -192,11 +196,15 @@ private fun StoreSettingsMyIconsView(store: Store, model: Model = LocalModel.cur
 @Composable
 fun StoreSettingsView(model: Model = LocalModel.current, store: Store) {
     if (com.moblin.android.platform.loxen.Loxen.hidesStore) return com.moblin.android.platform.loxen.LoxenSettingsView()
-    val disabledPurchaseButtons = remember { mutableStateListOf<String>() }
     val iconsInStore by store.iconsInStore.collectAsState()
     Form(title = "Store") {
         Section {
-            Text(localized("Support Moblin developers by buying icons. ❤️"))
+            Text(localized("Support Moblin developers by buying merch or icons. ❤️"))
+        }
+        Section(header = "Merch") {
+            ExternalUrlButtonView(url = "https://shop.moblin.app") {
+                MoblinShopLogoAndNameView()
+            }
         }
         if (iconsInStore.isNotEmpty()) {
             StoreSettingsIconsToBuyView(model = model, store = store)

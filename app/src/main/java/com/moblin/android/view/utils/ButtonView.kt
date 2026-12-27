@@ -1,19 +1,13 @@
 package com.moblin.android.view.utils
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,22 +35,14 @@ fun TextButtonView(title: String, action: () -> Unit) {
 fun ExternalButtonView(action: () -> Unit, content: @Composable () -> Unit) {
     val palette = formPalette()
     val tint = LocalTint.current.takeOrElse { palette.accent }
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
     Section {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            content()
-            Spacer(modifier = Modifier.width(8.dp))
-            Spacer(modifier = Modifier.weight(1f))
-            Box(
-                modifier = Modifier
-                    .clickable(
-                        interactionSource = interactionSource,
-                        indication = null,
-                        onClick = action,
-                    )
-                    .alpha(if (pressed) 0.3f else 1f),
-            ) {
+        Button(action = { action() }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CompositionLocalProvider(LocalTint provides palette.label) {
+                    content()
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.weight(1f))
                 SystemImage(name = "arrow.turn.up.right", fontSize = 22.sp, tint = tint)
             }
         }

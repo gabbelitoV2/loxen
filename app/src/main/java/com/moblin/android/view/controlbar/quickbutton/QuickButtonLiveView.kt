@@ -19,6 +19,7 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.fallbackStream
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsDebug
+import com.moblin.android.various.settings.SettingsMoblinCloud
 import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.view.settings.streams.stream.DiscordLogoAndNameView
 import com.moblin.android.view.settings.streams.stream.KickLogoAndNameView
@@ -35,6 +36,7 @@ import com.moblin.android.view.settings.streams.stream.youtube.StreamYouTubeSche
 import com.moblin.android.view.utils.ShortcutSectionView
 import com.moblin.android.view.utils.StreamingPlatformsShortcutView
 import com.moblin.android.various.model.sendGoLiveNotification
+import com.moblin.android.various.model.moblinCloudLoadPlaces
 
 @Composable
 private fun TwitchView(
@@ -139,21 +141,30 @@ private fun GoLiveNotificationView(
 @Composable
 private fun ShortcutView(
     model: Model = LocalModel.current,
-    database: Database,
     stream: SettingsStream,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
     ShortcutSectionView {
         StreamingPlatformsShortcutView(model = model, stream = stream)
-        if (database.showAllSettings) {
-            NavigationLink(
-                destination = {
-                    GoLiveNotificationSettingsView(stream = stream)
-                },
-                label = {
-                    Label("Go live notification", systemImage = "dot.radiowaves.left.and.right")
-                },
-            )
+        NavigationLink(
+            destination = {
+                GoLiveNotificationSettingsView(stream = stream)
+            },
+            label = {
+                Label("Go live notification", systemImage = "dot.radiowaves.left.and.right")
+            },
+        )
+    }
+}
+
+@Composable
+private fun MoblinCloudView(
+    model: Model = LocalModel.current,
+    moblinCloud: SettingsMoblinCloud,
+) {
+    if (moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {
+        Section(header = "Moblin Cloud") {
+            QuickButtonLivePlaceView(model = model, places = model.moblinCloudPlaces)
         }
     }
 }
@@ -199,6 +210,7 @@ fun QuickButtonLiveView(
     var kickCategory by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
+        model.moblinCloudLoadPlaces()
         loadTwitchStreamInfo(model = model, stream = stream, loggedIn = stream.twitchLoggedIn) { title, category ->
             twitchTitle = title
             twitchCategory = category
@@ -248,7 +260,7 @@ fun QuickButtonLiveView(
             if (stream.soopChannelName.isNotEmpty()) {
                 SoopView(stream = stream)
             }
-            if (database.showAllSettings && isGoLiveNotificationConfigured(
+            if (isGoLiveNotificationConfigured(
                     stream.goLiveNotificationDiscordWebhookUrl,
                     stream.goLiveNotificationMoblinWebsite,
                 )
@@ -259,9 +271,9 @@ fun QuickButtonLiveView(
                     onNavigate = onNavigate,
                 )
             }
+            MoblinCloudView(model = model, moblinCloud = database.moblinCloud)
             ShortcutView(
                 model = model,
-                database = database,
                 stream = stream,
                 onNavigate = onNavigate,
             )

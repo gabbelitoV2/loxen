@@ -2,6 +2,7 @@ package com.moblin.android.view.utils
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -12,32 +13,42 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moblin.android.common.various.formatTwoDecimals
+import com.moblin.android.localized
 import com.moblin.android.platform.SystemImage
 import com.moblin.android.platform.swiftui.FormSlider
 import com.moblin.android.platform.swiftui.formBodyStyle
 import com.moblin.android.platform.swiftui.formPalette
+import com.moblin.android.videoeffects.toPixels
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
-import kotlin.math.roundToLong
 
 @Composable
 fun ValueEditView(
@@ -184,135 +195,168 @@ fun ValueEditView(
 }
 
 @Composable
+private fun RepeatButtonView(
+    image: String,
+    disabled: Boolean,
+    onEditing: (Boolean) -> Unit,
+    action: () -> Unit,
+) {
+    val palette = formPalette()
+    val scope = rememberCoroutineScope()
+    var repeater by remember { mutableStateOf<Job?>(null) }
+    val latestAction by rememberUpdatedState(action)
+    val latestOnEditing by rememberUpdatedState(onEditing)
+
+    fun pressingChanged(pressing: Boolean) {
+        latestOnEditing(pressing)
+        repeater?.cancel()
+        repeater = null
+        if (!pressing || disabled) {
+            return
+        }
+        latestAction()
+        repeater = scope.launch {
+            delay(300)
+            while (isActive) {
+                latestAction()
+                delay(15)
+            }
+        }
+    }
+
+    SystemImage(
+        name = image,
+        fontSize = 28.sp,
+        modifier = Modifier.pointerInput(disabled) {
+            detectTapGestures(
+                onPress = {
+                    pressingChanged(true)
+                    tryAwaitRelease()
+                    pressingChanged(false)
+                },
+            )
+        },
+        tint = if (disabled) palette.tertiaryLabel else palette.accent,
+    )
+
+    DisposableEffect(Unit) {
+        onDispose {
+            repeater?.cancel()
+        }
+    }
+}
+
+@Composable
 fun ValueEditCompactView(
+    title: String,
     number: Double,
     onNumberChange: (Double) -> Unit,
-    value: String,
-    onValueChange: (String) -> Unit,
     minimum: Double,
     maximum: Double,
-    onSubmit: (String) -> String,
-    numericInput: Boolean,
-    onNumericInputChange: (Boolean) -> Unit,
+    zero: Double = 0.0,
+    total: Double,
+    onSubmit: () -> Unit,
     incrementImageName: String,
     decrementImageName: String,
     mirror: Boolean,
-    increment: Double = 1.0,
+    onEditing: (Boolean) -> Unit = {},
 ) {
     val palette = formPalette()
+    var valueState by remember { mutableStateOf("") }
 
-    fun addTo(text: String, offset: Double): String {
-        val parsed = text.toDoubleOrNull() ?: return text
-        val newNumber = (parsed + offset).coerceIn(minimum, maximum)
+    fun pixels(number: Double): Double {
+        return zero + toPixels(number, total - zero)
+    }
+
+    fun format(number: Double): String {
+        return formatTwoDecimals(pixels(number))
+    }
+
+    fun set(pixels: Double) {
+        val newNumber = ((pixels - zero) * 100 / (total - zero)).coerceIn(minimum, maximum)
         onNumberChange(newNumber)
-        val newValue = newNumber.toString()
-        onValueChange(newValue)
-        return newValue
+        valueState = format(newNumber)
+        onSubmit()
     }
 
-    fun commit() {
-        addTo(onSubmit(value.trim()), 0.0)
-    }
-
-    val step = 15 * increment
-
-    fun snap(raw: Double): Double {
-        if (step <= 0.0) {
-            return raw.coerceIn(minimum, maximum)
+    fun submit() {
+        val parsed = valueState.trim().toDoubleOrNull()
+        if (parsed != null) {
+            onEditing(true)
+            set(parsed)
+            onEditing(false)
+        } else {
+            valueState = format(number)
         }
-        val steps = ((raw - minimum) / step).roundToLong()
-        return (minimum + steps * step).coerceIn(minimum, maximum)
     }
 
-    val decrementInteractionSource = remember { MutableInteractionSource() }
-    val decrementPressed by decrementInteractionSource.collectIsPressedAsState()
-    val incrementInteractionSource = remember { MutableInteractionSource() }
-    val incrementPressed by incrementInteractionSource.collectIsPressedAsState()
-    val decrementEnabled = number != (if (mirror) maximum else minimum)
-    val incrementEnabled = number != (if (mirror) minimum else maximum)
+    fun add(offset: Double) {
+        set(pixels(number) + offset)
+    }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (numericInput) {
-            BasicTextField(
-                value = value,
-                onValueChange = { onValueChange(it) },
-                modifier = Modifier
-                    .weight(1f)
-                    .onFocusChanged { focusState ->
-                        if (!focusState.isFocused) {
-                            commit()
-                        }
-                    },
-                textStyle = formBodyStyle.copy(color = palette.label),
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done,
-                ),
-                keyboardActions = KeyboardActions(onDone = {
-                    commit()
-                }),
-                cursorBrush = SolidColor(palette.accent),
-            )
-        } else {
-            var initialised by remember { mutableStateOf(false) }
-
-            LaunchedEffect(number) {
-                if (initialised) {
-                    onValueChange(onSubmit(number.toString()))
-                } else {
-                    initialised = true
-                }
-            }
-
-            FormSlider(
-                value = number.toFloat(),
-                onValueChange = { raw -> onNumberChange(snap(raw.toDouble())) },
-                modifier = Modifier
-                    .weight(1f)
-                    .rotate(if (mirror) 180f else 0f),
-                valueRange = minimum.toFloat()..maximum.toFloat(),
-            )
-        }
-        Box(
-            contentAlignment = Alignment.Center,
+        Text(
+            text = localized(title),
+            color = palette.label,
+            modifier = Modifier.widthIn(min = 60.dp),
+        )
+        BasicTextField(
+            value = valueState,
+            onValueChange = { valueState = it },
             modifier = Modifier
-                .alpha(if (decrementPressed) 0.2f else 1f)
-                .clickable(
-                    interactionSource = decrementInteractionSource,
-                    indication = null,
-                    enabled = decrementEnabled,
-                ) {
-                    addTo(onSubmit(addTo(value, if (mirror) increment else -increment).trim()), 0.0)
+                .weight(1f)
+                .onFocusChanged { focusState ->
+                    if (!focusState.isFocused) {
+                        submit()
+                    }
                 },
+            textStyle = formBodyStyle.copy(color = palette.label),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Done,
+            ),
+            keyboardActions = KeyboardActions(onDone = {
+                submit()
+            }),
+            cursorBrush = SolidColor(palette.accent),
+        )
+        RepeatButtonView(
+            image = decrementImageName,
+            disabled = number == (if (mirror) maximum else minimum),
+            onEditing = onEditing,
         ) {
-            SystemImage(
-                name = decrementImageName,
-                fontSize = 28.sp,
-                tint = if (decrementEnabled) palette.accent else palette.gray,
-            )
+            add(if (mirror) 1.0 else -1.0)
         }
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .alpha(if (incrementPressed) 0.2f else 1f)
-                .clickable(
-                    interactionSource = incrementInteractionSource,
-                    indication = null,
-                    enabled = incrementEnabled,
-                ) {
-                    addTo(onSubmit(addTo(value, if (mirror) -increment else increment).trim()), 0.0)
-                },
+        RepeatButtonView(
+            image = incrementImageName,
+            disabled = number == (if (mirror) minimum else maximum),
+            onEditing = onEditing,
         ) {
-            SystemImage(
-                name = incrementImageName,
-                fontSize = 28.sp,
-                tint = if (incrementEnabled) palette.accent else palette.gray,
-            )
+            add(if (mirror) -1.0 else 1.0)
+        }
+    }
+
+    var initialised by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        valueState = format(number)
+        initialised = true
+    }
+
+    LaunchedEffect(number) {
+        if (initialised) {
+            valueState = format(number)
+        }
+    }
+
+    LaunchedEffect(total) {
+        if (initialised) {
+            valueState = format(number)
         }
     }
 }

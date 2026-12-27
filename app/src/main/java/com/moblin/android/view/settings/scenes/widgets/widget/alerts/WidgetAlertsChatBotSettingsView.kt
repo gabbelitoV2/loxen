@@ -1,37 +1,56 @@
 package com.moblin.android.view.settings.scenes.widgets.widget.alerts
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.moblin.android.LocalModel
 import com.moblin.android.LocalOnNavigate
 import com.moblin.android.common.various.color
+import com.moblin.android.common.various.isValidNonEmpty
 import com.moblin.android.localized
 import com.moblin.android.platform.swiftui.ForEach
 import com.moblin.android.platform.swiftui.Form
+import com.moblin.android.platform.swiftui.FormRow
 import com.moblin.android.platform.swiftui.IndexSet
 import com.moblin.android.platform.swiftui.NavigationLink
 import com.moblin.android.platform.swiftui.Section
+import com.moblin.android.platform.swiftui.Sheet
 import com.moblin.android.platform.swiftui.Toggle
+import com.moblin.android.platform.swiftui.binding
+import com.moblin.android.platform.swiftui.formBodyStyle
+import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.platform.swiftui.removing
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.SettingsWidgetAlertsAlert
 import com.moblin.android.various.settings.SettingsWidgetAlertsChatBot
 import com.moblin.android.various.settings.SettingsWidgetAlertsChatBotCommand
+import com.moblin.android.view.utils.CloseToolbar
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.CreateButtonView
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
 import com.moblin.android.view.utils.TextButtonView
 import com.moblin.android.view.utils.TextEditNavigationView
+
+private fun chatBotCommandName(value: String): String =
+    value.lowercase().filterNot { it.isWhitespace() }
+
+private fun chatBotCommandNameError(value: String): String? =
+    isValidNonEmpty(chatBotCommandName(value))
 
 @Composable
 private fun ChatBotCommandView(
@@ -68,8 +87,9 @@ fun ChatBotCommandDetailView(
             TextEditNavigationView(
                 title = localized("Name"),
                 value = name,
+                onChange = { value -> chatBotCommandNameError(value) },
                 onSubmit = { value ->
-                    command.name = value.lowercase().filterNot { it.isWhitespace() }
+                    command.name = chatBotCommandName(value)
                     name = command.name
                     model.updateAlertsSettings()
                 },
@@ -98,11 +118,77 @@ fun ChatBotCommandDetailView(
 }
 
 @Composable
+private fun CreateChatBotCommandView(
+    model: Model = LocalModel.current,
+    chatBot: SettingsWidgetAlertsChatBot,
+    presenting: MutableState<Boolean>,
+) {
+    val palette = formPalette()
+    var name by remember { mutableStateOf("") }
+
+    fun create() {
+        val command = SettingsWidgetAlertsChatBotCommand()
+        command.name = chatBotCommandName(name)
+        chatBot.commands = chatBot.commands + command
+        model.fixAlertMedias()
+        model.updateAlertsSettings()
+        presenting.value = false
+    }
+
+    Form(
+        title = localized("Create command"),
+        toolbar = {
+            CloseToolbar(
+                presenting = presenting.value,
+                onPresentingChange = { presenting.value = it },
+            )
+        },
+    ) {
+        Section(
+            header = localized("Name"),
+            footer = localized("Trigger with chat message '!moblin alert ${chatBotCommandName(name)}'"),
+        ) {
+            FormRow {
+                BasicTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    singleLine = true,
+                    textStyle = formBodyStyle.copy(color = palette.label),
+                    cursorBrush = SolidColor(palette.accent),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                    decorationBox = { innerTextField ->
+                        Box {
+                            if (name.isEmpty()) {
+                                Text("myname", style = formBodyStyle, color = palette.secondaryLabel)
+                            }
+                            innerTextField()
+                        }
+                    },
+                )
+            }
+        }
+        Section {
+            TextButtonView(localized("Create")) {
+                if (chatBotCommandNameError(name) == null) {
+                    create()
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun WidgetAlertsChatBotSettingsView(
     model: Model = LocalModel.current,
     chatBot: SettingsWidgetAlertsChatBot,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
+    var presentingCreate by remember { mutableStateOf(false) }
+
     fun deleteCommand(indexes: IndexSet) {
         chatBot.commands = chatBot.commands.removing(atOffsets = indexes)
         model.updateAlertsSettings()
@@ -144,10 +230,17 @@ fun WidgetAlertsChatBotSettingsView(
                 }
             }
             CreateButtonView {
-                val command = SettingsWidgetAlertsChatBotCommand()
-                chatBot.commands = chatBot.commands + command
-                model.fixAlertMedias()
-                model.updateAlertsSettings()
+                presentingCreate = true
+            }
+            Sheet(
+                isPresented = presentingCreate,
+                onDismissRequest = { presentingCreate = false },
+            ) {
+                CreateChatBotCommandView(
+                    model = model,
+                    chatBot = chatBot,
+                    presenting = binding({ presentingCreate }) { presentingCreate = it },
+                )
             }
         }
     }

@@ -26,7 +26,6 @@ import com.moblin.android.platform.swiftui.ForEach
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.FormRow
 import com.moblin.android.platform.swiftui.Section
-import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.platform.swiftui.moving
 import com.moblin.android.platform.swiftui.removing
@@ -35,6 +34,7 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.manualSelectMicById
 import com.moblin.android.various.settings.SettingsMics
 import com.moblin.android.various.settings.SettingsMicsMic
+import com.moblin.android.view.settings.audio.MicMixerView
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.DraggableItemPrefixView
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
@@ -90,8 +90,25 @@ fun QuickButtonMicView(
     mics: SettingsMics,
     modelMic: Mic,
 ) {
+    if (model.database.debug.audioMixer.value) {
+        MicMixerView(
+            model = model,
+            audio = model.database.audio,
+            mics = mics,
+            sceneSelector = model.sceneSelector,
+        )
+    } else {
+        QuickButtonMicListView(model = model, mics = mics, modelMic = modelMic)
+    }
+}
+
+@Composable
+private fun QuickButtonMicListView(
+    model: Model = LocalModel.current,
+    mics: SettingsMics,
+    modelMic: Mic,
+) {
     val micsList by mics.mics.collectAsState()
-    val autoSwitch by mics.autoSwitch.collectAsState()
     val currentMic by modelMic.current.collectAsState()
 
     Form(title = "Mic") {
@@ -124,19 +141,6 @@ fun QuickButtonMicView(
                         QuickButtonMicMicView(model = model, mic = mic, modelMic = modelMic)
                     }
                 }
-            }
-        }
-        if (false) {
-            Section(
-                footerContent = {
-                    Text(localized("Automatically switch to highest priority mic when plugged in."))
-                },
-            ) {
-                Toggle(
-                    title = "Auto switch",
-                    isOn = autoSwitch,
-                    onChange = { mics._autoSwitch.value = it },
-                )
             }
         }
     }

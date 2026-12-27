@@ -293,8 +293,8 @@
       "file": "view/settings/SettingsView.kt",
       "scope": "fun SettingsContentView",
       "op": "replace",
-      "old": "            if (isPad()) {",
-      "new": "            if (isPad() && !com.moblin.android.platform.loxen.Loxen.hidesStreamDecks) {",
+      "old": "        if (isPad()) {",
+      "new": "        if (isPad() && !com.moblin.android.platform.loxen.Loxen.hidesStreamDecks) {",
       "note": "Moblin shows Stream decks only where it can drive one: on an iPad, and not on an iPhone or a Mac. Android has no Stream Deck support (StreamDeckSession and the key views are not ported), so tablets hide the entry like an iPhone instead of offering layouts that do nothing or telling the user to install an iPad driver from the App Store."
     },
     {
@@ -491,8 +491,8 @@
       "file": "view/settings/SettingsView.kt",
       "scope": "fun SettingsContentView",
       "op": "replace",
-      "old": "            if (!isMac()) {",
-      "new": "            if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {",
+      "old": "        if (!isMac()) {",
+      "new": "        if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {",
       "note": "Moblin Cloud is Moblin's own service, so Loxen hides it until Erik has agreed to Loxen using it. The code stays, and tools/prompts/shims/MCLOUD.md makes a new translation write the same line."
     },
     {
@@ -509,8 +509,8 @@
       "file": "view/settings/display/localoverlays/LocalOverlaysStatusSettingsView.kt",
       "scope": "fun LocalOverlaysStatusSettingsView",
       "op": "replace",
-      "old": "                if (!isMac()) {",
-      "new": "                if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {",
+      "old": "            if (!isMac()) {",
+      "new": "            if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {",
       "note": "See HLOXEN.54."
     },
     {

@@ -106,6 +106,28 @@ private class PngTuberImage(
 
 private class PngTuberFile(var images: List<PngTuberImage>)
 
+private fun pngTuberCostumeImages(model: PngTuberFile?, costume: Int): List<PngTuberImage> {
+    if (model == null || costume < 1 || costume > 10) {
+        return emptyList()
+    }
+    return model.images
+        .sortedBy { it.zIndex }
+        .filter { it.costumeLayers[costume - 1] == 1 }
+}
+
+private fun pngTuberContentSize(model: PngTuberFile?, costume: Int): CGSize? {
+    val size = pngTuberCostumeImages(model = model, costume = costume).fold(CGSize.zero) { acc, image ->
+        CGSize(
+            width = maxOf(acc.width, image.imageData.size.width),
+            height = maxOf(acc.height, image.imageData.size.height),
+        )
+    }
+    if (size.width <= 0 || size.height <= 0) {
+        return null
+    }
+    return size
+}
+
 class PngTuberEffect(model: String, costume: Int) : VideoEffect() {
     private val model: PngTuberFile?
     private var videoSourceId: UUID = UUID.randomUUID()
@@ -115,6 +137,7 @@ class PngTuberEffect(model: String, costume: Int) : VideoEffect() {
     private var isLeftEyeOpen = true
     private var currentCostumeImages: MutableList<PngTuberImage> = mutableListOf()
     private var sensitivity = SettingsSensitivity()
+    val contentSize: CGSize?
 
     init {
         var loadedModel: PngTuberFile? = null
@@ -128,6 +151,7 @@ class PngTuberEffect(model: String, costume: Int) : VideoEffect() {
             Log.i("PngTuberEffect", "png-tuber: Failed to load model with error: $error")
         }
         this.model = loadedModel
+        contentSize = pngTuberContentSize(model = this.model, costume = costume)
         setCostume(number = costume)
     }
 
@@ -164,8 +188,7 @@ class PngTuberEffect(model: String, costume: Int) : VideoEffect() {
             }
         }
         return pngTuberImage
-            ?.resizeMirror(sceneWidget.layout, image.extent.size, mirror)
-            ?.move(sceneWidget.layout, image.extent.size)
+            ?.resizeMirrorMove(sceneWidget.layout, image.extent.size, mirror)
             ?.composited(over = image)
             ?.cropped(to = image.extent)
             ?: image
@@ -265,17 +288,7 @@ class PngTuberEffect(model: String, costume: Int) : VideoEffect() {
     }
 
     private fun setCostume(number: Int) {
-        val model = this.model ?: return
-        if (number < 1 || number > 10) {
-            return
-        }
-        currentCostumeImages.clear()
-        for (image in model.images.sortedBy { it.zIndex }) {
-            if (image.costumeLayers[number - 1] != 1) {
-                continue
-            }
-            currentCostumeImages.add(image)
-        }
+        currentCostumeImages = pngTuberCostumeImages(model = model, costume = number).toMutableList()
     }
 
     override fun needsFaceDetections(interval: Double): VideoEffectDetectionsMode {

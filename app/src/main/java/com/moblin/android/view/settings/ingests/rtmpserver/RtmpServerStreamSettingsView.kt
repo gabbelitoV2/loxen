@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.sp
 import com.moblin.android.LocalModel
 import com.moblin.android.LocalOnNavigate
 import com.moblin.android.common.various.isValidIngestLatency
+import com.moblin.android.common.various.streamKeyInUseError
 import com.moblin.android.localized
 import com.moblin.android.media.rtmpserver.rtmpServerApp
 import com.moblin.android.platform.SystemImage
@@ -78,10 +79,10 @@ fun RtmpServerStreamSettingsView(
 }
 
 private fun changeStreamKey(rtmpServer: SettingsRtmpServer, value: String): String? {
-    if (rtmpServer.streams.none { it.streamKey == value.trim() }) {
-        return null
-    }
-    return localized("Already in use")
+    return streamKeyInUseError(
+        streamKey = value.trim(),
+        existingStreamKeys = rtmpServer.streams.map { it.streamKey },
+    )
 }
 
 private fun submitStreamKey(
@@ -90,7 +91,7 @@ private fun submitStreamKey(
     value: String,
 ) {
     val streamKey = value.trim()
-    if (rtmpServer.streams.any { it.streamKey == streamKey }) {
+    if (changeStreamKey(rtmpServer, streamKey) != null) {
         return
     }
     stream.streamKey = streamKey

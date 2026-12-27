@@ -11,7 +11,7 @@ import com.moblin.android.view.settings.ingests.rtspclient.UrlSettingsView
 import com.moblin.android.LocalModel
 import com.moblin.android.various.model.reloadStreamIfEnabled
 
-private val rtmpExamples: List<Pair<String, String>> = listOf(
+val rtmpExamples: List<Pair<String, String>> = listOf(
     "Twitch" to "rtmp://arn03.contribute.live-video.net/app/live_123321_sdfopjfwjfpawjefpjawef",
     "YouTube" to "rtmp://a.rtmp.youtube.com/live2/1bk2-0d03-9683-7k65-e4d3",
     "Facebook" to "rtmps://live-api-s.facebook.com:443/rtmp/FB-11152522122511115-0-BctNCp9jzzz-AAA",
@@ -19,7 +19,7 @@ private val rtmpExamples: List<Pair<String, String>> = listOf(
     "RTMP server" to "rtmp://foobar.org:3321/app/5678",
 )
 
-private val srtExamples: List<Pair<String, String>> = listOf(
+val srtExamples: List<Pair<String, String>> = listOf(
     "OBS Media Source (SRT)" to "srt://134.20.342.12:5000",
     "BELABOX cloud SRTLA" to "srtla://uk.srt.belabox.net:5000?streamid=NtlPUqXGFV4Bcm448wgc4fUuLdvDB3",
     "BELABOX cloud SRT" to "srt://uk.srt.belabox.net:4000?streamid=NtlPUqXGFV4Bcm448wgc4fUuLdvDB3",

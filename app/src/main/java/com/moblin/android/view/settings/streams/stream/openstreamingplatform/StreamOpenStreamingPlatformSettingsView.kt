@@ -20,7 +20,7 @@ fun submitUrl(model: Model, stream: SettingsStream, value: String) {
     }
 }
 
-fun submitRoom(model: Model, stream: SettingsStream, value: String) {
+private fun submitRoom(model: Model, stream: SettingsStream, value: String) {
     stream.openStreamingPlatformChannelId = value
     if (stream.enabled) {
         model.openStreamingPlatformRoomUpdated()

@@ -65,7 +65,7 @@ fun createSampleBuffer(
         for (frame in 0 until frameLength) {
             val sample = value(channel, firstFrame + frame)
             val position = frame * numberOfChannels + channel
-            samples.put(position, (sample * 32768f).toInt().toShort())
+            samples.put(position, (sample * 32768f).toInt().coerceIn(-32768, 32767).toShort())
         }
     }
     return buffer.replacePresentationTimeStamp(presentationTimeStamp)

@@ -34,6 +34,7 @@ import com.moblin.android.various.settings.SettingsQuickButtonType
 import com.moblin.android.various.settings.SettingsReaction
 import com.moblin.android.various.settings.SettingsVideoEffectType
 import com.moblin.android.various.settings.SettingsWidget
+import com.moblin.android.videoeffects.ReactionEffectReaction
 import com.moblin.android.videoeffects.text.isGForceVariable
 import com.moblin.android.videoeffects.text.isGeographyVariable
 import com.moblin.android.videoeffects.text.isWeatherVariable
@@ -128,12 +129,16 @@ private fun Model.handleChatBotMessageMap(command: ChatBotCommand) {
 }
 
 private fun Model.handleChatBotMessageLocation(command: ChatBotCommand) {
-    if (command.popFirstArgument<ChatBotLocationArgument>()?.rawValue != "data") {
-        return
-    }
-    when (command.popFirstArgument<ChatBotLocationDataArgument>()) {
-        ChatBotLocationDataArgument.reset -> handleChatBotMessageLocationDataReset(command = command)
-        ChatBotLocationDataArgument.split -> handleChatBotMessageLocationDataSplit(command = command)
+    when (command.popFirstArgument<ChatBotLocationArgument>()) {
+        ChatBotLocationArgument.on -> handleChatBotMessageLocationOn(command = command)
+        ChatBotLocationArgument.off -> handleChatBotMessageLocationOff(command = command)
+        ChatBotLocationArgument.`data` -> {
+            when (command.popFirstArgument<ChatBotLocationDataArgument>()) {
+                ChatBotLocationDataArgument.reset -> handleChatBotMessageLocationDataReset(command = command)
+                ChatBotLocationDataArgument.split -> handleChatBotMessageLocationDataSplit(command = command)
+                else -> Unit
+            }
+        }
         else -> Unit
     }
 }
@@ -183,13 +188,7 @@ private fun Model.handleChatBotMessageTtsSay(command: ChatBotCommand) {
                 return@executeIfUserAllowedToUseChatBot
             }
             val user = command.user() ?: "Unknown"
-            chatTextToSpeech.say(
-                messageId = null,
-                user = user,
-                userId = null,
-                message = command.rest(),
-                isRedemption = false
-            )
+            chatTextToSpeech.sayPrioritized(user = user, message = command.rest())
         }
     )
 }
@@ -229,6 +228,28 @@ private fun Model.handleChatBotMessageMapZoomOut(command: ChatBotCommand) {
             for (mapEffect in mapEffects.values) {
                 mapEffect.zoomOutTemporarily()
             }
+        }
+    )
+}
+
+private fun Model.handleChatBotMessageLocationOn(command: ChatBotCommand) {
+    executeIfUserAllowedToUseChatBot(
+        permissions = database.chat.botCommandPermissions.location,
+        command = command,
+        onCompleted = {
+            database.location.enabled = true
+            reloadLocation()
+        }
+    )
+}
+
+private fun Model.handleChatBotMessageLocationOff(command: ChatBotCommand) {
+    executeIfUserAllowedToUseChatBot(
+        permissions = database.chat.botCommandPermissions.location,
+        command = command,
+        onCompleted = {
+            database.location.enabled = false
+            reloadLocation()
         }
     )
 }
@@ -729,22 +750,20 @@ fun Model.triggerReaction(reaction: SettingsReaction) {
     if (systemReaction != null) {
         triggerAppleReaction(reaction = systemReaction)
     } else {
+        if (!reaction.isApple() && makeToastIfNoFaceEffectsVideoSource()) {
+            return
+        }
         when (reaction.rawValue) {
-            "glasses" -> triggerGlasses()
-            "sparkle" -> triggerSparkle()
-            "pope" -> popeHatEffect?.play(
-                alert = com.moblin.android.videoeffects.alerts.AlertsEffectAlert.QuickButton
-            )
-            "pizzaChef" -> {
-                chefHatEffect?.play(
-                    alert = com.moblin.android.videoeffects.alerts.AlertsEffectAlert.QuickButton
-                )
-                moustacheEffect?.play(
-                    alert = com.moblin.android.videoeffects.alerts.AlertsEffectAlert.QuickButton
-                )
+            "glasses", "sparkle", "pope", "pizzachef", "clown", "poop", "dragon", "megacook" -> {
+                val reactionEffectReaction = ReactionEffectReaction.entries.firstOrNull {
+                    it.name.replace("_", "").equals(reaction.name.replace("_", ""), ignoreCase = true)
+                }
+                if (reactionEffectReaction != null) {
+                    reactionEffect.play(reaction = reactionEffectReaction)
+                }
             }
-            "poop" -> poopEffect?.play(
-                alert = com.moblin.android.videoeffects.alerts.AlertsEffectAlert.QuickButton
+            "swarmit" -> reactionEffect.playSwarmIt(
+                droneNames = chat.recentSenderNames(maximum = 10)
             )
             else -> Unit
         }

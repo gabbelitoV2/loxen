@@ -79,7 +79,9 @@ class VideoSources {
     val rtsp = MutableStateFlow<List<Camera>>(emptyList())
     val whip = MutableStateFlow<List<Camera>>(emptyList())
     val whep = MutableStateFlow<List<Camera>>(emptyList())
+    val mobcam = MutableStateFlow<List<Camera>>(emptyList())
     val mediaPlayer = MutableStateFlow<List<Camera>>(emptyList())
+    val screenCapture = MutableStateFlow<List<Camera>>(emptyList())
 
     fun all(): List<Camera> {
         val cameras = mutableListOf<Camera>()
@@ -102,8 +104,10 @@ class VideoSources {
         cameras.addAll(rtsp.value)
         cameras.addAll(whip.value)
         cameras.addAll(whep.value)
+        cameras.addAll(mobcam.value)
         cameras.addAll(mediaPlayer.value)
-        cameras.add(Camera(id = screenCaptureCameraId.toString(), name = screenCaptureCameraName))
+        cameras.add(Camera(id = defaultScreenCaptureCameraId.toString(), name = screenCaptureCameraName))
+        cameras.addAll(screenCapture.value)
         cameras.add(Camera(id = noneCameraId.toString(), name = noneCameraName))
         return cameras
     }
@@ -180,10 +184,10 @@ class CameraState {
     }
 }
 
-val noneCameraName = localized("None")
+private val noneCameraName = localized("None")
 val screenCaptureCameraName = localized("Screen capture")
 val noneCameraId: UUID = UUID.fromString("00000000-feed-b1ac-cafe-000000000000")
-val screenCaptureCameraId: UUID = UUID.fromString("00000000-cafe-babe-beef-000000000000")
+val defaultScreenCaptureCameraId: UUID = UUID.fromString("00000000-cafe-babe-beef-000000000000")
 private val backTripleLowEnergyCameraBaseName = localized("Triple (low power)")
 private val backDualLowEnergyCameraBaseName = localized("Dual (low power)")
 private val backWideDualLowEnergyCameraBaseName = localized("Wide dual (low power)")
@@ -601,7 +605,9 @@ fun Model.updateVideoSources() {
     updateRtspVideoSources()
     updateWhipVideoSources()
     updateWhepVideoSources()
+    updateMobcamVideoSources()
     updateMediaPlayerVideoSources()
+    updateScreenCaptureVideoSources()
 }
 
 fun Model.updateDeviceVideoSources() {
@@ -689,6 +695,10 @@ fun Model.cameraIdToSettingsCameraId(cameraId: CameraId): SettingsCameraId {
     if (whepId != null) {
         return SettingsCameraId.Whep(id = whepId)
     }
+    val mobcamId = getMobcamStream(idString = cameraId)?.id
+    if (mobcamId != null) {
+        return SettingsCameraId.Mobcam(id = mobcamId)
+    }
     val mediaPlayerId = getMediaPlayer(idString = cameraId)?.id
     if (mediaPlayerId != null) {
         return SettingsCameraId.MediaPlayer(id = mediaPlayerId)
@@ -699,8 +709,12 @@ fun Model.cameraIdToSettingsCameraId(cameraId: CameraId): SettingsCameraId {
     if (isFrontCamera(cameraId = cameraId)) {
         return SettingsCameraId.Front(id = cameraId)
     }
+    val screenCaptureId = getScreenCapture(idString = cameraId)?.id
+    if (screenCaptureId != null) {
+        return SettingsCameraId.ScreenCapture(id = screenCaptureId)
+    }
     if (isScreenCaptureCamera(cameraId = cameraId)) {
-        return SettingsCameraId.ScreenCapture
+        return SettingsCameraId.ScreenCapture(id = defaultScreenCaptureCameraId)
     }
     if (isBackTripleLowEnergyAutoCamera(cameraId = cameraId)) {
         return SettingsCameraId.BackTripleLowEnergy
@@ -746,12 +760,20 @@ fun Model.cameraIdToSettingsCameraId(cameraId: UUID): SettingsCameraId? {
     if (whepId != null) {
         return SettingsCameraId.Whep(id = whepId)
     }
+    val mobcamId = getMobcamStream(id = cameraId)?.id
+    if (mobcamId != null) {
+        return SettingsCameraId.Mobcam(id = mobcamId)
+    }
     val mediaPlayerId = getMediaPlayer(id = cameraId)?.id
     if (mediaPlayerId != null) {
         return SettingsCameraId.MediaPlayer(id = mediaPlayerId)
     }
+    val screenCaptureId = getScreenCapture(id = cameraId)?.id
+    if (screenCaptureId != null) {
+        return SettingsCameraId.ScreenCapture(id = screenCaptureId)
+    }
     if (isScreenCaptureCamera(cameraId = cameraId.toString())) {
-        return SettingsCameraId.ScreenCapture
+        return SettingsCameraId.ScreenCapture(id = defaultScreenCaptureCameraId)
     }
     if (isNoneCamera(cameraId = cameraId.toString())) {
         return SettingsCameraId.None
@@ -775,11 +797,12 @@ fun Model.getCameraId(settingsCameraId: SettingsCameraId?): CameraId {
         is SettingsCameraId.Rtsp -> settingsCameraId.id.toString()
         is SettingsCameraId.Whip -> settingsCameraId.id.toString()
         is SettingsCameraId.Whep -> settingsCameraId.id.toString()
+        is SettingsCameraId.Mobcam -> settingsCameraId.id.toString()
         is SettingsCameraId.MediaPlayer -> settingsCameraId.id.toString()
         is SettingsCameraId.External -> settingsCameraId.id
         is SettingsCameraId.Back -> settingsCameraId.id
         is SettingsCameraId.Front -> settingsCameraId.id
-        SettingsCameraId.ScreenCapture -> screenCaptureCameraId.toString()
+        is SettingsCameraId.ScreenCapture -> settingsCameraId.id.toString()
         SettingsCameraId.BackTripleLowEnergy -> backTripleLowEnergyCamera.id
         SettingsCameraId.BackDualLowEnergy -> backDualLowEnergyCamera.id
         SettingsCameraId.BackWideDualLowEnergy -> backWideDualLowEnergyCamera.id
@@ -815,6 +838,9 @@ private fun Model.getCameraPositionName(settingsCameraId: SettingsCameraId?): St
         is SettingsCameraId.Rtsp -> getRtspStream(id = settingsCameraId.id)?.camera() ?: unknownSad
         is SettingsCameraId.Whip -> getWhipStream(id = settingsCameraId.id)?.camera() ?: unknownSad
         is SettingsCameraId.Whep -> getWhepStream(id = settingsCameraId.id)?.camera() ?: unknownSad
+        is SettingsCameraId.Mobcam -> getMobcamStream(id = settingsCameraId.id)?.camera()
+            ?: unknownSad
+
         is SettingsCameraId.MediaPlayer -> getMediaPlayer(id = settingsCameraId.id)?.camera()
             ?: unknownSad
 
@@ -830,7 +856,12 @@ private fun Model.getCameraPositionName(settingsCameraId: SettingsCameraId?): St
         is SettingsCameraId.Front -> videoSources.front.value.firstOrNull { it.id == settingsCameraId.id }?.name
             ?: unknownSad
 
-        SettingsCameraId.ScreenCapture -> screenCaptureCameraName
+        is SettingsCameraId.ScreenCapture -> if (settingsCameraId.id == defaultScreenCaptureCameraId) {
+            screenCaptureCameraName
+        } else {
+            getScreenCapture(id = settingsCameraId.id)?.camera() ?: unknownSad
+        }
+
         SettingsCameraId.BackTripleLowEnergy -> backTripleLowEnergyCamera.name
         SettingsCameraId.BackDualLowEnergy -> backDualLowEnergyCamera.name
         SettingsCameraId.BackWideDualLowEnergy -> backWideDualLowEnergyCamera.name
@@ -838,7 +869,7 @@ private fun Model.getCameraPositionName(settingsCameraId: SettingsCameraId?): St
     }
 }
 
-fun Model.getExternalCameraName(cameraId: CameraId): String {
+private fun Model.getExternalCameraName(cameraId: CameraId): String {
     return videoSources.external.value.firstOrNull { it.id == cameraId }?.name ?: unknownSad
 }
 
@@ -894,8 +925,9 @@ fun Model.getVideoSourceId(cameraId: SettingsCameraId): UUID? {
         is SettingsCameraId.Rtsp -> cameraId.id
         is SettingsCameraId.Whip -> cameraId.id
         is SettingsCameraId.Whep -> cameraId.id
+        is SettingsCameraId.Mobcam -> cameraId.id
         is SettingsCameraId.MediaPlayer -> cameraId.id
-        SettingsCameraId.ScreenCapture -> screenCaptureCameraId
+        is SettingsCameraId.ScreenCapture -> cameraId.id
         is SettingsCameraId.Back -> getBuiltinCameraId(deviceUniqueId = cameraId.id)
         is SettingsCameraId.Front -> getBuiltinCameraId(deviceUniqueId = cameraId.id)
         is SettingsCameraId.External -> getBuiltinCameraId(deviceUniqueId = cameraId.id)

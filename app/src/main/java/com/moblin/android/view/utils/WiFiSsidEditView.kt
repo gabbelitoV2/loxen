@@ -24,6 +24,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.moblin.android.common.various.isValidNonEmpty
 import com.moblin.android.platform.SystemImage
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.FormRow
@@ -51,6 +52,7 @@ private class CurrentWiFiNetwork : com.moblin.android.platform.corelocation.CLLo
 fun WiFiSsidEditView(
     value: String,
     onValueChange: (String) -> Unit,
+    required: Boolean = false,
     onSubmit: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -65,7 +67,17 @@ fun WiFiSsidEditView(
     val latestOnValueChange by rememberUpdatedState(onValueChange)
     val latestOnSubmit by rememberUpdatedState(onSubmit)
 
+    fun error(): String? {
+        if (!required) {
+            return null
+        }
+        return isValidNonEmpty(value.trim())
+    }
+
     fun submit(text: String) {
+        if (required && isValidNonEmpty(text.trim()) != null) {
+            return
+        }
         submitted = true
         val trimmed = text.trim()
         latestOnValueChange(trimmed)
@@ -96,7 +108,13 @@ fun WiFiSsidEditView(
     val currentSsid = ssid
 
     Form(title = "SSID") {
-        Section {
+        Section(
+            footerContent = {
+                if (changed) {
+                    error()?.let { FormFieldError(error = it) }
+                }
+            },
+        ) {
             FormRow {
                 BasicTextField(
                     value = value,

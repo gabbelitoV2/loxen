@@ -60,7 +60,6 @@ fun WidgetMapSettingsView(
                     val stream by model.stream.collectAsState()
                     LocationSettingsView(
                         model = model,
-                        database = model.database,
                         location = model.database.location,
                         locationManager = model.locationManager,
                         stream = stream,

@@ -133,6 +133,7 @@ import com.moblin.android.view.settings.remotecontrol.RemoteControlSettingsView
 import com.moblin.android.view.settings.savereset.SettingsResetView
 import com.moblin.android.view.settings.savereset.SettingsSaveView
 import com.moblin.android.view.settings.scenes.ScenesSettingsView
+import com.moblin.android.view.settings.screencapture.ScreenCapturesSettingsView
 import com.moblin.android.view.settings.selfiestick.SelfieStickSettingsView
 import com.moblin.android.view.settings.store.StoreSettingsView
 import com.moblin.android.view.settings.streamdeck.StreamDecksSettingsView
@@ -260,7 +261,6 @@ private fun SettingsContentView(
     model: Model = LocalModel.current,
     database: Database,
 ) {
-    val showAllSettings = binding({ database.showAllSettings }) { database.showAllSettings = it }
     Section {
         NavigationLink(destination = {
             StreamsSettingsView(
@@ -293,31 +293,28 @@ private fun SettingsContentView(
         }) {
             Label("Camera", systemImage = "camera")
         }
-        if (showAllSettings.value) {
-            NavigationLink(destination = {
-                val stream by model.stream.collectAsState()
-                AudioSettingsView(
-                    model = model,
-                    database = database,
-                    stream = stream,
-                    mic = model.mic,
-                    debug = database.debug,
-                    audio = database.audio,
-                )
-            }) {
-                Label("Audio", systemImage = "waveform")
-            }
-            NavigationLink(destination = {
-                MacrosSettingsView(model = model, database = database, macros = database.macros)
-            }) {
-                Label("Macros", systemImage = "increase.indent")
-            }
+        NavigationLink(destination = {
+            val stream by model.stream.collectAsState()
+            AudioSettingsView(
+                model = model,
+                database = database,
+                stream = stream,
+                mic = model.mic,
+                debug = database.debug,
+                audio = database.audio,
+            )
+        }) {
+            Label("Audio", systemImage = "waveform")
+        }
+        NavigationLink(destination = {
+            MacrosSettingsView(model = model, database = database, macros = database.macros)
+        }) {
+            Label("Macros", systemImage = "increase.indent")
         }
         NavigationLink(destination = {
             val stream by model.stream.collectAsState()
             LocationSettingsView(
                 model = model,
-                database = database,
                 location = database.location,
                 locationManager = model.locationManager,
                 stream = stream,
@@ -334,126 +331,127 @@ private fun SettingsContentView(
         }
     }
     Section {
-        if (showAllSettings.value) {
-            NavigationLink(destination = {
-                IngestsSettingsView(model = model, database = database)
-            }) {
-                Label("Ingests", systemImage = "server.rack")
-            }
-            NavigationLink(destination = {
-                TalkbackSettingsView(model = model, mics = database.mics, talkback = database.talkback)
-            }) {
-                Label("Talkback", systemImage = "speaker.wave.2.bubble.left")
-            }
+        NavigationLink(destination = {
+            IngestsSettingsView(model = model, database = database)
+        }) {
+            Label("Ingests", systemImage = "server.rack")
+        }
+        NavigationLink(destination = {
+            TalkbackSettingsView(model = model, mics = database.mics, talkback = database.talkback)
+        }) {
+            Label("Talkback", systemImage = "speaker.wave.2.bubble.left")
         }
         NavigationLink(destination = {
             MoblinkSettingsView(model = model, status = model.statusOther, streamer = database.moblink.streamer)
         }) {
             Label("Moblink", systemImage = "app.connected.to.app.below.fill")
         }
-        if (showAllSettings.value) {
+        NavigationLink(destination = {
+            MediaPlayersSettingsView(model = model, mediaPlayers = database.mediaPlayers)
+        }) {
+            Label("Media players", systemImage = "play.rectangle.on.rectangle")
+        }
+        if (isMac()) {
             NavigationLink(destination = {
-                MediaPlayersSettingsView(model = model, mediaPlayers = database.mediaPlayers)
+                ScreenCapturesSettingsView(model = model, screenCaptures = database.screenCaptures)
             }) {
-                Label("Media players", systemImage = "play.rectangle.on.rectangle")
+                Label("Screen captures", systemImage = "rectangle.dashed.badge.record")
             }
+        }
+        NavigationLink(destination = {
+            AppleMusicSettingsView(model = model, musicPlaylist = model.musicPlaylist)
+        }) {
+            Label("Apple Music", systemImage = "music.note")
+        }
+    }
+    Section {
+        NavigationLink(destination = {
+            GimbalSettingsView(model = model, gimbal = database.gimbal)
+        }) {
+            Label("Gimbal", systemImage = "iphone.dock.motorized.viewfinder")
+        }
+        NavigationLink(destination = {
+            SelfieStickSettingsView(model = model, selfieStick = database.selfieStick)
+        }) {
+            Label("Selfie stick", systemImage = "line.diagonal")
+        }
+        NavigationLink(destination = {
+            GameControllersSettingsView(model = model, database = database)
+        }) {
+            Label("Game controllers", systemImage = "gamecontroller")
+        }
+        NavigationLink(destination = {
+            KeyboardSettingsView(model = model, keyboard = database.keyboard)
+        }) {
+            Label("Keyboard", systemImage = "keyboard")
+        }
+        if (isPad() && !com.moblin.android.platform.loxen.Loxen.hidesStreamDecks) {
             NavigationLink(destination = {
-                AppleMusicSettingsView(model = model, musicPlaylist = model.musicPlaylist)
+                StreamDecksSettingsView(
+                    model = model,
+                    streamDeck = model.streamDeck,
+                    streamDecks = database.streamDecks,
+                )
             }) {
-                Label("Apple Music", systemImage = "music.note")
+                Label("Stream decks", systemImage = "square.grid.3x3.square")
+            }
+        }
+        NavigationLink(destination = {
+            val stream by model.stream.collectAsState()
+            RemoteControlSettingsView(
+                model = model,
+                database = database,
+                stream = stream,
+                onStreamChange = { model.stream.value = it },
+            )
+        }) {
+            Label("Remote control", systemImage = "appletvremote.gen1")
+        }
+        if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {
+            NavigationLink(destination = {
+                MoblinCloudSettingsView(
+                    model = model,
+                    database = database,
+                    moblinCloud = database.moblinCloud,
+                )
+            }) {
+                Label("Moblin Cloud", systemImage = "cloud")
             }
         }
     }
-    if (showAllSettings.value) {
-        Section {
-            NavigationLink(destination = {
-                GimbalSettingsView(model = model, gimbal = database.gimbal)
-            }) {
-                Label("Gimbal", systemImage = "iphone.dock.motorized.viewfinder")
-            }
-            NavigationLink(destination = {
-                SelfieStickSettingsView(model = model, selfieStick = database.selfieStick)
-            }) {
-                Label("Selfie stick", systemImage = "line.diagonal")
-            }
-            NavigationLink(destination = {
-                GameControllersSettingsView(model = model, database = database)
-            }) {
-                Label("Game controllers", systemImage = "gamecontroller")
-            }
-            NavigationLink(destination = {
-                KeyboardSettingsView(model = model, keyboard = database.keyboard)
-            }) {
-                Label("Keyboard", systemImage = "keyboard")
-            }
-            if (isPad() && !com.moblin.android.platform.loxen.Loxen.hidesStreamDecks) {
-                NavigationLink(destination = {
-                    StreamDecksSettingsView(
-                        model = model,
-                        streamDeck = model.streamDeck,
-                        streamDecks = database.streamDecks,
-                    )
-                }) {
-                    Label("Stream decks", systemImage = "square.grid.3x3.square")
-                }
-            }
-            NavigationLink(destination = {
-                val stream by model.stream.collectAsState()
-                RemoteControlSettingsView(
-                    model = model,
-                    database = database,
-                    stream = stream,
-                    onStreamChange = { model.stream.value = it },
-                )
-            }) {
-                Label("Remote control", systemImage = "appletvremote.gen1")
-            }
-            if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {
-                NavigationLink(destination = {
-                    MoblinCloudSettingsView(
-                        model = model,
-                        database = database,
-                        moblinCloud = database.moblinCloud,
-                    )
-                }) {
-                    Label("Moblin Cloud", systemImage = "cloud")
-                }
-            }
+    Section {
+        NavigationLink(destination = {
+            DjiDevicesSettingsView(model = model, djiDevices = database.djiDevices)
+        }) {
+            Label("DJI devices", systemImage = "appletvremote.gen1")
         }
-        Section {
-            NavigationLink(destination = {
-                DjiDevicesSettingsView(model = model, djiDevices = database.djiDevices)
-            }) {
-                Label("DJI devices", systemImage = "appletvremote.gen1")
-            }
-            NavigationLink(destination = {
-                GoProSettingsView(model = model)
-            }) {
-                Label("GoPro", systemImage = "appletvremote.gen1")
-            }
-            NavigationLink(destination = {
-                CatPrintersSettingsView(model = model, catPrinters = database.catPrinters)
-            }) {
-                Label("Cat printers", systemImage = "pawprint")
-            }
-            NavigationLink(destination = {
-                TeslaSettingsView(model = model, tesla = model.tesla)
-            }) {
-                Label("Tesla", systemImage = "car.side")
-            }
-            NavigationLink(destination = {
-                WorkoutDevicesSettingsView(model = model, workoutDevices = database.workoutDevices)
-            }) {
-                Label("Workout devices", systemImage = "figure.walk.motion")
-            }
-            NavigationLink(destination = {
-                BlackSharkCoolerDevicesSettingsView(
-                    model = model,
-                    blackSharkCoolerDevices = database.blackSharkCoolerDevices,
-                )
-            }) {
-                Label("Black Shark coolers", systemImage = "fan")
-            }
+        NavigationLink(destination = {
+            GoProSettingsView(model = model)
+        }) {
+            Label("GoPro", systemImage = "appletvremote.gen1")
+        }
+        NavigationLink(destination = {
+            CatPrintersSettingsView(model = model, catPrinters = database.catPrinters)
+        }) {
+            Label("Cat printers", systemImage = "pawprint")
+        }
+        NavigationLink(destination = {
+            TeslaSettingsView(model = model, tesla = model.tesla)
+        }) {
+            Label("Tesla", systemImage = "car.side")
+        }
+        NavigationLink(destination = {
+            WorkoutDevicesSettingsView(model = model, workoutDevices = database.workoutDevices)
+        }) {
+            Label("Workout devices", systemImage = "figure.walk.motion")
+        }
+        NavigationLink(destination = {
+            BlackSharkCoolerDevicesSettingsView(
+                model = model,
+                blackSharkCoolerDevices = database.blackSharkCoolerDevices,
+            )
+        }) {
+            Label("Black Shark coolers", systemImage = "fan")
         }
     }
     Section {
@@ -462,15 +460,13 @@ private fun SettingsContentView(
         }) {
             Label("Recordings", systemImage = "photo.on.rectangle.angled")
         }
-        if (showAllSettings.value) {
-            NavigationLink(destination = {
-                StreamingHistorySettingsView(model = model)
-            }) {
-                Label("Streaming history", systemImage = "text.book.closed")
-            }
+        NavigationLink(destination = {
+            StreamingHistorySettingsView(model = model)
+        }) {
+            Label("Streaming history", systemImage = "text.book.closed")
         }
     }
-    if (showAllSettings.value && isPhone()) {
+    if (isPhone()) {
         Section {
             NavigationLink(destination = {
                 AppleWatchSettingsDestination(model = model, database = database)
@@ -485,38 +481,33 @@ private fun SettingsContentView(
         }) {
             Label("Help and support", systemImage = "questionmark.circle")
         }
-        if (showAllSettings.value) {
-            NavigationLink(destination = {
-                AboutSettingsView()
-            }) {
-                Label("About", systemImage = "info.circle")
-            }
-            NavigationLink(destination = {
-                DebugSettingsView(model = model, debug = database.debug)
-            }) {
-                Label("Debug", systemImage = "ladybug")
-            }
+        NavigationLink(destination = {
+            AboutSettingsView(model = model)
+        }) {
+            Label("About", systemImage = "info.circle")
         }
-    }
-    if (showAllSettings.value) {
-        Section {
-            NavigationLink(destination = {
-                ImportExportSettingsView(model = model)
-            }) {
-                Label("Import and export settings", systemImage = "gearshape")
-            }
-            NavigationLink(destination = {
-                DeepLinkCreatorSettingsView(deepLinkCreator = database.deepLinkCreator)
-            }) {
-                Label("Deep link creator", systemImage = "link.badge.plus")
-            }
+        NavigationLink(destination = {
+            DebugSettingsView(model = model, debug = database.debug)
+        }) {
+            Label("Debug", systemImage = "ladybug")
         }
     }
     Section {
-        if (showAllSettings.value && !isMac()) {
+        NavigationLink(destination = {
+            ImportExportSettingsView(model = model)
+        }) {
+            Label("Import and export settings", systemImage = "gearshape")
+        }
+        NavigationLink(destination = {
+            DeepLinkCreatorSettingsView(deepLinkCreator = database.deepLinkCreator)
+        }) {
+            Label("Deep link creator", systemImage = "link.badge.plus")
+        }
+    }
+    if (!isMac()) {
+        Section {
             AppModeView(model = model, database = database)
         }
-        Toggle("Show all settings", isOn = showAllSettings)
     }
     Section {
         SettingsSaveView(model = model)

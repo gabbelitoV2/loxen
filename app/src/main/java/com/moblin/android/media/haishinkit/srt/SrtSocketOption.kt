@@ -233,7 +233,7 @@ enum class SrtSocketOption(val rawValue: String) {
             srtlaPatches -> Type.bool
         }
 
-    val valmap: Map<String, Any>?
+    private val valmap: Map<String, Any>?
         get() = when (this) {
             transtype -> enummapTranstype
             else -> null
@@ -309,7 +309,7 @@ enum class SrtSocketOption(val rawValue: String) {
             return failures
         }
 
-        fun getQueryItems(uri: URI): Map<String, String> {
+        private fun getQueryItems(uri: URI): Map<String, String> {
             val query = uri.rawQuery ?: return emptyMap()
             val params = mutableMapOf<String, String>()
             for (item in query.split("&")) {

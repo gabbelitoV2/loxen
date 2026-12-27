@@ -1,19 +1,22 @@
 package com.moblin.android.various.settings
 
 import com.moblin.android.common.various.isMediaPlayerCameraOrMic
+import com.moblin.android.common.various.isMobcamCameraOrMic
 import com.moblin.android.common.various.isRistCameraOrMic
 import com.moblin.android.common.various.isRtmpCameraOrMic
 import com.moblin.android.common.various.isRtspCameraOrMic
+import com.moblin.android.common.various.isScreenCaptureCameraOrMic
 import com.moblin.android.common.various.isSrtClientCameraOrMic
 import com.moblin.android.common.various.isSrtlaCameraOrMic
 import com.moblin.android.common.various.isWhepCameraOrMic
 import com.moblin.android.common.various.isWhipCameraOrMic
+import com.moblin.android.localized
 import com.moblin.android.platform.codable.JsonObjectSerializer
 import com.moblin.android.platform.codable.codableJson
 import com.moblin.android.platform.codable.decode
 import com.moblin.android.platform.codable.encodeContainer
 import com.moblin.android.platform.core.uuidString
-import com.moblin.android.various.model.screenCaptureCameraId
+import com.moblin.android.various.model.defaultScreenCaptureCameraId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.KSerializer
@@ -53,6 +56,8 @@ object SettingsMicSerializer : KSerializer<SettingsMic> {
     }
 }
 
+val builtInSceneMicId = "builtIn"
+
 @Serializable(with = SettingsMicsMic.Serializer::class)
 class SettingsMicsMic {
     val id: String
@@ -68,7 +73,17 @@ class SettingsMicsMic {
     val gainDb: StateFlow<Float> get() = _gainDb
     internal val _connected = MutableStateFlow(false)
     val connected: StateFlow<Boolean> get() = _connected
+    internal val _muted = MutableStateFlow(false)
+    val muted: StateFlow<Boolean> get() = _muted
     constructor()
+
+    fun sceneMicId(): String {
+        return if (isAudioSession()) builtInSceneMicId else id
+    }
+
+    fun isMic(videoSource: SettingsVideoSource): Boolean {
+        return videoSource.getBufferedCameraId()?.uuidString == inputUid
+    }
 
     fun isAudioSession(): Boolean {
         return isBuiltin() || isExternal()
@@ -78,7 +93,7 @@ class SettingsMicsMic {
         return builtInOrientation != null
     }
 
-    fun isExternal(): Boolean {
+    private fun isExternal(): Boolean {
         if (isBuiltin()) {
             return false
         }
@@ -101,6 +116,9 @@ class SettingsMicsMic {
             return false
         }
         if (isWhepCameraOrMic(name)) {
+            return false
+        }
+        if (isMobcamCameraOrMic(name)) {
             return false
         }
         if (isMediaPlayerCameraOrMic(name)) {
@@ -128,7 +146,7 @@ class SettingsMicsMic {
         return isRistCameraOrMic(name)
     }
 
-    fun isRtsp(): Boolean {
+    private fun isRtsp(): Boolean {
         return isRtspCameraOrMic(name)
     }
 
@@ -140,8 +158,12 @@ class SettingsMicsMic {
         return isWhepCameraOrMic(name)
     }
 
+    fun isMobcam(): Boolean {
+        return isMobcamCameraOrMic(name)
+    }
+
     fun isNetwork(): Boolean {
-        return isRtmp() || isSrtla() || isSrtClient() || isRist() || isRtsp() || isWhip() || isWhep()
+        return isRtmp() || isSrtla() || isSrtClient() || isRist() || isRtsp() || isWhip() || isWhep() || isMobcam()
     }
 
     fun isMediaPlayer(): Boolean {
@@ -149,7 +171,7 @@ class SettingsMicsMic {
     }
 
     fun isScreenCapture(): Boolean {
-        return inputUid == screenCaptureCameraId.uuidString
+        return inputUid == defaultScreenCaptureCameraId.uuidString || isScreenCaptureCameraOrMic(name)
     }
 
     override fun equals(other: Any?): Boolean {
@@ -258,6 +280,67 @@ class SettingsAudioOutputToInputChannelsMap {
     )
 }
 
+@Serializable(with = SettingsAudioMixerSampleRateSerializer::class)
+enum class SettingsAudioMixerSampleRate(val rawValue: Int) {
+    hz48000(48000),
+    hz44100(44100);
+
+    override fun toString(): String {
+        return when (this) {
+            hz48000 -> localized("48 kHz")
+            hz44100 -> localized("44.1 kHz")
+        }
+    }
+}
+
+object SettingsAudioMixerSampleRateSerializer : KSerializer<SettingsAudioMixerSampleRate> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("SettingsAudioMixerSampleRate", PrimitiveKind.INT)
+
+    override fun serialize(encoder: Encoder, value: SettingsAudioMixerSampleRate) {
+        encoder.encodeInt(value.rawValue)
+    }
+
+    override fun deserialize(decoder: Decoder): SettingsAudioMixerSampleRate {
+        val value = decoder.decodeInt()
+        return SettingsAudioMixerSampleRate.entries.firstOrNull { it.rawValue == value }
+            ?: SettingsAudioMixerSampleRate.hz48000
+    }
+}
+
+@Serializable(with = SettingsAudioMixerChannelsSerializer::class)
+enum class SettingsAudioMixerChannels(val rawValue: String) {
+    mono("Mono"),
+    stereo("Stereo");
+
+    override fun toString(): String {
+        return when (this) {
+            mono -> localized("Mono")
+            stereo -> localized("Stereo")
+        }
+    }
+
+    fun numberOfChannels(): Int {
+        return when (this) {
+            mono -> 1
+            stereo -> 2
+        }
+    }
+}
+
+object SettingsAudioMixerChannelsSerializer : KSerializer<SettingsAudioMixerChannels> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("SettingsAudioMixerChannels", PrimitiveKind.STRING)
+
+    override fun serialize(encoder: Encoder, value: SettingsAudioMixerChannels) {
+        encoder.encodeString(value.rawValue)
+    }
+
+    override fun deserialize(decoder: Decoder): SettingsAudioMixerChannels {
+        val value = decoder.decodeString()
+        return SettingsAudioMixerChannels.entries.firstOrNull { it.rawValue == value }
+            ?: SettingsAudioMixerChannels.mono
+    }
+}
+
 @Serializable(with = SettingsAudio.Serializer::class)
 class SettingsAudio {
     var outputToInputChannelsMap: SettingsAudioOutputToInputChannelsMap = SettingsAudioOutputToInputChannelsMap()
@@ -265,6 +348,18 @@ class SettingsAudio {
     val gainDb: StateFlow<Float> get() = _gainDb
     internal val _preferStereoMic = MutableStateFlow(false)
     val preferStereoMic: StateFlow<Boolean> get() = _preferStereoMic
+    internal val _mixerSampleRate = MutableStateFlow(SettingsAudioMixerSampleRate.hz48000)
+    val mixerSampleRate: StateFlow<SettingsAudioMixerSampleRate> get() = _mixerSampleRate
+    internal val _mixerChannels = MutableStateFlow(SettingsAudioMixerChannels.mono)
+    val mixerChannels: StateFlow<SettingsAudioMixerChannels> get() = _mixerChannels
+
+    fun effectiveMixerSampleRate(codec: SettingsStreamAudioCodec): SettingsAudioMixerSampleRate {
+        return if (codec.mixerSampleRates().contains(mixerSampleRate.value)) {
+            mixerSampleRate.value
+        } else {
+            SettingsAudioMixerSampleRate.hz48000
+        }
+    }
 
     fun encode(): JsonObject = encodeContainer {
         encode(
@@ -274,6 +369,8 @@ class SettingsAudio {
         )
         encode("gainDb", gainDb.value)
         encode("preferStereoMic", preferStereoMic.value)
+        encode("mixerSampleRate", mixerSampleRate.value)
+        encode("mixerChannels", mixerChannels.value)
     }
 
     companion object {
@@ -286,6 +383,8 @@ class SettingsAudio {
             )
             audio._gainDb.value = container.decode("gainDb", 0.0f)
             audio._preferStereoMic.value = container.decode("preferStereoMic", false)
+            audio._mixerSampleRate.value = container.decode("mixerSampleRate", SettingsAudioMixerSampleRate.hz48000)
+            audio._mixerChannels.value = container.decode("mixerChannels", SettingsAudioMixerChannels.mono)
             return audio
         }
     }

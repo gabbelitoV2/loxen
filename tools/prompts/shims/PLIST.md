@@ -1,0 +1,3 @@
+<!-- scope: Moblin/Media/MobcamStream/ -->
+## Property lists (PLIST, package com.moblin.android.platform.codable)
+- `PropertyListSerialization.data(fromPropertyList: body, format: .xml, options: 0)` -> `com.moblin.android.platform.codable.PropertyListSerialization.data(body)` (ByteArray, throws). `PropertyListSerialization.propertyList(from: payload, format: nil)` -> `com.moblin.android.platform.codable.PropertyListSerialization.propertyList(payload)` (Any: Map<String, Any>, List<Any>, String, Int, Boolean, ...; throws). Wrap `try?` uses in `runCatching { ... }.getOrNull()`. Never use TODO() for them.

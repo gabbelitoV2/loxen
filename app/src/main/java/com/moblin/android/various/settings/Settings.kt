@@ -5,6 +5,7 @@ import android.os.Build
 import com.moblin.android.platform.log.Log
 import androidx.compose.ui.graphics.Color
 import com.moblin.android.common.various.RgbColor
+import com.moblin.android.common.various.clamped
 import com.moblin.android.common.various.formatOneDecimal
 import com.moblin.android.common.various.mediaPlayerCamera
 import com.moblin.android.localized
@@ -14,6 +15,7 @@ import com.moblin.android.platform.codable.codableJson
 import com.moblin.android.platform.codable.decode
 import com.moblin.android.platform.codable.decodeIfPresent
 import com.moblin.android.platform.codable.encodeContainer
+import com.moblin.android.platform.coregraphics.CGSize
 import com.moblin.android.platform.swiftui.Published
 import com.moblin.android.platform.swiftui.PublishedList
 import com.moblin.android.remotecontrol.remoteControlAllAlerts
@@ -28,6 +30,7 @@ import com.moblin.android.various.model.plainIcon
 import com.moblin.android.various.model.stealthModeImagePath
 import com.moblin.android.various.storages.SimpleStringStorage
 import com.moblin.android.various.storages.alertsStorageDirectory
+import com.moblin.android.various.storages.browserStorageDirectory
 import com.moblin.android.various.storages.createAlertVideosDirectory
 import com.moblin.android.various.storages.imagesStorageDirectory
 import com.moblin.android.various.storages.mediaPlayerStorageDirectory
@@ -46,6 +49,7 @@ import com.moblin.android.various.utils.isPhone
 import com.moblin.android.various.utils.widestBackCameraId
 import com.moblin.android.videoeffects.FaceEffectPrivacyMode
 import com.moblin.android.videoeffects.FaceEffectSettings
+import com.moblin.android.videoeffects.toPixels
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -88,9 +92,10 @@ sealed class SettingsCameraId {
     data class Rtsp(val id: UUID) : SettingsCameraId()
     data class Whip(val id: UUID) : SettingsCameraId()
     data class Whep(val id: UUID) : SettingsCameraId()
+    data class Mobcam(val id: UUID) : SettingsCameraId()
     data class MediaPlayer(val id: UUID) : SettingsCameraId()
     data class External(val id: CameraId, val name: String) : SettingsCameraId()
-    data object ScreenCapture : SettingsCameraId()
+    data class ScreenCapture(val id: UUID) : SettingsCameraId()
     data object None : SettingsCameraId()
     data object BackTripleLowEnergy : SettingsCameraId()
     data object BackDualLowEnergy : SettingsCameraId()
@@ -202,7 +207,7 @@ class SettingsColor(
     var space: SettingsColorSpace by Published(space)
     var lutEnabled: Boolean by Published(lutEnabled)
     var lut: UUID by Published(lut)
-    var diskLuts: List<SettingsColorLut> by Published(diskLuts)
+    internal var diskLuts: List<SettingsColorLut> by Published(diskLuts)
     var diskLutsPng: List<SettingsColorLut> by Published(diskLutsPng)
     var diskLutsCube: List<SettingsColorLut> by Published(diskLutsCube)
 
@@ -284,7 +289,7 @@ class SettingsShow(
     var zoomPresets: Boolean by Published(zoomPresets)
     var zoomSlider: Boolean by Published(zoomSlider)
     var microphone: Boolean by Published(microphone)
-    var audioBar: Boolean by Published(audioBar)
+    private var audioBar: Boolean by Published(audioBar)
     var cameras: Boolean by Published(cameras)
     var obsStatus: Boolean by Published(obsStatus)
     var ingests: Boolean by Published(ingests)
@@ -555,6 +560,32 @@ enum class SettingsVideoStabilizationMode(val rawValue: String) {
 
     companion object {
         fun fromRawValue(value: String): SettingsVideoStabilizationMode? {
+            return entries.firstOrNull { it.rawValue == value }
+        }
+    }
+}
+
+@Serializable
+enum class SettingsMirrorFrontCamera(val rawValue: String) {
+    @SerialName("Stream and screen")
+    streamAndScreen("Stream and screen"),
+
+    @SerialName("Screen only")
+    screenOnly("Screen only"),
+
+    @SerialName("Off")
+    off("Off");
+
+    override fun toString(): String {
+        return when (this) {
+            streamAndScreen -> localized("Stream and screen")
+            screenOnly -> localized("Screen only")
+            off -> localized("Off")
+        }
+    }
+
+    companion object {
+        fun fromRawValue(value: String): SettingsMirrorFrontCamera? {
             return entries.firstOrNull { it.rawValue == value }
         }
     }
@@ -875,7 +906,7 @@ class SettingsCyclingPowerDevices(
     )
 }
 
-val defaultWheelCircumference = 2105
+internal val defaultWheelCircumference = 2105
 
 @Serializable(with = SettingsWorkoutDevice.Serializer::class)
 class SettingsWorkoutDevice(
@@ -1249,10 +1280,6 @@ private val allBundledAlertsMediaGalleryImages = listOf(
     SettingsAlertsMediaGalleryItem(name = "Sunglasses"),
     SettingsAlertsMediaGalleryItem(name = "Salty"),
     SettingsAlertsMediaGalleryItem(name = "-100"),
-    SettingsAlertsMediaGalleryItem(name = "Pope hat"),
-    SettingsAlertsMediaGalleryItem(name = "Chef hat"),
-    SettingsAlertsMediaGalleryItem(name = "Moustache"),
-    SettingsAlertsMediaGalleryItem(name = "Poop"),
 )
 
 private val allBundledAlertsMediaGallerySounds = listOf(
@@ -1280,30 +1307,6 @@ class SettingsAlertsMediaGallery(
 ) {
     var customImages: List<SettingsAlertsMediaGalleryItem> by Published(customImages)
     var customSounds: List<SettingsAlertsMediaGalleryItem> by Published(customSounds)
-
-    fun getWhiteStarImageId(): UUID {
-        return bundledImages[3].id
-    }
-
-    fun getGlassesImageId(): UUID {
-        return bundledImages[5].id
-    }
-
-    fun getPopeHatImageId(): UUID {
-        return bundledImages[8].id
-    }
-
-    fun getChefHatImageId(): UUID {
-        return bundledImages[9].id
-    }
-
-    fun getMoustacheImageId(): UUID {
-        return bundledImages[10].id
-    }
-
-    fun getPoopImageId(): UUID {
-        return bundledImages[11].id
-    }
 
     fun allImages(): List<SettingsAlertsMediaGalleryItem> {
         return bundledImages + customImages
@@ -1674,6 +1677,12 @@ class SettingsMoblinCloud(
     )
 }
 
+@Serializable
+private data class RemovedWidget(
+    @Serializable(with = UUIDSerializer::class) val id: UUID,
+    val type: String,
+)
+
 private fun normalizeWatchSettingsChat(container: JsonObject): JsonObject = encodeContainer {
     encode("fontSize", container.decode("fontSize", 17.0f))
     encode("timestampEnabled", container.decode("timestampEnabled", true))
@@ -1722,7 +1731,7 @@ class Database(
     var moblinCloud: SettingsMoblinCloud = SettingsMoblinCloud(),
     startStopRecordingConfirmations: Boolean = true,
     var color: SettingsColor = SettingsColor(),
-    mirrorFrontCameraOnStream: Boolean = true,
+    mirrorFrontCamera: SettingsMirrorFrontCamera = SettingsMirrorFrontCamera.streamAndScreen,
     var streamButtonColor: RgbColor = defaultStreamButtonColor,
     var location: SettingsLocation = SettingsLocation(),
     var watch: JsonObject = JsonObject(emptyMap()),
@@ -1732,7 +1741,7 @@ class Database(
     var deepLinkCreator: DeepLinkCreator = DeepLinkCreator(),
     var srtlaServer: SettingsSrtlaServer = SettingsSrtlaServer(),
     var mediaPlayers: SettingsMediaPlayers = SettingsMediaPlayers(),
-    showAllSettings: Boolean = false,
+    var screenCaptures: SettingsScreenCaptures = SettingsScreenCaptures(),
     portrait: Boolean = false,
     autoRotateToPortrait: Boolean = false,
     var djiDevices: SettingsDjiDevices = SettingsDjiDevices(),
@@ -1742,7 +1751,7 @@ class Database(
     scoreboardPlayers: MutableList<SettingsWidgetScoreboardPlayer> = mutableListOf(),
     var keyboard: SettingsKeyboard = SettingsKeyboard(),
     var tesla: SettingsTesla = SettingsTesla(),
-    var srtlaRelay: SettingsMoblink = SettingsMoblink(),
+    internal var srtlaRelay: SettingsMoblink = SettingsMoblink(),
     pixellateStrength: Float = 0.3f,
     var moblink: SettingsMoblink = SettingsMoblink(),
     sceneSwitchTransition: SettingsSceneSwitchTransition =
@@ -1755,13 +1764,12 @@ class Database(
     cameraControlsEnabled: Boolean = false,
     externalDisplayContent: SettingsExternalDisplayContent =
         SettingsExternalDisplayContent.stream,
-    var cyclingPowerDevices: SettingsCyclingPowerDevices = SettingsCyclingPowerDevices(),
-    var cyclingPowerDevicesMigrated: Boolean = false,
+    private var cyclingPowerDevices: SettingsCyclingPowerDevices = SettingsCyclingPowerDevices(),
+    internal var cyclingPowerDevicesMigrated: Boolean = false,
     var workoutDevices: SettingsWorkoutDevices = SettingsWorkoutDevices(),
     var blackSharkCoolerDevices: SettingsBlackSharkCoolerDevices =
         SettingsBlackSharkCoolerDevices(),
     var remoteSceneId: UUID? = null,
-    sceneNumericInput: Boolean = false,
     savedWifiNetworks: List<SettingsWiFi> = emptyList(),
     var goPro: SettingsGoPro = SettingsGoPro(),
     var replay: SettingsReplay = SettingsReplay(),
@@ -1781,6 +1789,7 @@ class Database(
     var srtClient: SettingsSrtClient = SettingsSrtClient(),
     var whipServer: SettingsWhipServer = SettingsWhipServer(),
     var whepClient: SettingsWhepClient = SettingsWhepClient(),
+    var mobcamClient: SettingsMobcamClient = SettingsMobcamClient(),
     var navigation: SettingsNavigation = SettingsNavigation(),
     var wiFiAware: SettingsWiFiAware = SettingsWiFiAware(),
     var face: SettingsFace = SettingsFace(),
@@ -1807,9 +1816,8 @@ class Database(
     var vibrate: Boolean by Published(vibrate)
     var gameControllers: MutableList<SettingsGameController> by PublishedList(gameControllers)
     var startStopRecordingConfirmations: Boolean by Published(startStopRecordingConfirmations)
-    var mirrorFrontCameraOnStream: Boolean by Published(mirrorFrontCameraOnStream)
+    var mirrorFrontCamera: SettingsMirrorFrontCamera by Published(mirrorFrontCamera)
     var streamButtonColorColor: Color by Published(defaultStreamButtonColor.color())
-    var showAllSettings: Boolean by Published(showAllSettings)
     var portrait: Boolean by Published(portrait)
     var autoRotateToPortrait: Boolean by Published(autoRotateToPortrait)
     var verboseStatuses: Boolean by Published(verboseStatuses)
@@ -1823,7 +1831,6 @@ class Database(
     var photoShootInterval: Int by Published(photoShootInterval)
     var cameraControlsEnabled: Boolean by Published(cameraControlsEnabled)
     var externalDisplayContent: SettingsExternalDisplayContent by Published(externalDisplayContent)
-    var sceneNumericInput: Boolean by Published(sceneNumericInput)
     var savedWifiNetworks: List<SettingsWiFi> by Published(savedWifiNetworks)
     var fixedHorizon: Boolean by Published(fixedHorizon)
     var whirlpoolAngle: Float by Published(whirlpoolAngle)
@@ -1878,7 +1885,7 @@ class Database(
         encode("moblinCloud", moblinCloud, SettingsMoblinCloud.serializer())
         encode("startStopRecordingConfirmations", startStopRecordingConfirmations)
         encode("color", color, SettingsColor.serializer())
-        encode("mirrorFrontCameraOnStream", mirrorFrontCameraOnStream)
+        encode("mirrorFrontCamera", mirrorFrontCamera)
         encode("streamButtonColor", streamButtonColor)
         encode("location", location, SettingsLocation.serializer())
         encode("watch", normalizeWatchSettings(watch))
@@ -1888,7 +1895,7 @@ class Database(
         encode("deepLinkCreator", deepLinkCreator, DeepLinkCreator.serializer())
         encode("srtlaServer", srtlaServer, SettingsSrtlaServer.serializer())
         encode("mediaPlayers", mediaPlayers, SettingsMediaPlayers.serializer())
-        encode("showAllSettings", showAllSettings)
+        encode("screenCaptures", screenCaptures, SettingsScreenCaptures.serializer())
         encode("portrait", portrait)
         encode("autoRotateToPortrait", autoRotateToPortrait)
         encode("djiDevices", djiDevices, SettingsDjiDevices.serializer())
@@ -1914,7 +1921,6 @@ class Database(
         encode("heartRateDevices", workoutDevices, SettingsWorkoutDevices.serializer())
         encode("phoneCoolerDevices", blackSharkCoolerDevices, SettingsBlackSharkCoolerDevices.serializer())
         encode("remoteSceneId", remoteSceneId)
-        encode("sceneNumericInput", sceneNumericInput)
         encode("goPro", goPro, SettingsGoPro.serializer())
         encode("replay", replay, SettingsReplay.serializer())
         encode("portraitVideoOffsetFromTop", portraitVideoOffsetFromTop)
@@ -1932,6 +1938,7 @@ class Database(
         encode("srtClient", srtClient, SettingsSrtClient.serializer())
         encode("whipServer", whipServer, SettingsWhipServer.serializer())
         encode("whepClient", whepClient, SettingsWhepClient.serializer())
+        encode("mobcamClient", mobcamClient, SettingsMobcamClient.serializer())
         encode("navigation", navigation, SettingsNavigation.serializer())
         encode("wiFiAware", wiFiAware, SettingsWiFiAware.serializer())
         encode("face", face, SettingsFace.serializer())
@@ -1957,6 +1964,15 @@ class Database(
                 .toMutableList()
             database.widgets = container.decode("widgets", ListSerializer(SettingsWidget.serializer()), emptyList())
                 .toMutableList()
+            val removedWidgetIds = container.decode(
+                "widgets",
+                ListSerializer(RemovedWidget.serializer()),
+                emptyList(),
+            ).filter { it.type == "Crop" }.map { it.id }
+            database.widgets.removeAll { removedWidgetIds.contains(it.id) }
+            for (scene in database.scenes) {
+                scene.widgets.removeAll { removedWidgetIds.contains(it.widgetId) }
+            }
             database.show = container.decode("show", SettingsShow.serializer(), SettingsShow())
             database.zoom = container.decode("zoom", SettingsZoom.serializer(), SettingsZoom())
             database.tapToFocus = container.decode("tapToFocus", false)
@@ -2009,7 +2025,15 @@ class Database(
             )
             database.startStopRecordingConfirmations = container.decode("startStopRecordingConfirmations", true)
             database.color = container.decode("color", SettingsColor.serializer(), SettingsColor())
-            database.mirrorFrontCameraOnStream = container.decode("mirrorFrontCameraOnStream", true)
+            val mirrorFrontCameraOnStream = container.decode("mirrorFrontCameraOnStream", true)
+            database.mirrorFrontCamera = container.decode(
+                "mirrorFrontCamera",
+                if (mirrorFrontCameraOnStream) {
+                    SettingsMirrorFrontCamera.streamAndScreen
+                } else {
+                    SettingsMirrorFrontCamera.screenOnly
+                },
+            )
             database.streamButtonColor = container.decode("streamButtonColor", defaultStreamButtonColor)
             database.streamButtonColorColor = database.streamButtonColor.color()
             database.location = container.decode("location", SettingsLocation.serializer(), SettingsLocation())
@@ -2032,7 +2056,11 @@ class Database(
                 SettingsMediaPlayers.serializer(),
                 SettingsMediaPlayers(),
             )
-            database.showAllSettings = container.decode("showAllSettings", false)
+            database.screenCaptures = container.decode(
+                "screenCaptures",
+                SettingsScreenCaptures.serializer(),
+                SettingsScreenCaptures(),
+            )
             database.portrait = container.decode("portrait", false)
             database.autoRotateToPortrait = container.decode("autoRotateToPortrait", false)
             database.djiDevices = container.decode("djiDevices", SettingsDjiDevices.serializer(), SettingsDjiDevices())
@@ -2106,7 +2134,6 @@ class Database(
                 SettingsBlackSharkCoolerDevices(),
             )
             database.remoteSceneId = container.decodeIfPresent<UUID>("remoteSceneId")
-            database.sceneNumericInput = container.decode("sceneNumericInput", false)
             database.goPro = container.decode("goPro", SettingsGoPro.serializer(), SettingsGoPro())
             database.replay = container.decode("replay", SettingsReplay.serializer(), SettingsReplay())
             database.portraitVideoOffsetFromTop = container.decode("portraitVideoOffsetFromTop", 0.0)
@@ -2143,6 +2170,11 @@ class Database(
             database.srtClient = container.decode("srtClient", SettingsSrtClient.serializer(), SettingsSrtClient())
             database.whipServer = container.decode("whipServer", SettingsWhipServer.serializer(), SettingsWhipServer())
             database.whepClient = container.decode("whepClient", SettingsWhepClient.serializer(), SettingsWhepClient())
+            database.mobcamClient = container.decode(
+                "mobcamClient",
+                SettingsMobcamClient.serializer(),
+                SettingsMobcamClient(),
+            )
             database.navigation = container.decode(
                 "navigation",
                 SettingsNavigation.serializer(),
@@ -2177,6 +2209,10 @@ class Database(
             val httpProxyDefault = SettingsHttpProxy()
             httpProxyDefault.enabled.value = database.debug.httpProxyToBeRemoved
             database.httpProxy = container.decode("httpProxy", SettingsHttpProxy.serializer(), httpProxyDefault)
+            database.migrateShapeEffectCropsToLayouts()
+            database.migrateChatWidgetSizesToLayouts()
+            database.migratePomodoroTimerWidthsToLayouts()
+            database.migrateWheelOfLuckSizesToLayouts()
             return database
         }
 
@@ -2205,6 +2241,116 @@ class Database(
 
     fun findWidget(id: UUID): SettingsWidget? {
         return widgets.firstOrNull { it.id == id }
+    }
+
+    private fun migrationCanvasSize(): CGSize {
+        val stream = streams.firstOrNull { it.enabled } ?: streams.firstOrNull()
+        val dimensions = stream?.let { it.resolution.dimensions(portrait = it.portrait) }
+        return CGSize(
+            width = dimensions?.width?.toDouble() ?: 1920.0,
+            height = dimensions?.height?.toDouble() ?: 1080.0,
+        )
+    }
+
+    fun migratePomodoroTimerWidthsToLayouts() {
+        val canvasSize = migrationCanvasSize()
+        for (widget in widgets) {
+            if (widget.type != SettingsWidgetType.pomodoroTimer || widget.pomodoroTimer.layoutMigrated) {
+                continue
+            }
+            val pomodoroTimer = widget.pomodoroTimer
+            for (scene in scenes) {
+                for (sceneWidget in scene.widgets) {
+                    if (sceneWidget.widgetId != widget.id) {
+                        continue
+                    }
+                    val side = toPixels(sceneWidget.layout.size, canvasSize.minimum())
+                    val width = pomodoroTimer.widthToBeMigrated * side
+                    val height = SettingsWidgetPomodoroTimer.heightToSideRatio * side
+                    sceneWidget.layout = sceneWidget.layout.copy(
+                        width = (100 * width / canvasSize.width).clamped(widgetLayoutWidthAndHeightRange),
+                        height = (100 * height / canvasSize.height).clamped(widgetLayoutWidthAndHeightRange),
+                    )
+                }
+            }
+            pomodoroTimer.layoutMigrated = true
+        }
+    }
+
+    fun migrateWheelOfLuckSizesToLayouts() {
+        val canvasSize = migrationCanvasSize()
+        for (widget in widgets) {
+            if (widget.type != SettingsWidgetType.wheelOfLuck || widget.wheelOfLuck.layoutMigrated) {
+                continue
+            }
+            for (scene in scenes) {
+                for (sceneWidget in scene.widgets) {
+                    if (sceneWidget.widgetId != widget.id) {
+                        continue
+                    }
+                    val side = 400 * canvasSize.width / 1920
+                    sceneWidget.layout = sceneWidget.layout.copy(
+                        size = (100 * side / canvasSize.minimum()).clamped(1.0..100.0),
+                    )
+                }
+            }
+            widget.wheelOfLuck.layoutMigrated = true
+        }
+    }
+
+    fun migrateChatWidgetSizesToLayouts() {
+        val canvasWidth = migrationCanvasSize().width
+        for (scene in scenes) {
+            for (sceneWidget in scene.widgets) {
+                if (sceneWidget.widthAndHeightMigrated) {
+                    continue
+                }
+                val widget = findWidget(sceneWidget.widgetId)
+                if (widget != null && widget.type == SettingsWidgetType.chat) {
+                    val chat = widget.chat
+                    sceneWidget.layout = sceneWidget.layout.copy(
+                        width = (2000 * chat.fontSize.toDouble() / canvasWidth)
+                            .clamped(widgetLayoutWidthAndHeightRange),
+                        height = (100 * chat.heightToBeMigrated.toDouble())
+                            .clamped(widgetLayoutWidthAndHeightRange),
+                    )
+                }
+                sceneWidget.widthAndHeightMigrated = true
+            }
+        }
+    }
+
+    fun migrateShapeEffectCropsToLayouts() {
+        for (widget in widgets) {
+            if (!widget.hasCrop()) {
+                continue
+            }
+            var crop = SettingsWidgetLayoutCrop()
+            for (effect in widget.effects) {
+                if (!effect.enabled ||
+                    effect.type != SettingsVideoEffectType.shape ||
+                    !effect.shape.cropEnabled
+                ) {
+                    continue
+                }
+                crop = crop.cropped(effect.shape.layoutCrop())
+                effect.shape.cropEnabled = false
+            }
+            if (crop.isFull()) {
+                continue
+            }
+            if (widget.type == SettingsWidgetType.videoSource && widget.videoSource.mirror) {
+                crop = crop.mirrored()
+            }
+            for (scene in scenes) {
+                for (sceneWidget in scene.widgets) {
+                    if (sceneWidget.widgetId != widget.id) {
+                        continue
+                    }
+                    sceneWidget.layout = sceneWidget.layout.copy(crop = crop)
+                }
+            }
+        }
     }
 
     object Serializer : KSerializer<Database> by JsonObjectSerializer(
@@ -2410,6 +2556,12 @@ private fun addMissingQuickButtonsPageOne(database: Database) {
     )
     updateQuickButton(database, button)
     button = SettingsQuickButton(
+        type = SettingsQuickButtonType.widgetControls,
+        imageOn = "slider.horizontal.3",
+        page = page,
+    )
+    updateQuickButton(database, button)
+    button = SettingsQuickButton(
         type = SettingsQuickButtonType.sceneEditor,
         imageOn = "rectangle.3.group.fill",
         imageOff = "rectangle.3.group",
@@ -2467,6 +2619,19 @@ private fun addMissingQuickButtonsPageTwo(database: Database) {
     )
     updateQuickButton(database, button)
     button = SettingsQuickButton(
+        type = SettingsQuickButtonType.reactions,
+        imageOn = "face.smiling",
+        imageOff = "face.smiling.inverse",
+        page = page,
+    )
+    updateQuickButton(database, button)
+    button = SettingsQuickButton(
+        type = SettingsQuickButtonType.pixellate,
+        imageOn = "squareshape.split.2x2",
+        page = page,
+    )
+    updateQuickButton(database, button)
+    button = SettingsQuickButton(
         type = SettingsQuickButtonType.pinch,
         imageOn = "hand.pinch.fill",
         imageOff = "hand.pinch",
@@ -2501,20 +2666,6 @@ private fun addMissingQuickButtonsPageTwo(database: Database) {
     )
     updateQuickButton(database, button)
     button = SettingsQuickButton(
-        type = SettingsQuickButtonType.glasses,
-        imageOn = "sunglasses",
-        imageOff = "sunglasses",
-        page = page,
-    )
-    updateQuickButton(database, button)
-    button = SettingsQuickButton(
-        type = SettingsQuickButtonType.sparkle,
-        imageOn = "eye",
-        imageOff = "eye",
-        page = page,
-    )
-    updateQuickButton(database, button)
-    button = SettingsQuickButton(
         type = SettingsQuickButtonType.movie,
         imageOn = "film.fill",
         imageOff = "film",
@@ -2531,12 +2682,6 @@ private fun addMissingQuickButtonsPageTwo(database: Database) {
     button = SettingsQuickButton(
         type = SettingsQuickButtonType.crt,
         imageOn = "tv",
-        page = page,
-    )
-    updateQuickButton(database, button)
-    button = SettingsQuickButton(
-        type = SettingsQuickButtonType.pixellate,
-        imageOn = "squareshape.split.2x2",
         page = page,
     )
     updateQuickButton(database, button)
@@ -2569,12 +2714,6 @@ private fun addMissingQuickButtonsPageTwo(database: Database) {
     )
     updateQuickButton(database, button)
     button = SettingsQuickButton(
-        type = SettingsQuickButtonType.moblinInMouth,
-        imageOn = "mouth",
-        page = page,
-    )
-    updateQuickButton(database, button)
-    button = SettingsQuickButton(
         type = SettingsQuickButtonType.cameraMan,
         imageOn = "video.fill",
         imageOff = "video",
@@ -2584,6 +2723,12 @@ private fun addMissingQuickButtonsPageTwo(database: Database) {
     button = SettingsQuickButton(
         type = SettingsQuickButtonType.beauty,
         imageOn = "wand.and.stars",
+        page = page,
+    )
+    updateQuickButton(database, button)
+    button = SettingsQuickButton(
+        type = SettingsQuickButtonType.moblinInMouth,
+        imageOn = "mouth",
         page = page,
     )
     updateQuickButton(database, button)
@@ -2939,6 +3084,7 @@ private val exportDirectories = listOf(
     alertsStorageDirectory,
     vTuberStorageDirectory,
     replayTransitionsStorageDirectory,
+    browserStorageDirectory,
 )
 
 private val exportFiles = listOf(

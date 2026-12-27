@@ -935,8 +935,6 @@ class RtspClient(
         performOptions()
     }
 
-    override fun rtspTransportDisconnected() {}
-
     override fun rtspTransportReceivedRtspMessage(header: ByteArray, content: ByteArray?) {
         try {
             handleRtspMessage(header, content)

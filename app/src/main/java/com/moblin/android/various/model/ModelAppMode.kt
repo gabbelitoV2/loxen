@@ -39,6 +39,7 @@ fun Model.isQuickButtonAllowed(type: SettingsQuickButtonType): Boolean {
         SettingsQuickButtonType.poll -> false
         SettingsQuickButtonType.snapshot -> false
         SettingsQuickButtonType.widgets -> false
+        SettingsQuickButtonType.widgetControls -> false
         SettingsQuickButtonType.luts -> false
         SettingsQuickButtonType.replay -> false
         SettingsQuickButtonType.connectionPriorities -> false
@@ -50,8 +51,7 @@ fun Model.isQuickButtonAllowed(type: SettingsQuickButtonType): Boolean {
         SettingsQuickButtonType.blurText -> false
         SettingsQuickButtonType.privacy -> false
         SettingsQuickButtonType.moblinInMouth -> false
-        SettingsQuickButtonType.glasses -> false
-        SettingsQuickButtonType.sparkle -> false
+        SettingsQuickButtonType.reactions -> false
         SettingsQuickButtonType.beauty -> false
         SettingsQuickButtonType.cameraMan -> false
         SettingsQuickButtonType.videoPreview -> false

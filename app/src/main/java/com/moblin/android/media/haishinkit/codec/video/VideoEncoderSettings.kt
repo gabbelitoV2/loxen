@@ -26,7 +26,7 @@ const val kCVImageBufferYCbCrMatrix_ITU_R_2020 = "ITU_R_2020"
 
 const val kVTH264EntropyMode_CABAC = "CABAC"
 
-fun createDataRateLimits(bitRate: Int): List<Double> {
+private fun createDataRateLimits(bitRate: Int): List<Double> {
     var bitRate = bitRate.toDouble()
     if (bitRate < 1_000_000) {
         bitRate *= 1.2

@@ -499,7 +499,7 @@ class KickPusher(
         webSocket.send(message)
     }
 
-    fun sendSubscribe(channel: String) {
+    private fun sendSubscribe(channel: String) {
         sendMessage(
             """{"event":"pusher:subscribe",
                 "data":{"auth":"","channel":"$channel"}}""",

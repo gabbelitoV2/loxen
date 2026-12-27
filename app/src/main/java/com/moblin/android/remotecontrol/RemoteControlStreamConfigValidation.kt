@@ -96,7 +96,7 @@ fun isValidRemoteControlStreamUpdate(
         ) &&
         isValidChange(stream.rist.bonding, new.rist.bonding, disabled = locks.live) &&
         isValidWhipUpdate(stream.whip, new.whip, locks) &&
-        isValidMultiStreamingUpdate(stream.multiStreaming, new.multiStreaming, locks) &&
+        isValidMultiStreamingUpdate(stream.multiStreaming, new, locks) &&
         isValidRecordingUpdate(stream.recording, new.recording, locks) &&
         isValidPreviewStreamUpdate(stream.previewStream, new.previewStream) &&
         isValidReplayUpdate(stream.replay, new.replay)
@@ -183,6 +183,7 @@ private fun isValidSrtUpdate(
         isValidChange(srt.bigPackets, newSrt.bigPackets, disabled = locks.live) &&
         isValidChange(srt.dnsLookupStrategy, newSrt.dnsLookupStrategy, disabled = locks.live) &&
         isValidChange(srt.implementation, newSrt.implementation, disabled = locks.live) &&
+        isValidChange(srt.srtlaImplementation, newSrt.srtlaImplementation, disabled = locks.live) &&
         isValidSrtAdaptiveBitrateUpdate(srt.adaptiveBitrate, newSrt.adaptiveBitrate) &&
         isValidConnectionPrioritiesUpdate(srt.connectionPriorities, newSrt.connectionPriorities)
 }
@@ -258,12 +259,16 @@ private fun isValidWhipUpdate(
 
 private fun isValidMultiStreamingUpdate(
     multiStreaming: SettingsStreamMultiStreaming,
-    newMultiStreaming: SettingsStreamMultiStreaming,
+    new: SettingsStream,
     locks: StreamLocks,
 ): Boolean {
     val destinations = multiStreaming.destinations
-    val newDestinations = newMultiStreaming.destinations
-    if (locks.liveOrRecording && newDestinations.size != destinations.size) {
+    val newDestinations = new.multiStreaming.destinations
+    if (!(new.supportsMultiStreaming() ||
+            newDestinations.size < destinations.size ||
+            newDestinations.map { it.enabled } == destinations.map { it.enabled }) ||
+        (locks.liveOrRecording && newDestinations.size != destinations.size)
+    ) {
         return false
     }
     return newDestinations.withIndex().all { (index, newDestination) ->

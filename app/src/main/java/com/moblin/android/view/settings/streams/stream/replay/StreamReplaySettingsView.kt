@@ -1,12 +1,7 @@
 package com.moblin.android.view.settings.streams.stream.replay
 
 import android.util.Size
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,14 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.moblin.android.LocalModel
 import com.moblin.android.common.various.formatShortDuration
 import com.moblin.android.localized
-import com.moblin.android.platform.SystemImage
+import com.moblin.android.platform.coregraphics.CGSize
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.FormButton
 import com.moblin.android.platform.swiftui.NavigationLink
@@ -45,37 +37,22 @@ import com.moblin.android.platform.swiftui.binding
 import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.streamReplayEnabledUpdated
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsAlignment
 import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.various.settings.SettingsStreamReplay
 import com.moblin.android.various.settings.SettingsStreamReplayStinger
 import com.moblin.android.various.settings.SettingsStreamReplayTransitionType
+import com.moblin.android.view.controlbar.quickbutton.sceneeditor.sceneEditorAlignedLayout
 import com.moblin.android.view.settings.scenes.widgets.widget.AlignmentPickerView
-import com.moblin.android.view.settings.scenes.widgets.widget.SaveLoadLayoutView
+import com.moblin.android.view.settings.scenes.widgets.widget.CopyPasteLayoutView
 import com.moblin.android.view.settings.streams.stream.GrayTextView
 import com.moblin.android.view.utils.CloseToolbar
 import com.moblin.android.view.utils.CommandCopyView
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.PositionEditView
 import com.moblin.android.view.utils.SizeEditView
 import com.moblin.android.view.utils.TextButtonView
 import java.io.File
-
-@Composable
-private fun VideoPickerView(model: Model = LocalModel.current, onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    val launcher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            com.moblin.android.platform.DocumentPicker.copy(uri) { url -> model.onDocumentPickerUrl?.invoke(url) }
-        }
-        onDismiss()
-    }
-    LaunchedEffect(Unit) {
-        launcher.launch(arrayOf("video/*"))
-    }
-}
 
 private const val ffmpegCommand =
     "ffmpeg -c:v libvpx-vp9 -i input.webm -c:v hevc_videotoolbox -alpha_quality 1 -vtag hvc1 output.mov"
@@ -144,9 +121,9 @@ private fun StingerView(
             }
             if (showPicker) {
                 Sheet(onDismissRequest = { showPicker = false }) {
-                    VideoPickerView(
+                    DocumentPickerView(
                         model = model,
-                        onDismiss = { showPicker = false },
+                        types = listOf("movie"),
                     )
                 }
             }
@@ -169,37 +146,12 @@ private fun StingerView(
 @Composable
 private fun LayoutView(
     model: Model = LocalModel.current,
-    database: Database,
     replay: SettingsStreamReplay,
 ) {
     val layout = binding(get = { replay.layout }, set = { replay.layout = it })
 
     fun dimensions(): Size {
         return model.stream.value.resolution.dimensions(model.stream.value.portrait)
-    }
-
-    fun horizontalIncrement(): Double {
-        return 100.0 / dimensions().width
-    }
-
-    fun verticalIncrement(): Double {
-        return 100.0 / dimensions().height
-    }
-
-    fun setXBasedOnYIfLocked() {
-        if (!replay.layout.positioningLock) {
-            return
-        }
-        val x = replay.layout.y * horizontalIncrement() / verticalIncrement()
-        replay.layout = replay.layout.copy(x = x, xString = x.toString())
-    }
-
-    fun setYBasedOnXIfLocked() {
-        if (!replay.layout.positioningLock) {
-            return
-        }
-        val y = replay.layout.x * verticalIncrement() / horizontalIncrement()
-        replay.layout = replay.layout.copy(y = y, yString = y.toString())
     }
 
     @Composable
@@ -212,8 +164,9 @@ private fun LayoutView(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f),
             ) {
-                SaveLoadLayoutView(
+                CopyPasteLayoutView(
                     layout = layout,
+                    hasCrop = false,
                 )
                 Spacer(modifier = Modifier.weight(1f))
             }
@@ -223,109 +176,53 @@ private fun LayoutView(
                     .width(1.dp)
                     .background(formPalette().separator),
             )
-            AlignmentPickerView(layout = layout)
+            AlignmentPickerView(alignment = replay.layout.alignment) { alignment ->
+                val dimensions = dimensions()
+                val canvasSize = CGSize(
+                    width = dimensions.width.toDouble(),
+                    height = dimensions.height.toDouble(),
+                )
+                val size = CGSize(
+                    width = canvasSize.width * replay.layout.size / 100,
+                    height = canvasSize.height * replay.layout.size / 100,
+                )
+                replay.layout = sceneEditorAlignedLayout(
+                    layout = replay.layout,
+                    alignment = alignment,
+                    size = size,
+                    canvasSize = canvasSize,
+                )
+            }
         }
     }
 
-    val alignment = replay.layout.alignment
     Section(header = "Layout") {
         generalAndAlignmentPicker()
-        if (!alignment.isHorizontalCenter() && !alignment.isVerticalCenter()) {
-            val lockInteractionSource = remember { MutableInteractionSource() }
-            val lockPressed by lockInteractionSource.collectIsPressedAsState()
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column {
-                    PositionEditView(
-                        number = replay.layout.x,
-                        value = replay.layout.xString,
-                        onNumberChange = { replay.layout = replay.layout.copy(x = it) },
-                        onValueChange = { replay.layout = replay.layout.copy(xString = it) },
-                        onSubmit = { setYBasedOnXIfLocked() },
-                        numericInput = database.sceneNumericInput,
-                        onNumericInputChange = { database.sceneNumericInput = it },
-                        incrementImageName = "arrow.forward.circle",
-                        decrementImageName = "arrow.backward.circle",
-                        mirror = alignment.mirrorPositionHorizontally(),
-                        increment = horizontalIncrement(),
-                    )
-                    Spacer(modifier = Modifier.height(18.dp))
-                    PositionEditView(
-                        number = replay.layout.y,
-                        value = replay.layout.yString,
-                        onNumberChange = { replay.layout = replay.layout.copy(y = it) },
-                        onValueChange = { replay.layout = replay.layout.copy(yString = it) },
-                        onSubmit = { setXBasedOnYIfLocked() },
-                        numericInput = database.sceneNumericInput,
-                        onNumericInputChange = { database.sceneNumericInput = it },
-                        incrementImageName = "arrow.down.circle",
-                        decrementImageName = "arrow.up.circle",
-                        mirror = alignment.mirrorPositionVertically(),
-                        increment = verticalIncrement(),
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .width(35.dp)
-                        .alpha(if (lockPressed) 0.2f else 1f)
-                        .clickable(
-                            interactionSource = lockInteractionSource,
-                            indication = null,
-                        ) {
-                            replay.layout = replay.layout.copy(positioningLock = !replay.layout.positioningLock)
-                            setYBasedOnXIfLocked()
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    SystemImage(
-                        name = if (replay.layout.positioningLock) "lock" else "lock.open",
-                        fontSize = 28.sp,
-                    )
-                }
-            }
-        } else if (!alignment.isHorizontalCenter()) {
-            PositionEditView(
-                number = replay.layout.x,
-                value = replay.layout.xString,
-                onNumberChange = { replay.layout = replay.layout.copy(x = it) },
-                onValueChange = { replay.layout = replay.layout.copy(xString = it) },
-                onSubmit = {},
-                numericInput = database.sceneNumericInput,
-                onNumericInputChange = { database.sceneNumericInput = it },
-                incrementImageName = "arrow.forward.circle",
-                decrementImageName = "arrow.backward.circle",
-                mirror = alignment.mirrorPositionHorizontally(),
-                increment = horizontalIncrement(),
-            )
-        } else if (!alignment.isVerticalCenter()) {
-            PositionEditView(
-                number = replay.layout.y,
-                value = replay.layout.yString,
-                onNumberChange = { replay.layout = replay.layout.copy(y = it) },
-                onValueChange = { replay.layout = replay.layout.copy(yString = it) },
-                onSubmit = {},
-                numericInput = database.sceneNumericInput,
-                onNumericInputChange = { database.sceneNumericInput = it },
-                incrementImageName = "arrow.down.circle",
-                decrementImageName = "arrow.up.circle",
-                mirror = alignment.mirrorPositionVertically(),
-                increment = verticalIncrement(),
-            )
-        }
+        PositionEditView(
+            title = "X",
+            number = replay.layout.x,
+            onNumberChange = { replay.layout = replay.layout.copy(x = it) },
+            onSubmit = {},
+            incrementImageName = "arrow.forward.circle",
+            decrementImageName = "arrow.backward.circle",
+            mirror = replay.layout.alignment.mirrorPositionHorizontally(),
+            total = dimensions().width.toDouble(),
+        )
+        PositionEditView(
+            title = "Y",
+            number = replay.layout.y,
+            onNumberChange = { replay.layout = replay.layout.copy(y = it) },
+            onSubmit = {},
+            incrementImageName = "arrow.down.circle",
+            decrementImageName = "arrow.up.circle",
+            mirror = replay.layout.alignment.mirrorPositionVertically(),
+            total = dimensions().height.toDouble(),
+        )
         SizeEditView(
             number = replay.layout.size,
-            value = replay.layout.sizeString,
             onNumberChange = { replay.layout = replay.layout.copy(size = it) },
-            onValueChange = { replay.layout = replay.layout.copy(sizeString = it) },
+            total = dimensions().width.toDouble(),
             onSubmit = {},
-            numericInput = database.sceneNumericInput,
-            onNumericInputChange = { database.sceneNumericInput = it },
-        )
-        Toggle(
-            title = "Numeric input",
-            isOn = binding(
-                get = { database.sceneNumericInput },
-                set = { database.sceneNumericInput = it },
-            ),
         )
     }
 
@@ -342,7 +239,6 @@ private fun LayoutView(
 @Composable
 fun StreamReplaySettingsView(
     model: Model = LocalModel.current,
-    database: Database,
     stream: SettingsStream,
     replay: SettingsStreamReplay,
 ) {
@@ -359,49 +255,46 @@ fun StreamReplaySettingsView(
                 },
             )
         }
-        if (database.showAllSettings) {
-            LayoutView(
-                model = model,
-                database = database,
-                replay = replay,
-            )
-            Section {
-                Picker(
-                    title = "Transition",
-                    selection = replay.transitionType,
-                    options = SettingsStreamReplayTransitionType.entries,
-                    text = { it.toString() },
-                ) { transitionType ->
-                    replay.transitionType = transitionType
-                }
-                when (replay.transitionType) {
-                    SettingsStreamReplayTransitionType.fade -> Unit
-                    SettingsStreamReplayTransitionType.stingers -> {
-                        StingerView(
-                            model = model,
-                            title = "In video",
-                            stinger = binding(get = { replay.inStinger }, set = { replay.inStinger = it }),
-                        )
-                        StingerView(
-                            model = model,
-                            title = "Out video",
-                            stinger = binding(get = { replay.outStinger }, set = { replay.outStinger = it }),
-                        )
-                    }
-                    SettingsStreamReplayTransitionType.none -> Unit
-                }
+        LayoutView(
+            model = model,
+            replay = replay,
+        )
+        Section {
+            Picker(
+                title = "Transition",
+                selection = replay.transitionType,
+                options = SettingsStreamReplayTransitionType.entries,
+                text = { it.toString() },
+            ) { transitionType ->
+                replay.transitionType = transitionType
             }
-            Section(
-                footer = "Seconds to record after the Instant replay/Save replay button is pressed.",
-            ) {
-                Picker(
-                    title = "Post trigger delay",
-                    selection = replay.postTriggerDelay,
-                    options = listOf(2, 3, 4, 5),
-                    text = { formatShortDuration(seconds = it) },
-                ) { delay ->
-                    replay.postTriggerDelay = delay
+            when (replay.transitionType) {
+                SettingsStreamReplayTransitionType.fade -> Unit
+                SettingsStreamReplayTransitionType.stingers -> {
+                    StingerView(
+                        model = model,
+                        title = "In video",
+                        stinger = binding(get = { replay.inStinger }, set = { replay.inStinger = it }),
+                    )
+                    StingerView(
+                        model = model,
+                        title = "Out video",
+                        stinger = binding(get = { replay.outStinger }, set = { replay.outStinger = it }),
+                    )
                 }
+                SettingsStreamReplayTransitionType.none -> Unit
+            }
+        }
+        Section(
+            footer = "Seconds to record after the Instant replay/Save replay button is pressed.",
+        ) {
+            Picker(
+                title = "Post trigger delay",
+                selection = replay.postTriggerDelay,
+                options = listOf(2, 3, 4, 5),
+                text = { formatShortDuration(seconds = it) },
+            ) { delay ->
+                replay.postTriggerDelay = delay
             }
         }
     }

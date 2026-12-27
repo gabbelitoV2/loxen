@@ -16,6 +16,7 @@ import com.moblin.android.various.settings.SettingsQuickButtonType
 import com.moblin.android.various.settings.SettingsRemoteControlAssistant
 import com.moblin.android.various.settings.SettingsRemoteControlServerRelay
 import com.moblin.android.various.settings.SettingsStream
+import com.moblin.android.various.settings.SettingsStreamAudioCodec
 import com.moblin.android.various.settings.SettingsStreamCodec
 import com.moblin.android.various.settings.SettingsStreamResolution
 import com.moblin.android.various.settings.SettingsStreamSrt
@@ -148,15 +149,21 @@ class MoblinSettingsUrlStreamVideo {
 
 @Serializable(with = MoblinSettingsUrlStreamAudio.Serializer::class)
 class MoblinSettingsUrlStreamAudio {
+    var codec: SettingsStreamAudioCodec? = null
     var bitrate: Int? = null
 
     fun encode(): JsonObject = encodeContainer {
+        encodeIfPresent("codec", codec)
         encodeIfPresent("bitrate", bitrate)
     }
 
     companion object {
         fun decode(container: JsonObject): MoblinSettingsUrlStreamAudio {
             val audio = MoblinSettingsUrlStreamAudio()
+            audio.codec = container.decodeEnumIfPresent(
+                "codec",
+                localized("Unsupported audio codec"),
+            ) { SettingsStreamAudioCodec.fromRawValue(it) }
             audio.bitrate = container.decodeIfPresent("bitrate")
             audio.bitrate?.let { bitrate ->
                 if (!SettingsStream.isValidAudioBitrate(bitrate = bitrate)) {

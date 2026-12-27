@@ -60,7 +60,7 @@ private enum class JobState {
 
 private class CurrentJob(
     val data: ByteArray,
-    val mtu: Int,
+    private val mtu: Int,
     val feedPaperDelay: Double?,
     val printMode: CatPrinterPrintMode,
 ) {
@@ -571,7 +571,8 @@ class CatPrinter : CBCentralManagerDelegate, CBPeripheralDelegate {
     }
 
     private fun handleMessageMxw01(characteristic: CBCharacteristic) {
-        val command = characteristic.value?.let { CatPrinterCommandMxw01(it) } ?: return
+        val value = characteristic.value ?: return
+        val command = CatPrinterCommandMxw01(value) ?: return
         val currentJob = currentJob ?: return
         when (currentJob.state) {
             JobState.waitingForReady -> handleMessageMxw01WaitingForReady(command, currentJob)

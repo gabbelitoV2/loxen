@@ -7,6 +7,7 @@ import com.moblin.android.remotecontrol.RemoteControlAppleVoice
 import com.moblin.android.remotecontrol.RemoteControlAppleVoices
 import com.moblin.android.remotecontrol.RemoteControlEditorOptions
 import com.moblin.android.remotecontrol.RemoteControlFontFamily
+import com.moblin.android.remotecontrol.RemoteControlJsonValue
 import com.moblin.android.remotecontrol.RemoteControlNamedItem
 import com.moblin.android.remotecontrol.RemoteControlSize
 import com.moblin.android.remotecontrol.RemoteControlVideoSource
@@ -16,6 +17,7 @@ import com.moblin.android.remotecontrol.isValidRemoteControlName
 import com.moblin.android.remotecontrol.isValidRemoteControlScene
 import com.moblin.android.remotecontrol.isValidRemoteControlSceneUpdate
 import com.moblin.android.remotecontrol.isValidRemoteControlWidgetScenes
+import com.moblin.android.remotecontrol.remoteControlPatched
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsScene
 import com.moblin.android.various.settings.SettingsVideoSource
@@ -37,8 +39,9 @@ fun emptyRemoteControlEditorOptions(): RemoteControlEditorOptions =
         webRemote = RemoteControlWebRemote(enabled = false, port = 0.toUShort(), deviceName = "", addresses = emptyList()),
         workoutDevices = emptyList(),
         streamDeckLayouts = emptyList(),
+        djiDevices = emptyList(),
         appleVoices = emptyList(),
-        showAllSettings = false,
+        showAllSettings = true,
         isPhone = false,
         forceSceneSwitchTransition = false,
         workoutActive = false,
@@ -99,6 +102,15 @@ fun Model.remoteControlUpdateScene(scene: SettingsScene): Boolean {
     return true
 }
 
+fun Model.remoteControlPatchScene(id: UUID, patch: RemoteControlJsonValue): Boolean {
+    val scene = database.findScene(id) ?: return false
+    val patched = remoteControlPatched(scene, patch) ?: return false
+    if (patched.id != id) {
+        return false
+    }
+    return remoteControlUpdateScene(scene = patched)
+}
+
 fun Model.remoteControlDeleteScene(id: UUID): Boolean {
     val scene = database.findScene(id) ?: return false
     deleteScene(scene = scene)
@@ -138,6 +150,15 @@ fun Model.remoteControlUpdateWidget(widget: SettingsWidget, secrets: Boolean): B
     remoteControlApplyWidgetUpdate(widget = oldWidget, new = widget, creating = false)
         ?: return false
     return true
+}
+
+fun Model.remoteControlPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean {
+    val widget = database.findWidget(id) ?: return false
+    val patched = remoteControlPatched(widget, patch) ?: return false
+    if (patched.id != id) {
+        return false
+    }
+    return remoteControlUpdateWidget(widget = patched, secrets = true)
 }
 
 fun Model.remoteControlDeleteWidget(id: UUID): Boolean {
@@ -191,8 +212,9 @@ fun Model.remoteControlGetEditorOptions(): RemoteControlEditorOptions {
         ),
         workoutDevices = database.workoutDevices.devices.map { RemoteControlNamedItem(id = it.id, name = it.name) },
         streamDeckLayouts = database.streamDecks.layouts.value.map { RemoteControlNamedItem(id = it.id, name = it.name) },
+        djiDevices = database.djiDevices.devices.map { RemoteControlNamedItem(id = it.id, name = it.name) },
         appleVoices = appleVoices,
-        showAllSettings = database.showAllSettings,
+        showAllSettings = true,
         isPhone = isPhone(),
         forceSceneSwitchTransition = database.forceSceneSwitchTransition,
         workoutActive = workoutType != null,

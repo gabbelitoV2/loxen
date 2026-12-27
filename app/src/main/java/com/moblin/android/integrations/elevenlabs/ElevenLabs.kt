@@ -17,7 +17,7 @@ data class ElevenLabsVerifiedLanguage(val language: String, val locale: String? 
 data class ElevenLabsVoice(
     val voice_id: String,
     val name: String,
-    val verified_languages: List<ElevenLabsVerifiedLanguage>? = null,
+    private val verified_languages: List<ElevenLabsVerifiedLanguage>? = null,
 ) {
     fun countryCode(languageCode: String): String? {
         val locale = verified_languages?.firstOrNull { it.language == languageCode }?.locale ?: return null

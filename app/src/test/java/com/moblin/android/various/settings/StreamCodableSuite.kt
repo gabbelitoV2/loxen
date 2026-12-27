@@ -414,8 +414,9 @@ class StreamCodableSuite {
         val destination = SettingsStreamMultiStreamingDestination()
         assertFalse(encodeJson(SettingsStreamMultiStreamingDestination.serializer(), destination).contains("\"id\""))
         val alias = SettingsChatBotAlias()
+        alias.id = UUID.fromString(sampleId)
         assertEquals(
-            "{\"alias\":\"!myalias\",\"replacement\":\"!moblin\"}",
+            "{\"id\":\"$sampleId\",\"alias\":\"!myalias\",\"replacement\":\"!moblin\"}",
             encodeJson(SettingsChatBotAlias.serializer(), alias),
         )
     }
@@ -477,6 +478,7 @@ class StreamCodableSuite {
               "youTubeScheduleStreamVisibility": "private",
               "afreecaTvChannelName": "soop",
               "afreecaTvStreamId": "soopId",
+              "doinkChannelName": "",
               "resolution": "1280x720",
               "fps": 60,
               "autoFps": true,
@@ -496,6 +498,7 @@ class StreamCodableSuite {
                 },
                 "dnsLookupStrategy": "IPv6",
                 "implementation": "Official",
+                "srtlaImplementation": "Classic",
                 "bigPackets": false
               },
               "rtmp": {"adaptiveBitrateEnabled": false},
@@ -569,7 +572,6 @@ class StreamCodableSuite {
         assertTrue(stream.replay.enabled)
         assertEquals(SettingsStreamReplayTransitionType.none, stream.replay.transitionType)
         assertEquals(10.0, stream.replay.layout.x)
-        assertEquals("10.0", stream.replay.layout.xString)
         assertEquals(50.0, stream.replay.layout.size)
         assertEquals(SettingsAlignment.bottomRight, stream.replay.layout.alignment)
         assertEquals("in.mov", stream.replay.inStinger.name)
@@ -624,8 +626,6 @@ class StreamCodableSuite {
         assertEquals(SettingsStreamReplayTransitionType.fade, fadeWins.transitionType)
         assertEquals(5, fadeWins.postTriggerDelay)
         assertEquals(20.0, fadeWins.layout.y)
-        assertEquals("20.0", fadeWins.layout.yString)
-        assertTrue(fadeWins.layout.positioningLock)
         assertEquals(4, fadeWins.enterForegroundCountAtLatestUsage)
         val invalidFade = decodeJson(
             SettingsStreamReplay.serializer(),
@@ -658,7 +658,7 @@ class StreamCodableSuite {
                 "macro": {"subscribersEnabled": true}
               },
               "botCommandAi": {"role": "Be nice", "model": "m"},
-              "aliases": [{"alias": "!a", "replacement": "!b"}],
+              "aliases": [{"id": "$sampleId", "alias": "!a", "replacement": "!b"}],
               "customCommands": [{"id": "$sampleId", "name": "cmd", "formatString": "{x}", "permissions": {"othersEnabled": true}}],
               "predefinedMessages": [{"id": "$sampleId", "text": "hi", "redTag": true}],
               "predefinedMessagesFilter": {"blueTag": true},
@@ -909,7 +909,7 @@ class StreamCodableSuite {
             SettingsStreamSrt.serializer(),
             SettingsStreamSrt(),
             "latency maximumBandwidthFollowInput overheadBandwidth adaptiveBitrateEnabled adaptiveBitrate " +
-                "connectionPriorities dnsLookupStrategy implementation bigPackets",
+                "connectionPriorities dnsLookupStrategy implementation srtlaImplementation bigPackets",
         )
         assertKeys(SettingsStreamRtmp.serializer(), SettingsStreamRtmp(), "adaptiveBitrateEnabled")
         assertKeys(SettingsStreamRist.serializer(), SettingsStreamRist(), "adaptiveBitrateEnabled bonding")
@@ -927,7 +927,7 @@ class StreamCodableSuite {
         assertKeys(
             SettingsStreamReplay.serializer(),
             SettingsStreamReplay(),
-            "enabled transitionType inStinger outStinger postTriggerDelay x y size alignment positioningLock " +
+            "enabled transitionType inStinger outStinger postTriggerDelay x y size alignment centerOffsetMigrated " +
                 "enterForegroundCountAtLatestUsage",
         )
         assertKeys(SettingsStreamTwitchReward.serializer(), SettingsStreamTwitchReward(), "id rewardId title alert")
@@ -964,7 +964,7 @@ class StreamCodableSuite {
             kickNotLoggedInCount kickChatAlerts kickToastAlerts youTubeVideoId
             youTubeWantsToBeLoggedIn youTubeNotLoggedInCount youTubeHandle youTubeScheduleStreamTitle
             youTubeScheduleStreamVisibility youTubeScheduleStreamAutoStop afreecaTvChannelName afreecaTvStreamId
-            openStreamingPlatformUrl openStreamingPlatformChannelId obsWebSocketEnabled obsWebSocketUrl
+            doinkChannelName openStreamingPlatformUrl openStreamingPlatformChannelId obsWebSocketEnabled obsWebSocketUrl
             obsWebSocketPassword obsSourceName obsMainScene obsBrbScene obsBrbSceneVideoSourceBroken
             obsAutoStartStream obsAutoStopStream obsAutoStartRecording obsAutoStopRecording streamingDirectlyToObs
             discordSnapshotWebhook discordChatBotSnapshotWebhook discordSnapshotWebhookOnlyWhenLive resolution fps
@@ -992,7 +992,7 @@ class StreamCodableSuite {
             "tts fix map alert fax snapshot filter zoom tesla audio reaction scene stream widget location ai " +
                 "twitch gimbal macro send music torch vibrate",
         )
-        assertKeys(SettingsChatBotAlias.serializer(), SettingsChatBotAlias(), "alias replacement")
+        assertKeys(SettingsChatBotAlias.serializer(), SettingsChatBotAlias(), "id alias replacement")
         assertKeys(
             SettingsChatBotCustomCommand.serializer(),
             SettingsChatBotCustomCommand(),
@@ -1033,7 +1033,7 @@ class StreamCodableSuite {
         )
         assertKeys(SettingsRtmpServerStream.serializer(), SettingsRtmpServerStream(), "id name streamKey latency")
         assertKeys(SettingsRtmpServer.serializer(), SettingsRtmpServer(), "enabled port streams")
-        assertKeys(SettingsSrtlaServerStream.serializer(), SettingsSrtlaServerStream(), "id name streamId")
+        assertKeys(SettingsSrtlaServerStream.serializer(), SettingsSrtlaServerStream(), "id name streamId srtPort")
         assertKeys(SettingsSrtlaServer.serializer(), SettingsSrtlaServer(), "enabled srtPort srtlaPort streams")
         assertKeys(SettingsSrtClientStream.serializer(), SettingsSrtClientStream(), "id name url enabled")
         assertKeys(SettingsSrtClient.serializer(), SettingsSrtClient(), "streams")
@@ -1299,6 +1299,7 @@ class StreamCodableSuite {
               "youTubeScheduleStreamAutoStop": false,
               "afreecaTvChannelName": "soop",
               "afreecaTvStreamId": "soopId",
+              "doinkChannelName": "",
               "openStreamingPlatformUrl": "https:\/\/osp",
               "openStreamingPlatformChannelId": "osp1",
               "obsWebSocketEnabled": true,
@@ -1355,6 +1356,7 @@ class StreamCodableSuite {
                 },
                 "dnsLookupStrategy": "IPv4 and IPv6",
                 "implementation": "Official",
+                "srtlaImplementation": "Classic",
                 "bigPackets": false
               },
               "rtmp": {"adaptiveBitrateEnabled": false},
@@ -1397,7 +1399,7 @@ class StreamCodableSuite {
                 "y": 20.5,
                 "size": 50,
                 "alignment": "BottomRight",
-                "positioningLock": true,
+                "centerOffsetMigrated": true,
                 "enterForegroundCountAtLatestUsage": 4
               },
               "goLiveNotificationDiscordMessage": "Live!",
@@ -1436,7 +1438,6 @@ class StreamCodableSuite {
         assertEquals(SettingsStreamReplayTransitionType.stingers, stream.replay.transitionType)
         assertEquals("out.mov", stream.replay.outStinger.name)
         assertEquals(20.5, stream.replay.layout.y)
-        assertTrue(stream.replay.layout.positioningLock)
         assertEquals(4, stream.replay.enterForegroundCountAtLatestUsage)
     }
 
@@ -1521,7 +1522,7 @@ class StreamCodableSuite {
               "newMessagesAtTop": true,
               "textToSpeechPauseBetweenMessages": 2.5,
               "showDeletedMessages": true,
-              "aliases": [{"alias": "!a", "replacement": "!b"}],
+              "aliases": [{"id": "$sampleId", "alias": "!a", "replacement": "!b"}],
               "customCommands": [{"id": "$sampleId", "name": "cmd", "formatString": "{x}", "permissions": $command}],
               "predefinedMessages": [
                 {
@@ -1581,7 +1582,7 @@ class StreamCodableSuite {
         assertSwiftJsonRoundTrips(
             SettingsSrtlaServer.serializer(),
             "{\"enabled\":true,\"srtPort\":4001,\"srtlaPort\":5001,\"streams\":[{\"id\":\"$sampleId\"," +
-                "\"name\":\"S\",\"streamId\":\"sid\"}]}",
+                "\"name\":\"S\",\"streamId\":\"sid\",\"srtPort\":null}]}",
         )
         assertSwiftJsonRoundTrips(
             SettingsSrtClient.serializer(),

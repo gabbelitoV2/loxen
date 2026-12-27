@@ -11,21 +11,21 @@ class OptionalHeader {
         const val invalidTimestamp: Long = Long.MIN_VALUE
     }
 
-    var markerBits: UByte = 2u
-    var scramblingControl: UByte = 0u
+    private var markerBits: UByte = 2u
+    private var scramblingControl: UByte = 0u
     var priority: Boolean = false
     var dataAlignmentIndicator: Boolean = false
-    var copyright: Boolean = false
+    private var copyright: Boolean = false
     var originalOrCopy: Boolean = false
-    var ptsDtsIndicator: UByte = 0u
-    var esCRFlag: Boolean = false
-    var esRateFlag: Boolean = false
-    var dsmTrickModeFlag: Boolean = false
-    var additionalCopyInfoFlag: Boolean = false
-    var crcFlag: Boolean = false
-    var extentionFlag: Boolean = false
+    private var ptsDtsIndicator: UByte = 0u
+    private var esCRFlag: Boolean = false
+    private var esRateFlag: Boolean = false
+    private var dsmTrickModeFlag: Boolean = false
+    private var additionalCopyInfoFlag: Boolean = false
+    private var crcFlag: Boolean = false
+    private var extentionFlag: Boolean = false
     var pesHeaderLength: UByte = 0u
-    var optionalFields: ByteArray = ByteArray(0)
+    private var optionalFields: ByteArray = ByteArray(0)
     var stuffingBytes: ByteArray = ByteArray(0)
 
     constructor()

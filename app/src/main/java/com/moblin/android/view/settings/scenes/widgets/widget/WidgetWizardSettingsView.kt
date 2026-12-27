@@ -44,6 +44,7 @@ import com.moblin.android.view.settings.scenes.widgets.widget.wizard.WidgetWizar
 import com.moblin.android.view.settings.scenes.widgets.widget.wizard.WidgetWizardBrowserSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.wizard.WidgetWizardImageSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.wizard.WidgetWizardPngTuberSettingsView
+import com.moblin.android.view.settings.scenes.widgets.widget.wizard.WidgetWizardSceneSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.wizard.WidgetWizardScoreboardSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.wizard.WidgetWizardSlideshowSettingsView
 import com.moblin.android.view.settings.scenes.widgets.widget.wizard.WidgetWizardTextSettingsView
@@ -61,101 +62,29 @@ fun basicWidgetSettingsTitle(createWidgetWizard: CreateWidgetWizard): String {
 }
 
 @Composable
-private fun AddWidgetToSceneView(scene: SceneToAddWidgetTo) {
-    val enabled by scene.enabled.collectAsState()
-    val palette = formPalette()
-    FormRow(onClick = { scene.toggleEnabled() }) {
-        Text(scene.scene.name, color = palette.label)
-        Spacer(Modifier.weight(1f))
-        if (enabled) {
-            SystemImage("checkmark", fontSize = 22.sp, tint = palette.accent)
-        }
-    }
-}
-
-class SceneToAddWidgetTo(val scene: SettingsScene, enabled: Boolean) {
-    val id: UUID = UUID.randomUUID()
-    val enabled = MutableStateFlow(enabled)
-
-    fun toggleEnabled() {
-        enabled.value = !enabled.value
-    }
-}
-
-@Composable
-private fun SelectScenesView(
+fun WidgetWizardCreateButtonView(
     model: Model = LocalModel.current,
-    database: Database,
     createWidgetWizard: CreateWidgetWizard,
     presentingCreateWizard: Boolean,
     onPresentingCreateWizardChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
 ) {
-    var scenesToAddWidgetTo by remember { mutableStateOf(emptyList<SceneToAddWidgetTo>()) }
-
     fun create() {
         onPresentingCreateWizardChange(false)
+        val sceneId = createWidgetWizard.sceneId ?: model.getSelectedScene()?.id
         model.widgetWizardCreate(
             type = createWidgetWizard.type.value,
             name = createWidgetWizard.name.value,
             widget = createWidgetWizard.widget,
-            scenes = scenesToAddWidgetTo.filter { it.enabled.value }.map { it.scene },
+            scenes = model.database.scenes.filter { it.id == sceneId },
         )
     }
 
-    Form(
-        title = localized("Scenes to add the widget to"),
-        toolbar = {
-            CloseToolbar(
-                presenting = presentingCreateWizard,
-                onPresentingChange = onPresentingCreateWizardChange,
-            )
-        },
-    ) {
-        Section {
-            scenesToAddWidgetTo.forEach { scene ->
-                key(scene.id) {
-                    AddWidgetToSceneView(scene = scene)
-                }
-            }
-        }
-        Section {
-            TextButtonView(localized("Create")) { create() }
-        }
-    }
-
-    LaunchedEffect(Unit) {
-        val sceneId = createWidgetWizard.sceneId ?: model.getSelectedScene()?.id
-        scenesToAddWidgetTo = database.scenes.map {
-            SceneToAddWidgetTo(
-                scene = it,
-                enabled = it.id == sceneId,
-            )
-        }
-    }
-}
-
-@Composable
-fun WidgetWizardSelectScenesNavigationView(
-    model: Model = LocalModel.current,
-    database: Database,
-    createWidgetWizard: CreateWidgetWizard,
-    presentingCreateWizard: Boolean,
-    onPresentingCreateWizardChange: (Boolean) -> Unit,
-    onNavigate: (String) -> Unit = LocalOnNavigate.current,
-) {
     Section {
-        NavigationLink(
-            destination = {
-                SelectScenesView(
-                    model = model,
-                    database = database,
-                    createWidgetWizard = createWidgetWizard,
-                    presentingCreateWizard = presentingCreateWizard,
-                    onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                )
-            },
-        ) {
-            WizardNextButtonView()
+        TextButtonView(localized("Create")) {
+            if (enabled) {
+                create()
+            }
         }
     }
 }
@@ -198,6 +127,24 @@ fun WidgetWizardSettingsView(
 
     fun canGoNext(): Boolean {
         return isValidName() == null
+    }
+
+    fun hasSettingsPage(): Boolean {
+        return when (type) {
+            SettingsWidgetType.text,
+            SettingsWidgetType.browser,
+            SettingsWidgetType.videoSource,
+            SettingsWidgetType.image,
+            SettingsWidgetType.slideshow,
+            SettingsWidgetType.vTuber,
+            SettingsWidgetType.pngTuber,
+            SettingsWidgetType.wheelOfLuck,
+            SettingsWidgetType.bingoCard,
+            SettingsWidgetType.scoreboard,
+            SettingsWidgetType.scene,
+            -> true
+            else -> false
+        }
     }
 
     Form(
@@ -249,108 +196,120 @@ fun WidgetWizardSettingsView(
                 }
             }
         }
-        Section {
-            NavigationLink(
-                enabled = canGoNext(),
-                destination = {
-                    val widgetType by createWidgetWizard.type.collectAsState()
-                    when (widgetType) {
-                        SettingsWidgetType.text -> WidgetWizardTextSettingsView(
-                            model = model,
-                            database = database,
-                            createWidgetWizard = createWidgetWizard,
-                            text = createWidgetWizard.widget.text,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.browser -> WidgetWizardBrowserSettingsView(
-                            model = model,
-                            database = database,
-                            createWidgetWizard = createWidgetWizard,
-                            browser = createWidgetWizard.widget.browser,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.videoSource -> WidgetWizardVideoSourceSettingsView(
-                            model = model,
-                            database = database,
-                            createWidgetWizard = createWidgetWizard,
-                            videoSource = createWidgetWizard.widget.videoSource,
-                            videoSources = model.videoSources,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.image -> WidgetWizardImageSettingsView(
-                            model = model,
-                            database = database,
-                            widget = createWidgetWizard.widget,
-                            createWidgetWizard = createWidgetWizard,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onChangePresentingCreateWizard = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.slideshow -> WidgetWizardSlideshowSettingsView(
-                            model = model,
-                            database = database,
-                            createWidgetWizard = createWidgetWizard,
-                            slideshow = createWidgetWizard.widget.slideshow,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onChangePresentingCreateWizard = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.vTuber -> WidgetWizardVTuberSettingsView(
-                            model = model,
-                            database = database,
-                            vTuber = createWidgetWizard.widget.vTuber,
-                            videoSources = model.videoSources,
-                            createWidgetWizard = createWidgetWizard,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onChangePresentingCreateWizard = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.pngTuber -> WidgetWizardPngTuberSettingsView(
-                            model = model,
-                            database = database,
-                            pngTuber = createWidgetWizard.widget.pngTuber,
-                            videoSources = model.videoSources,
-                            createWidgetWizard = createWidgetWizard,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.wheelOfLuck -> WidgetWizardWheelOfLuckSettingsView(
-                            model = model,
-                            database = database,
-                            wheelOfLuck = createWidgetWizard.widget.wheelOfLuck,
-                            createWidgetWizard = createWidgetWizard,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.bingoCard -> WidgetWizardBingoCardSettingsView(
-                            model = model,
-                            database = database,
-                            bingoCard = createWidgetWizard.widget.bingoCard,
-                            createWidgetWizard = createWidgetWizard,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                        )
-                        SettingsWidgetType.scoreboard -> WidgetWizardScoreboardSettingsView(
-                            model = model,
-                            database = database,
-                            scoreboard = createWidgetWizard.widget.scoreboard,
-                            createWidgetWizard = createWidgetWizard,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onChangePresentingCreateWizard = onPresentingCreateWizardChange,
-                            onChangeSport = { createWidgetWizard.widget.scoreboard.sport = it },
-                        )
-                        else -> SelectScenesView(
-                            model = model,
-                            database = database,
-                            createWidgetWizard = createWidgetWizard,
-                            presentingCreateWizard = presentingCreateWizard,
-                            onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                        )
-                    }
-                },
-            ) {
-                WizardNextButtonView()
+        if (hasSettingsPage()) {
+            Section {
+                NavigationLink(
+                    enabled = canGoNext(),
+                    destination = {
+                        val widgetType by createWidgetWizard.type.collectAsState()
+                        when (widgetType) {
+                            SettingsWidgetType.text -> WidgetWizardTextSettingsView(
+                                model = model,
+                                database = database,
+                                createWidgetWizard = createWidgetWizard,
+                                text = createWidgetWizard.widget.text,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.browser -> WidgetWizardBrowserSettingsView(
+                                model = model,
+                                database = database,
+                                createWidgetWizard = createWidgetWizard,
+                                browser = createWidgetWizard.widget.browser,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.videoSource -> WidgetWizardVideoSourceSettingsView(
+                                model = model,
+                                database = database,
+                                createWidgetWizard = createWidgetWizard,
+                                videoSource = createWidgetWizard.widget.videoSource,
+                                videoSources = model.videoSources,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.image -> WidgetWizardImageSettingsView(
+                                model = model,
+                                database = database,
+                                widget = createWidgetWizard.widget,
+                                createWidgetWizard = createWidgetWizard,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onChangePresentingCreateWizard = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.slideshow -> WidgetWizardSlideshowSettingsView(
+                                model = model,
+                                database = database,
+                                createWidgetWizard = createWidgetWizard,
+                                slideshow = createWidgetWizard.widget.slideshow,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onChangePresentingCreateWizard = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.vTuber -> WidgetWizardVTuberSettingsView(
+                                model = model,
+                                database = database,
+                                vTuber = createWidgetWizard.widget.vTuber,
+                                videoSources = model.videoSources,
+                                createWidgetWizard = createWidgetWizard,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onChangePresentingCreateWizard = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.pngTuber -> WidgetWizardPngTuberSettingsView(
+                                model = model,
+                                database = database,
+                                pngTuber = createWidgetWizard.widget.pngTuber,
+                                videoSources = model.videoSources,
+                                createWidgetWizard = createWidgetWizard,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.wheelOfLuck -> WidgetWizardWheelOfLuckSettingsView(
+                                model = model,
+                                database = database,
+                                wheelOfLuck = createWidgetWizard.widget.wheelOfLuck,
+                                createWidgetWizard = createWidgetWizard,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.bingoCard -> WidgetWizardBingoCardSettingsView(
+                                model = model,
+                                database = database,
+                                bingoCard = createWidgetWizard.widget.bingoCard,
+                                createWidgetWizard = createWidgetWizard,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+                            )
+                            SettingsWidgetType.scoreboard -> WidgetWizardScoreboardSettingsView(
+                                model = model,
+                                database = database,
+                                scoreboard = createWidgetWizard.widget.scoreboard,
+                                createWidgetWizard = createWidgetWizard,
+                                presentingCreateWizard = presentingCreateWizard,
+                                onChangePresentingCreateWizard = onPresentingCreateWizardChange,
+                                onChangeSport = { createWidgetWizard.widget.scoreboard.sport = it },
+                            )
+                            SettingsWidgetType.scene -> WidgetWizardSceneSettingsView(
+                                model,
+                                database,
+                                createWidgetWizard.widget.scene,
+                                createWidgetWizard,
+                                presentingCreateWizard,
+                                onPresentingCreateWizardChange,
+                            )
+                            else -> Unit
+                        }
+                    },
+                ) {
+                    WizardNextButtonView()
+                }
             }
+        } else {
+            WidgetWizardCreateButtonView(
+                model = model,
+                createWidgetWizard = createWidgetWizard,
+                presentingCreateWizard = presentingCreateWizard,
+                onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+                enabled = canGoNext(),
+            )
         }
     }
 }

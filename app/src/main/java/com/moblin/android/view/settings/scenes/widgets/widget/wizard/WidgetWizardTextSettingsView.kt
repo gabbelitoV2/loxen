@@ -7,7 +7,7 @@ import com.moblin.android.various.model.CreateWidgetWizard
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetText
-import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardSelectScenesNavigationView
+import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
 import com.moblin.android.view.settings.scenes.widgets.widget.text.TextWidgetSuggestionsView
 import com.moblin.android.view.settings.scenes.widgets.widget.text.TextWidgetTextView
@@ -44,12 +44,12 @@ fun WidgetWizardTextSettingsView(
                 onChange = { text.formatString = it },
             )
         }
-        WidgetWizardSelectScenesNavigationView(
+        WidgetWizardCreateButtonView(
             model = model,
-            database = database,
             createWidgetWizard = createWidgetWizard,
             presentingCreateWizard = presentingCreateWizard,
             onPresentingCreateWizardChange = { onPresentingCreateWizardChange(it) },
+            enabled = text.formatString.isNotEmpty(),
         )
     }
 }

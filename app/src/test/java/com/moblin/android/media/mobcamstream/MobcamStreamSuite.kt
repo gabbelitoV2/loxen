@@ -179,11 +179,168 @@ class MobcamStreamSuite {
     }
 
     @Test
-    fun unknownMessageType() {
+    fun unknownMessageTypeIsSkipped() {
         val reader = MobcamStreamMessageReader()
-        val data = ByteArray(5)
-        data[0] = 0x7F
-        reader.append(data)
+        reader.append(byteArrayOf(0x7F, 0, 0, 0, 2, 1, 2))
+        reader.append(packAudioFrame(42uL, byteArrayOf(1, 2)))
+        val messages = readAll(reader)
+        assertEquals(1, messages.size)
+        assertEquals(MobcamStreamMessageType.audioFrame, messages[0].first)
+    }
+
+    class VideoConfigCase(val testDescription: String, val codec: MobcamStreamVideoCodec)
+
+    @Test
+    fun unpackVideoConfig() {
+        val cases = listOf(
+            VideoConfigCase("h264", MobcamStreamVideoCodec.h264),
+            VideoConfigCase("hevc", MobcamStreamVideoCodec.hevc),
+        )
+        for (testCase in cases) {
+            val message = packMobcamStreamVideoConfig(testCase.codec,
+                                                      1280.toUShort(),
+                                                      720.toUShort(),
+                                                      byteArrayOf(1, 2, 3))
+            val config = unpackMobcamStreamVideoConfig(message.drop(5).toByteArray())
+            assertEquals(testCase.codec, config.codec)
+            assertEquals(1280, config.width.toInt())
+            assertEquals(720, config.height.toInt())
+            assertContentEquals(byteArrayOf(1, 2, 3), config.configurationRecord)
+        }
+    }
+
+    class VideoFrameCase(val testDescription: String, val isSync: Boolean)
+
+    @Test
+    fun unpackVideoFrame() {
+        val cases = listOf(
+            VideoFrameCase("sync", true),
+            VideoFrameCase("not sync", false),
+        )
+        for (testCase in cases) {
+            val message = packVideoFrame(0x0102_0304_0506_0708uL, testCase.isSync, byteArrayOf(9, 8, 7))
+            val frame = unpackMobcamStreamVideoFrame(message.drop(5).toByteArray())
+            assertEquals(0x0102_0304_0506_0708uL.toLong(), frame.presentationTimeStamp.toLong())
+            assertEquals(testCase.isSync, frame.isSync)
+            assertContentEquals(byteArrayOf(9, 8, 7), frame.units)
+        }
+    }
+
+    class AudioConfigCase(val testDescription: String, val codec: MobcamStreamAudioCodec, val configurationRecord: ByteArray)
+
+    @Test
+    fun unpackAudioConfig() {
+        val cases = listOf(
+            AudioConfigCase("aac", MobcamStreamAudioCodec.aac, byteArrayOf(0x11, 0x90.toByte())),
+            AudioConfigCase("opus", MobcamStreamAudioCodec.opus, packMobcamStreamOpusHead(48000u, 2u)),
+        )
+        for (testCase in cases) {
+            val message = packMobcamStreamAudioConfig(testCase.codec,
+                                                      48000u,
+                                                      2u,
+                                                      testCase.configurationRecord)
+            val config = unpackMobcamStreamAudioConfig(message.drop(5).toByteArray())
+            assertEquals(testCase.codec, config.codec)
+            assertEquals(48000, config.sampleRate.toInt())
+            assertEquals(2, config.channels.toInt())
+            assertContentEquals(testCase.configurationRecord, config.configurationRecord)
+        }
+    }
+
+    @Test
+    fun unpackAudioFrame() {
+        val message = packAudioFrame(42uL, byteArrayOf(1, 2))
+        val frame = unpackMobcamStreamAudioFrame(message.drop(5).toByteArray())
+        assertEquals(42L, frame.presentationTimeStamp.toLong())
+        assertContentEquals(byteArrayOf(1, 2), frame.unit)
+    }
+
+    @Test
+    fun unpackDeviceHello() {
+        val message = packMobcamStreamDeviceHello(MobcamStreamDeviceInfo("Erik", "1.2.3"))
+        val info = unpackMobcamStreamDeviceHello(message.drop(5).toByteArray())
+        assertEquals("Erik", info.name)
+        assertEquals("1.2.3", info.version)
+    }
+
+    @Test
+    fun unpackDeviceHelloBadVersion() {
+        val message = packMobcamStreamDeviceHello(MobcamStreamDeviceInfo("Erik", "1.2.3"))
+        message[5] = (mobcamStreamProtocolVersion.toInt() + 1).toByte()
+        assertFailsWith<MobcamStreamProtocolError> {
+            unpackMobcamStreamDeviceHello(message.drop(5).toByteArray())
+        }
+    }
+
+    class TruncatedCase(val testDescription: String, val payload: ByteArray)
+
+    @Test
+    fun unpackVideoConfigTruncated() {
+        val cases = listOf(
+            TruncatedCase("empty", ByteArray(0)),
+            TruncatedCase("no record length", byteArrayOf(0, 0x05, 0x00, 0x02, 0xD0.toByte())),
+            TruncatedCase("record shorter than length",
+                          byteArrayOf(0, 0x05, 0x00, 0x02, 0xD0.toByte(), 0, 0, 0, 4, 1, 2)),
+        )
+        for (testCase in cases) {
+            assertFailsWith<Exception> {
+                unpackMobcamStreamVideoConfig(testCase.payload)
+            }
+        }
+    }
+
+    @Test
+    fun unpackVideoFrameTruncated() {
+        val cases = listOf(
+            TruncatedCase("empty", ByteArray(0)),
+            TruncatedCase("no flags", byteArrayOf(0, 0, 0, 0, 0, 0, 0, 1)),
+        )
+        for (testCase in cases) {
+            assertFailsWith<Exception> {
+                unpackMobcamStreamVideoFrame(testCase.payload)
+            }
+        }
+    }
+
+    @Test
+    fun unpackAudioConfigTruncated() {
+        val cases = listOf(
+            TruncatedCase("empty", ByteArray(0)),
+            TruncatedCase("record shorter than length",
+                          byteArrayOf(0, 0, 0, 0xBB.toByte(), 0x80.toByte(), 2, 0, 0, 0, 2, 0x11)),
+        )
+        for (testCase in cases) {
+            assertFailsWith<Exception> {
+                unpackMobcamStreamAudioConfig(testCase.payload)
+            }
+        }
+    }
+
+    @Test
+    fun unpackAudioFrameTruncated() {
+        assertFailsWith<Exception> {
+            unpackMobcamStreamAudioFrame(byteArrayOf(0, 0, 0, 1))
+        }
+    }
+
+    @Test
+    fun unpackVideoConfigUnknownCodec() {
+        assertFailsWith<MobcamStreamProtocolError> {
+            unpackMobcamStreamVideoConfig(byteArrayOf(7, 0x05, 0x00, 0x02, 0xD0.toByte(), 0, 0, 0, 0))
+        }
+    }
+
+    @Test
+    fun unpackAudioConfigUnknownCodec() {
+        assertFailsWith<MobcamStreamProtocolError> {
+            unpackMobcamStreamAudioConfig(byteArrayOf(7, 0, 0, 0xBB.toByte(), 0x80.toByte(), 2, 0, 0, 0, 0))
+        }
+    }
+
+    @Test
+    fun messageTooBig() {
+        val reader = MobcamStreamMessageReader()
+        reader.append(byteArrayOf(MobcamStreamMessageType.videoFrame.rawValue.toByte(), 0x06, 0x40, 0x00, 0x01))
         assertFailsWith<MobcamStreamProtocolError> {
             reader.read()
         }

@@ -70,12 +70,12 @@ data class KickChatterInfoBadge(
 @Serializable
 data class KickChatterInfo(
     val profile_pic: String?,
-    val is_staff: Boolean,
-    val is_channel_owner: Boolean,
-    val is_moderator: Boolean,
+    private val is_staff: Boolean,
+    private val is_channel_owner: Boolean,
+    private val is_moderator: Boolean,
     val badges: List<KickChatterInfoBadge>,
-    val following_since: String?,
-    val subscribed_for: Int,
+    private val following_since: String?,
+    private val subscribed_for: Int,
 ) {
     fun toChatterInfo(
         accountCreated: String?,
@@ -118,7 +118,7 @@ data class KickCategory(
 data class KickFollowedChannel(
     val is_live: Boolean,
     val profile_picture: String?,
-    val channel_slug: String,
+    private val channel_slug: String,
     val viewer_count: Int?,
     val category_name: String?,
     val user_username: String,

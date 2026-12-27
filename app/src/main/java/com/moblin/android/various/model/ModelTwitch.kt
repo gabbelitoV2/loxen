@@ -700,7 +700,7 @@ fun Model.cancelRaidTwitchChannel(onComplete: (OperationResult) -> Unit) {
     )
 }
 
-fun Model.twitchRaidStarted(channelLogin: String, channelName: String) {
+private fun Model.twitchRaidStarted(channelLogin: String, channelName: String) {
     raid.state.value = RaidState.ongoing
     raid.channelLogin.value = channelLogin
     raid.message.value = localized("Raiding $channelName")
@@ -715,12 +715,12 @@ fun Model.twitchRaidStarted(channelLogin: String, channelName: String) {
     }
 }
 
-fun Model.twitchRaidCancelled() {
+private fun Model.twitchRaidCancelled() {
     raid.message.value = localized("Raid cancelled")
     raid.state.value = RaidState.completed
 }
 
-fun Model.twitchRaidCompleted() {
+private fun Model.twitchRaidCompleted() {
     raid.state.value = RaidState.completed
     raid.message.value = localized("Raid completed!")
 }

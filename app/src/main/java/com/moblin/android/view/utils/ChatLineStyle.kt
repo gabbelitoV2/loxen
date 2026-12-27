@@ -11,7 +11,7 @@ import com.moblin.android.various.settings.SettingsChatDisplayStyle
 import com.moblin.android.various.settings.SettingsChatNicknames
 import com.moblin.android.various.settings.SettingsFont
 
-val chatEmoteScale: Float = 1.5f
+private val chatEmoteScale: Float = 1.5f
 
 private val deletedColor = Color.Gray
 
@@ -66,7 +66,7 @@ data class ChatLineStyle(
         )
     }
 
-    fun badgeItem(source: ChatImageSource, deleted: Boolean): ChatLineItem {
+    private fun badgeItem(source: ChatImageSource, deleted: Boolean): ChatLineItem {
         return ChatLineItem.Image(
             ChatLineImage(
                 source = source,
@@ -106,7 +106,7 @@ data class ChatLineStyle(
         )
     }
 
-    fun messageItem(
+    private fun messageItem(
         text: String,
         color: Color,
         bold: Boolean = false,
@@ -196,6 +196,10 @@ data class ChatLineStyle(
             }
         }
         return content(items = items, topAligned = post.isBigGif())
+    }
+
+    fun highlightTitleStyle(): ChatLineStyle {
+        return copy(fontSize = fontSize * 2f / 3f)
     }
 
     fun makeHighlightContent(

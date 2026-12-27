@@ -4,6 +4,7 @@ import com.moblin.android.media.haishinkit.media.processorPipelineQueue
 import com.moblin.android.media.haishinkit.media.video.VideoEffect
 import com.moblin.android.media.haishinkit.media.video.VideoEffectDetectionsMode
 import com.moblin.android.media.haishinkit.media.video.VideoEffectInfo
+import com.moblin.android.media.haishinkit.media.video.VideoEffectVideoSource
 import com.moblin.android.platform.metalpetal.MTIBulgeDistortionFilter
 import com.moblin.android.platform.metalpetal.MTIHighPassSkinSmoothingFilter
 import com.moblin.android.platform.metalpetal.MTIImage
@@ -13,6 +14,11 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlinx.coroutines.launch
 
+private data class BeautyEffectVideoSourceState(
+    val shapeScaleFactor: Float = 1.0f,
+    val lastFaceDetections: List<VNFaceObservation> = emptyList(),
+)
+
 class BeautyEffect(fps: Float) : VideoEffect() {
     private var smoothnessRadius: Float = 10.0f
     private var smoothnessStrength: Float = 0.65f
@@ -21,6 +27,7 @@ class BeautyEffect(fps: Float) : VideoEffect() {
     private var shapeStrength: Float = 0.5f
     private var shapeScaleFactor: Float = 1.0f
     private var lastFaceDetections: List<VNFaceObservation> = emptyList()
+    private var videoSourceStates: MutableMap<VideoEffectVideoSource, BeautyEffectVideoSourceState> = mutableMapOf()
     private var framesPerFade: Float = 30f
 
     init {
@@ -42,8 +49,15 @@ class BeautyEffect(fps: Float) : VideoEffect() {
         }
     }
 
-    override fun executeMetalPetal(image: MTIImage, info: VideoEffectInfo): MTIImage {
-        val detections = info.sceneFaceDetections()
+    override fun executeVideoSourceMetalPetal(
+        image: MTIImage,
+        videoSource: VideoEffectVideoSource,
+        info: VideoEffectInfo,
+    ): MTIImage {
+        val detections = info.faceDetections(videoSource.id)
+        val state = videoSourceStates[videoSource] ?: BeautyEffectVideoSourceState()
+        shapeScaleFactor = state.shapeScaleFactor
+        lastFaceDetections = state.lastFaceDetections
         updateLastFaceDetectionsBefore(info.isFirstAfterAttach)
         updateScaleFactors(detections, info.isFirstAfterAttach)
         var result = image
@@ -54,6 +68,10 @@ class BeautyEffect(fps: Float) : VideoEffect() {
             result = addBeautyShapeMetalPetal(result, detections, info) ?: result
         }
         updateLastFaceDetectionsAfter(detections)
+        videoSourceStates[videoSource] = BeautyEffectVideoSourceState(
+            shapeScaleFactor = shapeScaleFactor,
+            lastFaceDetections = lastFaceDetections,
+        )
         return result
     }
 
@@ -67,7 +85,7 @@ class BeautyEffect(fps: Float) : VideoEffect() {
 
     override fun needsFaceDetections(interval: Double): VideoEffectDetectionsMode {
         return if (shapeStrength > 0f) {
-            VideoEffectDetectionsMode.Now(null)
+            videoSourcesDetectionsMode()
         } else {
             VideoEffectDetectionsMode.Off
         }

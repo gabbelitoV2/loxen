@@ -13,8 +13,7 @@ import com.moblin.android.platform.metalpetal.MTIImage
 import com.moblin.android.various.ReplayBufferFile
 import com.moblin.android.various.settings.SettingsWidgetLayout
 import com.moblin.android.videoeffects.EffectImageCiImage
-import com.moblin.android.videoeffects.move
-import com.moblin.android.videoeffects.resizeMirror
+import com.moblin.android.videoeffects.resizeMirrorMove
 import com.moblin.android.videoeffects.resizeMirrorMoveComposited
 import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
@@ -185,8 +184,7 @@ class ReplayEffect internal constructor(
 
     private fun applyLayoutToReplay(replayImage: EffectImageCiImage, image: CIImage): CIImage {
         return replayImage.getCiImage()
-            .resizeMirror(layout, image.extent.size, false)
-            .move(layout, image.extent.size)
+            .resizeMirrorMove(layout, image.extent.size, false)
             .cropped(to = image.extent)
             .composited(over = image)
     }

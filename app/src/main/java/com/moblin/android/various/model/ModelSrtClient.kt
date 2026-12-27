@@ -89,10 +89,10 @@ private fun Model.srtClientConnectedInternal(cameraId: UUID) {
 }
 
 private fun Model.srtClientDisconnectedInternal(cameraId: UUID) {
-    val stream = getSrtClientStream(id = cameraId) ?: return
-    makeToast(title = localized("${stream.camera()} disconnected"))
     media.removeBufferedVideo(cameraId = cameraId)
     media.removeBufferedAudio(cameraId = cameraId)
+    val stream = getSrtClientStream(id = cameraId) ?: return
+    makeToast(title = localized("${stream.camera()} disconnected"))
 }
 
 fun Model.srtClientConnected(cameraId: UUID) {

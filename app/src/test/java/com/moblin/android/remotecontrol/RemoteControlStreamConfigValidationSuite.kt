@@ -13,6 +13,7 @@ import com.moblin.android.various.settings.SettingsStreamResolution
 import com.moblin.android.various.settings.SettingsStreamSrtAdaptiveBitrateAlgorithm
 import com.moblin.android.various.settings.SettingsStreamSrtConnectionPriority
 import com.moblin.android.various.settings.SettingsStreamSrtImplementation
+import com.moblin.android.various.settings.SettingsStreamSrtlaImplementation
 import com.moblin.android.various.settings.SettingsStreamWhipHttpTransport
 import com.moblin.android.various.settings.defaultRtmpStreamUrl
 import org.junit.Test
@@ -47,6 +48,7 @@ private val recording = RemoteControlStreamState(isRecording = true)
 class RemoteControlStreamConfigValidationSuite {
     class Fixture {
         val main = SettingsStream(name = "Main")
+        val rtmp = SettingsStream(name = "RTMP")
         val other = SettingsStream(name = "Other")
         val streams: List<SettingsStream>
 
@@ -59,7 +61,10 @@ class RemoteControlStreamConfigValidationSuite {
             val relay = SettingsStreamSrtConnectionPriority(name = "Relay")
             relay.relayId = UUID.randomUUID()
             main.srt.connectionPriorities.priorities.add(relay)
-            streams = listOf(main, other)
+            rtmp.enabled = true
+            rtmp.url = "rtmp://example.com/live/key"
+            rtmp.multiStreaming.destinations = mutableListOf(destination("First"))
+            streams = listOf(main, rtmp, other)
         }
 
         fun stream(name: String): SettingsStream {
@@ -161,6 +166,9 @@ class RemoteControlStreamConfigValidationSuite {
             StreamCase("SRT implementation while live", "Main", live) {
                 it.srt.implementation = SettingsStreamSrtImplementation.official
             },
+            StreamCase("SRTLA implementation while live", "Main", live) {
+                it.srt.srtlaImplementation = SettingsStreamSrtlaImplementation.experimental
+            },
             StreamCase("Fast IRL packets in flight") {
                 it.srt.adaptiveBitrate.fastIrlSettings.packetsInFlight = 100
             },
@@ -212,18 +220,22 @@ class RemoteControlStreamConfigValidationSuite {
             StreamCase("Destination URL while live", "Main", live) {
                 it.multiStreaming.destinations[0].url = "rtmp://example.com/live/key"
             },
-            StreamCase("Destination enabled while recording", "Main", recording) {
+            StreamCase("Destination enabled while recording", "RTMP", recording) {
                 it.multiStreaming.destinations[0].enabled = true
             },
-            StreamCase("Destination added while live", "Main", live) {
+            StreamCase("Destination added while live", "RTMP", live) {
                 it.multiStreaming.destinations.add(destination("Third"))
             },
             StreamCase("Destination deleted while recording", "Main", recording) {
                 it.multiStreaming.destinations.removeAt(it.multiStreaming.destinations.size - 1)
             },
+            StreamCase("Destination enabled with SRT") { it.multiStreaming.destinations[0].enabled = true },
+            StreamCase("Destination added with SRT") {
+                it.multiStreaming.destinations.add(destination("Third"))
+            },
             StreamCase("Destination empty name") { it.multiStreaming.destinations[0].name = "" },
             StreamCase("Destination duplicated name") { it.multiStreaming.destinations[0].name = "Second" },
-            StreamCase("Added destination with invalid URL") {
+            StreamCase("Added destination with invalid URL", "RTMP") {
                 it.multiStreaming.destinations.add(destination("Third", "no url"))
             },
             StreamCase("Recording override while recording", "Main", recording) {
@@ -333,8 +345,10 @@ class RemoteControlStreamConfigValidationSuite {
             StreamCase("Destination URL") {
                 it.multiStreaming.destinations[0].url = "rtmps://example.com/live/key"
             },
-            StreamCase("Destination enabled") { it.multiStreaming.destinations[0].enabled = true },
-            StreamCase("Destination added") { it.multiStreaming.destinations.add(destination("Third")) },
+            StreamCase("Destination enabled", "RTMP") { it.multiStreaming.destinations[0].enabled = true },
+            StreamCase("Destination added", "RTMP") {
+                it.multiStreaming.destinations.add(destination("Third"))
+            },
             StreamCase("Destination deleted") { it.multiStreaming.destinations.removeAt(0) },
             StreamCase("Destination renamed while live", "Main", live) {
                 it.multiStreaming.destinations[0].name = "Renamed"
@@ -398,6 +412,7 @@ class RemoteControlStreamConfigValidationSuite {
                 it.resolution = SettingsStreamResolution.r1280x720
             },
             StreamCase("Destination", "Other", recording) {
+                it.url = "rtmp://example.com/live/key"
                 it.multiStreaming.destinations =
                     mutableListOf(destination("First", "rtmp://example.com/live/key"))
             },

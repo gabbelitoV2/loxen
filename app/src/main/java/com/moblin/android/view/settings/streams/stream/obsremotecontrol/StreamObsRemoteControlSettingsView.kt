@@ -48,7 +48,6 @@ private fun submitMainScene(stream: SettingsStream, value: String) {
 
 @Composable
 fun StreamObsRemoteControlSettingsInnerView(model: Model = LocalModel.current, stream: SettingsStream) {
-    val showAllSettings = model.database.showAllSettings
     Section(header = localized("WebSocket")) {
         TextEditNavigationView(
             title = localized("URL"),
@@ -88,21 +87,19 @@ fun StreamObsRemoteControlSettingsInnerView(model: Model = LocalModel.current, s
             onChange = { value -> stream.streamingDirectlyToObs = value }
         )
     }
-    if (showAllSettings) {
-        Section(
-            footer = localized(
-                "Moblin will switch to the BRB scene configured above when the current scene's " +
-                    "SRT(LA) or RTMP video source is disconnected. Typically enable when using Moblin " +
-                    "as SRT(LA) server at home, streaming to OBS on the same computer."
-            )
-        ) {
-            Toggle(
-                localized("BRB scene when video source is broken"),
-                isOn = stream.obsBrbSceneVideoSourceBroken,
-                enabled = stream.obsBrbScene.isNotEmpty(),
-                onChange = { value -> stream.obsBrbSceneVideoSourceBroken = value }
-            )
-        }
+    Section(
+        footer = localized(
+            "Moblin will switch to the BRB scene configured above when the current scene's " +
+                "SRT(LA) or RTMP video source is disconnected. Typically enable when using Moblin " +
+                "as SRT(LA) server at home, streaming to OBS on the same computer."
+        )
+    ) {
+        Toggle(
+            localized("BRB scene when video source is broken"),
+            isOn = stream.obsBrbSceneVideoSourceBroken,
+            enabled = stream.obsBrbScene.isNotEmpty(),
+            onChange = { value -> stream.obsBrbSceneVideoSourceBroken = value }
+        )
     }
     Section(
         footer = localized("The name of the Source in OBS that receives the stream from Moblin.")
@@ -114,31 +111,29 @@ fun StreamObsRemoteControlSettingsInnerView(model: Model = LocalModel.current, s
             capitalize = true
         )
     }
-    if (showAllSettings) {
-        Section {
-            Toggle(
-                localized("Auto start streaming when going live"),
-                isOn = stream.obsAutoStartStream,
-                onChange = { value -> stream.obsAutoStartStream = value }
-            )
-            Toggle(
-                localized("Auto stop streaming when ending stream"),
-                isOn = stream.obsAutoStopStream,
-                onChange = { value -> stream.obsAutoStopStream = value }
-            )
-        }
-        Section {
-            Toggle(
-                localized("Auto start recording when going live"),
-                isOn = stream.obsAutoStartRecording,
-                onChange = { value -> stream.obsAutoStartRecording = value }
-            )
-            Toggle(
-                localized("Auto stop recording when ending stream"),
-                isOn = stream.obsAutoStopRecording,
-                onChange = { value -> stream.obsAutoStopRecording = value }
-            )
-        }
+    Section {
+        Toggle(
+            localized("Auto start streaming when going live"),
+            isOn = stream.obsAutoStartStream,
+            onChange = { value -> stream.obsAutoStartStream = value }
+        )
+        Toggle(
+            localized("Auto stop streaming when ending stream"),
+            isOn = stream.obsAutoStopStream,
+            onChange = { value -> stream.obsAutoStopStream = value }
+        )
+    }
+    Section {
+        Toggle(
+            localized("Auto start recording when going live"),
+            isOn = stream.obsAutoStartRecording,
+            onChange = { value -> stream.obsAutoStartRecording = value }
+        )
+        Toggle(
+            localized("Auto stop recording when ending stream"),
+            isOn = stream.obsAutoStopRecording,
+            onChange = { value -> stream.obsAutoStopRecording = value }
+        )
     }
 }
 

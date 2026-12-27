@@ -5,6 +5,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.moblin.android.LocalModel
 import com.moblin.android.LocalOnNavigate
 import com.moblin.android.common.various.isValidIngestLatency
+import com.moblin.android.common.various.streamKeyInUseError
 import com.moblin.android.localized
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.NavigationLink
@@ -49,10 +50,10 @@ fun WhipServerStreamSettingsView(
 }
 
 private fun changeStreamKey(whipServer: SettingsWhipServer, value: String): String? {
-    if (whipServer.streams.none { it.streamKey == value.trim() }) {
-        return null
-    }
-    return localized("Already in use")
+    return streamKeyInUseError(
+        streamKey = value.trim(),
+        existingStreamKeys = whipServer.streams.map { it.streamKey }
+    )
 }
 
 private fun submitStreamKey(
@@ -61,7 +62,7 @@ private fun submitStreamKey(
     value: String
 ) {
     val streamKey = value.trim()
-    if (whipServer.streams.any { it.streamKey == streamKey }) {
+    if (changeStreamKey(whipServer, streamKey) != null) {
         return
     }
     stream.streamKey = streamKey

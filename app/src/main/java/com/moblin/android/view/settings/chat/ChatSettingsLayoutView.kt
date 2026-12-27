@@ -24,7 +24,7 @@ import com.moblin.android.various.settings.SettingsChat
 import com.moblin.android.localized
 import com.moblin.android.various.model.reloadChatMessages
 
-val sliderValuePercentageWidth = 60.0
+private val sliderValuePercentageWidth = 60.0
 
 @Composable
 fun ChatSettingsLayoutView(
@@ -94,16 +94,14 @@ fun ChatSettingsLayoutView(
                         )
                     }
                 }
-                if (database.showAllSettings) {
-                    Toggle(
-                        title = "New messages at top",
-                        isOn = binding({ chat.newMessagesAtTop }, { chat.newMessagesAtTop = it }),
-                    )
-                    Toggle(
-                        title = "Mirrored",
-                        isOn = binding({ chat.mirrored }, { chat.mirrored = it }),
-                    )
-                }
+                Toggle(
+                    title = "New messages at top",
+                    isOn = binding({ chat.newMessagesAtTop }, { chat.newMessagesAtTop = it }),
+                )
+                Toggle(
+                    title = "Mirrored",
+                    isOn = binding({ chat.mirrored }, { chat.mirrored = it }),
+                )
             }
         }
     }

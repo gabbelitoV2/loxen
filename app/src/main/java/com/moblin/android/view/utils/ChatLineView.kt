@@ -1,6 +1,7 @@
 package com.moblin.android.view.utils
 
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -348,9 +349,10 @@ private fun makeLayout(
     )
 }
 
-class ChatLineUiView(context: Context) : FrameLayout(context) {
+class ChatLineUiView(context: Context, private val imageScale: Float? = null) : FrameLayout(context) {
     var onImageLoaded: (() -> Unit)? = null
     var onImageSizeLoaded: (() -> Unit)? = null
+    var onImageFrame: (() -> Unit)? = null
     private var sizesVersion = 0
     private val pendingSizeSources = mutableSetOf<ChatImageSource>()
     private var content: ChatLineContent? = null
@@ -516,10 +518,22 @@ class ChatLineUiView(context: Context) : FrameLayout(context) {
         }
     }
 
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        invalidate()
+    }
+
+    private fun pixelScale(): Float {
+        return imageScale ?: resources.displayMetrics.density.takeIf { it > 0f } ?: 1f
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val content = this.content ?: return
         val layout = currentLayout ?: return
+        if (width <= 0 || height <= 0) {
+            return
+        }
         val backgroundColor = content.backgroundColor
         if (backgroundColor != null) {
             backgroundPaint.color = backgroundColor.toArgb()

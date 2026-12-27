@@ -39,11 +39,16 @@ import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.various.settings.SettingsStreamCodec
 import com.moblin.android.various.settings.SettingsStreamResolution
 import com.moblin.android.various.settings.fpss
+import com.moblin.android.view.settings.ingests.rtspclient.UrlSettingsView
 import com.moblin.android.view.settings.streams.stream.KickLogoAndNameView
 import com.moblin.android.view.settings.streams.stream.TwitchLogoAndNameView
+import com.moblin.android.view.settings.streams.stream.url.rtmpExamples
+import com.moblin.android.view.settings.streams.stream.url.srtExamples
+import com.moblin.android.view.settings.streams.stream.url.whipExamples
 import com.moblin.android.view.utils.DraggableItemTextView
 import com.moblin.android.view.utils.NameEditView
 import com.moblin.android.view.utils.TextEditNavigationView
+import com.moblin.android.view.utils.TextItemLocalizedView
 import kotlin.math.ceil
 
 private fun submitMaxKeyFrameInterval(video: DeepLinkCreatorStreamVideo, value: String) {
@@ -264,6 +269,10 @@ private fun DeepLinkCreatorStreamKickView(kick: DeepLinkCreatorStreamKick) {
     }
 }
 
+val deepLinkCreatorStreamUrlPlaceholder = "srtla://foobar.org:4432"
+
+val deepLinkCreatorStreamUrlExamples = rtmpExamples + srtExamples + whipExamples
+
 @Composable
 fun DeepLinkCreatorStreamSettingsView(
     deepLinkCreator: DeepLinkCreator,
@@ -284,11 +293,23 @@ fun DeepLinkCreatorStreamSettingsView(
                         existingNames = deepLinkCreator.streams,
                         onNameChange = { stream.name = it },
                     )
-                    TextEditNavigationView(
-                        title = localized("URL"),
-                        value = stream.url,
-                        onSubmit = { stream.url = it },
-                    )
+                    NavigationLink(
+                        destination = {
+                            UrlSettingsView(
+                                disabled = false,
+                                url = stream.url,
+                                onChangeUrl = { stream.url = it },
+                                value = stream.url,
+                                placeholder = deepLinkCreatorStreamUrlPlaceholder,
+                                allowedSchemes = null,
+                                examples = deepLinkCreatorStreamUrlExamples,
+                                onSubmitted = {},
+                                onDismiss = {},
+                            )
+                        },
+                    ) {
+                        TextItemLocalizedView(name = "URL", value = stream.url)
+                    }
                     NavigationLink(localized("Video")) {
                         DeepLinkCreatorStreamVideoView(video = stream.video)
                     }

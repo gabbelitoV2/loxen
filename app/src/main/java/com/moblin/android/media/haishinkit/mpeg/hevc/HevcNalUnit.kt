@@ -75,7 +75,7 @@ data class HevcNalUnit(
 
 data class HevcNalUnitHeader(
     val type: HevcNalUnitType,
-    val nuhLayerId: UByte,
+    private val nuhLayerId: UByte,
     val temporalIdPlusOne: UByte,
 ) {
     companion object {

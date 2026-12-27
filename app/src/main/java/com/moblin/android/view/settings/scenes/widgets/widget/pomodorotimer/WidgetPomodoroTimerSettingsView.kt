@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -22,7 +21,6 @@ import com.moblin.android.LocalModel
 import com.moblin.android.LocalOnNavigate
 import com.moblin.android.localized
 import com.moblin.android.platform.SystemImage
-import com.moblin.android.platform.swiftui.FormSlider
 import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.formPalette
@@ -34,8 +32,6 @@ import com.moblin.android.various.settings.SettingsWidgetPomodoroTimer
 import com.moblin.android.view.settings.scenes.widgets.widget.alerts.SoundSelectorNavigationView
 import com.moblin.android.view.utils.RgbColorPickerView
 import com.moblin.android.view.utils.TextEditNavigationView
-import kotlin.math.roundToInt
-import com.moblin.android.various.model.updateWidgetOutlines
 
 @Composable
 private fun PomodoroIconButton(
@@ -151,27 +147,6 @@ fun WidgetPomodoroTimerSettingsView(
             options = PomodoroBreakIcon.entries,
             onChange = { pomodoroTimer.breakIcon = it },
         )
-    }
-    Section {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(localized("Width"))
-            FormSlider(
-                value = pomodoroTimer.width.toFloat(),
-                onValueChange = {
-                    val width = ((it / 0.05f).roundToInt() * 0.05f).toDouble()
-                    if (pomodoroTimer.width != width) {
-                        pomodoroTimer.width = width
-                        model.updateWidgetOutlines()
-                    }
-                },
-                valueRange = 1f..5f,
-                modifier = Modifier.weight(1f),
-            )
-        }
     }
     Section(header = localized("Colors")) {
         RgbColorPickerView(

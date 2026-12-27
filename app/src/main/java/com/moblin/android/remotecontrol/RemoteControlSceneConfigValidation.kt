@@ -7,7 +7,7 @@ import com.moblin.android.various.utils.*
 import com.moblin.android.view.settings.scenes.widgets.widget.wheelofluck.wheelOfLuckOptionWeights
 import java.util.UUID
 
-val remoteControlVideoSourceRotations: List<Double> = listOf(0.0, 90.0, 180.0, 270.0)
+private val remoteControlVideoSourceRotations: List<Double> = listOf(0.0, 90.0, 180.0, 270.0)
 
 data class RemoteControlCameras(
     var ids: Set<CameraId> = emptySet(),
@@ -18,10 +18,30 @@ private fun <T> isValidChange(old: T, new: T, isValid: (T) -> Boolean): Boolean 
     return old == new || isValid(new)
 }
 
-private fun isValidLayoutChange(old: SettingsWidgetLayout, new: SettingsWidgetLayout): Boolean {
+private fun isValidLayoutCrop(crop: SettingsWidgetLayoutCrop, widget: SettingsWidget?): Boolean {
+    if (crop.isFull()) {
+        return true
+    }
+    return widget?.hasCrop() == true &&
+        crop.x >= 0 &&
+        crop.y >= 0 &&
+        crop.width > 0 &&
+        crop.height > 0 &&
+        crop.x + crop.width <= 1 &&
+        crop.y + crop.height <= 1
+}
+
+private fun isValidLayoutChange(
+    old: SettingsWidgetLayout,
+    new: SettingsWidgetLayout,
+    widget: SettingsWidget?,
+): Boolean {
     return isValidChange(old.x, new.x) { it in -100.0..100.0 } &&
         isValidChange(old.y, new.y) { it in -100.0..100.0 } &&
-        isValidChange(old.size, new.size) { it in 1.0..100.0 }
+        isValidChange(old.size, new.size) { it in 1.0..100.0 } &&
+        isValidChange(old.width, new.width) { widgetLayoutWidthAndHeightRange.contains(it) } &&
+        isValidChange(old.height, new.height) { widgetLayoutWidthAndHeightRange.contains(it) } &&
+        isValidChange(old.crop, new.crop) { isValidLayoutCrop(it, widget) }
 }
 
 fun remoteControlAllAlerts(alerts: SettingsWidgetAlerts): List<SettingsWidgetAlertsAlert> {
@@ -71,12 +91,12 @@ fun isValidRemoteControlWidgetUpdate(
         SettingsWidgetType.browser ->
             isValidBrowserUpdate(widget.browser, new.browser, creating) &&
                 isValidEffectsUpdate(widget, new, database)
-        SettingsWidgetType.crop -> isValidCropUpdate(widget.crop, new.crop, creating, database)
         SettingsWidgetType.map ->
             isValidChange(widget.map.size, new.map.size) { it in 500.0..10000.0 } &&
                 isValidChange(widget.map.delay, new.map.delay) { it in 0.0..10.0 } &&
                 isValidEffectsUpdate(widget, new, database)
-        SettingsWidgetType.scene -> isValidSceneWidgetUpdate(widget, new, creating, database)
+        SettingsWidgetType.scene ->
+            isValidSceneWidgetUpdate(widget.scene, new.scene, creating, database)
         SettingsWidgetType.qrCode, SettingsWidgetType.image ->
             isValidEffectsUpdate(widget, new, database)
         SettingsWidgetType.snapshot ->
@@ -119,16 +139,17 @@ fun isValidRemoteControlSceneUpdate(
     cameras: RemoteControlCameras,
 ): Boolean {
     for (sceneWidget in new.widgets) {
+        val widget = database.findWidget(sceneWidget.widgetId)
         val oldSceneWidget = scene.widgets.firstOrNull { it.id == sceneWidget.id }
         if (oldSceneWidget != null) {
             if (oldSceneWidget.widgetId != sceneWidget.widgetId ||
-                !isValidLayoutChange(oldSceneWidget.layout, sceneWidget.layout)
+                !isValidLayoutChange(oldSceneWidget.layout, sceneWidget.layout, widget)
             ) {
                 return false
             }
         } else {
-            if (database.findWidget(sceneWidget.widgetId) == null ||
-                !isValidLayoutChange(SettingsWidgetLayout(), sceneWidget.layout)
+            if (widget == null ||
+                !isValidLayoutChange(SettingsWidgetLayout(), sceneWidget.layout, widget)
             ) {
                 return false
             }
@@ -146,33 +167,48 @@ fun isValidRemoteControlSceneUpdate(
         } &&
         isValidChange(scene.micId, new.micId) { micId ->
             database.mics.mics.value.any { it.id == micId }
+        } &&
+        isValidChange(scene.builtInMicId, new.builtInMicId) { micId ->
+            micId.isEmpty() || makeAudioMixerBuiltInMics(mics = database.mics.mics.value).any { it.id == micId }
+        } &&
+        new.micModes.all { (micId, mode) ->
+            scene.micModes[micId] == mode ||
+                micId == builtInSceneMicId ||
+                database.mics.mics.value.any { it.sceneMicId() == micId }
         }
 }
 
 fun isValidRemoteControlScene(scene: SettingsScene, scenes: List<SettingsScene>, database: Database): Boolean {
     return isValidRemoteControlName(scene, scenes, database.scenes) &&
         hasUniqueRemoteControlIds(scene.widgets) &&
-        !introducesDuplicatedWidgets(scenes = scenes, widgets = database.widgets, database = database)
+        !addsSameWidgetTwice(scene, database) &&
+        !addsSceneWidgetShowingItsScene(scene, database)
+}
+
+private fun widgetCounts(sceneWidgets: List<SettingsSceneWidget>): Map<UUID, Int> {
+    return sceneWidgets.groupingBy { it.widgetId }.eachCount()
+}
+
+private fun addsSameWidgetTwice(scene: SettingsScene, database: Database): Boolean {
+    val oldCounts = widgetCounts(database.findScene(scene.id)?.widgets ?: emptyList())
+    return widgetCounts(scene.widgets).any { (widgetId, count) ->
+        count > maxOf(oldCounts[widgetId] ?: 0, 1)
+    }
+}
+
+private fun addsSceneWidgetShowingItsScene(scene: SettingsScene, database: Database): Boolean {
+    val oldWidgetIds = (database.findScene(scene.id)?.widgets?.map { it.widgetId } ?: emptyList()).toSet()
+    return scene.widgets.any { sceneWidget ->
+        if (oldWidgetIds.contains(sceneWidget.widgetId)) {
+            return@any false
+        }
+        val widget = database.findWidget(sceneWidget.widgetId) ?: return@any false
+        isSceneWidgetShowing(widget = widget, scene = scene)
+    }
 }
 
 fun isValidRemoteControlWidgetScenes(widget: SettingsWidget, sceneIds: List<UUID>, database: Database): Boolean {
-    if (sceneIds.toSet().size != sceneIds.size || !sceneIds.all { database.findScene(it) != null }) {
-        return false
-    }
-    val scenes = database.scenes.map { scene ->
-        if (!sceneIds.contains(scene.id)) {
-            return@map scene
-        }
-        val newScene = SettingsScene(name = scene.name)
-        newScene.id = scene.id
-        newScene.widgets = (scene.widgets + SettingsSceneWidget(widgetId = widget.id)).toMutableList()
-        newScene
-    }
-    return !introducesDuplicatedWidgets(
-        scenes = scenes,
-        widgets = database.widgets + widget,
-        database = database,
-    )
+    return sceneIds.toSet().size == sceneIds.size && sceneIds.all { database.findScene(it) != null }
 }
 
 fun remoteControlMergeSceneWidgets(
@@ -184,24 +220,6 @@ fun remoteControlMergeSceneWidgets(
             ?: return@map sceneWidget
         oldSceneWidget.layout = sceneWidget.layout
         oldSceneWidget
-    }
-}
-
-private fun introducesDuplicatedWidgets(
-    scenes: List<SettingsScene>,
-    widgets: List<SettingsWidget>,
-    database: Database,
-): Boolean {
-    val before = SceneResolver(scenes = database.scenes, widgets = widgets)
-    val after = SceneResolver(scenes = scenes, widgets = widgets)
-    return scenes.any { scene ->
-        val beforeCounts = database.findScene(scene.id)?.let {
-            before.resolve(it, includeDisabledSceneWidgets = true).duplicatedWidgetCounts()
-        } ?: emptyMap()
-        return@any after.resolve(scene, includeDisabledSceneWidgets = true).duplicatedWidgetCounts()
-            .any { (widgetId, count) ->
-                count > (beforeCounts[widgetId] ?: 0)
-            }
     }
 }
 
@@ -230,57 +248,34 @@ private fun isValidBrowserUpdate(
     creating: Boolean,
 ): Boolean {
     val url = newBrowser.url.trim()
-    return (!creating || url.isNotEmpty() && isValidHttpUrl(url) == null) &&
+    return (!creating || newBrowser.source == SettingsWidgetBrowserSource.files ||
+        url.isNotEmpty() && isValidHttpUrl(url) == null) &&
         isValidChange(browser.url, newBrowser.url) { isValidHttpUrl(it.trim()) == null } &&
         isValidChange(browser.width, newBrowser.width) { it > 0 && it < 4000 } &&
         isValidChange(browser.height, newBrowser.height) { it > 0 && it < 4000 } &&
         isValidChange(browser.baseFps, newBrowser.baseFps) { it in 1.0..15.0 }
 }
 
-private fun isValidCropUpdate(
-    crop: SettingsWidgetCrop,
-    newCrop: SettingsWidgetCrop,
-    creating: Boolean,
-    database: Database,
-): Boolean {
-    return isValidChange(crop.sourceWidgetId, newCrop.sourceWidgetId) { sourceWidgetId ->
-        val sourceWidget = database.findWidget(sourceWidgetId)
-        if (sourceWidget == null) {
-            return@isValidChange creating
-        }
-        sourceWidget.type == SettingsWidgetType.browser
-    } &&
-        isValidChange(crop.x, newCrop.x) { it >= 0 } &&
-        isValidChange(crop.y, newCrop.y) { it >= 0 } &&
-        isValidChange(crop.width, newCrop.width) { it > 0 } &&
-        isValidChange(crop.height, newCrop.height) { it > 0 }
-}
-
 private fun isValidSceneWidgetUpdate(
-    widget: SettingsWidget,
-    new: SettingsWidget,
+    scene: SettingsWidgetScene,
+    newScene: SettingsWidgetScene,
     creating: Boolean,
     database: Database,
 ): Boolean {
-    return isValidChange(widget.scene.sceneId, new.scene.sceneId) { sceneId ->
+    return isValidChange(scene.sceneId, newScene.sceneId) { sceneId ->
         if (sceneId == null) {
             return@isValidChange true
         }
-        if (!database.scenes.any { it.id == sceneId }) {
-            return@isValidChange creating
-        }
-        SceneResolver(scenes = database.scenes, widgets = database.widgets)
-            .selectableScenes(widget = widget)
-            .any { it.id == sceneId }
+        creating || database.scenes.any { it.id == sceneId }
     }
 }
 
 private fun isValidChatUpdate(chat: SettingsWidgetChat, newChat: SettingsWidgetChat): Boolean {
     return isValidChange(chat.fontSize, newChat.fontSize) { it in 10.0..50.0 } &&
         isValidChange(chat.maximumNumberOfMessages, newChat.maximumNumberOfMessages) {
-            it in 1..5
+            it in 1..10
         } &&
-        isValidChange(chat.height, newChat.height) { it in 0.1..1.0 }
+        isValidChange(chat.maximumAge, newChat.maximumAge) { it > 0 }
 }
 
 private fun isValidSlideshowUpdate(
@@ -372,7 +367,6 @@ private fun isValidPomodoroTimerUpdate(
         isValidChange(pomodoroTimer.breakDuration, newPomodoroTimer.breakDuration) {
             it in listOf(1, 2, 3, 5, 7, 10, 15, 20, 25, 30)
         } &&
-        isValidChange(pomodoroTimer.width, newPomodoroTimer.width) { it in 1.0..5.0 } &&
         isValidChange(
             pomodoroTimer.focusToBreakSoundId,
             newPomodoroTimer.focusToBreakSoundId,
@@ -501,11 +495,7 @@ private fun isValidEffectUpdate(
             val oldShape = old.shape
             val newShape = new.shape
             isValidChange(oldShape.cornerRadius, newShape.cornerRadius) { it in 0.0..1.0 } &&
-                isValidChange(oldShape.borderWidth, newShape.borderWidth) { it in 0.0..1.0 } &&
-                isValidChange(oldShape.cropX, newShape.cropX) { it in 0.0..1.0 } &&
-                isValidChange(oldShape.cropY, newShape.cropY) { it in 0.0..1.0 } &&
-                isValidChange(oldShape.cropWidth, newShape.cropWidth) { it in 0.0..1.0 } &&
-                isValidChange(oldShape.cropHeight, newShape.cropHeight) { it in 0.0..1.0 }
+                isValidChange(oldShape.borderWidth, newShape.borderWidth) { it in 0.0..1.0 }
         }
         SettingsVideoEffectType.dewarp360 -> {
             val oldDewarp = old.dewarp360

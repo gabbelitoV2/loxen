@@ -65,10 +65,11 @@ class SrtlaServer(
     val settings: SettingsSrtlaServer = settings.clone()
     private val srtServer: SrtServer
     private val srtServerNoSrtlaPatches: SrtServer
+    private val streamSrtServers: List<SrtServer>
     private val periodicTimer = SimpleTimer(Dispatchers.IO)
     val bitrateStats: Atomic<BitrateStats> = Atomic(BitrateStats())
     private var numberOfClients: Atomic<Int> = Atomic(0)
-    var connectedStreamIds: Atomic<List<String>> = Atomic<List<String>>(listOf())
+    var connectedStreamIds: Atomic<Set<String>> = Atomic<Set<String>>(emptySet())
     private var connections: MutableMap<InetSocketAddress, SrtlaServerConnection> = mutableMapOf()
 
     init {
@@ -86,14 +87,29 @@ class SrtlaServer(
             port = settings.srtPort,
             srtlaPatches = false
         )
+        streamSrtServers = settings.streams.mapNotNull { stream ->
+            val port = stream.srtPort ?: return@mapNotNull null
+            SrtServer(
+                timecodesEnabled = timecodesEnabled,
+                softwareDecoding = softwareDecoding,
+                colorRange = colorRange,
+                port = port,
+                srtlaPatches = false,
+                streamId = stream.streamId
+            )
+        }
         srtServer.srtlaServer = this
         srtServerNoSrtlaPatches.srtlaServer = this
+        for (server in streamSrtServers) {
+            server.srtlaServer = this
+        }
     }
 
     fun start() {
         srtlaServerQueue.launch {
             srtServer.start()
             srtServerNoSrtlaPatches.start()
+            streamSrtServers.forEach { it.start() }
             startListener()
             startPeriodicTimer()
         }
@@ -105,6 +121,7 @@ class SrtlaServer(
             stopListener()
             srtServer.stop()
             srtServerNoSrtlaPatches.stop()
+            streamSrtServers.forEach { it.stop() }
         }
     }
 

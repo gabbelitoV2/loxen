@@ -26,11 +26,14 @@ import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.LocalNavigator
 import com.moblin.android.platform.swiftui.NavigationLink
 import com.moblin.android.platform.swiftui.Section
+import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.SettingsControllerFunction
 import com.moblin.android.various.settings.SettingsKeyboardKey
+import com.moblin.android.various.utils.isMac
 import com.moblin.android.view.settings.gamecontrollers.ControllerButtonView
+import com.moblin.android.various.model.updateMacGlobalHotkeys
 
 @Composable
 private fun SelectedKeyView(key: SettingsKeyboardKey) {
@@ -43,29 +46,25 @@ private fun SelectedKeyView(key: SettingsKeyboardKey) {
 }
 
 @Composable
-private fun KeyPickerView(key: SettingsKeyboardKey, onDismiss: () -> Unit) {
+private fun KeyPickerView(model: Model = LocalModel.current, key: SettingsKeyboardKey, onDismiss: () -> Unit) {
     val focusRequester = remember { FocusRequester() }
+    var text by remember { mutableStateOf("") }
     var editingText by remember { mutableStateOf(false) }
 
-    LaunchedEffect(editingText) {
-        if (editingText) {
-            key.key = ""
-        }
-    }
     LaunchedEffect(Unit) {
-        if (key.key.isEmpty()) {
-            focusRequester.requestFocus()
-        }
+        focusRequester.requestFocus()
     }
     OutlinedTextField(
-        value = key.key,
+        value = text,
         onValueChange = { newValue ->
-            key.key = newValue
+            text = newValue
             if (newValue.isNotEmpty()) {
+                key.key = newValue
+                model.updateMacGlobalHotkeys()
                 onDismiss()
             }
         },
-        placeholder = { Text(text = "No key set") },
+        placeholder = { Text(text = key.key) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.None,
@@ -110,12 +109,20 @@ fun KeyboardKeySettingsForm(
         Section {
             NavigationLink(destination = {
                 val navigator = LocalNavigator.current
-                KeyboardKeyPickerView(key = key, onDismiss = { navigator?.pop() })
+                KeyboardKeyPickerView(model = model, key = key, onDismiss = { navigator?.pop() })
             }) {
                 Text(text = localized("Key"))
                 Spacer(modifier = Modifier.weight(1f))
                 CompositionLocalProvider(LocalContentColor provides formPalette().gray) {
                     SelectedKeyView(key = key)
+                }
+            }
+        }
+        if (isMac()) {
+            Section(footer = localized("Works in any app when pressed together with the global hotkey modifier keys.")) {
+                Toggle("Global hotkey", isOn = key.global) { newValue ->
+                    key.global = newValue
+                    model.updateMacGlobalHotkeys()
                 }
             }
         }
@@ -133,10 +140,10 @@ fun KeyboardKeySettingsForm(
 }
 
 @Composable
-fun KeyboardKeyPickerView(key: SettingsKeyboardKey, onDismiss: () -> Unit) {
+fun KeyboardKeyPickerView(model: Model = LocalModel.current, key: SettingsKeyboardKey, onDismiss: () -> Unit) {
     Form(title = "Key") {
         Section {
-            KeyPickerView(key = key, onDismiss = onDismiss)
+            KeyPickerView(model = model, key = key, onDismiss = onDismiss)
         }
     }
 }

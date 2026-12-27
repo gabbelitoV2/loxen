@@ -165,7 +165,7 @@ class RootCodableSuite {
             "recordSegmentLength", "builtinAudioAndVideoDelay", "builtinAudioAndVideoDelay70msMigrated",
             "cameraManMoveVertically", "cameraManSpeed", "cameraManAlwaysMove", "enhancedMoblinSrt",
             "videoBitrateChangeEnabled", "highQualityDownsampling", "httpProxy3", "packetPadding",
-            "externalCameraVideoRange", "photosImageQuality",
+            "externalCameraVideoRange", "photosImageQuality", "showTaps", "smoothMap", "audioMixer",
         )
         assertKeys(SettingsDebug.serializer(), SettingsDebug(), keys)
         val migrated = SettingsDebug()
@@ -364,13 +364,14 @@ class RootCodableSuite {
     @Test
     fun audio() {
         assertEquals(
-            "{\"audioOutputToInputChannelsMap\":{\"channel1\":0,\"channel2\":1},\"gainDb\":0.0,\"preferStereoMic\":false}",
+            "{\"audioOutputToInputChannelsMap\":{\"channel1\":0,\"channel2\":1},\"gainDb\":0.0,\"preferStereoMic\":false," +
+                "\"mixerSampleRate\":48000,\"mixerChannels\":\"Mono\"}",
             encodeToString(SettingsAudio.serializer(), SettingsAudio()),
         )
         assertDefaults(
             SettingsAudio.serializer(),
             SettingsAudio(),
-            listOf("audioOutputToInputChannelsMap", "gainDb", "preferStereoMic"),
+            listOf("audioOutputToInputChannelsMap", "gainDb", "preferStereoMic", "mixerSampleRate", "mixerChannels"),
         )
         val audio = decodeFromString(
             SettingsAudio.serializer(),
@@ -534,7 +535,7 @@ class RootCodableSuite {
         val keys = listOf(
             "chat", "viewers", "uptime", "stream", "speed", "audioLevel", "zoom", "zoomPresets", "zoomSlider", "microphone",
             "audioBar", "cameras", "obsStatus", "rtmpSpeed", "gameController", "location", "remoteControl",
-            "moblinCloud", "browserWidgets", "bonding", "events", "djiDevices", "bondingRtts", "moblink", "catPrinter",
+            "moblinCloud", "bonding", "events", "djiDevices", "bondingRtts", "moblink", "catPrinter",
             "heartRateDevice", "cpu",
         )
         assertDefaults(SettingsShow.serializer(), SettingsShow(), keys)
@@ -845,7 +846,7 @@ class RootCodableSuite {
                 "customSounds":[{"id":"$otherId","name":"Mine"}]}""",
         )
         assertEquals(UUID.fromString(sampleId), decoded.bundledImages[0].id)
-        assertEquals(14, decoded.bundledSounds.size)
+        assertEquals(13, decoded.bundledSounds.size)
         assertTrue(decoded.customImages.isEmpty())
         assertEquals("Mine", decoded.customSounds[0].name)
         val fallback = decodeFromString(SettingsAlertsMediaGallery.serializer(), """{"bundledImages":"x"}""")
@@ -966,7 +967,7 @@ class RootCodableSuite {
             """{"customImages":{},"bundledSounds":[{"name":"Boing"},5]}""",
         )
         assertTrue(gallery.customImages.isEmpty())
-        assertEquals(14, gallery.bundledSounds.size)
+        assertEquals(13, gallery.bundledSounds.size)
         val wiFiAware = decodeFromString(SettingsWiFiAware.serializer(), """{"enabled":"on","role":{"receiver":{}}}""")
         assertFalse(wiFiAware.enabled)
         assertEquals(SettingsWiFiAwareRole.receiver, wiFiAware.role)

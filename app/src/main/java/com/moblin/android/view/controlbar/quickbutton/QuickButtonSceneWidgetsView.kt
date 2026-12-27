@@ -12,15 +12,8 @@ import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.SceneSelector
 import com.moblin.android.various.settings.SettingsWidget
-import com.moblin.android.various.settings.SettingsWidgetType
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetSettingsView
-import com.moblin.android.view.settings.scenes.widgets.widget.bingocard.WidgetBingoCardQuickButtonControlsView
-import com.moblin.android.view.settings.scenes.widgets.widget.pomodorotimer.WidgetPomodoroTimerQuickButtonControlsView
-import com.moblin.android.view.settings.scenes.widgets.widget.scoreboard.WidgetScoreboardQuickButtonControlsView
-import com.moblin.android.view.settings.scenes.widgets.widget.text.WidgetTextQuickButtonControlsView
-import com.moblin.android.view.settings.scenes.widgets.widget.wheelofluck.WidgetWheelOfLuckQuickButtonControlsView
 import com.moblin.android.view.utils.IconAndTextView
-import com.moblin.android.various.model.getBingoCardEffect
 import com.moblin.android.various.model.isCaptureDeviceWidget
 import com.moblin.android.various.model.reloadSpeechToText
 import com.moblin.android.various.model.sceneUpdated
@@ -56,32 +49,7 @@ private fun WidgetView(
                 )
             }
         }
-        when (widget.type) {
-            SettingsWidgetType.text ->
-                WidgetTextQuickButtonControlsView(
-                    model = model,
-                    widget = widget,
-                    text = widget.text,
-                )
-            SettingsWidgetType.wheelOfLuck ->
-                WidgetWheelOfLuckQuickButtonControlsView(
-                    model = model,
-                    widget = widget,
-                )
-            SettingsWidgetType.bingoCard ->
-                WidgetBingoCardQuickButtonControlsView(bingoCard = widget.bingoCard) {
-                    model.getBingoCardEffect(id = widget.id)?.setSettings(settings = widget.bingoCard)
-                }
-            SettingsWidgetType.scoreboard ->
-                WidgetScoreboardQuickButtonControlsView(
-                    model = model,
-                    widget = widget,
-                    scoreboard = widget.scoreboard,
-                )
-            SettingsWidgetType.pomodoroTimer ->
-                WidgetPomodoroTimerQuickButtonControlsView(pomodoroTimer = widget.pomodoroTimer)
-            else -> {}
-        }
+        WidgetQuickButtonControlsView(model = model, widget = widget)
     }
 }
 

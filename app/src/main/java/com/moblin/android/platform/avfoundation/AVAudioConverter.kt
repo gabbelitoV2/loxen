@@ -19,6 +19,8 @@ import com.moblin.android.platform.audio.pcmEncoding
 import com.moblin.android.platform.audio.remapChannels
 import com.moblin.android.platform.core.PipelineStats
 import java.nio.ByteBuffer
+import kotlin.math.roundToInt
+import kotlin.math.floor
 import java.nio.ByteOrder
 import java.nio.ShortBuffer
 
@@ -94,6 +96,8 @@ class AVAudioConverter private constructor(
     private var outputFramePosition = 0L
     private var numberOfOutputPackets = 0L
     private var decodedChannels = inputChannels
+    private var resamplePosition = 0.0
+    private var resampleHistory = ShortArray(0)
     private val framesPerOutputPacket = if (outputMime == MediaFormat.MIMETYPE_AUDIO_OPUS) 960 else 1024
 
     var channelMap: List<Int>
@@ -168,30 +172,79 @@ class AVAudioConverter private constructor(
                 return "not a PCM converter"
             }
             val fromFormat = from.format ?: inputFormat
-            if (fromFormat.pcmEncoding() != AudioFormat.ENCODING_PCM_16BIT ||
+            val encoding = fromFormat.pcmEncoding()
+            if (encoding != AudioFormat.ENCODING_PCM_16BIT && encoding != AudioFormat.ENCODING_PCM_FLOAT ||
                 outputFormat.pcmEncoding() != AudioFormat.ENCODING_PCM_16BIT
             ) {
-                return "only 16 bit PCM is supported"
+                return "only 16 bit and float PCM input and 16 bit PCM output are supported"
             }
             val fromSampleRate = fromFormat.audioSampleRate().takeIf { it > 0 } ?: sampleRate
-            if (fromSampleRate != outputFormat.audioSampleRate()) {
-                return "sample rate conversion from $fromSampleRate to ${outputFormat.audioSampleRate()} is not supported"
+            val toSampleRate = outputFormat.audioSampleRate()
+            if (fromSampleRate <= 0 || toSampleRate <= 0) {
+                return "invalid sample rate"
             }
             val fromChannels = fromFormat.audioChannelCount().takeIf { it > 0 } ?: inputChannels
             if (fromChannels <= 0 || outputChannels <= 0) {
                 return "invalid channel count"
             }
-            val frames = from.data.size / (fromChannels * 2)
+            val input = if (encoding == AudioFormat.ENCODING_PCM_FLOAT) floatToPcm16(from.data) else from.data
+            val frames = input.size / (fromChannels * 2)
             val outputSize = frames * outputChannels * 2
-            val output = if (to.data.size == outputSize) to.data else ByteArray(outputSize)
-            remapChannels(from.data, frames, fromChannels, fullChannelMap(channelMapValue, outputChannels), output)
-            to.data = output
+            val reusable = fromSampleRate == toSampleRate && to.data.size == outputSize
+            val remapped = if (reusable) to.data else ByteArray(outputSize)
+            remapChannels(input, frames, fromChannels, fullChannelMap(channelMapValue, outputChannels), remapped)
+            to.data = if (fromSampleRate == toSampleRate) {
+                remapped
+            } else {
+                resampleLocked(remapped, frames, fromSampleRate.toDouble() / toSampleRate)
+            }
             return null
         }
     }
 
+    private fun floatToPcm16(data: ByteArray): ByteArray {
+        val floats = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer()
+        val output = ByteArray(floats.limit() * 2)
+        val shorts = ByteBuffer.wrap(output).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        for (index in 0 until floats.limit()) {
+            shorts.put(index, (floats.get(index) * 32768f).roundToInt().coerceIn(-32768, 32767).toShort())
+        }
+        return output
+    }
+
+    private fun resampleLocked(data: ByteArray, frames: Int, step: Double): ByteArray {
+        if (frames <= 0) {
+            return ByteArray(0)
+        }
+        if (resampleHistory.size != outputChannels) {
+            resampleHistory = ShortArray(outputChannels)
+            resamplePosition = 0.0
+        }
+        val input = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        val count = maxOf(0, floor((frames - 1 - resamplePosition) / step).toInt() + 1)
+        val output = ByteArray(count * outputChannels * 2)
+        val shorts = ByteBuffer.wrap(output).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        for (frame in 0 until count) {
+            val position = resamplePosition + frame * step
+            val index = floor(position).toInt()
+            val fraction = position - index
+            for (channel in 0 until outputChannels) {
+                val first = if (index < 0) resampleHistory[channel] else input.get(index * outputChannels + channel)
+                val second = input.get(minOf(index + 1, frames - 1) * outputChannels + channel)
+                shorts.put(frame * outputChannels + channel, (first + (second - first) * fraction).roundToInt().toShort())
+            }
+        }
+        for (channel in 0 until outputChannels) {
+            resampleHistory[channel] = input.get((frames - 1) * outputChannels + channel)
+        }
+        resamplePosition += count * step - frames
+        return output
+    }
+
     fun reset() {
         synchronized(lock) {
+            resamplePosition = 0.0
+            resampleHistory = ShortArray(0)
             if (isStarted && !isReleased) {
                 restartCodecLocked()
             }

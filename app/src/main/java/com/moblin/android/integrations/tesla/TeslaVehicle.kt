@@ -136,7 +136,7 @@ private class VehicleDomain(private val clientPrivateKey: P256.KeyAgreement.Priv
         return jobs.removeFirstOrNull()
     }
 
-    fun hasSessionInfo(): Boolean = sessionInfo != null
+    private fun hasSessionInfo(): Boolean = sessionInfo != null
 
     fun epoch(): ByteArray = sessionInfo?.epoch ?: ByteArray(0)
 

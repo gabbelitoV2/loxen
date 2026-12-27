@@ -53,8 +53,8 @@ data class DjiStartStreamingMessagePayload(
     var bitrateKbps: UShort,
 ) {
     companion object {
-        val payload3: ByteArray = byteArrayOf(0x02, 0x00)
-        val payload4: ByteArray = byteArrayOf(0x00, 0x00, 0x00)
+        private val payload3: ByteArray = byteArrayOf(0x02, 0x00)
+        private val payload4: ByteArray = byteArrayOf(0x00, 0x00, 0x00)
     }
 
     fun encode(): ByteArray {
@@ -144,8 +144,8 @@ data class DjiConfigureMessagePayload(
     var oa5: Boolean,
 ) {
     companion object {
-        val payload1: ByteArray = byteArrayOf(0x01, 0x01)
-        val payload2: ByteArray = byteArrayOf(0x00, 0x01)
+        private val payload1: ByteArray = byteArrayOf(0x01, 0x01)
+        private val payload2: ByteArray = byteArrayOf(0x00, 0x01)
     }
 
     fun encode(): ByteArray {

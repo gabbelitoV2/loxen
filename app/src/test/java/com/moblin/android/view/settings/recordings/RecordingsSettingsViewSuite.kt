@@ -45,7 +45,9 @@ class RecordingsSettingsViewSuite {
             }
         }
         rule.waitForIdle()
-        val row = rule.onNodeWithText("Default recordings directory").fetchSemanticsNode().boundsInRoot
+        val row = rule.onNodeWithText("Default recordings directory", useUnmergedTree = true)
+            .fetchSemanticsNode()
+            .boundsInRoot
         val unavailable = rule.onNodeWithText("Current recordings directory unavailable")
             .fetchSemanticsNode()
             .boundsInRoot

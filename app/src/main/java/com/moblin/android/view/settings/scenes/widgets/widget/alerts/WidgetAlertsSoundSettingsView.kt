@@ -25,6 +25,7 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsAlertsMediaGalleryItem
 import com.moblin.android.view.utils.ContextMenuDeleteButton
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
 import com.moblin.android.view.utils.TextButtonView
 import com.moblin.android.view.utils.TextEditNavigationView
@@ -82,7 +83,7 @@ fun CustomSoundView(
         }
     }
     Sheet(isPresented = showPicker, onDismissRequest = { showPicker = false }) {
-        AlertPickerView(model = model, type = "audio")
+        DocumentPickerView(model = model, types = listOf("audio"))
     }
 }
 

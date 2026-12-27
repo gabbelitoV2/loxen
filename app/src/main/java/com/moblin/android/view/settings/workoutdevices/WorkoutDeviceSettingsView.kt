@@ -44,13 +44,39 @@ private fun formatWorkoutDeviceState(state: WorkoutDeviceState?): String {
 }
 
 @Composable
+fun WorkoutDeviceSelectDeviceView(
+    device: SettingsWorkoutDevice,
+    enabled: Boolean = true,
+) {
+    fun onDeviceChange(value: String) {
+        val deviceId = runCatching { UUID.fromString(value) }.getOrNull() ?: return
+        val peripheral = workoutDeviceScanner.discoveredPeripherals.value.firstOrNull { it.identifier == deviceId } ?: return
+        device.bluetoothPeripheralName = peripheral.name
+        device.bluetoothPeripheralId = deviceId
+    }
+
+    NavigationLink(
+        destination = {
+            WorkoutDeviceScannerSettingsView(
+                onChange = { onDeviceChange(it) },
+                selectedId = device.bluetoothPeripheralId?.toString() ?: localized("Select device"),
+            )
+        },
+        enabled = enabled,
+    ) {
+        GrayTextView(
+            text = device.bluetoothPeripheralName ?: localized("Select device"),
+        )
+    }
+}
+
+@Composable
 fun WorkoutDeviceSettingsView(
     model: Model = LocalModel.current,
     workoutDevices: SettingsWorkoutDevices,
     device: SettingsWorkoutDevice,
     status: StatusTopRight,
 ) {
-    val scanner = workoutDeviceScanner
     val workoutDeviceState by status.workoutDeviceState.collectAsState()
 
     fun state(): String {
@@ -78,13 +104,6 @@ fun WorkoutDeviceSettingsView(
         model.setWorkoutDeviceWheelCircumference(device = device)
     }
 
-    fun onDeviceChange(value: String) {
-        val deviceId = runCatching { UUID.fromString(value) }.getOrNull() ?: return
-        val peripheral = scanner.discoveredPeripherals.value.firstOrNull { it.identifier == deviceId } ?: return
-        device.bluetoothPeripheralName = peripheral.name
-        device.bluetoothPeripheralId = deviceId
-    }
-
     NavigationLink(
         destination = {
             Form(title = localized("Workout device")) {
@@ -102,19 +121,10 @@ fun WorkoutDeviceSettingsView(
                     )
                 }
                 Section(header = localized("Device")) {
-                    NavigationLink(
-                        destination = {
-                            WorkoutDeviceScannerSettingsView(
-                                onChange = { onDeviceChange(it) },
-                                selectedId = device.bluetoothPeripheralId?.toString() ?: localized("Select device"),
-                            )
-                        },
+                    WorkoutDeviceSelectDeviceView(
+                        device = device,
                         enabled = !model.isWorkoutDeviceEnabled(device = device),
-                    ) {
-                        GrayTextView(
-                            text = device.bluetoothPeripheralName ?: localized("Select device"),
-                        )
-                    }
+                    )
                 }
                 Section {
                     Toggle(

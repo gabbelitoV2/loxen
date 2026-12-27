@@ -39,17 +39,11 @@ fun Model.getWhipStream(idString: CharSequence): SettingsWhipServerStream? {
     }
 }
 
-fun Model.getWhipStream(streamKey: String): SettingsWhipServerStream? {
-    return database.whipServer.streams.firstOrNull { stream ->
-        stream.streamKey == streamKey
-    }
-}
-
 fun Model.isWhipStreamConnected(streamId: UUID): Boolean {
     return ingests.whip?.isStreamConnected(streamId) ?: false
 }
 
-fun Model.stopAllWhipStreams() {
+private fun Model.stopAllWhipStreams() {
     for (stream in database.whipServer.streams) {
         stopWhipServerStream(stream, showToast = false)
     }

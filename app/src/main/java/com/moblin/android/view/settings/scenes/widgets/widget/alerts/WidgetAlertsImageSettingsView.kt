@@ -1,7 +1,5 @@
 package com.moblin.android.view.settings.scenes.widgets.widget.alerts
 
-import android.graphics.BitmapFactory
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -15,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 import com.moblin.android.AppDelegate
 import com.moblin.android.LocalModel
@@ -36,7 +33,9 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsAlertsMediaGalleryItem
 import com.moblin.android.various.settings.SettingsWidgetAlertsAlert
+import com.moblin.android.view.utils.AnimatedImageView
 import com.moblin.android.view.utils.ContextMenuDeleteButton
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.HCenter
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
 import com.moblin.android.view.utils.TextButtonView
@@ -98,16 +97,10 @@ fun CustomImageView(
                 HCenter {
                     val data = imageState
                     if (data != null) {
-                        val bitmap = remember(data) {
-                            BitmapFactory.decodeByteArray(data, 0, data.size)?.asImageBitmap()
-                        }
-                        if (bitmap != null) {
-                            Image(
-                                bitmap = bitmap,
-                                contentDescription = null,
-                                modifier = Modifier.size(320.dp, 180.dp),
-                            )
-                        }
+                        AnimatedImageView(
+                            data = data,
+                            modifier = Modifier.size(320.dp, 180.dp),
+                        )
                     } else {
                         Text(localized("Select image"))
                     }
@@ -115,7 +108,7 @@ fun CustomImageView(
             }
         }
         Sheet(isPresented = showPicker, onDismissRequest = { showPicker = false }) {
-            AlertPickerView(model = model, type = "gif")
+            DocumentPickerView(model = model, types = listOf("gif"))
         }
     }
 }

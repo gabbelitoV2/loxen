@@ -16,14 +16,17 @@ import com.moblin.android.platform.codable.codableJson
 import com.moblin.android.platform.codable.decode
 import com.moblin.android.platform.codable.decodeIfPresent
 import com.moblin.android.platform.codable.encodeContainer
+import com.moblin.android.platform.coregraphics.CGRect
 import com.moblin.android.platform.swiftui.Published
 import com.moblin.android.platform.swiftui.PublishedList
+import com.moblin.android.platform.swiftui.PublishedMap
 import com.moblin.android.platform.webkit.URLRequest
 import com.moblin.android.remotecontrol.RemoteControlScoreboardMatchConfig
 import com.moblin.android.various.MainTimer
 import com.moblin.android.various.model.CameraId
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.defaultScoreboardSize
+import com.moblin.android.various.model.defaultScreenCaptureCameraId
 import com.moblin.android.various.utils.Identifiable
 import com.moblin.android.various.utils.Named
 import com.moblin.android.various.utils.bestBackCameraId
@@ -50,6 +53,7 @@ import com.moblin.android.videoeffects.ShapeEffectSettings
 import com.moblin.android.videoeffects.VideoSourceEffectSettings
 import com.moblin.android.videoeffects.WheelOfLuckSpinResult
 import com.moblin.android.videoeffects.WhirlpoolEffect
+import com.moblin.android.videoeffects.browser.makeBrowserFilesUrl
 import com.moblin.android.videoeffects.dewarp360.Dewarp360Effect
 import com.moblin.android.videoeffects.dewarp360.Dewarp360EffectSettings
 import java.time.Duration
@@ -223,7 +227,7 @@ class SettingsVideoEffectShape(
     cornerRadius: Float = 0.1f,
     borderWidth: Double = 0.0,
     var borderColor: RgbColor = RgbColor(red = 0, green = 0, blue = 0),
-    cropEnabled: Boolean = false,
+    var cropEnabled: Boolean = false,
     var cropX: Double = 0.25,
     var cropY: Double = 0.0,
     var cropWidth: Double = 0.5,
@@ -232,17 +236,11 @@ class SettingsVideoEffectShape(
     var cornerRadius: Float by Published(cornerRadius)
     var borderWidth: Double by Published(borderWidth)
     var borderColorColor: Color by Published(borderColor.color())
-    var cropEnabled: Boolean by Published(cropEnabled)
 
     fun encode(): JsonObject = encodeContainer {
         encode("cornerRadius", cornerRadius)
         encode("borderWidth", borderWidth)
         encode("borderColor", borderColor)
-        encode("cropEnabled", cropEnabled)
-        encode("cropX", cropX)
-        encode("cropY", cropY)
-        encode("cropWidth", cropWidth)
-        encode("cropHeight", cropHeight)
     }
 
     companion object {
@@ -270,12 +268,14 @@ class SettingsVideoEffectShape(
     fun toSettings(): ShapeEffectSettings = ShapeEffectSettings(
         cornerRadius = cornerRadius,
         borderWidth = borderWidth,
-        borderColor = com.moblin.android.platform.coreimage.CIColor(red = borderColor.red / 255.0, green = borderColor.green / 255.0, blue = borderColor.blue / 255.0),
-        cropEnabled = cropEnabled,
-        cropX = cropX,
-        cropY = cropY,
-        cropWidth = cropWidth,
-        cropHeight = cropHeight
+        borderColor = com.moblin.android.platform.coreimage.CIColor(red = borderColor.red / 255.0, green = borderColor.green / 255.0, blue = borderColor.blue / 255.0)
+    )
+
+    fun layoutCrop(): SettingsWidgetLayoutCrop = SettingsWidgetLayoutCrop(
+        x = cropX,
+        y = cropY,
+        width = cropWidth,
+        height = cropHeight
     )
 }
 
@@ -773,8 +773,6 @@ enum class SettingsAlignment(val rawValue: String) {
 
     fun isVerticalCenter(): Boolean = this == leftCenter || this == rightCenter || this == center
 
-    fun isHorizontalOrVerticalCenter(): Boolean = isHorizontalCenter() || isVerticalCenter()
-
     fun isTop(): Boolean = this == topLeft || this == topRight || this == topCenter
 
     fun mirrorPositionHorizontally(): Boolean =
@@ -1040,7 +1038,7 @@ class SettingsWidgetText(
     var fontMonospacedDigits: Boolean by Published(fontMonospacedDigits)
     var alignment: SettingsHorizontalAlignment by Published(alignment)
     var horizontalAlignment: SettingsHorizontalAlignment by Published(horizontalAlignment)
-    var verticalAlignment: SettingsVerticalAlignment by Published(verticalAlignment)
+    internal var verticalAlignment: SettingsVerticalAlignment by Published(verticalAlignment)
     var delay: Double by Published(delay)
     var timers: List<SettingsWidgetTextTimer> by Published(timers)
     var stopwatches: List<SettingsWidgetTextStopwatch> by Published(stopwatches)
@@ -1161,51 +1159,6 @@ class SettingsWidgetText(
     )
 }
 
-@Serializable(with = SettingsWidgetCrop.Serializer::class)
-class SettingsWidgetCrop(
-    var sourceWidgetId: UUID = UUID.randomUUID(),
-    var x: Int = 0,
-    var y: Int = 0,
-    var width: Int = 200,
-    var height: Int = 200
-) {
-    fun encode(): JsonObject = encodeContainer {
-        encode("sourceWidgetId", sourceWidgetId)
-        encode("x", x)
-        encode("y", y)
-        encode("width", width)
-        encode("height", height)
-    }
-
-    companion object {
-        fun decode(container: JsonObject): SettingsWidgetCrop {
-            val crop = SettingsWidgetCrop()
-            crop.sourceWidgetId = container.decode("sourceWidgetId", UUID.randomUUID())
-            crop.x = container.decode("x", 0)
-            crop.y = container.decode("y", 0)
-            crop.width = container.decode("width", 200)
-            crop.height = container.decode("height", 200)
-            return crop
-        }
-    }
-
-    object Serializer : KSerializer<SettingsWidgetCrop> by JsonObjectSerializer(
-        "SettingsWidgetCrop",
-        { it.encode() },
-        { decode(it) },
-    )
-
-    fun clone(): SettingsWidgetCrop {
-        val new = SettingsWidgetCrop()
-        new.sourceWidgetId = sourceWidgetId
-        new.x = x
-        new.y = y
-        new.width = width
-        new.height = height
-        return new
-    }
-}
-
 @Serializable
 enum class SettingsWidgetBrowserMode {
     periodicAudioAndVideo,
@@ -1224,11 +1177,31 @@ enum class SettingsWidgetBrowserMode {
     }
 }
 
+@Serializable
+enum class SettingsWidgetBrowserSource(val rawValue: String) {
+    @SerialName("URL") url("URL"),
+    @SerialName("Files") files("Files");
+
+    override fun toString(): String = when (this) {
+        url -> localized("URL")
+        files -> localized("Files")
+    }
+
+    companion object {
+        fun fromRawValue(rawValue: String): SettingsWidgetBrowserSource? =
+            entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
 @Serializable(with = SettingsWidgetBrowser.Serializer::class)
 class SettingsWidgetBrowser(
+    var id: UUID = UUID.randomUUID(),
+    source: SettingsWidgetBrowserSource = SettingsWidgetBrowserSource.url,
     url: String = "",
+    fileName: String = "",
     width: Int = 500,
     height: Int = 500,
+    matchSceneSize: Boolean = false,
     mode: SettingsWidgetBrowserMode = SettingsWidgetBrowserMode.periodicAudioAndVideo,
     baseFps: Float = 5.0f,
     styleSheet: String = "",
@@ -1236,9 +1209,12 @@ class SettingsWidgetBrowser(
     speechToText: Boolean = false,
     localOnly: Boolean = false
 ) {
+    var source: SettingsWidgetBrowserSource by Published(source)
     var url: String by Published(url)
+    var fileName: String by Published(fileName)
     var width: Int by Published(width)
     var height: Int by Published(height)
+    var matchSceneSize: Boolean by Published(matchSceneSize)
     var mode: SettingsWidgetBrowserMode by Published(mode)
     var baseFps: Float by Published(baseFps)
     var styleSheet: String by Published(styleSheet)
@@ -1247,9 +1223,13 @@ class SettingsWidgetBrowser(
     var localOnly: Boolean by Published(localOnly)
 
     fun encode(): JsonObject = encodeContainer {
+        encode("id", id)
+        encode("source", source)
         encode("url", url)
+        encode("fileName", fileName)
         encode("width", width)
         encode("height", height)
+        encode("matchSceneSize", matchSceneSize)
         encode("mode", mode)
         encode("fps", baseFps)
         encode("styleSheet", styleSheet)
@@ -1261,9 +1241,13 @@ class SettingsWidgetBrowser(
     companion object {
         fun decode(container: JsonObject): SettingsWidgetBrowser {
             val browser = SettingsWidgetBrowser()
+            browser.id = container.decode("id", UUID.randomUUID())
+            browser.source = container.decode("source", SettingsWidgetBrowserSource.url)
             browser.url = container.decode("url", "")
+            browser.fileName = container.decode("fileName", "")
             browser.width = container.decode("width", 500)
             browser.height = container.decode("height", 500)
+            browser.matchSceneSize = container.decode("matchSceneSize", false)
             val decodedMode = container.decodeIfPresent("mode", SettingsWidgetBrowserMode.serializer())
             if (decodedMode != null) {
                 browser.mode = decodedMode
@@ -1285,11 +1269,21 @@ class SettingsWidgetBrowser(
     }
 
     fun getRequest(): URLRequest? {
-        if (url.isEmpty()) {
-            return null
+        return when (source) {
+            SettingsWidgetBrowserSource.url -> {
+                if (url.isEmpty()) {
+                    return null
+                }
+                val uri = runCatching { java.net.URI(url) }.getOrNull() ?: return null
+                URLRequest(url = uri)
+            }
+            SettingsWidgetBrowserSource.files -> {
+                if (fileName.isEmpty()) {
+                    return null
+                }
+                URLRequest(url = makeBrowserFilesUrl(id = id))
+            }
         }
-        val uri = runCatching { java.net.URI(url) }.getOrNull() ?: return null
-        return URLRequest(url = uri)
     }
 
     object Serializer : KSerializer<SettingsWidgetBrowser> by JsonObjectSerializer(
@@ -1779,16 +1773,6 @@ class SettingsWidgetAlertsTwitch(
         new.cheerBits = cheerBits.map { it.clone() }
         return new
     }
-
-    fun disableAll() {
-        follows.enabled = false
-        subscriptions.enabled = false
-        raids.enabled = false
-        cheers.enabled = false
-        for (cheerBit in cheerBits) {
-            cheerBit.alert.enabled = false
-        }
-    }
 }
 
 @Serializable(with = SettingsWidgetAlertsKick.Serializer::class)
@@ -1848,16 +1832,6 @@ class SettingsWidgetAlertsKick(
         new.kickGifts = kickGifts.map { it.clone() }
         return new
     }
-
-    fun disableAll() {
-        subscriptions.enabled = false
-        giftedSubscriptions.enabled = false
-        hosts.enabled = false
-        rewards.enabled = false
-        for (kickGift in kickGifts) {
-            kickGift.alert.enabled = false
-        }
-    }
 }
 
 @Serializable(with = SettingsWidgetAlertsMoblinCloud.Serializer::class)
@@ -1886,10 +1860,6 @@ class SettingsWidgetAlertsMoblinCloud(
         val new = SettingsWidgetAlertsMoblinCloud()
         new.tips = tips.clone()
         return new
-    }
-
-    fun disableAll() {
-        tips.enabled = false
     }
 }
 
@@ -1979,12 +1949,6 @@ class SettingsWidgetAlertsChatBot(
         }
         return new
     }
-
-    fun disableAll() {
-        for (command in commands) {
-            command.alert.enabled = false
-        }
-    }
 }
 
 @Serializable(with = SettingsWidgetAlertsSpeechToTextString.Serializer::class)
@@ -2059,12 +2023,6 @@ class SettingsWidgetAlertsSpeechToText(
         }
         return new
     }
-
-    fun disableAll() {
-        for (string in strings) {
-            string.alert.enabled = false
-        }
-    }
 }
 
 @Serializable(with = SettingsTtsMonster.Serializer::class)
@@ -2110,7 +2068,6 @@ class SettingsWidgetAlerts(
     aiEnabled: Boolean = false,
     var ttsMonster: SettingsTtsMonster = SettingsTtsMonster()
 ) {
-    var quickButton: SettingsWidgetAlertsAlert = SettingsWidgetAlertsAlert()
     var aiEnabled: Boolean by Published(aiEnabled)
 
     fun encode(): JsonObject = encodeContainer {
@@ -2178,15 +2135,6 @@ class SettingsWidgetAlerts(
         new.aiEnabled = aiEnabled
         new.ttsMonster = ttsMonster.clone()
         return new
-    }
-
-    fun disableAll() {
-        twitch.disableAll()
-        kick.disableAll()
-        moblinCloud.disableAll()
-        chatBot.disableAll()
-        speechToText.disableAll()
-        quickButton.enabled = false
     }
 }
 
@@ -2405,8 +2353,11 @@ class SettingsWidgetChat(
     badges: Boolean = true,
     displayStyle: SettingsChatDisplayStyle = SettingsChatDisplayStyle.internationalNameAndUsername,
     sharedChatIcons: Boolean = false,
-    height: Float = 1f,
-    maximumNumberOfMessages: Int = 5
+    animatedEmotes: Boolean = false,
+    var heightToBeMigrated: Float = 1f,
+    maximumNumberOfMessages: Int = 5,
+    maximumAge: Int = 30,
+    maximumAgeEnabled: Boolean = false
 ) {
     var fontSize: Float by Published(fontSize)
     var font: SettingsFont by Published(font)
@@ -2422,8 +2373,10 @@ class SettingsWidgetChat(
     val nicknames: SettingsChatNicknames = SettingsChatNicknames()
     var displayStyle: SettingsChatDisplayStyle by Published(displayStyle)
     var sharedChatIcons: Boolean by Published(sharedChatIcons)
-    var height: Float by Published(height)
+    var animatedEmotes: Boolean by Published(animatedEmotes)
     var maximumNumberOfMessages: Int by Published(maximumNumberOfMessages)
+    var maximumAge: Int by Published(maximumAge)
+    var maximumAgeEnabled: Boolean by Published(maximumAgeEnabled)
 
     fun encode(): JsonObject = encodeContainer {
         encode("id", id)
@@ -2441,8 +2394,10 @@ class SettingsWidgetChat(
         encode("badges", badges)
         encode("displayStyle", displayStyle)
         encode("sharedChatIcons", sharedChatIcons)
-        encode("height", height)
+        encode("animatedEmotes", animatedEmotes)
         encode("maximumNumberOfMessages", maximumNumberOfMessages)
+        encode("maximumAge", maximumAge)
+        encode("maximumAgeEnabled", maximumAgeEnabled)
     }
 
     companion object {
@@ -2469,8 +2424,11 @@ class SettingsWidgetChat(
             chat.badges = container.decode("badges", true)
             chat.displayStyle = container.decode("displayStyle", SettingsChatDisplayStyle.internationalName)
             chat.sharedChatIcons = container.decode("sharedChatIcons", false)
-            chat.height = container.decode("height", 1f)
+            chat.animatedEmotes = container.decode("animatedEmotes", false)
+            chat.heightToBeMigrated = container.decode("height", 1f)
             chat.maximumNumberOfMessages = container.decode("maximumNumberOfMessages", 5)
+            chat.maximumAge = container.decode("maximumAge", 30)
+            chat.maximumAgeEnabled = container.decode("maximumAgeEnabled", false)
             return chat
         }
     }
@@ -2499,8 +2457,10 @@ class SettingsWidgetChat(
         badges = other.badges
         displayStyle = other.displayStyle
         sharedChatIcons = other.sharedChatIcons
-        height = other.height
+        animatedEmotes = other.animatedEmotes
         maximumNumberOfMessages = other.maximumNumberOfMessages
+        maximumAge = other.maximumAge
+        maximumAgeEnabled = other.maximumAgeEnabled
     }
 }
 
@@ -2639,6 +2599,7 @@ class SettingsWidgetWheelOfLuck(
     var options: List<SettingsWidgetWheelOfLuckOption> by Published(options)
     var text: String by Published("")
     var results: List<WheelOfLuckSpinResult> by Published(emptyList())
+    var layoutMigrated: Boolean = true
 
     init {
         updateTotalWeight()
@@ -2649,6 +2610,7 @@ class SettingsWidgetWheelOfLuck(
         encode("advanced", advanced)
         encode("onlyShowWhenSpinning", onlyShowWhenSpinning)
         encode("options", options, ListSerializer(SettingsWidgetWheelOfLuckOption.serializer()))
+        encode("layoutMigrated", layoutMigrated)
     }
 
     companion object {
@@ -2661,6 +2623,7 @@ class SettingsWidgetWheelOfLuck(
                 ListSerializer(SettingsWidgetWheelOfLuckOption.serializer()),
                 emptyList()
             )
+            wheelOfLuck.layoutMigrated = container.decode("layoutMigrated", false)
             wheelOfLuck.updateText()
             wheelOfLuck.updateTotalWeight()
             return wheelOfLuck
@@ -2759,8 +2722,8 @@ class SettingsWidgetBingoCard(
     }
 
     companion object {
-        val baseBackgroundColor: RgbColor = RgbColor.black.withOpacity(0.75)
-        val baseForegroundColor: RgbColor = RgbColor.white
+        private val baseBackgroundColor: RgbColor = RgbColor.black.withOpacity(0.75)
+        private val baseForegroundColor: RgbColor = RgbColor.white
 
         fun decode(container: JsonObject): SettingsWidgetBingoCard {
             val bingoCard = SettingsWidgetBingoCard()
@@ -2879,7 +2842,8 @@ enum class PomodoroBreakIcon(val rawValue: String) {
 class SettingsWidgetPomodoroTimer(
     focusDuration: Int = 30,
     breakDuration: Int = 5,
-    width: Double = 1.6,
+    var widthToBeMigrated: Double = 1.6,
+    var layoutMigrated: Boolean = true,
     focusName: String = "Focus",
     breakName: String = "Break",
     focusIcon: PomodoroFocusIcon = PomodoroFocusIcon.sun,
@@ -2895,7 +2859,6 @@ class SettingsWidgetPomodoroTimer(
 ) {
     var focusDuration: Int by Published(focusDuration)
     var breakDuration: Int by Published(breakDuration)
-    var width: Double by Published(width)
     var focusName: String by Published(focusName)
     var breakName: String by Published(breakName)
     var focusIcon: PomodoroFocusIcon by Published(focusIcon)
@@ -2917,7 +2880,6 @@ class SettingsWidgetPomodoroTimer(
     fun encode(): JsonObject = encodeContainer {
         encode("focusDuration", focusDuration)
         encode("breakDuration", breakDuration)
-        encode("width", width)
         encode("focusName", focusName)
         encode("breakName", breakName)
         encode("focusIcon", focusIcon)
@@ -2930,19 +2892,21 @@ class SettingsWidgetPomodoroTimer(
         encode("breakToFocusSoundId", breakToFocusSoundId)
         encode("focusToBreakChatMessage", focusToBreakChatMessage)
         encode("breakToFocusChatMessage", breakToFocusChatMessage)
+        encode("layoutMigrated", layoutMigrated)
     }
 
     companion object {
-        val baseBackgroundColor: RgbColor = RgbColor.black.withOpacity(0.75)
-        val baseForegroundColor: RgbColor = RgbColor.white
-        val baseFocusColor: RgbColor = RgbColor(red = 122, green = 181, blue = 255)
-        val baseBreakColor: RgbColor = RgbColor(red = 103, green = 208, blue = 69)
+        private val baseBackgroundColor: RgbColor = RgbColor.black.withOpacity(0.75)
+        private val baseForegroundColor: RgbColor = RgbColor.white
+        private val baseFocusColor: RgbColor = RgbColor(red = 122, green = 181, blue = 255)
+        private val baseBreakColor: RgbColor = RgbColor(red = 103, green = 208, blue = 69)
+        const val heightToSideRatio = 0.42
 
         fun decode(container: JsonObject): SettingsWidgetPomodoroTimer {
             val pomodoroTimer = SettingsWidgetPomodoroTimer()
             pomodoroTimer.focusDuration = container.decode("focusDuration", 30)
             pomodoroTimer.breakDuration = container.decode("breakDuration", 5)
-            pomodoroTimer.width = container.decode("width", 1.6)
+            pomodoroTimer.widthToBeMigrated = container.decode("width", 1.6)
             pomodoroTimer.focusName = container.decode("focusName", "Focus")
             pomodoroTimer.breakName = container.decode("breakName", "Break")
             pomodoroTimer.focusIcon = container.decode("focusIcon", PomodoroFocusIcon.sun)
@@ -2959,6 +2923,7 @@ class SettingsWidgetPomodoroTimer(
             pomodoroTimer.breakToFocusSoundId = container.decode<UUID?>("breakToFocusSoundId", null)
             pomodoroTimer.focusToBreakChatMessage = container.decode("focusToBreakChatMessage", "")
             pomodoroTimer.breakToFocusChatMessage = container.decode("breakToFocusChatMessage", "")
+            pomodoroTimer.layoutMigrated = container.decode("layoutMigrated", false)
             pomodoroTimer.secondsRemaining = pomodoroTimer.focusDuration * 60
             return pomodoroTimer
         }
@@ -3065,7 +3030,6 @@ class SettingsWidget(
     type: SettingsWidgetType = SettingsWidgetType.text,
     var text: SettingsWidgetText = SettingsWidgetText(),
     var browser: SettingsWidgetBrowser = SettingsWidgetBrowser(),
-    var crop: SettingsWidgetCrop = SettingsWidgetCrop(),
     var map: SettingsWidgetMap = SettingsWidgetMap(),
     var scene: SettingsWidgetScene = SettingsWidgetScene(),
     var qrCode: SettingsWidgetQrCode = SettingsWidgetQrCode(),
@@ -3100,7 +3064,6 @@ class SettingsWidget(
         when (type) {
             SettingsWidgetType.text -> encode("text", text, SettingsWidgetText.serializer())
             SettingsWidgetType.browser -> encode("browser", browser, SettingsWidgetBrowser.serializer())
-            SettingsWidgetType.crop -> encode("crop", crop, SettingsWidgetCrop.serializer())
             SettingsWidgetType.map -> encode("map", map, SettingsWidgetMap.serializer())
             SettingsWidgetType.scene -> encode("scene", scene, SettingsWidgetScene.serializer())
             SettingsWidgetType.qrCode -> encode("qrCode", qrCode, SettingsWidgetQrCode.serializer())
@@ -3137,7 +3100,6 @@ class SettingsWidget(
             widget.type = container.decode("type", SettingsWidgetType.text)
             widget.text = container.decode("text", SettingsWidgetText.serializer(), SettingsWidgetText())
             widget.browser = container.decode("browser", SettingsWidgetBrowser.serializer(), SettingsWidgetBrowser())
-            widget.crop = container.decode("crop", SettingsWidgetCrop.serializer(), SettingsWidgetCrop())
             widget.map = container.decode("map", SettingsWidgetMap.serializer(), SettingsWidgetMap())
             widget.scene = container.decode("scene", SettingsWidgetScene.serializer(), SettingsWidgetScene())
             widget.qrCode = container.decode("qrCode", SettingsWidgetQrCode.serializer(), SettingsWidgetQrCode())
@@ -3245,11 +3207,31 @@ class SettingsWidget(
 
     fun image(): String = type.image()
 
+    fun getVideoSource(): SettingsVideoSource? = when (type) {
+        SettingsWidgetType.videoSource -> videoSource.videoSource
+        SettingsWidgetType.vTuber -> vTuber.videoSource
+        SettingsWidgetType.pngTuber -> pngTuber.videoSource
+        else -> null
+    }
+
+    fun hasQuickButtonControls(): Boolean = when (type) {
+        SettingsWidgetType.text -> text.timers.isNotEmpty() ||
+            text.stopwatches.isNotEmpty() ||
+            text.checkboxes.isNotEmpty() ||
+            text.ratings.isNotEmpty() ||
+            text.lapTimes.isNotEmpty()
+        SettingsWidgetType.scoreboard -> scoreboard.sport == SettingsWidgetScoreboardSport.generic ||
+            scoreboard.sport == SettingsWidgetScoreboardSport.padel
+        SettingsWidgetType.wheelOfLuck,
+        SettingsWidgetType.bingoCard,
+        SettingsWidgetType.pomodoroTimer -> true
+        else -> false
+    }
+
     fun hasPosition(): Boolean = type in listOf(
         SettingsWidgetType.image,
         SettingsWidgetType.browser,
         SettingsWidgetType.text,
-        SettingsWidgetType.crop,
         SettingsWidgetType.map,
         SettingsWidgetType.qrCode,
         SettingsWidgetType.alerts,
@@ -3266,28 +3248,38 @@ class SettingsWidget(
         SettingsWidgetType.pomodoroTimer
     )
 
-    fun hasSize(): Boolean = type in listOf(
-        SettingsWidgetType.image,
-        SettingsWidgetType.browser,
-        SettingsWidgetType.crop,
-        SettingsWidgetType.map,
-        SettingsWidgetType.qrCode,
-        SettingsWidgetType.videoSource,
-        SettingsWidgetType.vTuber,
-        SettingsWidgetType.pngTuber,
-        SettingsWidgetType.snapshot,
-        SettingsWidgetType.chatEmoteCombo,
-        SettingsWidgetType.slideshow,
-        SettingsWidgetType.bingoCard,
-        SettingsWidgetType.pomodoroTimer,
-        SettingsWidgetType.scoreboard
-    )
+    fun hasSize(): Boolean {
+        if (isBrowserWithSceneSize()) {
+            return false
+        }
+        return type in listOf(
+            SettingsWidgetType.browser,
+            SettingsWidgetType.image,
+            SettingsWidgetType.map,
+            SettingsWidgetType.qrCode,
+            SettingsWidgetType.videoSource,
+            SettingsWidgetType.vTuber,
+            SettingsWidgetType.pngTuber,
+            SettingsWidgetType.snapshot,
+            SettingsWidgetType.chatEmoteCombo,
+            SettingsWidgetType.slideshow,
+            SettingsWidgetType.bingoCard,
+            SettingsWidgetType.scoreboard,
+            SettingsWidgetType.wheelOfLuck
+        )
+    }
+
+    fun hasWidthAndHeight(): Boolean {
+        if (isBrowserWithSceneSize()) {
+            return true
+        }
+        return type in listOf(SettingsWidgetType.chat, SettingsWidgetType.pomodoroTimer)
+    }
 
     fun hasAlignment(): Boolean = type in listOf(
         SettingsWidgetType.image,
         SettingsWidgetType.browser,
         SettingsWidgetType.text,
-        SettingsWidgetType.crop,
         SettingsWidgetType.map,
         SettingsWidgetType.qrCode,
         SettingsWidgetType.alerts,
@@ -3303,26 +3295,72 @@ class SettingsWidget(
         SettingsWidgetType.bingoCard,
         SettingsWidgetType.pomodoroTimer
     )
+
+    fun hasCrop(): Boolean = type in listOf(
+        SettingsWidgetType.image,
+        SettingsWidgetType.browser,
+        SettingsWidgetType.map,
+        SettingsWidgetType.qrCode,
+        SettingsWidgetType.videoSource,
+        SettingsWidgetType.snapshot
+    )
+
+    private fun isBrowserWithSceneSize(): Boolean =
+        type == SettingsWidgetType.browser && browser.matchSceneSize
 }
+
+@Serializable
+data class SettingsWidgetLayoutCrop(
+    val x: Double = 0.0,
+    val y: Double = 0.0,
+    val width: Double = 1.0,
+    val height: Double = 1.0
+) {
+    fun isFull(): Boolean = this == SettingsWidgetLayoutCrop()
+
+    fun region(region: CGRect): CGRect = CGRect(
+        x = region.minX + x * region.width,
+        y = region.minY + y * region.height,
+        width = width * region.width,
+        height = height * region.height
+    )
+
+    fun cropped(crop: SettingsWidgetLayoutCrop): SettingsWidgetLayoutCrop =
+        SettingsWidgetLayoutCrop(
+            x = x + crop.x * width,
+            y = y + crop.y * height,
+            width = crop.width * width,
+            height = crop.height * height
+        )
+
+    fun mirrored(): SettingsWidgetLayoutCrop =
+        SettingsWidgetLayoutCrop(x = 1 - x - width, y = y, width = width, height = height)
+}
+
+val widgetLayoutWidthAndHeightRange: ClosedRange<Double> = 1.0..100.0
 
 @Serializable
 data class SettingsWidgetLayout(
     val x: Double = 0.0,
-    val xString: String = "0.0",
     val y: Double = 0.0,
-    val yString: String = "0.0",
     val size: Double = 100.0,
-    val sizeString: String = "100.0",
+    val width: Double = 100.0,
+    val height: Double = 100.0,
     val alignment: SettingsAlignment = SettingsAlignment.topLeft,
-    val positioningLock: Boolean = false
+    val crop: SettingsWidgetLayoutCrop = SettingsWidgetLayoutCrop()
 ) {
-    fun updatingXString(): SettingsWidgetLayout = copy(xString = x.toString())
-
-    fun updatingYString(): SettingsWidgetLayout = copy(yString = y.toString())
-
-    fun updatingSizeString(): SettingsWidgetLayout = copy(sizeString = size.toString())
-
     fun extent(): RectF = RectF(x.toFloat(), y.toFloat(), (x + size).toFloat(), (y + size).toFloat())
+
+    fun resettingCenterOffsets(): SettingsWidgetLayout {
+        var newLayout = this
+        if (alignment.isHorizontalCenter()) {
+            newLayout = newLayout.copy(x = 0.0)
+        }
+        if (alignment.isVerticalCenter()) {
+            newLayout = newLayout.copy(y = 0.0)
+        }
+        return newLayout
+    }
 }
 
 @Serializable(with = SettingsSceneWidget.Serializer::class)
@@ -3333,6 +3371,8 @@ class SettingsSceneWidget(
 ) : Identifiable<UUID> {
     var widgetId: UUID by Published(widgetId)
     var layout: SettingsWidgetLayout by Published(layout)
+    var centerOffsetMigrated: Boolean = true
+    var widthAndHeightMigrated: Boolean = true
 
     constructor(widget: SettingsWidget) : this(widgetId = widget.id) {
         var newLayout = layout
@@ -3346,7 +3386,7 @@ class SettingsSceneWidget(
             SettingsWidgetType.snapshot ->
                 newLayout = newLayout.copy(size = 40.0, alignment = SettingsAlignment.topRight)
             SettingsWidgetType.chat ->
-                newLayout = newLayout.copy(alignment = SettingsAlignment.bottomLeft)
+                newLayout = newLayout.copy(alignment = SettingsAlignment.bottomLeft, width = 20.0)
             SettingsWidgetType.chatEmoteCombo ->
                 newLayout = newLayout.copy(x = 2.0, y = 25.0, size = 10.0)
             SettingsWidgetType.alerts ->
@@ -3361,10 +3401,10 @@ class SettingsSceneWidget(
             }
             SettingsWidgetType.wheelOfLuck ->
                 newLayout = newLayout.copy(
-                    size = newLayout.size,
                     alignment = SettingsAlignment.topRight,
                     x = 1.3,
-                    y = 31.0
+                    y = 31.0,
+                    size = 37.0
                 )
             SettingsWidgetType.bingoCard ->
                 newLayout = newLayout.copy(
@@ -3375,14 +3415,15 @@ class SettingsSceneWidget(
                 )
             SettingsWidgetType.pomodoroTimer ->
                 newLayout = newLayout.copy(
-                    size = 20.0,
                     alignment = SettingsAlignment.topRight,
                     x = 0.78,
-                    y = 1.388
+                    y = 1.388,
+                    width = 18.0,
+                    height = 8.4
                 )
             else -> {}
         }
-        layout = newLayout.updatingXString().updatingYString().updatingSizeString()
+        layout = newLayout
     }
 
     override fun equals(other: Any?): Boolean = other is SettingsSceneWidget && id == other.id
@@ -3395,8 +3436,15 @@ class SettingsSceneWidget(
         encode("x", layout.x)
         encode("y", layout.y)
         encode("size", layout.size)
+        encode("width", layout.width)
+        encode("height", layout.height)
         encode("alignment", layout.alignment)
-        encode("positioningLock", layout.positioningLock)
+        encode("cropX", layout.crop.x)
+        encode("cropY", layout.crop.y)
+        encode("cropWidth", layout.crop.width)
+        encode("cropHeight", layout.crop.height)
+        encode("centerOffsetMigrated", centerOffsetMigrated)
+        encode("widthAndHeightMigrated", widthAndHeightMigrated)
     }
 
     companion object {
@@ -3404,19 +3452,27 @@ class SettingsSceneWidget(
             val sceneWidget = SettingsSceneWidget()
             sceneWidget.widgetId = container.decode("widgetId", UUID.randomUUID())
             sceneWidget.id = container.decode("id", UUID.randomUUID())
-            val x = container.decode("x", 0.0)
-            val y = container.decode("y", 0.0)
-            val size = container.decode("size", 100.0)
-            sceneWidget.layout = SettingsWidgetLayout(
-                x = x,
-                xString = x.toString(),
-                y = y,
-                yString = y.toString(),
-                size = size,
-                sizeString = size.toString(),
+            val layout = sceneWidget.layout
+            sceneWidget.layout = layout.copy(
+                x = container.decode("x", 0.0),
+                y = container.decode("y", 0.0),
+                size = container.decode("size", 100.0),
+                width = container.decode("width", 100.0),
+                height = container.decode("height", 100.0),
                 alignment = container.decode("alignment", SettingsAlignment.topLeft),
-                positioningLock = container.decode("positioningLock", false),
+                crop = layout.crop.copy(
+                    x = container.decode("cropX", 0.0),
+                    y = container.decode("cropY", 0.0),
+                    width = container.decode("cropWidth", 1.0),
+                    height = container.decode("cropHeight", 1.0)
+                )
             )
+            sceneWidget.centerOffsetMigrated = container.decode("centerOffsetMigrated", false)
+            sceneWidget.widthAndHeightMigrated = container.decode("widthAndHeightMigrated", false)
+            if (!sceneWidget.centerOffsetMigrated) {
+                sceneWidget.layout = sceneWidget.layout.resettingCenterOffsets()
+                sceneWidget.centerOffsetMigrated = true
+            }
             return sceneWidget
         }
     }
@@ -3446,6 +3502,7 @@ enum class SettingsSceneCameraPosition(val rawValue: String) {
     rtsp("RTSP"),
     whip("WHIP"),
     whep("WHEP"),
+    mobcam("Mobcam"),
     mediaPlayer("Media player"),
     screenCapture("Screen capture"),
     backTripleLowEnergy("Back triple"),
@@ -3487,9 +3544,11 @@ data class SettingsVideoSource(
     @Contextual val rtspCameraId: UUID = UUID.randomUUID(),
     @Contextual val whipCameraId: UUID = UUID.randomUUID(),
     @Contextual val whepCameraId: UUID = UUID.randomUUID(),
+    @Contextual val mobcamCameraId: UUID = UUID.randomUUID(),
     @Contextual val mediaPlayerCameraId: UUID = UUID.randomUUID(),
+    @Contextual val screenCaptureCameraId: UUID = defaultScreenCaptureCameraId,
     val externalCameraId: CameraId = "",
-    val externalCameraName: String = ""
+    internal val externalCameraName: String = ""
 ) {
     constructor(
         container: JsonObject,
@@ -3505,7 +3564,9 @@ data class SettingsVideoSource(
         rtspCameraId = container.decode("rtspCameraId", UUID.randomUUID()),
         whipCameraId = container.decode("whipCameraId", UUID.randomUUID()),
         whepCameraId = container.decode("whepCameraId", UUID.randomUUID()),
+        mobcamCameraId = container.decode("mobcamCameraId", UUID.randomUUID()),
         mediaPlayerCameraId = container.decode("mediaPlayerCameraId", UUID.randomUUID()),
+        screenCaptureCameraId = container.decode("screenCaptureCameraId", defaultScreenCaptureCameraId),
         externalCameraId = container.decode("externalCameraId", ""),
         externalCameraName = container.decode("externalCameraName", ""),
     )
@@ -3522,13 +3583,15 @@ data class SettingsVideoSource(
             SettingsSceneCameraPosition.rtsp -> container.encode("rtspCameraId", rtspCameraId)
             SettingsSceneCameraPosition.whip -> container.encode("whipCameraId", whipCameraId)
             SettingsSceneCameraPosition.whep -> container.encode("whepCameraId", whepCameraId)
+            SettingsSceneCameraPosition.mobcam -> container.encode("mobcamCameraId", mobcamCameraId)
             SettingsSceneCameraPosition.mediaPlayer ->
                 container.encode("mediaPlayerCameraId", mediaPlayerCameraId)
             SettingsSceneCameraPosition.`external` -> {
                 container.encode("externalCameraId", externalCameraId)
                 container.encode("externalCameraName", externalCameraName)
             }
-            SettingsSceneCameraPosition.screenCapture,
+            SettingsSceneCameraPosition.screenCapture ->
+                container.encode("screenCaptureCameraId", screenCaptureCameraId)
             SettingsSceneCameraPosition.backTripleLowEnergy,
             SettingsSceneCameraPosition.backDualLowEnergy,
             SettingsSceneCameraPosition.backWideDualLowEnergy,
@@ -3548,8 +3611,9 @@ data class SettingsVideoSource(
         SettingsSceneCameraPosition.rtsp -> SettingsCameraId.Rtsp(rtspCameraId)
         SettingsSceneCameraPosition.whip -> SettingsCameraId.Whip(whipCameraId)
         SettingsSceneCameraPosition.whep -> SettingsCameraId.Whep(whepCameraId)
+        SettingsSceneCameraPosition.mobcam -> SettingsCameraId.Mobcam(mobcamCameraId)
         SettingsSceneCameraPosition.mediaPlayer -> SettingsCameraId.MediaPlayer(mediaPlayerCameraId)
-        SettingsSceneCameraPosition.screenCapture -> SettingsCameraId.ScreenCapture
+        SettingsSceneCameraPosition.screenCapture -> SettingsCameraId.ScreenCapture(screenCaptureCameraId)
         SettingsSceneCameraPosition.backTripleLowEnergy -> SettingsCameraId.BackTripleLowEnergy
         SettingsSceneCameraPosition.backDualLowEnergy -> SettingsCameraId.BackDualLowEnergy
         SettingsSceneCameraPosition.backWideDualLowEnergy -> SettingsCameraId.BackWideDualLowEnergy
@@ -3575,6 +3639,10 @@ data class SettingsVideoSource(
             copy(cameraPosition = SettingsSceneCameraPosition.whip, whipCameraId = settingsCameraId.id)
         is SettingsCameraId.Whep ->
             copy(cameraPosition = SettingsSceneCameraPosition.whep, whepCameraId = settingsCameraId.id)
+        is SettingsCameraId.Mobcam -> copy(
+            cameraPosition = SettingsSceneCameraPosition.mobcam,
+            mobcamCameraId = settingsCameraId.id,
+        )
         is SettingsCameraId.MediaPlayer -> copy(
             cameraPosition = SettingsSceneCameraPosition.mediaPlayer,
             mediaPlayerCameraId = settingsCameraId.id,
@@ -3584,7 +3652,10 @@ data class SettingsVideoSource(
             externalCameraId = settingsCameraId.id,
             externalCameraName = settingsCameraId.name,
         )
-        SettingsCameraId.ScreenCapture -> copy(cameraPosition = SettingsSceneCameraPosition.screenCapture)
+        is SettingsCameraId.ScreenCapture -> copy(
+            cameraPosition = SettingsSceneCameraPosition.screenCapture,
+            screenCaptureCameraId = settingsCameraId.id,
+        )
         SettingsCameraId.BackTripleLowEnergy ->
             copy(cameraPosition = SettingsSceneCameraPosition.backTripleLowEnergy)
         SettingsCameraId.BackDualLowEnergy ->
@@ -3611,6 +3682,20 @@ data class SettingsVideoSource(
         else -> null
     }
 
+    fun getBufferedCameraId(): UUID? = when (cameraPosition) {
+        SettingsSceneCameraPosition.rtmp -> rtmpCameraId
+        SettingsSceneCameraPosition.srtla -> srtlaCameraId
+        SettingsSceneCameraPosition.srtClient -> srtClientCameraId
+        SettingsSceneCameraPosition.rist -> ristCameraId
+        SettingsSceneCameraPosition.rtsp -> rtspCameraId
+        SettingsSceneCameraPosition.whip -> whipCameraId
+        SettingsSceneCameraPosition.whep -> whepCameraId
+        SettingsSceneCameraPosition.mobcam -> mobcamCameraId
+        SettingsSceneCameraPosition.mediaPlayer -> mediaPlayerCameraId
+        SettingsSceneCameraPosition.screenCapture -> screenCaptureCameraId
+        else -> null
+    }
+
     fun isNetwork(cameraId: UUID): Boolean = when (cameraPosition) {
         SettingsSceneCameraPosition.rtmp -> cameraId == rtmpCameraId
         SettingsSceneCameraPosition.srtla -> cameraId == srtlaCameraId
@@ -3619,6 +3704,7 @@ data class SettingsVideoSource(
         SettingsSceneCameraPosition.rtsp -> cameraId == rtspCameraId
         SettingsSceneCameraPosition.whip -> cameraId == whipCameraId
         SettingsSceneCameraPosition.whep -> cameraId == whepCameraId
+        SettingsSceneCameraPosition.mobcam -> cameraId == mobcamCameraId
         else -> false
     }
 }
@@ -3635,6 +3721,7 @@ class SettingsWidgetVideoSource(
     rotation: Double = 0.0,
     trackFaceEnabled: Boolean = false,
     trackFaceZoom: Double = 0.75,
+    faceEffectsEnabled: Boolean = false,
     mirror: Boolean = false,
     borderWidth: Double = 0.0,
     var borderColor: RgbColor = RgbColor(red = 0, green = 0, blue = 0)
@@ -3644,6 +3731,7 @@ class SettingsWidgetVideoSource(
     var rotation: Double by Published(rotation)
     var trackFaceEnabled: Boolean by Published(trackFaceEnabled)
     var trackFaceZoom: Double by Published(trackFaceZoom)
+    var faceEffectsEnabled: Boolean by Published(faceEffectsEnabled)
     var mirror: Boolean by Published(mirror)
     var borderWidth: Double by Published(borderWidth)
     var borderColorColor: Color by Published(borderColor.color())
@@ -3659,6 +3747,7 @@ class SettingsWidgetVideoSource(
         encode("rotation", rotation)
         encode("trackFaceEnabled", trackFaceEnabled)
         encode("trackFaceZoom", trackFaceZoom)
+        encode("faceEffectsEnabled", faceEffectsEnabled)
         encode("mirror", mirror)
         encode("borderWidth", borderWidth)
         encode("borderColor", borderColor)
@@ -3677,6 +3766,7 @@ class SettingsWidgetVideoSource(
             videoSource.rotation = container.decode("rotation", 0.0)
             videoSource.trackFaceEnabled = container.decode("trackFaceEnabled", false)
             videoSource.trackFaceZoom = container.decode("trackFaceZoom", 0.75)
+            videoSource.faceEffectsEnabled = container.decode("faceEffectsEnabled", false)
             videoSource.mirror = container.decode("mirror", false)
             videoSource.borderWidth = container.decode("borderWidth", 0.0)
             videoSource.borderColor = container.decode("borderColor", RgbColor(red = 0, green = 0, blue = 0))
@@ -3695,7 +3785,8 @@ class SettingsWidgetVideoSource(
         rotation = rotation,
         trackFaceEnabled = trackFaceEnabled,
         trackFaceZoom = 1.5 + (1 - trackFaceZoom) * 4,
-        mirror = mirror
+        mirror = mirror,
+        faceEffectsEnabled = faceEffectsEnabled
     )
 
     fun toCameraId(): SettingsCameraId = videoSource.toCameraId()
@@ -3913,7 +4004,7 @@ class SettingsWidgetGolfScoreboardPlayer(
     }
 
     companion object {
-        val defaultScores: List<Int> = List(18) { -1 }
+        private val defaultScores: List<Int> = List(18) { -1 }
 
         fun decode(container: JsonObject): SettingsWidgetGolfScoreboardPlayer {
             val player = SettingsWidgetGolfScoreboardPlayer()
@@ -3985,9 +4076,9 @@ class SettingsWidgetGolfScoreboard(
     }
 
     companion object {
-        const val defaultTitle = "⛳ Masters 2026"
-        val defaultPars: List<Int> = listOf(4, 4, 3, 4, 5, 4, 3, 4, 4, 4, 4, 3, 5, 4, 4, 3, 4, 5)
-        val defaultPlayers: List<SettingsWidgetGolfScoreboardPlayer> = listOf(
+        private const val defaultTitle = "⛳ Masters 2026"
+        private val defaultPars: List<Int> = listOf(4, 4, 3, 4, 5, 4, 3, 4, 4, 4, 4, 3, 5, 4, 4, 3, 4, 5)
+        private val defaultPlayers: List<SettingsWidgetGolfScoreboardPlayer> = listOf(
             SettingsWidgetGolfScoreboardPlayer(name = "Player 1"),
             SettingsWidgetGolfScoreboardPlayer(name = "Player 2")
         )
@@ -4074,7 +4165,7 @@ class SettingsWidgetGenericScoreboard(
 
     companion object {
         val baseName: String = localized("🇸🇪 Moblin")
-        const val baseTitle = "⚽️"
+        private const val baseTitle = "⚽️"
 
         fun decode(container: JsonObject): SettingsWidgetGenericScoreboard {
             val generic = SettingsWidgetGenericScoreboard()
@@ -4282,11 +4373,11 @@ class SettingsWidgetModularScoreboard(
 
     companion object {
         val baseName: String = localized("🇸🇪 Moblin")
-        const val baseTitle = "⚽️"
-        val baseHomeTextColor: RgbColor = RgbColor.white
-        val baseHomeBackgroundColor: RgbColor = RgbColor(red = 11, green = 16, blue = 172)
-        val baseAwayTextColor: RgbColor = RgbColor.white
-        val baseAwayBackgroundColor: RgbColor = RgbColor(red = 220, green = 38, blue = 38)
+        internal const val baseTitle = "⚽️"
+        private val baseHomeTextColor: RgbColor = RgbColor.white
+        private val baseHomeBackgroundColor: RgbColor = RgbColor(red = 11, green = 16, blue = 172)
+        private val baseAwayTextColor: RgbColor = RgbColor.white
+        private val baseAwayBackgroundColor: RgbColor = RgbColor(red = 220, green = 38, blue = 38)
 
         private fun createHomeTeam(): SettingsWidgetModularScoreboardTeam =
             SettingsWidgetModularScoreboardTeam(
@@ -4380,9 +4471,9 @@ class SettingsWidgetScoreboard(
     }
 
     companion object {
-        val baseTextColor: RgbColor = RgbColor.white
-        val basePrimaryBackgroundColor: RgbColor = RgbColor(red = 0x0B, green = 0x10, blue = 0xAC)
-        val baseSecondaryBackgroundColor: RgbColor = RgbColor(red = 0, green = 3, blue = 0x5B)
+        private val baseTextColor: RgbColor = RgbColor.white
+        private val basePrimaryBackgroundColor: RgbColor = RgbColor(red = 0x0B, green = 0x10, blue = 0xAC)
+        private val baseSecondaryBackgroundColor: RgbColor = RgbColor(red = 0, green = 3, blue = 0x5B)
 
         fun decode(container: JsonObject): SettingsWidgetScoreboard {
             val scoreboard = SettingsWidgetScoreboard()
@@ -4485,7 +4576,6 @@ enum class SettingsWidgetType(val rawValue: String) {
     @SerialName("Scoreboard") scoreboard("Scoreboard"),
     @SerialName("Wheel of luck") wheelOfLuck("Wheel of luck"),
     @SerialName("Bingo card") bingoCard("Bingo card"),
-    @SerialName("Crop") crop("Crop"),
     @SerialName("Pomodoro timer") pomodoroTimer("Pomodoro timer");
 
     override fun toString(): String = when (this) {
@@ -4506,7 +4596,6 @@ enum class SettingsWidgetType(val rawValue: String) {
         scoreboard -> localized("Scoreboard")
         wheelOfLuck -> localized("Wheel of luck")
         bingoCard -> localized("Bingo card")
-        crop -> localized("Crop")
         pomodoroTimer -> localized("Pomodoro timer")
     }
 
@@ -4514,7 +4603,6 @@ enum class SettingsWidgetType(val rawValue: String) {
         image -> "photo"
         browser -> "globe"
         text -> "textformat"
-        crop -> "crop"
         map -> "map"
         snapshot -> "camera.aperture"
         chat -> "message"
@@ -4556,7 +4644,6 @@ enum class SettingsWidgetType(val rawValue: String) {
         scoreboard -> localized(
             "A scoreboard widget shows a sports scoreboard, controlled with an Apple Watch."
         )
-        crop -> localized("A crop widget shows parts of a browser widget.")
         wheelOfLuck -> localized("A wheel of luck widget shows a wheel of luck that you can spin.")
         bingoCard -> localized("A bingo card widget shows an interactive bingo card.")
         pomodoroTimer -> localized("A Pomodoro timer widget shows a focus and break timer.")
@@ -4567,6 +4654,27 @@ enum class SettingsWidgetType(val rawValue: String) {
             entries.firstOrNull { it.rawValue == rawValue }
     }
 }
+
+@Serializable
+enum class SettingsSceneMicMode(val rawValue: String) {
+    @SerialName("Auto") auto("Auto"),
+    @SerialName("On") on("On"),
+    @SerialName("Off") off("Off");
+
+    override fun toString(): String = when (this) {
+        auto -> localized("Auto")
+        on -> localized("On")
+        off -> localized("Off")
+    }
+
+    companion object {
+        fun fromRawValue(rawValue: String): SettingsSceneMicMode? =
+            entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+fun isDefaultSceneMicMode(micId: String, mode: SettingsSceneMicMode): Boolean =
+    mode == SettingsSceneMicMode.auto || (micId == builtInSceneMicId && mode == SettingsSceneMicMode.on)
 
 @Serializable(with = SettingsScene.Serializer::class)
 class SettingsScene(
@@ -4579,8 +4687,12 @@ class SettingsScene(
     videoStabilizationMode: SettingsVideoStabilizationMode = SettingsVideoStabilizationMode.off,
     overrideVideoStabilizationMode: Boolean = false,
     fillFrame: Boolean = false,
+    faceEffectsEnabled: Boolean = true,
     overrideMic: Boolean = false,
     micId: String = "",
+    overrideBuiltInMic: Boolean = false,
+    builtInMicId: String = "",
+    micModes: Map<String, SettingsSceneMicMode> = emptyMap(),
     quickSwitchGroup: Int? = null,
     mirror: Boolean = false,
     var backgroundColor: RgbColor = defaultSegmentedPickerSelectedColor
@@ -4593,8 +4705,12 @@ class SettingsScene(
     var videoStabilizationMode: SettingsVideoStabilizationMode by Published(videoStabilizationMode)
     var overrideVideoStabilizationMode: Boolean by Published(overrideVideoStabilizationMode)
     var fillFrame: Boolean by Published(fillFrame)
+    var faceEffectsEnabled: Boolean by Published(faceEffectsEnabled)
     var overrideMic: Boolean by Published(overrideMic)
     var micId: String by Published(micId)
+    var overrideBuiltInMic: Boolean by Published(overrideBuiltInMic)
+    var builtInMicId: String by Published(builtInMicId)
+    var micModes: MutableMap<String, SettingsSceneMicMode> by PublishedMap(micModes)
     var quickSwitchGroup: Int? by Published(quickSwitchGroup)
     var mirror: Boolean by Published(mirror)
     var backgroundColorColor: Color by Published(defaultSegmentedPickerSelectedColor.color())
@@ -4613,8 +4729,12 @@ class SettingsScene(
         encode("videoStabilizationMode", videoStabilizationMode)
         encode("overrideVideoStabilizationMode", overrideVideoStabilizationMode)
         encode("fillFrame", fillFrame)
+        encode("faceEffectsEnabled", faceEffectsEnabled)
         encode("overrideMic", overrideMic)
         encode("micId", micId)
+        encode("overrideBuiltInMic", overrideBuiltInMic)
+        encode("builtInMicId", builtInMicId)
+        encode("micModes", micModes, MapSerializer(String.serializer(), SettingsSceneMicMode.serializer()))
         encode("quickSwitchGroup", quickSwitchGroup)
         encode("mirror", mirror)
         encode("backgroundColor", backgroundColor)
@@ -4638,8 +4758,16 @@ class SettingsScene(
             )
             scene.overrideVideoStabilizationMode = container.decode("overrideVideoStabilizationMode", false)
             scene.fillFrame = container.decode("fillFrame", false)
+            scene.faceEffectsEnabled = container.decode("faceEffectsEnabled", true)
             scene.overrideMic = container.decode("overrideMic", false)
             scene.micId = container.decode("micId", "")
+            scene.overrideBuiltInMic = container.decode("overrideBuiltInMic", false)
+            scene.builtInMicId = container.decode("builtInMicId", "")
+            scene.micModes = container.decode(
+                "micModes",
+                MapSerializer(String.serializer(), SettingsSceneMicMode.serializer()),
+                emptyMap<String, SettingsSceneMicMode>()
+            ).toMutableMap()
             scene.quickSwitchGroup = container.decode<Int?>("quickSwitchGroup", null)
             scene.mirror = container.decode("mirror", false)
             scene.backgroundColor = container.decode(
@@ -4670,8 +4798,12 @@ class SettingsScene(
         new.videoStabilizationMode = videoStabilizationMode
         new.overrideVideoStabilizationMode = overrideVideoStabilizationMode
         new.fillFrame = fillFrame
+        new.faceEffectsEnabled = faceEffectsEnabled
         new.overrideMic = overrideMic
         new.micId = micId
+        new.overrideBuiltInMic = overrideBuiltInMic
+        new.builtInMicId = builtInMicId
+        new.micModes = micModes.toMutableMap()
         new.quickSwitchGroup = quickSwitchGroup
         new.mirror = mirror
         new.backgroundColor = backgroundColor
@@ -4683,6 +4815,18 @@ class SettingsScene(
 
     fun updateCameraId(settingsCameraId: SettingsCameraId) {
         videoSource = videoSource.updatingCameraId(settingsCameraId)
+    }
+
+    fun getMicMode(mic: SettingsMicsMic): SettingsSceneMicMode =
+        micModes[mic.sceneMicId()] ?: SettingsSceneMicMode.auto
+
+    fun setMicMode(mic: SettingsMicsMic, mode: SettingsSceneMicMode) {
+        val micId = mic.sceneMicId()
+        if (isDefaultSceneMicMode(micId, mode)) {
+            micModes.remove(micId)
+        } else {
+            micModes[micId] = mode
+        }
     }
 }
 

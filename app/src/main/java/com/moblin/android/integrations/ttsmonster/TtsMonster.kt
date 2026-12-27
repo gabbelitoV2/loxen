@@ -53,7 +53,7 @@ data class TtsMonsterVoice(
 @Serializable
 data class TtsMonsterVoicesResponse(
     @SerialName("voices") val voices: List<TtsMonsterVoice>,
-    @SerialName("customVoices") val customVoices: List<TtsMonsterVoice>,
+    @SerialName("customVoices") private val customVoices: List<TtsMonsterVoice>,
 ) {
     fun allVoices(): List<TtsMonsterVoice> {
         return customVoices + voices

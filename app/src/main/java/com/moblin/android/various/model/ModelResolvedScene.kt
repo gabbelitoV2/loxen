@@ -10,8 +10,9 @@ data class ResolvedSceneWidget(
     val scene: SettingsScene,
     val sceneWidget: SettingsSceneWidget,
     val widget: SettingsWidget,
+    val parentSceneWidget: SettingsSceneWidget?,
     val parentsEnabled: Boolean,
-    val first: Boolean,
+    var front: Boolean = false,
     val remote: Boolean,
 ) {
     val id: UUID
@@ -21,17 +22,16 @@ data class ResolvedSceneWidget(
         get() = parentsEnabled && widget.enabled
 
     val drawn: Boolean
-        get() = first && enabled
+        get() = front && enabled
+}
+
+fun isSceneWidgetShowing(widget: SettingsWidget, scene: SettingsScene): Boolean {
+    return widget.type == SettingsWidgetType.scene && widget.scene.sceneId == scene.id
 }
 
 data class ResolvedScene(
     val widgets: MutableList<ResolvedSceneWidget> = mutableListOf(),
-    val sceneIds: MutableSet<UUID> = mutableSetOf(),
 ) {
-    fun firstWidgets(): List<ResolvedSceneWidget> {
-        return widgets.filter { it.first }
-    }
-
     fun drawnWidgets(): List<ResolvedSceneWidget> {
         return widgets.filter { it.drawn }
     }
@@ -40,22 +40,46 @@ data class ResolvedScene(
         return widgets.filter { it.drawn && !it.remote }
     }
 
-    fun duplicatedWidgetCounts(): Map<UUID, Int> {
-        val counts = mutableMapOf<UUID, Int>()
-        for (widget in widgets) {
-            if (widget.first) {
+    fun showsScene(scene: SettingsScene): Boolean {
+        return widgets.any { it.enabled && isSceneWidgetShowing(it.widget, scene) }
+    }
+
+    fun uniqueSceneWidgets(): List<ResolvedSceneWidget> {
+        fun rank(resolved: ResolvedSceneWidget): Int {
+            return when {
+                resolved.front -> 2
+                resolved.parentsEnabled -> 1
+                else -> 0
+            }
+        }
+        val bestIndexes: MutableMap<UUID, Int> = mutableMapOf()
+        for ((index, resolved) in widgets.withIndex()) {
+            val bestIndex = bestIndexes[resolved.sceneWidget.id]
+            if (bestIndex != null && rank(widgets[bestIndex]) >= rank(resolved)) {
                 continue
             }
-            counts[widget.widget.id] = (counts[widget.widget.id] ?: 0) + 1
+            bestIndexes[resolved.sceneWidget.id] = index
         }
-        return counts
+        return widgets.indices
+            .filter { bestIndexes[widgets[it].sceneWidget.id] == it }
+            .map { widgets[it] }
     }
-}
 
-internal sealed class SceneWidgetsChange {
-    class Add(val sceneId: UUID, val widgetId: UUID) : SceneWidgetsChange()
-
-    class SetScene(val widgetId: UUID, val sceneId: UUID) : SceneWidgetsChange()
+    internal fun markFrontWidgets() {
+        val frontIndexes: MutableMap<UUID, Int> = mutableMapOf()
+        for ((index, resolved) in widgets.withIndex()) {
+            val frontIndex = frontIndexes[resolved.widget.id]
+            if (frontIndex != null &&
+                widgets[frontIndex].parentsEnabled && !resolved.parentsEnabled
+            ) {
+                continue
+            }
+            frontIndexes[resolved.widget.id] = index
+        }
+        for (index in widgets.indices) {
+            widgets[index].front = frontIndexes[widgets[index].widget.id] == index
+        }
+    }
 }
 
 private data class SceneResolveKey(
@@ -65,7 +89,7 @@ private data class SceneResolveKey(
 )
 
 class SceneResolver(
-    private val scenes: List<SettingsScene>,
+    scenes: List<SettingsScene>,
     private val widgets: List<SettingsWidget>,
     private val remoteWidgetId: UUID? = null,
 ) {
@@ -80,67 +104,25 @@ class SceneResolver(
     ): ResolvedScene {
         val key = SceneResolveKey(scene.id, includeRemote, includeDisabledSceneWidgets)
         resolved[key]?.let { return it }
-        val result = resolve(
-            scene,
-            if (includeRemote) remoteWidgetId else null,
-            includeDisabledSceneWidgets,
-            null,
-        )
-        resolved[key] = result
-        return result
+        val walk = SceneWalk(includeDisabledSceneWidgets)
+        walk.visited.add(SceneVisit(scene.id, true, false))
+        if (includeRemote) {
+            val remoteId = remoteWidgetId
+            if (remoteId != null) {
+                walk.visit(scene, listOf(SettingsSceneWidget(widgetId = remoteId)), null, true, true, this)
+            }
+        }
+        walk.visit(scene, scene.widgets, null, true, false, this)
+        walk.resolved.widgets.reverse()
+        walk.resolved.markFrontWidgets()
+        resolved[key] = walk.resolved
+        return walk.resolved
     }
 
     fun addableWidgets(scene: SettingsScene): List<SettingsWidget> {
-        val before = resolveAllScenes()
-        return widgets.filter { widget ->
-            !introducesDuplicatedWidgets(SceneWidgetsChange.Add(scene.id, widget.id), before)
-        }
-    }
-
-    fun selectableScenes(widget: SettingsWidget): List<SettingsScene> {
-        val before = resolveAllScenes()
-        return scenes.filter { scene ->
-            !introducesDuplicatedWidgets(SceneWidgetsChange.SetScene(widget.id, scene.id), before)
-        }
-    }
-
-    private fun resolveAllScenes(): List<ResolvedScene> {
-        return scenes.map { resolve(it, null, true, null) }
-    }
-
-    private fun introducesDuplicatedWidgets(
-        change: SceneWidgetsChange,
-        before: List<ResolvedScene>,
-    ): Boolean {
-        return scenes.zip(before).any { (scene, beforeScene) ->
-            val relevant = when (change) {
-                is SceneWidgetsChange.Add -> beforeScene.sceneIds.contains(change.sceneId)
-                is SceneWidgetsChange.SetScene ->
-                    beforeScene.widgets.any { it.widget.id == change.widgetId }
-            }
-            if (!relevant) {
-                return@any false
-            }
-            val beforeCounts = beforeScene.duplicatedWidgetCounts()
-            resolve(scene, null, true, change).duplicatedWidgetCounts().any { (widgetId, count) ->
-                count > (beforeCounts[widgetId] ?: 0)
-            }
-        }
-    }
-
-    private fun resolve(
-        scene: SettingsScene,
-        remoteWidgetId: UUID?,
-        includeDisabledSceneWidgets: Boolean,
-        change: SceneWidgetsChange?,
-    ): ResolvedScene {
-        val walk = SceneWalk(includeDisabledSceneWidgets, change)
-        walk.resolved.sceneIds.add(scene.id)
-        walk.visit(scene, sceneWidgets(scene, change), true, false, this)
-        if (remoteWidgetId != null) {
-            walk.visit(scene, listOf(SettingsSceneWidget(widgetId = remoteWidgetId)), true, true, this)
-        }
-        return walk.resolved
+        val widgetIds = scene.widgets.map { it.widgetId }.toSet()
+        return widgets
+            .filter { !widgetIds.contains(it.id) && !isSceneWidgetShowing(it, scene) }
     }
 
     internal fun findScene(id: UUID): SettingsScene? {
@@ -150,59 +132,51 @@ class SceneResolver(
     internal fun findWidget(id: UUID): SettingsWidget? {
         return widgetsById[id]
     }
-
-    internal fun sceneWidgets(scene: SettingsScene, change: SceneWidgetsChange?): List<SettingsSceneWidget> {
-        if (change is SceneWidgetsChange.Add && change.sceneId == scene.id) {
-            return scene.widgets + SettingsSceneWidget(widgetId = change.widgetId)
-        }
-        return scene.widgets
-    }
 }
+
+private data class SceneVisit(
+    val sceneId: UUID,
+    val enabled: Boolean,
+    val remote: Boolean,
+)
 
 private data class SceneWalk(
     private val includeDisabledSceneWidgets: Boolean,
-    private val change: SceneWidgetsChange?,
 ) {
     var resolved: ResolvedScene = ResolvedScene()
-    var widgetIds: MutableSet<UUID> = mutableSetOf()
+    var visited: MutableSet<SceneVisit> = mutableSetOf()
 
     fun visit(
         scene: SettingsScene,
         sceneWidgets: List<SettingsSceneWidget>,
+        parentSceneWidget: SettingsSceneWidget?,
         parentsEnabled: Boolean,
         remote: Boolean,
         resolver: SceneResolver,
     ) {
-        for (sceneWidget in sceneWidgets) {
+        for (sceneWidget in sceneWidgets.reversed()) {
             val widget = resolver.findWidget(sceneWidget.widgetId) ?: continue
+            val enabled = parentsEnabled && widget.enabled
+            if (widget.type == SettingsWidgetType.scene &&
+                (widget.enabled || includeDisabledSceneWidgets)
+            ) {
+                val nestedSceneId = widget.scene.sceneId
+                val nestedScene = nestedSceneId?.let { resolver.findScene(it) }
+                if (nestedScene != null &&
+                    visited.add(SceneVisit(nestedScene.id, enabled, remote))
+                ) {
+                    visit(nestedScene, nestedScene.widgets, sceneWidget, enabled, remote, resolver)
+                }
+            }
             resolved.widgets.add(
                 ResolvedSceneWidget(
                     scene = scene,
                     sceneWidget = sceneWidget,
                     widget = widget,
+                    parentSceneWidget = parentSceneWidget,
                     parentsEnabled = parentsEnabled,
-                    first = widgetIds.add(widget.id),
                     remote = remote,
                 )
-            )
-            if (widget.type != SettingsWidgetType.scene || !(widget.enabled || includeDisabledSceneWidgets)) {
-                continue
-            }
-            var nestedSceneId: UUID? = widget.scene.sceneId
-            if (change is SceneWidgetsChange.SetScene && change.widgetId == widget.id) {
-                nestedSceneId = change.sceneId
-            }
-            val resolvedNestedSceneId = nestedSceneId ?: continue
-            val nestedScene = resolver.findScene(resolvedNestedSceneId) ?: continue
-            if (!resolved.sceneIds.add(nestedScene.id)) {
-                continue
-            }
-            visit(
-                nestedScene,
-                resolver.sceneWidgets(nestedScene, change),
-                parentsEnabled && widget.enabled,
-                remote,
-                resolver,
             )
         }
     }
@@ -243,8 +217,4 @@ fun Model.drawnWidgetsInSelectedScene(): List<SettingsWidget> {
 
 fun Model.addableWidgets(scene: SettingsScene): List<SettingsWidget> {
     return SceneResolver(scenes = database.scenes, widgets = database.widgets).addableWidgets(scene = scene)
-}
-
-fun Model.selectableScenes(widget: SettingsWidget): List<SettingsScene> {
-    return SceneResolver(scenes = database.scenes, widgets = database.widgets).selectableScenes(widget = widget)
 }

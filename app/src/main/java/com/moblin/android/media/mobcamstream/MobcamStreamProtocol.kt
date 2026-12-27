@@ -2,11 +2,13 @@ package com.moblin.android.media.mobcamstream
 
 import com.moblin.android.media.haishinkit.util.ByteReader
 import com.moblin.android.media.haishinkit.util.ByteWriter
+import com.moblin.android.platform.codable.codableJson
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 val mobcamStreamProtocolVersion: UByte = 1u
+private const val mobcamStreamMaximumMessageSize = 100 * 1024 * 1024
 
 enum class MobcamStreamMessageType(val rawValue: UByte) {
     hostHello(0x01u),
@@ -46,8 +48,14 @@ sealed class MobcamStreamProtocolError(message: String) : Exception(message) {
     class UnsupportedVersion(val version: UByte) :
         MobcamStreamProtocolError("Unsupported version: $version")
 
-    class UnknownMessageType(val type: UByte) :
-        MobcamStreamProtocolError("Unknown message type: $type")
+    class UnknownVideoCodec(val codec: UByte) :
+        MobcamStreamProtocolError("Unknown video codec: $codec")
+
+    class UnknownAudioCodec(val codec: UByte) :
+        MobcamStreamProtocolError("Unknown audio codec: $codec")
+
+    class MessageTooBig(val length: Int) :
+        MobcamStreamProtocolError("Message too big: $length")
 }
 
 @Serializable
@@ -90,6 +98,96 @@ fun packMobcamStreamDeviceHello(info: MobcamStreamDeviceInfo): ByteArray {
     writer.writeUInt32(encoded.size.toUInt())
     writer.writeBytes(encoded)
     return writer.data
+}
+
+fun unpackMobcamStreamDeviceHello(payload: ByteArray): MobcamStreamDeviceInfo {
+    val reader = ByteReader(payload)
+    val version = reader.readUInt8()
+    if (version != mobcamStreamProtocolVersion) {
+        throw MobcamStreamProtocolError.UnsupportedVersion(version)
+    }
+    val length = reader.readUInt32().toInt()
+    return codableJson.decodeFromString(
+        MobcamStreamDeviceInfo.serializer(),
+        reader.readBytes(length).decodeToString(),
+    )
+}
+
+data class MobcamStreamVideoConfig(
+    val codec: MobcamStreamVideoCodec,
+    val width: UShort,
+    val height: UShort,
+    val configurationRecord: ByteArray,
+)
+
+fun unpackMobcamStreamVideoConfig(payload: ByteArray): MobcamStreamVideoConfig {
+    val reader = ByteReader(payload)
+    val codecValue = reader.readUInt8()
+    val codec = MobcamStreamVideoCodec.fromRawValue(codecValue)
+        ?: throw MobcamStreamProtocolError.UnknownVideoCodec(codecValue)
+    val width = reader.readUInt16()
+    val height = reader.readUInt16()
+    val length = reader.readUInt32().toInt()
+    return MobcamStreamVideoConfig(
+        codec = codec,
+        width = width,
+        height = height,
+        configurationRecord = reader.readBytes(length),
+    )
+}
+
+data class MobcamStreamVideoFrame(
+    val presentationTimeStamp: ULong,
+    val isSync: Boolean,
+    val units: ByteArray,
+)
+
+fun unpackMobcamStreamVideoFrame(payload: ByteArray): MobcamStreamVideoFrame {
+    val reader = ByteReader(payload)
+    val presentationTimeStamp = reader.readUInt64()
+    val flags = reader.readUInt8()
+    return MobcamStreamVideoFrame(
+        presentationTimeStamp = presentationTimeStamp,
+        isSync = (flags.toInt() and 1) == 1,
+        units = reader.readBytes(reader.bytesAvailable),
+    )
+}
+
+data class MobcamStreamAudioConfig(
+    val codec: MobcamStreamAudioCodec,
+    val sampleRate: UInt,
+    val channels: UByte,
+    val configurationRecord: ByteArray,
+)
+
+fun unpackMobcamStreamAudioConfig(payload: ByteArray): MobcamStreamAudioConfig {
+    val reader = ByteReader(payload)
+    val codecValue = reader.readUInt8()
+    val codec = MobcamStreamAudioCodec.fromRawValue(codecValue)
+        ?: throw MobcamStreamProtocolError.UnknownAudioCodec(codecValue)
+    val sampleRate = reader.readUInt32()
+    val channels = reader.readUInt8()
+    val length = reader.readUInt32().toInt()
+    return MobcamStreamAudioConfig(
+        codec = codec,
+        sampleRate = sampleRate,
+        channels = channels,
+        configurationRecord = reader.readBytes(length),
+    )
+}
+
+data class MobcamStreamAudioFrame(
+    val presentationTimeStamp: ULong,
+    val unit: ByteArray,
+)
+
+fun unpackMobcamStreamAudioFrame(payload: ByteArray): MobcamStreamAudioFrame {
+    val reader = ByteReader(payload)
+    val presentationTimeStamp = reader.readUInt64()
+    return MobcamStreamAudioFrame(
+        presentationTimeStamp = presentationTimeStamp,
+        unit = reader.readBytes(reader.bytesAvailable),
+    )
 }
 
 fun packMobcamStreamVideoConfig(
@@ -167,19 +265,24 @@ class MobcamStreamMessageReader {
     }
 
     fun read(): Pair<MobcamStreamMessageType, ByteArray>? {
-        if (buffer.size < 5) {
-            return null
+        while (buffer.size >= 5) {
+            val reader = ByteReader(buffer)
+            val rawType = reader.readUInt8()
+            val lengthValue = reader.readUInt32()
+            if (lengthValue > mobcamStreamMaximumMessageSize.toUInt()) {
+                throw MobcamStreamProtocolError.MessageTooBig(lengthValue.toInt())
+            }
+            val length = lengthValue.toInt()
+            if (reader.bytesAvailable < length) {
+                return null
+            }
+            val payload = reader.readBytes(length)
+            buffer = buffer.copyOfRange(reader.position, buffer.size)
+            val type = MobcamStreamMessageType.fromRawValue(rawType)
+            if (type != null) {
+                return type to payload
+            }
         }
-        val reader = ByteReader(buffer)
-        val rawType = reader.readUInt8()
-        val type = MobcamStreamMessageType.fromRawValue(rawType)
-            ?: throw MobcamStreamProtocolError.UnknownMessageType(rawType)
-        val length = reader.readUInt32().toInt()
-        if (reader.bytesAvailable < length) {
-            return null
-        }
-        val payload = reader.readBytes(length)
-        buffer = buffer.copyOfRange(reader.position, buffer.size)
-        return type to payload
+        return null
     }
 }

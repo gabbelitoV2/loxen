@@ -88,7 +88,7 @@ fun Model.setCurrentWorkoutDevice(device: SettingsWorkoutDevice) {
     statusTopRight.workoutDeviceState.value = getWorkoutDeviceState(device = device)
 }
 
-fun Model.getWorkoutDeviceState(device: SettingsWorkoutDevice): WorkoutDeviceState {
+private fun Model.getWorkoutDeviceState(device: SettingsWorkoutDevice): WorkoutDeviceState {
     return workoutDevices[device.id]?.getState() ?: WorkoutDeviceState.disconnected
 }
 

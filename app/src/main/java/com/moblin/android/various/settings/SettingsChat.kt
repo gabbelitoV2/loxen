@@ -27,6 +27,10 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonObject
 
+private fun isSameUsername(first: String?, second: String): Boolean {
+    return first?.equals(second, ignoreCase = true) == true
+}
+
 @Serializable(with = SettingsChatFilter.Serializer::class)
 class SettingsChatFilter {
     var id: UUID = UUID.randomUUID()
@@ -45,7 +49,7 @@ class SettingsChatFilter {
         if (!enabled) {
             return false
         }
-        if (this.user.isNotEmpty() && user != this.user) {
+        if (this.user.isNotEmpty() && !isSameUsername(user, this.user)) {
             return false
         }
         val segmentsIterator = segments.iterator()
@@ -229,6 +233,34 @@ class SettingsChatBotPermissions {
         encode("vibrate", vibrate)
     }
 
+    fun all(): List<SettingsChatBotPermissionsCommand> {
+        return listOf(
+            tts,
+            fix,
+            map,
+            alert,
+            fax,
+            snapshot,
+            filter,
+            zoom,
+            tesla,
+            audio,
+            reaction,
+            scene,
+            stream,
+            widget,
+            location,
+            ai,
+            twitch,
+            gimbal,
+            macro,
+            send,
+            music,
+            torch,
+            vibrate,
+        )
+    }
+
     companion object {
         fun decode(container: JsonObject): SettingsChatBotPermissions {
             val serializer = SettingsChatBotPermissionsCommand.serializer()
@@ -278,6 +310,7 @@ class SettingsChatBotAlias {
     var replacement: String by Published("!moblin")
 
     fun encode(): JsonObject = encodeContainer {
+        encode("id", id)
         encode("alias", alias)
         encode("replacement", replacement)
     }
@@ -285,6 +318,7 @@ class SettingsChatBotAlias {
     companion object {
         fun decode(container: JsonObject): SettingsChatBotAlias {
             val alias = SettingsChatBotAlias()
+            alias.id = container.decode("id", UUID.randomUUID())
             alias.alias = container.decode("alias", "")
             alias.replacement = container.decode("replacement", "")
             return alias
@@ -580,6 +614,10 @@ class SettingsChatNickname {
         encode("nickname", nickname)
     }
 
+    fun isMatching(user: String): Boolean {
+        return isSameUsername(user, this.user)
+    }
+
     companion object {
         fun decode(container: JsonObject): SettingsChatNickname {
             val nickname = SettingsChatNickname()
@@ -606,7 +644,7 @@ class SettingsChatNicknames {
     }
 
     fun getNickname(user: String): String? {
-        return nicknames.firstOrNull { it.user == user }?.nickname
+        return nicknames.firstOrNull { it.isMatching(user) }?.nickname
     }
 
     companion object {
@@ -885,8 +923,8 @@ class SettingsElevenLabs {
 @Serializable(with = SettingsChat.Serializer::class)
 class SettingsChat {
     companion object {
-        const val defaultBigGifScale: Float = 2.0f
-        const val defaultActivityFeedHeight: Double = 0.2
+        private const val defaultBigGifScale: Float = 2.0f
+        private const val defaultActivityFeedHeight: Double = 0.2
 
         fun decode(container: JsonObject): SettingsChat {
             val chat = SettingsChat()
@@ -1151,6 +1189,20 @@ class SettingsChat {
         encode("sharedChatIcons", sharedChatIcons)
         encode("bigGifScale", bigGifScale)
         encode("compactEvents", compactEvents)
+    }
+
+    fun removeSecrets() {
+        ttsMonster.apiToken = ""
+        elevenLabs.apiKey = ""
+        botCommandAi.baseUrl = ""
+        botCommandAi.apiKey = ""
+    }
+
+    fun keepSecrets(from: SettingsChat) {
+        ttsMonster.apiToken = from.ttsMonster.apiToken
+        elevenLabs.apiKey = from.elevenLabs.apiKey
+        botCommandAi.baseUrl = from.botCommandAi.baseUrl
+        botCommandAi.apiKey = from.botCommandAi.apiKey
     }
 
     object Serializer : KSerializer<SettingsChat> by JsonObjectSerializer(

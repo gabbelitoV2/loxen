@@ -367,7 +367,7 @@ private class Badges {
         return badges[badgeId]
     }
 
-    fun tryFetch() {
+    private fun tryFetch() {
         startTryFetchAgainTimer()
         TwitchApi(accessToken).getGlobalChatBadges { data ->
             if (data == null) {
@@ -420,7 +420,7 @@ class Cheermotes {
         stopTryFetchAgainTimer()
     }
 
-    fun tryFetch() {
+    private fun tryFetch() {
         startTryFetchAgainTimer()
         TwitchApi(accessToken).getCheermotes(channelId) { datas ->
             if (datas == null) {
@@ -545,7 +545,7 @@ class TwitchChat(private val delegate: TwitchChatDelegate?) : WebSocketClientDel
         webSocket.stop()
     }
 
-    fun createSegmentsNoTwitchEmotes(text: String, bits: String?): List<ChatPostSegment> {
+    private fun createSegmentsNoTwitchEmotes(text: String, bits: String?): List<ChatPostSegment> {
         return createSegments(text = text, fragments = emptyList(), bits = bits)
     }
 

@@ -51,7 +51,7 @@ fun Model.loadWebBrowserUrl() {
     (webBrowser as? WebView)?.loadUrl(url)
 }
 
-fun Model.loadWebBrowserHome() {
+private fun Model.loadWebBrowserHome() {
     webBrowserUrl.value = database.webBrowser.home
     loadWebBrowserUrl()
 }

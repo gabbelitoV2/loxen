@@ -85,7 +85,7 @@ class SettingsGimbal {
     }
 
     companion object {
-        const val zoomSpeedDefault: Float = 50f
+        internal const val zoomSpeedDefault: Float = 50f
 
         fun decode(container: JsonObject): SettingsGimbal {
             val gimbal = SettingsGimbal()

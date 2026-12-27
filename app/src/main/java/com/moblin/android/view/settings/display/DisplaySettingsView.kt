@@ -238,7 +238,6 @@ fun DisplaySettingsView(
     database: Database,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
-    val showAllSettings = database.showAllSettings
     val lowBitrateWarning = binding({ database.lowBitrateWarning }) { database.lowBitrateWarning = it }
     val startStopRecordingConfirmations = binding({ database.startStopRecordingConfirmations }) {
         database.startStopRecordingConfirmations = it
@@ -280,14 +279,12 @@ fun DisplaySettingsView(
             }
         }
         Section(header = "General") {
-            if (showAllSettings) {
-                ExternalDisplayContentView(model = model, database = database)
-                NavigationLink("Network interface names") {
-                    LocalOverlaysNetworkInterfaceNamesSettingsView(model = model, database = database)
-                }
-                Toggle("Low bitrate warning", isOn = lowBitrateWarning)
-                Toggle("Recording confirmations", isOn = startStopRecordingConfirmations)
+            ExternalDisplayContentView(model = model, database = database)
+            NavigationLink("Network interface names") {
+                LocalOverlaysNetworkInterfaceNamesSettingsView(model = model, database = database)
             }
+            Toggle("Low bitrate warning", isOn = lowBitrateWarning)
+            Toggle("Recording confirmations", isOn = startStopRecordingConfirmations)
         }
         Section(footerContent = {
             Column {
@@ -315,29 +312,27 @@ fun DisplaySettingsView(
                 Toggle("Auto rotate to portrait", isOn = autoRotateToPortrait)
             }
         }
-        if (showAllSettings) {
-            if (!isMac()) {
-                Section(footerContent = {
-                    Column {
-                        Text(text = localized("Useful when using an external camera and a portrait phone holder."))
-                        Text(text = "")
-                        Text(text = "To stream in portrait, enable Settings → Streams → ${stream.name} → Portrait.")
-                    }
-                }) {
-                    Toggle("Portrait", isOn = portrait)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(text = localized("Video position"))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        FormSlider(
-                            value = portraitVideoOffsetFromTop.toFloat(),
-                            onValueChange = {
-                                model.portraitVideoOffsetFromTop.value = it.toDouble()
-                                database.portraitVideoOffsetFromTop = it.toDouble()
-                            },
-                            valueRange = 0f..1f,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
+        if (!isMac()) {
+            Section(footerContent = {
+                Column {
+                    Text(text = localized("Useful when using an external camera and a portrait phone holder."))
+                    Text(text = "")
+                    Text(text = "To stream in portrait, enable Settings → Streams → ${stream.name} → Portrait.")
+                }
+            }) {
+                Toggle("Portrait", isOn = portrait)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(text = localized("Video position"))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    FormSlider(
+                        value = portraitVideoOffsetFromTop.toFloat(),
+                        onValueChange = {
+                            model.portraitVideoOffsetFromTop.value = it.toDouble()
+                            database.portraitVideoOffsetFromTop = it.toDouble()
+                        },
+                        valueRange = 0f..1f,
+                        modifier = Modifier.weight(1f),
+                    )
                 }
             }
         }

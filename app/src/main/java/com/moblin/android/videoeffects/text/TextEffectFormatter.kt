@@ -79,15 +79,15 @@ class TextEffectFormatter {
     var ratings: List<Int>
     var subtitles: MutableMap<String?, Subtitles> = mutableMapOf()
     var lapTimes: List<List<Double>>
-    var timerIndex = 0
-    var stopwatchIndex = 0
-    var checkboxIndex = 0
-    var ratingIndex = 0
-    var lapTimesIndex = 0
+    private var timerIndex = 0
+    private var stopwatchIndex = 0
+    private var checkboxIndex = 0
+    private var ratingIndex = 0
+    private var lapTimesIndex = 0
     var lines: MutableList<TextEffectLine> = mutableListOf()
     var parts: MutableList<TextEffectPart> = mutableListOf()
-    var lineId = 0
-    var partId = 0
+    private var lineId = 0
+    private var partId = 0
 
     constructor(
         formatParts: List<TextFormatPart>,

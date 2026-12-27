@@ -6,20 +6,17 @@ import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.PickerStyle
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.various.settings.SettingsWidgetScene
 import java.util.UUID
 import com.moblin.android.localized
 import com.moblin.android.various.model.resetSelectedScene
-import com.moblin.android.various.model.selectableScenes
 
 @Composable
 fun WidgetSceneSettingsView(
     model: Model = LocalModel.current,
-    widget: SettingsWidget,
     scene: SettingsWidgetScene,
 ) {
-    val scenes = model.selectableScenes(widget = widget)
+    val scenes = model.database.scenes
     Section(header = localized("Scene")) {
         Picker(
             title = "",

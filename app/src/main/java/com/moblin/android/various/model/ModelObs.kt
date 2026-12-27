@@ -136,7 +136,7 @@ fun Model.isObsConnected(): Boolean {
     return obsWebSocket?.isConnected() ?: false
 }
 
-fun Model.obsConnectionErrorMessage(): String {
+private fun Model.obsConnectionErrorMessage(): String {
     return obsWebSocket?.connectionErrorMessage ?: ""
 }
 
@@ -157,7 +157,7 @@ fun Model.listObsScenes(updateAudioInputs: Boolean = false) {
     )
 }
 
-fun Model.updateObsMediaInputs(sceneName: String) {
+private fun Model.updateObsMediaInputs(sceneName: String) {
     obsWebSocket?.getSceneItemList(
         sceneName = sceneName,
         onSuccess = { sceneItems ->
@@ -195,7 +195,7 @@ fun Model.setObsMediaSourceSettings(name: String, input: String) {
     obsWebSocket?.setMediaSourceSettings(name = name, input = input)
 }
 
-fun Model.updateObsAudioInputs(sceneName: String) {
+private fun Model.updateObsAudioInputs(sceneName: String) {
     obsWebSocket?.getInputList(
         onSuccess = { inputs ->
             obsWebSocket?.getSpecialInputs(
@@ -592,7 +592,7 @@ private fun Model.statusObsText(): String {
     }
 }
 
-fun Model.updateStatusObsText() {
+private fun Model.updateStatusObsText() {
     statusTopLeft.statusObsText.value = statusObsText()
 }
 

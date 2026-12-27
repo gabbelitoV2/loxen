@@ -221,7 +221,7 @@ class SettingsRemoteControl(
     var password: String = randomHumanString(),
     streamers: List<SettingsRemoteControlAssistant> = emptyList(),
     selectedStreamer: UUID? = null,
-    var hasMigratedAssistant: Boolean = true,
+    internal var hasMigratedAssistant: Boolean = true,
 ) {
     var streamers: List<SettingsRemoteControlAssistant> by Published(streamers)
     var selectedStreamer: UUID? by Published(selectedStreamer)

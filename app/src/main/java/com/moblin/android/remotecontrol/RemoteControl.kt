@@ -14,12 +14,14 @@ import com.moblin.android.various.Variables
 import com.moblin.android.various.managers.GForce
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsAlignment
+import com.moblin.android.various.settings.SettingsChat
 import com.moblin.android.various.settings.SettingsFont
 import com.moblin.android.various.settings.SettingsFontDesign
 import com.moblin.android.various.settings.SettingsFontWeight
 import com.moblin.android.various.settings.SettingsGimbalMotion
 import com.moblin.android.various.settings.SettingsHorizontalAlignment
 import com.moblin.android.various.settings.SettingsHttpHeader
+import com.moblin.android.various.settings.SettingsMacrosMacro
 import com.moblin.android.various.settings.SettingsQuickButtonType
 import com.moblin.android.various.settings.SettingsReaction
 import com.moblin.android.various.settings.SettingsScene
@@ -29,6 +31,8 @@ import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.various.settings.SettingsWidgetBrowser
 import com.moblin.android.various.settings.SettingsWidgetBrowserMode
+import com.moblin.android.various.settings.SettingsWidgetBrowserSource
+import com.moblin.android.various.settings.SettingsWidgetLayoutCrop
 import com.moblin.android.various.settings.SettingsWidgetMap
 import com.moblin.android.various.settings.SettingsWidgetScene
 import com.moblin.android.various.settings.SettingsWidgetScoreboardPlayer
@@ -546,6 +550,15 @@ sealed class RemoteControlRequest {
         }
     }
 
+    data class PatchScene(val id: UUID, val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchScene") {
+                put("id", id.toString())
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+            }
+        }
+    }
+
     data class DeleteScene(val id: UUID) : RemoteControlRequest() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("deleteScene") { put("id", id.toString()) }
@@ -567,6 +580,15 @@ sealed class RemoteControlRequest {
             putJsonObject("updateWidget") {
                 put("widget", remoteControlJson.encodeToJsonElement(widget))
                 put("secrets", secrets)
+            }
+        }
+    }
+
+    data class PatchWidget(val id: UUID, val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchWidget") {
+                put("id", id.toString())
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
             }
         }
     }
@@ -604,9 +626,86 @@ sealed class RemoteControlRequest {
         }
     }
 
+    data class PatchStream(val id: UUID, val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchStream") {
+                put("id", id.toString())
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+            }
+        }
+    }
+
     data class DeleteStream(val id: UUID) : RemoteControlRequest() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("deleteStream") { put("id", id.toString()) }
+        }
+    }
+
+    data class GetChat(val secrets: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getChat") { put("secrets", secrets) }
+        }
+    }
+
+    data class UpdateChat(val chat: SettingsChat, val secrets: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("updateChat") {
+                put("chat", remoteControlJson.encodeToJsonElement(chat))
+                put("secrets", secrets)
+            }
+        }
+    }
+
+    data class PatchChat(val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchChat") {
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+            }
+        }
+    }
+
+    data object GetMacros : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getMacros") {}
+        }
+    }
+
+    data class CreateMacro(val macro: SettingsMacrosMacro) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("createMacro") {
+                put("macro", remoteControlJson.encodeToJsonElement(macro))
+            }
+        }
+    }
+
+    data class UpdateMacro(val macro: SettingsMacrosMacro) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("updateMacro") {
+                put("macro", remoteControlJson.encodeToJsonElement(macro))
+            }
+        }
+    }
+
+    data class DeleteMacro(val id: UUID) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("deleteMacro") { put("id", id.toString()) }
+        }
+    }
+
+    data class SetMacrosOrder(val ids: List<UUID>) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("setMacrosOrder") {
+                put("ids", remoteControlJson.encodeToJsonElement(RemoteControlUuidListSerializer, ids))
+            }
+        }
+    }
+
+    data class PatchMacro(val id: UUID, val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchMacro") {
+                put("id", id.toString())
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+            }
         }
     }
 
@@ -872,6 +971,13 @@ sealed class RemoteControlRequest {
                 "updateScene" -> UpdateScene(
                     scene = remoteControlJson.decodeFromJsonElement(params.getValue("scene")),
                 )
+                "patchScene" -> PatchScene(
+                    id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
+                )
                 "deleteScene" -> DeleteScene(
                     id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
                 )
@@ -886,6 +992,13 @@ sealed class RemoteControlRequest {
                 "updateWidget" -> UpdateWidget(
                     widget = remoteControlJson.decodeFromJsonElement(params.getValue("widget")),
                     secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
+                "patchWidget" -> PatchWidget(
+                    id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
                 )
                 "deleteWidget" -> DeleteWidget(
                     id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
@@ -902,8 +1015,51 @@ sealed class RemoteControlRequest {
                     stream = remoteControlJson.decodeFromJsonElement(params.getValue("stream")),
                     secrets = params.getValue("secrets").jsonPrimitive.boolean,
                 )
+                "patchStream" -> PatchStream(
+                    id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
+                )
                 "deleteStream" -> DeleteStream(
                     id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
+                )
+                "getChat" -> GetChat(
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
+                "updateChat" -> UpdateChat(
+                    chat = remoteControlJson.decodeFromJsonElement(params.getValue("chat")),
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
+                "patchChat" -> PatchChat(
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
+                )
+                "getMacros" -> GetMacros
+                "createMacro" -> CreateMacro(
+                    macro = remoteControlJson.decodeFromJsonElement(params.getValue("macro")),
+                )
+                "updateMacro" -> UpdateMacro(
+                    macro = remoteControlJson.decodeFromJsonElement(params.getValue("macro")),
+                )
+                "deleteMacro" -> DeleteMacro(
+                    id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
+                )
+                "setMacrosOrder" -> SetMacrosOrder(
+                    ids = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlUuidListSerializer,
+                        params.getValue("ids"),
+                    ),
+                )
+                "patchMacro" -> PatchMacro(
+                    id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
                 )
                 "getAlertsMediaGallery" -> GetAlertsMediaGallery
                 "getVideoSources" -> GetVideoSources
@@ -1164,6 +1320,18 @@ sealed class RemoteControlResponse {
         }
     }
 
+    data class GetChat(val chat: SettingsChat) : RemoteControlResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getChat") { put("chat", remoteControlJson.encodeToJsonElement(chat)) }
+        }
+    }
+
+    data class GetMacros(val macros: List<SettingsMacrosMacro>) : RemoteControlResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getMacros") { put("macros", remoteControlJson.encodeToJsonElement(macros)) }
+        }
+    }
+
     data class GetAlertsMediaGallery(val gallery: SettingsAlertsMediaGallery) : RemoteControlResponse() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("getAlertsMediaGallery") {
@@ -1253,6 +1421,12 @@ sealed class RemoteControlResponse {
                 )
                 "getStream" -> GetStream(
                     stream = remoteControlJson.decodeFromJsonElement(params.getValue("stream")),
+                )
+                "getChat" -> GetChat(
+                    chat = remoteControlJson.decodeFromJsonElement(params.getValue("chat")),
+                )
+                "getMacros" -> GetMacros(
+                    macros = remoteControlJson.decodeFromJsonElement(params.getValue("macros")),
                 )
                 "getAlertsMediaGallery" -> GetAlertsMediaGallery(
                     gallery = remoteControlJson.decodeFromJsonElement(params.getValue("gallery")),
@@ -1398,6 +1572,211 @@ sealed class RemoteControlEvent {
         }
     }
 }
+
+@Serializable(with = RemoteControlStreamerRequestSerializer::class)
+sealed class RemoteControlStreamerRequest {
+    abstract fun toJsonElement(): JsonObject
+
+    fun toJson(): String = remoteControlJson.encodeToString(JsonElement.serializer(), toJsonElement())
+
+    data class GetPlaces(val offset: Int) : RemoteControlStreamerRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getPlaces") { put("offset", offset) }
+        }
+    }
+
+    data class CreatePlace(
+        val name: String,
+        val latitude: Double,
+        val longitude: Double,
+        val date: String?,
+        val endDate: String?,
+        val `public`: Boolean,
+        val countryCode: String?,
+    ) : RemoteControlStreamerRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("createPlace") {
+                put("name", name)
+                put("latitude", latitude)
+                put("longitude", longitude)
+                if (date != null) {
+                    put("date", date)
+                }
+                if (endDate != null) {
+                    put("endDate", endDate)
+                }
+                put("public", `public`)
+                if (countryCode != null) {
+                    put("countryCode", countryCode)
+                }
+            }
+        }
+    }
+
+    data class UpdatePlace(
+        val id: String,
+        val name: String,
+        val latitude: Double,
+        val longitude: Double,
+        val date: String?,
+        val endDate: String?,
+        val `public`: Boolean,
+    ) : RemoteControlStreamerRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("updatePlace") {
+                put("id", id)
+                put("name", name)
+                put("latitude", latitude)
+                put("longitude", longitude)
+                if (date != null) {
+                    put("date", date)
+                }
+                if (endDate != null) {
+                    put("endDate", endDate)
+                }
+                put("public", `public`)
+            }
+        }
+    }
+
+    data class DeletePlace(val id: String) : RemoteControlStreamerRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("deletePlace") { put("id", id) }
+        }
+    }
+
+    companion object {
+        fun fromJsonElement(element: JsonElement): RemoteControlStreamerRequest {
+            val entry = element.jsonObject.entries.first()
+            val params = entry.value.jsonObject
+            return when (entry.key) {
+                "getPlaces" -> GetPlaces(
+                    offset = params.getValue("offset").jsonPrimitive.int,
+                )
+                "createPlace" -> CreatePlace(
+                    name = params.getValue("name").jsonPrimitive.content,
+                    latitude = params.getValue("latitude").jsonPrimitive.double,
+                    longitude = params.getValue("longitude").jsonPrimitive.double,
+                    date = params["date"]?.let {
+                        if (it is JsonNull) null else it.jsonPrimitive.content
+                    },
+                    endDate = params["endDate"]?.let {
+                        if (it is JsonNull) null else it.jsonPrimitive.content
+                    },
+                    `public` = params.getValue("public").jsonPrimitive.boolean,
+                    countryCode = params["countryCode"]?.let {
+                        if (it is JsonNull) null else it.jsonPrimitive.content
+                    },
+                )
+                "updatePlace" -> UpdatePlace(
+                    id = params.getValue("id").jsonPrimitive.content,
+                    name = params.getValue("name").jsonPrimitive.content,
+                    latitude = params.getValue("latitude").jsonPrimitive.double,
+                    longitude = params.getValue("longitude").jsonPrimitive.double,
+                    date = params["date"]?.let {
+                        if (it is JsonNull) null else it.jsonPrimitive.content
+                    },
+                    endDate = params["endDate"]?.let {
+                        if (it is JsonNull) null else it.jsonPrimitive.content
+                    },
+                    `public` = params.getValue("public").jsonPrimitive.boolean,
+                )
+                "deletePlace" -> DeletePlace(
+                    id = params.getValue("id").jsonPrimitive.content,
+                )
+                else -> throw SerializationException("Unknown streamer request ${entry.key}")
+            }
+        }
+    }
+}
+
+object RemoteControlStreamerRequestSerializer : KSerializer<RemoteControlStreamerRequest> {
+    override val descriptor: SerialDescriptor = JsonElement.serializer().descriptor
+
+    override fun serialize(encoder: Encoder, value: RemoteControlStreamerRequest) {
+        encoder.encodeSerializableValue(JsonElement.serializer(), value.toJsonElement())
+    }
+
+    override fun deserialize(decoder: Decoder): RemoteControlStreamerRequest =
+        RemoteControlStreamerRequest.fromJsonElement(
+            decoder.decodeSerializableValue(JsonElement.serializer()),
+        )
+}
+
+@Serializable(with = RemoteControlStreamerResponseSerializer::class)
+sealed class RemoteControlStreamerResponse {
+    abstract fun toJsonElement(): JsonObject
+
+    fun toJson(): String = remoteControlJson.encodeToString(JsonElement.serializer(), toJsonElement())
+
+    data class GetPlaces(
+        val places: List<RemoteControlPlace>,
+        val more: Boolean,
+        val current: RemoteControlPlace?,
+    ) : RemoteControlStreamerResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getPlaces") {
+                put("places", remoteControlJson.encodeToJsonElement(places))
+                put("more", more)
+                if (current != null) {
+                    put("current", remoteControlJson.encodeToJsonElement(current))
+                }
+            }
+        }
+    }
+
+    data class Error(val message: String) : RemoteControlStreamerResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("error") { put("message", message) }
+        }
+    }
+
+    companion object {
+        fun fromJsonElement(element: JsonElement): RemoteControlStreamerResponse {
+            val entry = element.jsonObject.entries.first()
+            val params = entry.value.jsonObject
+            return when (entry.key) {
+                "getPlaces" -> GetPlaces(
+                    places = remoteControlJson.decodeFromJsonElement(params.getValue("places")),
+                    more = params.getValue("more").jsonPrimitive.boolean,
+                    current = params["current"]?.let {
+                        if (it is JsonNull) null
+                        else remoteControlJson.decodeFromJsonElement<RemoteControlPlace>(it)
+                    },
+                )
+                "error" -> Error(
+                    message = params.getValue("message").jsonPrimitive.content,
+                )
+                else -> throw SerializationException("Unknown streamer response ${entry.key}")
+            }
+        }
+    }
+}
+
+object RemoteControlStreamerResponseSerializer : KSerializer<RemoteControlStreamerResponse> {
+    override val descriptor: SerialDescriptor = JsonElement.serializer().descriptor
+
+    override fun serialize(encoder: Encoder, value: RemoteControlStreamerResponse) {
+        encoder.encodeSerializableValue(JsonElement.serializer(), value.toJsonElement())
+    }
+
+    override fun deserialize(decoder: Decoder): RemoteControlStreamerResponse =
+        RemoteControlStreamerResponse.fromJsonElement(
+            decoder.decodeSerializableValue(JsonElement.serializer()),
+        )
+}
+
+@Serializable
+data class RemoteControlPlace(
+    var id: String,
+    var name: String,
+    var latitude: Double,
+    var longitude: Double,
+    var date: String? = null,
+    var endDate: String? = null,
+    @SerialName("public")
+    var `public`: Boolean,
+)
 
 @Serializable(with = RemoteControlMediaShareStateSerializer::class)
 sealed class RemoteControlMediaShareState {
@@ -1803,8 +2182,20 @@ enum class RemoteControlReaction(val wireName: String) {
     @SerialName("pizzaChef")
     PizzaChef("pizzaChef"),
 
+    @SerialName("clown")
+    Clown("clown"),
+
     @SerialName("poop")
     Poop("poop"),
+
+    @SerialName("dragon")
+    Dragon("dragon"),
+
+    @SerialName("megaCook")
+    MegaCook("megaCook"),
+
+    @SerialName("swarmIt")
+    SwarmIt("swarmIt"),
     ;
 
     fun toSettings(): SettingsReaction =
@@ -1819,7 +2210,11 @@ enum class RemoteControlReaction(val wireName: String) {
             Sparkle -> SettingsReaction.SPARKLE
             Pope -> SettingsReaction.POPE
             PizzaChef -> SettingsReaction.PIZZA_CHEF
+            Clown -> SettingsReaction.CLOWN
             Poop -> SettingsReaction.POOP
+            Dragon -> SettingsReaction.DRAGON
+            MegaCook -> SettingsReaction.MEGA_COOK
+            SwarmIt -> SettingsReaction.SWARM_IT
         }
 
     companion object {
@@ -1993,6 +2388,10 @@ data class RemoteControlRemoteSceneSettingsSceneWidgetLayout(
     val y: Double,
     val size: Double,
     val alignment: SettingsAlignment,
+    var cropX: Double? = null,
+    var cropY: Double? = null,
+    var cropWidth: Double? = null,
+    var cropHeight: Double? = null,
 )
 
 @Serializable
@@ -2008,6 +2407,10 @@ data class RemoteControlRemoteSceneSettingsSceneWidget(
             y = widget.layout.y,
             size = widget.layout.size,
             alignment = widget.layout.alignment,
+            cropX = widget.layout.crop.x,
+            cropY = widget.layout.crop.y,
+            cropWidth = widget.layout.crop.width,
+            cropHeight = widget.layout.crop.height,
         ),
     )
 
@@ -2018,6 +2421,12 @@ data class RemoteControlRemoteSceneSettingsSceneWidget(
             y = layout.y,
             size = layout.size,
             alignment = layout.alignment,
+            crop = SettingsWidgetLayoutCrop(
+                x = layout.cropX ?: 0.0,
+                y = layout.cropY ?: 0.0,
+                width = layout.cropWidth ?: 1.0,
+                height = layout.cropHeight ?: 1.0,
+            ),
         )
         return widget
     }
@@ -2058,9 +2467,14 @@ data class RemoteControlRemoteSceneSettingsWidget(
     companion object {
         fun fromWidget(widget: SettingsWidget): RemoteControlRemoteSceneSettingsWidget? {
             val type = when (widget.type) {
-                SettingsWidgetType.browser -> RemoteControlRemoteSceneSettingsWidgetType.Browser(
-                    RemoteControlRemoteSceneSettingsWidgetTypeBrowser(widget.browser),
-                )
+                SettingsWidgetType.browser -> {
+                    if (widget.browser.source != SettingsWidgetBrowserSource.url) {
+                        return null
+                    }
+                    RemoteControlRemoteSceneSettingsWidgetType.Browser(
+                        RemoteControlRemoteSceneSettingsWidgetTypeBrowser(widget.browser),
+                    )
+                }
                 SettingsWidgetType.text -> RemoteControlRemoteSceneSettingsWidgetType.Text(
                     RemoteControlRemoteSceneSettingsWidgetTypeText(widget.text),
                 )
@@ -2138,6 +2552,7 @@ data class RemoteControlRemoteSceneSettingsWidgetTypeBrowser(
     val url: String,
     val width: Int,
     val height: Int,
+    var matchSceneSize: Boolean? = null,
     val mode: SettingsWidgetBrowserMode,
     val fps: Float,
     val styleSheet: String,
@@ -2146,6 +2561,7 @@ data class RemoteControlRemoteSceneSettingsWidgetTypeBrowser(
         url = browser.url,
         width = browser.width,
         height = browser.height,
+        matchSceneSize = browser.matchSceneSize,
         mode = browser.mode,
         fps = browser.baseFps,
         styleSheet = browser.styleSheet,
@@ -2156,6 +2572,7 @@ data class RemoteControlRemoteSceneSettingsWidgetTypeBrowser(
         browser.url = url
         browser.width = width
         browser.height = height
+        browser.matchSceneSize = matchSceneSize ?: false
         browser.mode = mode
         browser.baseFps = fps
         browser.styleSheet = styleSheet
@@ -2717,6 +3134,7 @@ data class RemoteControlEditorOptions(
     val webRemote: RemoteControlWebRemote,
     val workoutDevices: List<RemoteControlNamedItem>,
     val streamDeckLayouts: List<RemoteControlNamedItem>,
+    val djiDevices: List<RemoteControlNamedItem>,
     val appleVoices: List<RemoteControlAppleVoices>,
     val showAllSettings: Boolean,
     val isPhone: Boolean,
@@ -3112,14 +3530,6 @@ data class RemoteControlAuthentication(
 )
 
 @Serializable
-data class RemoteControlAppAttest(
-    val keyId: String,
-    val attestation: String,
-    val attestationChallenge: String,
-    val assertion: String,
-)
-
-@Serializable
 enum class RemoteControlResult(val wireName: String) {
     @SerialName("ok")
     Ok("ok"),
@@ -3178,6 +3588,22 @@ sealed class RemoteControlMessageToStreamer {
         }
     }
 
+    data class Response(
+        val id: Int,
+        val result: RemoteControlResult,
+        val data: RemoteControlStreamerResponse? = null,
+    ) : RemoteControlMessageToStreamer() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("response") {
+                put("id", id)
+                put("result", swiftCase(result.wireName))
+                if (data != null) {
+                    put("data", data.toJsonElement())
+                }
+            }
+        }
+    }
+
     data object Pong : RemoteControlMessageToStreamer() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("pong") {}
@@ -3200,6 +3626,13 @@ sealed class RemoteControlMessageToStreamer {
                     id = params.getValue("id").jsonPrimitive.int,
                     data = RemoteControlRequest.fromJsonElement(params.getValue("data")),
                 )
+                "response" -> Response(
+                    id = params.getValue("id").jsonPrimitive.int,
+                    result = swiftCase(params.getValue("result"), RemoteControlResult::fromName),
+                    data = params["data"]?.let {
+                        if (it is JsonNull) null else RemoteControlStreamerResponse.fromJsonElement(it)
+                    },
+                )
                 "pong" -> Pong
                 else -> throw SerializationException("Unknown message to streamer ${entry.key}")
             }
@@ -3215,7 +3648,6 @@ sealed class RemoteControlMessageToAssistant {
     data class Identify(
         val streamerId: String?,
         val authentication: String,
-        val appAttest: RemoteControlAppAttest? = null,
     ) : RemoteControlMessageToAssistant() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("identify") {
@@ -3223,9 +3655,6 @@ sealed class RemoteControlMessageToAssistant {
                     put("streamerId", streamerId)
                 }
                 put("authentication", authentication)
-                if (appAttest != null) {
-                    put("appAttest", remoteControlJson.encodeToJsonElement(appAttest))
-                }
             }
         }
     }
@@ -3249,6 +3678,15 @@ sealed class RemoteControlMessageToAssistant {
     data class Event(val data: RemoteControlEvent) : RemoteControlMessageToAssistant() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("event") { put("data", data.toJsonElement()) }
+        }
+    }
+
+    data class Request(val id: Int, val data: RemoteControlStreamerRequest) : RemoteControlMessageToAssistant() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("request") {
+                put("id", id)
+                put("data", data.toJsonElement())
+            }
         }
     }
 
@@ -3296,9 +3734,6 @@ sealed class RemoteControlMessageToAssistant {
                         if (it is JsonNull) null else it.jsonPrimitive.content
                     },
                     authentication = params.getValue("authentication").jsonPrimitive.content,
-                    appAttest = params["appAttest"]?.let {
-                        if (it is JsonNull) null else remoteControlJson.decodeFromJsonElement<RemoteControlAppAttest>(it)
-                    },
                 )
                 "response" -> Response(
                     id = params.getValue("id").jsonPrimitive.int,
@@ -3309,6 +3744,10 @@ sealed class RemoteControlMessageToAssistant {
                 )
                 "event" -> Event(
                     data = RemoteControlEvent.fromJsonElement(params.getValue("data")),
+                )
+                "request" -> Request(
+                    id = params.getValue("id").jsonPrimitive.int,
+                    data = RemoteControlStreamerRequest.fromJsonElement(params.getValue("data")),
                 )
                 "preview" -> Preview(
                     preview = Base64.decode(params.getValue("preview").jsonPrimitive.content, Base64.NO_WRAP),

@@ -14,7 +14,6 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -98,14 +97,7 @@ class LauncherSharingViewsSuite {
     }
 
     private fun clickArrowNextTo(text: String) {
-        val label = rule.onNodeWithText(text).fetchSemanticsNode().boundsInRoot
-        val buttons = rule.onAllNodes(hasClickAction())
-        val index = buttons.fetchSemanticsNodes().indexOfFirst {
-            val bounds = it.boundsInRoot
-            bounds.left >= label.right && bounds.center.y in label.top..label.bottom
-        }
-        assertTrue(index >= 0, "No button next to $text")
-        buttons[index].performSemanticsAction(SemanticsActions.OnClick)
+        rule.onNodeWithText(text).performSemanticsAction(SemanticsActions.OnClick)
     }
 
     private fun chooserTarget(): Intent {

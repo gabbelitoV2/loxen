@@ -8,7 +8,9 @@ import com.moblin.android.MessageQueue
 import com.moblin.android.media.MediaSample
 import com.moblin.android.media.haishinkit.media.ProcessorDelegate
 import com.moblin.android.media.haishinkit.media.RecorderDataSegment
+import com.moblin.android.media.haishinkit.media.audio.AudioMixerStatus
 import com.moblin.android.platform.avfoundation.AVAudioCompressedBuffer
+import com.moblin.android.platform.coregraphics.CGSize
 import java.nio.ByteBuffer
 import java.util.UUID
 import java.util.concurrent.locks.ReentrantLock
@@ -43,6 +45,8 @@ class RtmpModelMock : RtmpStreamDelegate, ProcessorDelegate {
 
     override fun streamAudioLevel(audioLevel: Float, numberOfAudioChannels: Int, sampleRate: Double) {}
 
+    override fun streamAudioMixerStatus(status: AudioMixerStatus) {}
+
     override fun streamLowFpsImage(lowFpsImage: ByteArray?, frameNumber: Long) {}
 
     override fun streamVideoAttachCameraError() {}
@@ -52,6 +56,8 @@ class RtmpModelMock : RtmpStreamDelegate, ProcessorDelegate {
     override fun streamVideoBufferedVideoReady(cameraId: UUID) {}
 
     override fun streamVideoBufferedVideoRemoved(cameraId: UUID) {}
+
+    override fun streamVideoBufferedVideoSize(cameraId: UUID, size: CGSize) {}
 
     override fun streamVideoFps(fps: Int) {}
 

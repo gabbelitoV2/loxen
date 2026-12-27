@@ -3,18 +3,17 @@ package com.moblin.android.various.network
 import com.moblin.android.AppDelegate
 import com.moblin.android.MessageQueue
 import com.moblin.android.platform.core.ContinuousClock
-import com.moblin.android.platform.network.NWConnection
-import com.moblin.android.platform.network.NWEndpoint
-import com.moblin.android.platform.network.NWError
-import com.moblin.android.platform.network.NWListener
-import com.moblin.android.platform.network.NWParameters
 import com.moblin.android.platform.network.NWProtocolWebSocket
 import com.moblin.android.runMainTest
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.junit.Test
+import java.io.DataInputStream
+import java.net.InetSocketAddress
+import java.net.ServerSocket
+import java.net.Socket
+import java.security.MessageDigest
+import java.util.Base64
+import kotlin.concurrent.thread
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -32,16 +31,6 @@ private sealed class ServerEvent {
     data class Text(val value: String) : ServerEvent()
     data class Close(val code: NWProtocolWebSocket.CloseCode) : ServerEvent()
     data object Disconnected : ServerEvent()
-}
-
-private sealed class ReadyResult {
-    data class Success(val port: Int) : ReadyResult()
-    data class Failure(val error: NWError) : ReadyResult()
-
-    fun get(): Int = when (this) {
-        is Success -> port
-        is Failure -> throw error
-    }
 }
 
 private class Delegate : WebSocketClientDelegate {
@@ -66,45 +55,110 @@ private class Delegate : WebSocketClientDelegate {
     }
 }
 
-private class WebSocketServerMock(private var port: Int? = null) {
-    private val listener: NWListener
-    private val ready = MessageQueue<ReadyResult>()
-    private val connections = MessageQueue<NWConnection>()
-    val events = MessageQueue<ServerEvent>()
-    var connectionCount = 0
-        private set
-    private var connection: NWConnection? = null
+private const val textOpcode = 0x1
+private const val closeOpcode = 0x8
+private const val pingOpcode = 0x9
+private const val pongOpcode = 0xA
 
-    init {
-        val parameters = NWParameters.tcp
-        parameters.allowLocalEndpointReuse = true
-        val options = NWProtocolWebSocket.Options()
-        options.autoReplyPing = true
-        insertApplicationProtocol(parameters, options)
-        val listenerPort = port
-        listener = if (listenerPort != null) {
-            NWListener(using = parameters, on = NWEndpoint.Port(listenerPort))
-        } else {
-            NWListener(using = parameters)
-        }
-        listener.stateUpdateHandler = { state ->
-            CoroutineScope(Dispatchers.Main.immediate).launch {
-                handleListenerState(state)
+private class ServerConnection(val socket: Socket) {
+    private val input = DataInputStream(socket.getInputStream())
+    private val output = socket.getOutputStream()
+
+    @Volatile
+    var isClosing = false
+
+    fun handshake() {
+        var key = ""
+        while (true) {
+            val line = readLine()
+            if (line.isEmpty()) {
+                break
+            }
+            if (line.startsWith("Sec-WebSocket-Key:", ignoreCase = true)) {
+                key = line.substringAfter(':').trim()
             }
         }
-        listener.newConnectionHandler = { connection ->
-            CoroutineScope(Dispatchers.Main.immediate).launch {
-                handleNewConnection(connection)
-            }
-        }
-        listener.start(queue = Dispatchers.Main)
+        val accept = Base64.getEncoder().encodeToString(
+            MessageDigest.getInstance("SHA-1")
+                .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").toByteArray()),
+        )
+        output.write(
+            (
+                "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
+                    "Sec-WebSocket-Accept: $accept\r\n\r\n"
+                ).toByteArray(),
+        )
+        output.flush()
     }
 
-    suspend fun url(): String {
-        if (port == null) {
-            port = ready.get().get()
+    private fun readLine(): String {
+        val line = StringBuilder()
+        while (true) {
+            val byte = input.readByte().toInt()
+            if (byte == '\n'.code) {
+                return line.toString().trimEnd('\r')
+            }
+            line.append(byte.toChar())
         }
-        return "ws://127.0.0.1:$port"
+    }
+
+    fun read(): Pair<Int, ByteArray> {
+        val opcode = input.readUnsignedByte() and 0x0F
+        val second = input.readUnsignedByte()
+        var length = second and 0x7F
+        if (length == 126) {
+            length = input.readUnsignedShort()
+        } else if (length == 127) {
+            length = input.readLong().toInt()
+        }
+        val mask = ByteArray(if (second and 0x80 != 0) 4 else 0)
+        input.readFully(mask)
+        val payload = ByteArray(length)
+        input.readFully(payload)
+        if (mask.isNotEmpty()) {
+            for (index in payload.indices) {
+                payload[index] = (payload[index].toInt() xor mask[index % 4].toInt()).toByte()
+            }
+        }
+        return opcode to payload
+    }
+
+    @Synchronized
+    fun write(opcode: Int, payload: ByteArray) {
+        runCatching {
+            output.write(byteArrayOf((0x80 or opcode).toByte(), payload.size.toByte()) + payload)
+            output.flush()
+        }
+    }
+
+    fun close() {
+        runCatching { socket.close() }
+    }
+}
+
+private class WebSocketServerMock(port: Int? = null) {
+    private val listener = ServerSocket()
+    private val connections = MessageQueue<ServerConnection>()
+    val events = MessageQueue<ServerEvent>()
+
+    @Volatile
+    var connectionCount = 0
+        private set
+    private var connection: ServerConnection? = null
+
+    init {
+        listener.reuseAddress = true
+        listener.bind(InetSocketAddress("127.0.0.1", port ?: 0))
+        thread(isDaemon = true) {
+            while (true) {
+                val socket = runCatching { listener.accept() }.getOrNull() ?: break
+                thread(isDaemon = true) { serve(ServerConnection(socket)) }
+            }
+        }
+    }
+
+    fun url(): String {
+        return "ws://127.0.0.1:${listener.localPort}"
     }
 
     suspend fun expectEvent(expected: ServerEvent) {
@@ -117,54 +171,42 @@ private class WebSocketServerMock(private var port: Int? = null) {
     }
 
     fun disconnect() {
-        connection?.cancel()
+        connection?.close()
         connection = null
     }
 
     fun send(text: String) {
-        Unit
+        connection?.write(textOpcode, text.toByteArray())
     }
 
     fun close(code: NWProtocolWebSocket.CloseCode) {
-        Unit
+        val connection = connection ?: return
+        connection.isClosing = true
+        connection.write(closeOpcode, byteArrayOf((code.rawValue shr 8).toByte(), code.rawValue.toByte()))
     }
 
-    private fun send(content: ByteArray?, metadata: Any?) {
-        Unit
-    }
-
-    private fun handleListenerState(state: NWListener.State) {
-        when (state) {
-            NWListener.State.ready -> ready.put(ReadyResult.Success(listener.port!!.rawValue.toInt()))
-            is NWListener.State.waiting -> ready.put(ReadyResult.Failure(state.error))
-            is NWListener.State.failed -> ready.put(ReadyResult.Failure(state.error))
-            else -> Unit
-        }
-    }
-
-    private fun handleNewConnection(connection: NWConnection) {
-        connection.stateUpdateHandler = { state ->
-            CoroutineScope(Dispatchers.Main.immediate).launch {
-                if (state == NWConnection.State.ready) {
-                    connectionCount += 1
-                    connections.put(connection)
-                    receive(connection)
+    private fun serve(connection: ServerConnection) {
+        runCatching {
+            connection.handshake()
+            connectionCount += 1
+            connections.put(connection)
+            while (true) {
+                val (opcode, payload) = connection.read()
+                when (opcode) {
+                    textOpcode -> events.put(ServerEvent.Text(payload.decodeToString()))
+                    pingOpcode -> connection.write(pongOpcode, payload)
+                    closeOpcode -> {
+                        val value = ((payload[0].toInt() and 0xFF) shl 8) or (payload[1].toInt() and 0xFF)
+                        events.put(ServerEvent.Close(NWProtocolWebSocket.CloseCode.fromRawValue(value)))
+                        if (connection.isClosing) {
+                            break
+                        }
+                    }
                 }
             }
         }
-        connection.start(queue = Dispatchers.Main)
-    }
-
-    private fun receive(connection: NWConnection) {
-        connection.receiveMessage { content, context, _, error ->
-            CoroutineScope(Dispatchers.Main.immediate).launch {
-                Unit
-            }
-        }
-    }
-
-    private fun insertApplicationProtocol(parameters: NWParameters, options: NWProtocolWebSocket.Options) {
-        Unit
+        connection.close()
+        events.put(ServerEvent.Disconnected)
     }
 }
 
@@ -220,7 +262,7 @@ class WebSocketClientSuite {
     @Test
     fun closeWithHandshake() = runMainTest {
         val connection = Connection.makeConnected()
-        connection.client.stop()
+        connection.client.stop(closeCode = NWProtocolWebSocket.CloseCode.privateCode(4001))
         assertFalse(connection.client.isConnected())
         connection.expectServerEvent(ServerEvent.Close(NWProtocolWebSocket.CloseCode.privateCode(4001)))
         connection.server.close(code = NWProtocolWebSocket.CloseCode.privateCode(4001))
@@ -248,7 +290,7 @@ class WebSocketClientSuite {
     @Test
     fun closeWithoutPeerResponse() = runMainTest {
         val connection = Connection.makeConnected()
-        connection.client.stop()
+        connection.client.stop(closeCode = NWProtocolWebSocket.CloseCode.privateCode(4002))
         connection.expectServerEvent(ServerEvent.Close(NWProtocolWebSocket.CloseCode.privateCode(4002)))
         connection.expectServerEvent(ServerEvent.Disconnected)
         assertEquals(0, connection.delegate.disconnections)
@@ -285,7 +327,7 @@ class WebSocketClientSuite {
         server.acceptConnection()
         val event = delegate.events.get()
         assertEquals(ClientEvent.Connected, event)
-        client?.stop()
+        client?.stop(closeCode = NWProtocolWebSocket.CloseCode.privateCode(4003))
         client = null
         server.expectEvent(ServerEvent.Close(NWProtocolWebSocket.CloseCode.privateCode(4003)))
         server.close(code = NWProtocolWebSocket.CloseCode.privateCode(4003))
@@ -306,7 +348,7 @@ class WebSocketClientSuite {
         server.acceptConnection()
         val event = delegate.events.get()
         assertEquals(ClientEvent.Connected, event)
-        client?.stop()
+        client?.stop(closeCode = NWProtocolWebSocket.CloseCode.privateCode(4004))
         client = null
         server.expectEvent(ServerEvent.Close(NWProtocolWebSocket.CloseCode.privateCode(4004)))
         server.expectEvent(ServerEvent.Disconnected)
@@ -327,7 +369,7 @@ class WebSocketClientSuite {
         val event = delegate.events.get()
         assertEquals(ClientEvent.Connected, event)
         server.send(text = "late")
-        client?.stop()
+        client?.stop(closeCode = NWProtocolWebSocket.CloseCode.privateCode(4005))
         client = null
         server.expectEvent(ServerEvent.Close(NWProtocolWebSocket.CloseCode.privateCode(4005)))
         server.close(code = NWProtocolWebSocket.CloseCode.privateCode(4005))

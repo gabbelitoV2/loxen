@@ -32,17 +32,15 @@ fun LocalOverlaysZoomAndSceneControlsSettingsView(database: Database, show: Sett
                 isOn = binding({ database.bigButtons }, { database.bigButtons = it }),
             )
         }
-        if (database.showAllSettings) {
-            Section(header = "Zoom") {
-                Toggle(
-                    title = "Buttons",
-                    isOn = binding({ show.zoomPresets }, { show.zoomPresets = it }),
-                )
-                Toggle(
-                    title = "Slider",
-                    isOn = binding({ show.zoomSlider }, { show.zoomSlider = it }),
-                )
-            }
+        Section(header = "Zoom") {
+            Toggle(
+                title = "Buttons",
+                isOn = binding({ show.zoomPresets }, { show.zoomPresets = it }),
+            )
+            Toggle(
+                title = "Slider",
+                isOn = binding({ show.zoomSlider }, { show.zoomSlider = it }),
+            )
         }
         FeatureVideosSectionView(videos = listOf(FeatureVideo.zoomAndSceneControls))
     }

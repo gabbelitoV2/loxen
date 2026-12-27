@@ -104,7 +104,7 @@ private class CommonControlPacketHeader(reader: ByteReader) {
     val controlType: ControlPacketType
     val typeSpecificInformation: UInt
     val timestamp: UInt
-    val destinationSrtSocketId: UInt
+    private val destinationSrtSocketId: UInt
 
     init {
         var value = reader.readUInt16()

@@ -1,8 +1,11 @@
 package com.moblin.android.various.model
 
 import com.moblin.android.common.various.cleanUrl
+import com.moblin.android.remotecontrol.RemoteControlJsonValue
 import com.moblin.android.remotecontrol.RemoteControlStreamState
 import com.moblin.android.remotecontrol.isValidRemoteControlStreamUpdate
+import com.moblin.android.remotecontrol.remoteControlPatched
+import com.moblin.android.streamingplatforms.doink.removeDoinkAccessTokenInKeychain
 import com.moblin.android.streamingplatforms.kick.getKickChannelInfo
 import com.moblin.android.streamingplatforms.kick.removeKickAccessTokenInKeychain
 import com.moblin.android.streamingplatforms.twitch.removeTwitchAccessTokenInKeychain
@@ -85,6 +88,7 @@ fun Model.remoteControlCreateStream(stream: SettingsStream, secrets: Boolean): B
     removeTwitchAccessTokenInKeychain(streamId = newStream.id)
     removeKickAccessTokenInKeychain(streamId = newStream.id)
     removeYouTubeAuthStateInKeychain(streamId = newStream.id)
+    removeDoinkAccessTokenInKeychain(streamId = newStream.id)
     database.streams.add(newStream)
     return true
 }
@@ -96,6 +100,15 @@ fun Model.remoteControlUpdateStream(stream: SettingsStream, secrets: Boolean): B
         stream.keepSecrets(old = oldStream)
     }
     return remoteControlApplyStreamUpdate(stream = oldStream, new = stream, creating = false)
+}
+
+fun Model.remoteControlPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean {
+    val stream = findStream(id = id) ?: return false
+    val patched = remoteControlPatched(stream, patch) ?: return false
+    if (patched.id != id) {
+        return false
+    }
+    return remoteControlUpdateStream(stream = patched, secrets = true)
 }
 
 fun Model.remoteControlDeleteStream(id: UUID): Boolean {
@@ -298,6 +311,7 @@ private fun Model.updateStreamSrt(
     effects.reload.apply({ srt.overheadBandwidth }, { srt.overheadBandwidth = it }, newSrt.overheadBandwidth)
     effects.reload.apply({ srt.bigPackets }, { srt.bigPackets = it }, newSrt.bigPackets)
     effects.reload.apply({ srt.implementation }, { srt.implementation = it }, newSrt.implementation)
+    effects.reload.apply({ srt.srtlaImplementation }, { srt.srtlaImplementation = it }, newSrt.srtlaImplementation)
     srt.dnsLookupStrategy = newSrt.dnsLookupStrategy
     val adaptiveBitrate = srt.adaptiveBitrate
     val newAdaptiveBitrate = newSrt.adaptiveBitrate
@@ -462,23 +476,13 @@ private fun Model.updateStreamReplay(
     effects.replayLayout.apply({ size }, { size = it }, newReplay.layout.size)
     var alignment = layout.alignment
     effects.replayLayout.apply({ alignment }, { alignment = it }, newReplay.layout.alignment)
-    var positioningLock = layout.positioningLock
-    effects.replayLayout.apply(
-        { positioningLock },
-        { positioningLock = it },
-        newReplay.layout.positioningLock,
-    )
     layout = layout.copy(
         x = x,
         y = y,
         size = size,
         alignment = alignment,
-        positioningLock = positioningLock,
     )
     if (effects.replayLayout.changed) {
-        layout = layout.updatingXString()
-        layout = layout.updatingYString()
-        layout = layout.updatingSizeString()
         replay.layout = layout
     }
 }

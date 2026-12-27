@@ -7,7 +7,7 @@ import com.moblin.android.various.model.CreateWidgetWizard
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetWheelOfLuck
-import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardSelectScenesNavigationView
+import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
 import com.moblin.android.view.settings.scenes.widgets.widget.wheelofluck.WheelOfLuckWidgetOptionsView
 import com.moblin.android.view.utils.CloseToolbarButtonView
@@ -37,9 +37,8 @@ fun WidgetWizardWheelOfLuckSettingsView(
                 wheelOfLuck.optionsFromText(newText)
             },
         )
-        WidgetWizardSelectScenesNavigationView(
+        WidgetWizardCreateButtonView(
             model = model,
-            database = database,
             createWidgetWizard = createWidgetWizard,
             presentingCreateWizard = presentingCreateWizard,
             onPresentingCreateWizardChange = onPresentingCreateWizardChange,

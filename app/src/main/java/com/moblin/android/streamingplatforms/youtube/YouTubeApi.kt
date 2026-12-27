@@ -33,7 +33,7 @@ data class YouTubeApiLiveBroadcastSnippet(
 )
 
 @Serializable
-data class YouTubeApiLiveBroadcastStatus(val privacyStatus: String) {
+data class YouTubeApiLiveBroadcastStatus(private val privacyStatus: String) {
     fun visibility(): YouTubeApiLiveBroadcaseVisibility? =
         YouTubeApiLiveBroadcaseVisibility.fromRawValue(privacyStatus)
 }
@@ -100,8 +100,8 @@ enum class YouTubeApiLiveBroadcaseVisibility(val rawValue: String) {
 @Serializable
 data class YouTubeApiListVideoStreamingDetails(
     val concurrentViewers: String? = null,
-    val actualStartTime: String? = null,
-    val actualEndTime: String? = null,
+    private val actualStartTime: String? = null,
+    private val actualEndTime: String? = null,
     val activeLiveChatId: String? = null,
 ) {
     fun isLive(): Boolean = actualStartTime != null && actualEndTime == null

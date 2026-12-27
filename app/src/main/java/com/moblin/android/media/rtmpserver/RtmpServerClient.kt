@@ -108,9 +108,6 @@ class RtmpServerClient(
         server?.handleClientDisconnected(client = this, reason = reason)
     }
 
-    private fun handleStateUpdate(state: Any?) {
-    }
-
     fun handleFrame(sampleBuffer: MediaSample) {
         server?.delegate?.rtmpServerOnVideoBuffer(cameraId, sampleBuffer)
     }

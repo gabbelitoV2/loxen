@@ -119,6 +119,7 @@ private fun SceneWizardSettingsView(
     videoSources: VideoSources,
     presentingCreateWizard: Boolean,
     onPresentingCreateWizardChange: (Boolean) -> Unit,
+    nameOnly: Boolean,
     onCreated: (SettingsScene) -> Unit,
     model: Model = LocalModel.current,
 ) {
@@ -198,28 +199,36 @@ private fun SceneWizardSettingsView(
                 )
             }
         }
-        Section {
+        if (nameOnly) {
+            Section {
+                Button(title = "Create", enabled = isValidName() == null) {
+                    onPresentingCreateWizardChange(false)
+                    onCreated(model.createScene())
+                }
+            }
+        } else {
             WizardVideoSourcePickerView(
+                model = model,
                 onChange = { onCameraChange(it) },
                 items = cameras.map { InlinePickerItem(id = it.id, text = it.name) },
                 selectedId = model.getCameraId(scene = createSceneWizard.scene),
             )
-        }
-        Section {
-            NavigationLink(
-                destination = {
-                    SelectWidgetsView(
-                        database = database,
-                        createSceneWizard = createSceneWizard,
-                        presentingCreateWizard = presentingCreateWizard,
-                        onPresentingCreateWizardChange = onPresentingCreateWizardChange,
-                        onCreated = onCreated,
-                        model = model,
-                    )
-                },
-                enabled = isValidName() == null,
-            ) {
-                WizardNextButtonView()
+            Section {
+                NavigationLink(
+                    destination = {
+                        SelectWidgetsView(
+                            database = database,
+                            createSceneWizard = createSceneWizard,
+                            presentingCreateWizard = presentingCreateWizard,
+                            onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+                            onCreated = onCreated,
+                            model = model,
+                        )
+                    },
+                    enabled = isValidName() == null,
+                ) {
+                    WizardNextButtonView()
+                }
             }
         }
     }
@@ -230,6 +239,7 @@ fun SceneWizardSheetView(
     database: Database,
     presentingCreateWizard: Boolean,
     onPresentingCreateWizardChange: (Boolean) -> Unit,
+    nameOnly: Boolean = false,
     onCreated: (SettingsScene) -> Unit = {},
     model: Model = LocalModel.current,
 ) {
@@ -239,6 +249,7 @@ fun SceneWizardSheetView(
         videoSources = model.videoSources,
         presentingCreateWizard = presentingCreateWizard,
         onPresentingCreateWizardChange = onPresentingCreateWizardChange,
+        nameOnly = nameOnly,
         onCreated = onCreated,
         model = model,
     )

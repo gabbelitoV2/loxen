@@ -23,6 +23,17 @@ import com.moblin.android.various.model.reloadRistServer
 import com.moblin.android.various.model.ristServerEnabled
 import com.moblin.android.various.model.updateRistVideoSourcesAndMics
 
+fun ristVirtualPortError(value: String, usedPorts: List<Int>): String? {
+    val error = isValidRistVirtualPort(value)
+    if (error != null) {
+        return error
+    }
+    if (usedPorts.contains(value.toInt())) {
+        return localized("Already in use")
+    }
+    return null
+}
+
 @Composable
 fun RistServerStreamSettingsView(
     model: Model = LocalModel.current,
@@ -31,29 +42,20 @@ fun RistServerStreamSettingsView(
     stream: SettingsRistServerStream,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
-    fun isPortInUse(port: Int): Boolean {
-        return ristServer.streams.any {
-            it.id != stream.id && it.virtualDestinationPort == port
-        }
+    fun otherStreamsPorts(): List<Int> {
+        return ristServer.streams.filter { it.id != stream.id }.map { it.virtualDestinationPort }
     }
 
     fun changePort(value: String): String? {
-        val error = isValidRistVirtualPort(value)
-        if (error != null) {
-            return error
-        }
-        if (isPortInUse(value.toIntOrNull()!!)) {
-            return localized("Already in use")
-        }
-        return null
+        return ristVirtualPortError(value, otherStreamsPorts())
     }
 
     fun submitPort(value: String) {
-        val port = value.trim().toIntOrNull()
-        if (port == null || port > 65535 || port % 2 != 0 || isPortInUse(port)) {
+        val trimmed = value.trim()
+        if (ristVirtualPortError(trimmed, otherStreamsPorts()) != null) {
             return
         }
-        stream.virtualDestinationPort = port
+        stream.virtualDestinationPort = trimmed.toInt()
         model.reloadRistServer()
     }
 

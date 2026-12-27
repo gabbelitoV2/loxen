@@ -188,9 +188,11 @@ class VideoEffectsProcessor(private val colorRange: SettingsStreamColorRange) {
             when (val mode = effect.needsFaceDetections(presentationTimeStamp)) {
                 VideoEffectDetectionsMode.Off -> {}
                 is VideoEffectDetectionsMode.Now -> {
-                    val videoSourceId = mode.videoSourceId ?: sceneVideoSourceId
-                    ids.add(videoSourceId)
-                    previousFaceDetectionTimes[videoSourceId] = presentationTimeStamp
+                    for (videoSourceId in mode.videoSourceIds) {
+                        val id = videoSourceId ?: sceneVideoSourceId
+                        ids.add(id)
+                        previousFaceDetectionTimes[id] = presentationTimeStamp
+                    }
                 }
                 is VideoEffectDetectionsMode.Interval -> {
                     val videoSourceId = mode.videoSourceId ?: sceneVideoSourceId
@@ -227,9 +229,11 @@ class VideoEffectsProcessor(private val colorRange: SettingsStreamColorRange) {
             when (val mode = effect.needsTextDetections(presentationTimeStamp)) {
                 VideoEffectDetectionsMode.Off -> {}
                 is VideoEffectDetectionsMode.Now -> {
-                    val videoSourceId = mode.videoSourceId ?: sceneVideoSourceId
-                    ids.add(videoSourceId)
-                    previousTextDetectionTimes[videoSourceId] = presentationTimeStamp
+                    for (videoSourceId in mode.videoSourceIds) {
+                        val id = videoSourceId ?: sceneVideoSourceId
+                        ids.add(id)
+                        previousTextDetectionTimes[id] = presentationTimeStamp
+                    }
                 }
                 is VideoEffectDetectionsMode.Interval -> {
                     val videoSourceId = mode.videoSourceId ?: sceneVideoSourceId
@@ -304,6 +308,7 @@ class VideoEffectsProcessor(private val colorRange: SettingsStreamColorRange) {
             presentationTimeStamp = sampleBuffer.presentationTimeUs,
             videoUnit = videoUnit,
             isFirstAfterAttach = completion.isFirstAfterAttach,
+            effects = enabledEffects,
         )
         return if (isMetalPetalGraphicsEnabled()) {
             applyEffectsMetalPetal(

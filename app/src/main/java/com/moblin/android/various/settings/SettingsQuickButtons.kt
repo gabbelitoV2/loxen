@@ -74,8 +74,6 @@ enum class SettingsQuickButtonType(val rawValue: String) {
     blurText("Blur text"),
     privacy("Privacy"),
     moblinInMouth("Moblin in mouth"),
-    glasses("Glasses"),
-    sparkle("Sparkle"),
     beauty("Beauty filter"),
     cameraMan("Camera man"),
     videoPreview("Video preview"),
@@ -85,7 +83,9 @@ enum class SettingsQuickButtonType(val rawValue: String) {
     previewStream("Preview stream"),
     photoShoot("Photo shoot"),
     sceneEditor("Scene editor"),
-    soundBoard("Sound board");
+    soundBoard("Sound board"),
+    reactions("Reactions"),
+    widgetControls("Widget controls");
 
     override fun toString(): String {
         return when (this) {
@@ -97,6 +97,7 @@ enum class SettingsQuickButtonType(val rawValue: String) {
             record -> localized("Record")
             snapshot -> localized("Snapshot")
             widgets -> localized("Scene widgets")
+            widgetControls -> localized("Widget controls")
             localOverlays -> localized("Local overlays")
             blackScreen -> localized("Stealth mode")
             chat -> localized("Chat")
@@ -109,8 +110,6 @@ enum class SettingsQuickButtonType(val rawValue: String) {
             blurFaces -> localized("Blur faces")
             privacy -> localized("Blur background")
             blurText -> localized("Blur text")
-            glasses -> localized("Glasses")
-            sparkle -> localized("Sparkle")
             movie -> localized("Movie")
             fourThree -> localized("4:3")
             crt -> localized("CRT")
@@ -155,12 +154,19 @@ enum class SettingsQuickButtonType(val rawValue: String) {
             photoShoot -> localized("Photo shoot")
             sceneEditor -> localized("Scene editor")
             soundBoard -> localized("Sound board")
+            reactions -> localized("Reactions")
         }
     }
 
     companion object {
         fun fromRawValue(value: String): SettingsQuickButtonType {
-            val v = if (value == "Pause chat") "Chat" else value
+            val v = if (value == "Pause chat") {
+                "Chat"
+            } else if (value == "Glasses") {
+                "Reactions"
+            } else {
+                value
+            }
             return entries.firstOrNull { it.rawValue == v } ?: unknown
         }
 

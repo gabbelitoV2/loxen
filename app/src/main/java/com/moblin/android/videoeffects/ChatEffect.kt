@@ -1,6 +1,7 @@
 package com.moblin.android.videoeffects
 
 import android.graphics.Bitmap
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import com.moblin.android.AppDelegate
 import com.moblin.android.common.various.color
@@ -10,10 +11,15 @@ import com.moblin.android.media.haishinkit.media.video.VideoEffectInfo
 import com.moblin.android.platform.combine.AnyCancellable
 import com.moblin.android.platform.combine.dropFirst
 import com.moblin.android.platform.combine.sink
+import com.moblin.android.platform.core.ContinuousClock
 import com.moblin.android.platform.coregraphics.CGColor
+import com.moblin.android.platform.coregraphics.CGPoint
 import com.moblin.android.platform.coregraphics.CGRect
 import com.moblin.android.platform.coregraphics.CGSize
+import com.moblin.android.platform.coregraphics.toCGSize
 import com.moblin.android.platform.coreimage.CIImage
+import com.moblin.android.platform.metalpetal.MTILayer
+import com.moblin.android.platform.metalpetal.MTIMultilayerCompositingFilter
 import com.moblin.android.platform.metalpetal.MTIImage
 import com.moblin.android.platform.uikit.CALayer
 import com.moblin.android.platform.uikit.UIGraphicsImageRenderer
@@ -22,17 +28,34 @@ import com.moblin.android.platform.uikit.UIView
 import com.moblin.android.platform.uikit.cgImage
 import com.moblin.android.platform.uikit.frame
 import com.moblin.android.platform.uikit.removeFromSuperview
+import com.moblin.android.platform.video.CVPixelBuffer
+import com.moblin.android.platform.video.CVPixelBufferPool
+import com.moblin.android.platform.video.CVPixelBufferPoolCreate
+import com.moblin.android.platform.video.CVPixelBufferPoolCreatePixelBuffer
+import com.moblin.android.platform.video.kCVPixelBufferHeightKey
+import com.moblin.android.platform.video.kCVPixelBufferIOSurfacePropertiesKey
+import com.moblin.android.platform.video.kCVPixelBufferMetalCompatibilityKey
+import com.moblin.android.platform.video.kCVPixelBufferPixelFormatTypeKey
+import com.moblin.android.platform.video.kCVPixelBufferWidthKey
+import com.moblin.android.platform.video.kCVPixelFormatType_32BGRA
+import com.moblin.android.various.ChatPost
+import com.moblin.android.various.MainTimer
 import com.moblin.android.various.model.chat.ChatProvider
 import com.moblin.android.various.settings.SettingsSceneWidget
 import com.moblin.android.various.settings.SettingsWidgetChat
+import com.moblin.android.various.settings.SettingsWidgetLayout
 import com.moblin.android.view.utils.ChatLineContent
 import com.moblin.android.view.utils.ChatLineStyle
 import com.moblin.android.view.utils.ChatLineUiView
 import java.lang.ref.WeakReference
 import java.util.UUID
+import kotlin.math.ceil
+import kotlin.math.round
+import kotlin.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import com.moblin.android.common.various.seconds
 
 private fun makeChatLineStyle(settings: SettingsWidgetChat): ChatLineStyle {
     return ChatLineStyle(
@@ -49,6 +72,7 @@ private fun makeChatLineStyle(settings: SettingsWidgetChat): ChatLineStyle {
         boldMessage = settings.boldMessage,
         badges = settings.badges,
         sharedChatIcons = settings.sharedChatIcons,
+        animatedEmotes = settings.animatedEmotes,
         bigGifScale = 3f,
         highlightSymbolColor = Color.White,
         highlightDefaultColor = settings.messageColorColor,
@@ -66,7 +90,8 @@ private data class ChatLineKey(
 private class ChatRenderer(
     private val settings: SettingsWidgetChat,
     private val chat: ChatProvider,
-    private val onImage: (Bitmap?) -> Unit,
+    private var width: Double,
+    private val onImage: (EffectImage?) -> Unit,
 ) {
     private val containerView = UIView()
     private val lineViews = mutableMapOf<ChatLineKey, ChatLineUiView>()
@@ -74,9 +99,10 @@ private class ChatRenderer(
     private var cancellables = mutableListOf<AnyCancellable>()
     private var stateCancellables = mutableListOf<AnyCancellable>()
     private var renderPending = false
-
-    private val width: Double
-        get() = 20.0 * settings.fontSize.toDouble()
+    private var layoutPending = false
+    private var pixelBufferPool: CVPixelBufferPool? = null
+    private var pixelBufferPoolSize = CGSize.zero
+    private val expiryTimer = MainTimer()
 
     init {
         containerView.backgroundColor = Color.Transparent
@@ -90,6 +116,14 @@ private class ChatRenderer(
         scheduleRender()
     }
 
+    fun setWidth(width: Double) {
+        if (width == this.width) {
+            return
+        }
+        this.width = width
+        scheduleRender()
+    }
+
     fun stop() {
         for (cancellable in cancellables) {
             cancellable.cancel()
@@ -99,27 +133,34 @@ private class ChatRenderer(
             cancellable.cancel()
         }
         stateCancellables.clear()
+        expiryTimer.stop()
         for (lineView in lineViews.values) {
             lineView.unregister()
         }
     }
 
-    fun scheduleRender() {
+    fun scheduleRender(layout: Boolean = true) {
+        layoutPending = layoutPending || layout
         if (renderPending) {
             return
         }
         renderPending = true
         CoroutineScope(Dispatchers.Main).launch {
             renderPending = false
+            if (layoutPending) {
+                layoutPending = false
+                this@ChatRenderer.layout()
+            }
             render()
         }
     }
 
     private fun lineView(key: ChatLineKey): ChatLineUiView {
         lineViews[key]?.let { return it }
-        val lineView = ChatLineUiView(AppDelegate.context)
+        val lineView = ChatLineUiView(AppDelegate.context, imageScale = 1f)
         val weakSelf = WeakReference(this)
         lineView.onImageLoaded = { weakSelf.get()?.scheduleRender() }
+        lineView.onImageFrame = { weakSelf.get()?.scheduleRender(layout = false) }
         lineView.onImageSizeLoaded = { weakSelf.get()?.scheduleRender() }
         containerView.addSubview(lineView)
         lineViews[key] = lineView
@@ -148,10 +189,12 @@ private class ChatRenderer(
         return cgSize
     }
 
-    private fun render() {
+    private fun layout() {
+        val now = ContinuousClock.now
         val posts = chat.posts.value
             .takeLast(settings.maximumNumberOfMessages)
-            .filter { !it.state.deleted.value }
+            .filter { !it.state.deleted.value && !isExpired(post = it, now = now) }
+        scheduleExpiry(posts = posts, now = now)
         for (cancellable in stateCancellables) {
             cancellable.cancel()
         }
@@ -163,6 +206,7 @@ private class ChatRenderer(
         val keys = mutableSetOf<ChatLineKey>()
         var barIndex = 0
         var y = 0.0
+        var maxX = 0.0
         for ((index, post) in posts.withIndex()) {
             if (index > 0) {
                 y += 1
@@ -198,6 +242,7 @@ private class ChatRenderer(
                 height = highlightImageSize.height,
             )
             y += size.height
+            maxX = maxOf(maxX, x + size.width)
             if (highlight != null) {
                 val barLayer = barLayer(index = barIndex)
                 barLayer.backgroundColor = CGColor(color = highlight.barColor)
@@ -215,29 +260,101 @@ private class ChatRenderer(
         while (barLayers.size > barIndex) {
             barLayers.removeAt(barLayers.size - 1).removeFromSuperlayer()
         }
-        if (y <= 0.0) {
+        containerView.frame = CGRect(
+            x = 0.0,
+            y = 0.0,
+            width = minOf(ceil(maxX), width),
+            height = y,
+        )
+    }
+
+    private fun expiryTime(post: ChatPost): ContinuousClock.Instant {
+        val elapsed = java.time.Duration.between(post.timestampTime, java.time.Instant.now()).toMillis() / 1000.0
+        return ContinuousClock.now.advanced(bySeconds = settings.maximumAge.toDouble() - elapsed)
+    }
+
+    private fun isExpired(post: ChatPost, now: ContinuousClock.Instant): Boolean {
+        return settings.maximumAgeEnabled && expiryTime(post = post) <= now
+    }
+
+    private fun scheduleExpiry(posts: List<ChatPost>, now: ContinuousClock.Instant) {
+        if (!settings.maximumAgeEnabled) {
+            expiryTimer.stop()
+            return
+        }
+        val expiry = posts.map { expiryTime(post = it) }.minOrNull()
+        if (expiry == null) {
+            expiryTimer.stop()
+            return
+        }
+        val timeout = (now.duration(to = expiry).inWholeMilliseconds + 1) / 1000.0
+        val weakSelf = WeakReference(this)
+        expiryTimer.startSingleShot(timeout = timeout) {
+            weakSelf.get()?.scheduleRender()
+        }
+    }
+
+    private fun makePixelBuffer(size: CGSize): CVPixelBuffer? {
+        if (size != pixelBufferPoolSize) {
+            pixelBufferPoolSize = size
+            pixelBufferPool = com.moblin.android.platform.video.swapPool(pixelBufferPool, null)
+            val attributes = mapOf<String, Any>(
+                kCVPixelBufferPixelFormatTypeKey to kCVPixelFormatType_32BGRA,
+                kCVPixelBufferIOSurfacePropertiesKey to emptyMap<String, Any>(),
+                kCVPixelBufferMetalCompatibilityKey to true,
+                kCVPixelBufferWidthKey to size.width.toInt(),
+                kCVPixelBufferHeightKey to size.height.toInt(),
+            )
+            pixelBufferPool = CVPixelBufferPoolCreate(attributes)
+        }
+        val pool = pixelBufferPool ?: return null
+        return CVPixelBufferPoolCreatePixelBuffer(pool)
+    }
+
+    private fun render() {
+        val size = containerView.bounds.size
+        if (size.width <= 0.0 || size.height <= 0.0) {
             onImage(null)
             return
         }
-        containerView.frame = CGRect(x = 0.0, y = 0.0, width = width, height = y)
         val format = UIGraphicsImageRendererFormat()
         format.scale = 1f
         format.opaque = false
         com.moblin.android.platform.core.PipelineStats.increment("chatRenders")
-        val image = UIGraphicsImageRenderer(size = containerView.bounds.size, format = format)
+        val image = UIGraphicsImageRenderer(size = size, format = format)
             .image { context ->
                 containerView.draw(context.cgContext)
             }
-        onImage(image.cgImage)
+        onImage(image.toEffectImage())
     }
+}
+
+fun chatEffectBox(layout: SettingsWidgetLayout, streamSize: CGSize): CGRect {
+    return layoutRect(
+        layout = layout,
+        size = CGSize(
+            width = toPixels(layout.width, streamSize.width),
+            height = toPixels(layout.height, streamSize.height),
+        ),
+        streamSize = streamSize,
+    )
+}
+
+fun chatEffectRect(box: CGRect, chatSize: CGSize): CGRect {
+    return CGRect(
+        x = box.minX,
+        y = box.maxY - chatSize.height,
+        width = chatSize.width,
+        height = chatSize.height,
+    )
 }
 
 class ChatEffect(private val chat: ChatProvider) : VideoEffect() {
     private var sceneWidget = SettingsSceneWidget(widgetId = UUID.randomUUID())
-    private var chatImage: EffectImageCgImage? = null
+    private var chatImage: EffectImage? = null
     private var renderer: ChatRenderer? = null
     private var settings = SettingsWidgetChat()
-    private var height: Double = 1.0
+    private var width: Double = 0.0
     private var started: Boolean = false
 
     fun start() {
@@ -260,7 +377,10 @@ class ChatEffect(private val chat: ChatProvider) : VideoEffect() {
         }
     }
 
-    fun setSceneWidget(sceneWidget: SettingsSceneWidget) {
+    fun setSceneWidget(sceneWidget: SettingsSceneWidget, canvasSize: Size) {
+        val canvas = canvasSize.toCGSize()
+        width = round(toPixels(sceneWidget.layout.width, canvas.width))
+        renderer?.setWidth(width)
         processorPipelineQueue.launch {
             this@ChatEffect.sceneWidget = sceneWidget
         }
@@ -268,10 +388,6 @@ class ChatEffect(private val chat: ChatProvider) : VideoEffect() {
 
     fun setSettings(settings: SettingsWidgetChat) {
         this.settings.update(other = settings)
-        val maximumHeight = settings.height
-        processorPipelineQueue.launch {
-            this@ChatEffect.height = maximumHeight.toDouble()
-        }
         CoroutineScope(Dispatchers.Main.immediate).launch {
             renderer?.scheduleRender()
         }
@@ -279,7 +395,7 @@ class ChatEffect(private val chat: ChatProvider) : VideoEffect() {
 
     private fun startInternal() {
         val weakSelf = WeakReference(this)
-        renderer = ChatRenderer(settings = settings, chat = chat) { image ->
+        renderer = ChatRenderer(settings = settings, chat = chat, width = width) { image ->
             weakSelf.get()?.setChatImage(image = image)
         }
     }
@@ -289,28 +405,27 @@ class ChatEffect(private val chat: ChatProvider) : VideoEffect() {
         renderer = null
     }
 
-    private fun setChatImage(image: Bitmap?) {
-        val chatImage = image?.toEffectImage()
+    private fun setChatImage(image: EffectImage?) {
         processorPipelineQueue.launch {
-            this@ChatEffect.chatImage = chatImage
+            this@ChatEffect.chatImage = image
         }
     }
 
     override fun execute(image: CIImage, info: VideoEffectInfo): CIImage {
         var chatImage = chatImage?.getCiImage() ?: return image
-        val height = image.extent.height * this.height
-        if (chatImage.extent.height > height) {
+        val box = chatEffectBox(sceneWidget.layout, image.extent.size)
+        if (chatImage.extent.height > box.height) {
             chatImage = chatImage.cropped(
                 to = CGRect(
                     x = chatImage.extent.minX,
                     y = chatImage.extent.minY,
                     width = chatImage.extent.width,
-                    height = height,
+                    height = box.height,
                 ),
             )
         }
         return chatImage
-            .move(layout = sceneWidget.layout, streamSize = image.extent.size)
+            .placed(`in` = chatEffectRect(box, chatImage.extent.size), streamSize = image.extent.size)
             .cropped(to = image.extent)
             .composited(over = image)
     }
@@ -318,19 +433,26 @@ class ChatEffect(private val chat: ChatProvider) : VideoEffect() {
     override fun executeMetalPetal(image: MTIImage, info: VideoEffectInfo): MTIImage {
         val chatImage = chatImage?.getMetalPetalImage() ?: return image
         var contentRegion = chatImage.extent
-        val height = image.extent.height * this.height
-        if (contentRegion.height > height) {
+        val box = chatEffectBox(sceneWidget.layout, image.extent.size)
+        if (contentRegion.height > box.height) {
             contentRegion = CGRect(
                 x = contentRegion.minX,
-                y = contentRegion.maxY - height,
+                y = contentRegion.maxY - box.height,
                 width = contentRegion.width,
-                height = height,
+                height = box.height,
             )
         }
-        return chatImage.moveComposited(
-            layout = sceneWidget.layout,
-            backgroundImage = image,
-            contentRegion = contentRegion,
+        val rect = chatEffectRect(box, contentRegion.size)
+        val filter = MTIMultilayerCompositingFilter()
+        filter.inputBackgroundImage = image
+        filter.layers = listOf(
+            MTILayer(
+                content = chatImage,
+                contentRegion = contentRegion,
+                position = CGPoint(x = rect.midX, y = rect.midY),
+                size = rect.size,
+            ),
         )
+        return filter.outputImage ?: image
     }
 }

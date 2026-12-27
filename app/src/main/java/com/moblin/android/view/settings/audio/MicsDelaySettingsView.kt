@@ -15,6 +15,7 @@ import com.moblin.android.LocalModel
 import com.moblin.android.common.various.*
 import com.moblin.android.platform.swiftui.*
 import com.moblin.android.various.model.Model
+import com.moblin.android.various.model.micDelayRange
 import com.moblin.android.various.model.updateMicDelay
 import com.moblin.android.various.settings.SettingsMics
 import com.moblin.android.various.settings.SettingsMicsMic
@@ -37,7 +38,7 @@ private fun MicDelayView(model: Model = LocalModel.current, mic: SettingsMicsMic
                     model.updateMicDelay()
                 },
                 modifier = Modifier.weight(1f),
-                valueRange = -0.5f..0.5f,
+                valueRange = micDelayRange.start.toFloat()..micDelayRange.endInclusive.toFloat(),
             )
             Text(
                 "${formatTwoDecimals(delay)} s",

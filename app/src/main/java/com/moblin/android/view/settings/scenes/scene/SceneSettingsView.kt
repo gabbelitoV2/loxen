@@ -42,6 +42,7 @@ import com.moblin.android.various.model.getCameraPositionName
 import com.moblin.android.various.model.getMicById
 import com.moblin.android.various.model.getSelectedScene
 import com.moblin.android.various.model.isCaptureDeviceWidget
+import com.moblin.android.various.model.isSceneShownInSelectedScene
 import com.moblin.android.various.model.isSceneVideoSourceActive
 import com.moblin.android.various.model.isScreenCaptureCamera
 import com.moblin.android.various.model.resetSelectedScene
@@ -59,12 +60,14 @@ import com.moblin.android.various.settings.SettingsScene
 import com.moblin.android.various.settings.SettingsSceneWidget
 import com.moblin.android.various.settings.defaultSegmentedPickerSelectedColor
 import com.moblin.android.various.settings.videoStabilizationModes
+import com.moblin.android.view.settings.audio.MicMixerView
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardSheetView
 import com.moblin.android.view.settings.streams.stream.GrayTextView
 import com.moblin.android.view.utils.AddButtonView
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.CreateButtonView
 import com.moblin.android.view.utils.DraggableItemPrefixView
+import com.moblin.android.view.utils.FeatureVideosSectionView
 import com.moblin.android.view.utils.IconAndTextView
 import com.moblin.android.view.utils.InlinePickerItem
 import com.moblin.android.view.utils.InlinePickerView
@@ -72,7 +75,9 @@ import com.moblin.android.view.utils.NameEditView
 import com.moblin.android.view.utils.RgbColorPickerView
 import com.moblin.android.view.utils.SwipeLeftToRemoveHelpView
 import com.moblin.android.view.utils.TextButtonView
+import com.moblin.android.view.utils.VideoSourcePickerView
 import com.moblin.android.view.utils.VideoSourceRotationView
+import com.moblin.android.various.FeatureVideo
 
 @Composable
 private fun VideoStabilizationView(model: Model = LocalModel.current, scene: SettingsScene) {
@@ -135,25 +140,21 @@ private fun SceneWidgetView(
             model.widgetEnabledChanged(widget = widget)
         },
     )
-    NavigationLink(
-        destination = {
-            SceneWidgetSettingsView(
-                model = model,
-                database = database,
-                sceneWidget = sceneWidget,
-                widget = widget,
-            )
-        },
-    ) {
-        Toggle(isOn = enabled.value, onChange = { enabled.value = it }) {
+    Toggle(isOn = enabled.value, onChange = { enabled.value = it }) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            DraggableItemPrefixView()
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                DraggableItemPrefixView()
-                IconAndTextView(widget.image(), widget.name, longDivider = true)
-                Spacer(Modifier.weight(1f))
+                Text("")
+                SystemImage(widget.image(), fontSize = 17.sp)
+                Text(widget.name)
             }
+            Spacer(Modifier.weight(1f))
         }
     }
 }
@@ -163,29 +164,25 @@ val startScreenCatptureHelp = localized("Start a screen capture by long-pressing
 @Composable
 private fun VideoSourceView(
     model: Model = LocalModel.current,
-    database: Database,
     scene: SettingsScene,
     videoSources: VideoSources,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
     var presentingScreenCaptureAlert by remember { mutableStateOf(false) }
-    val showAllSettings = database.showAllSettings
     val videoSource = scene.videoSource
     val videoSourceRotation = scene.videoSourceRotation
     val mirror = scene.mirror
     val overrideVideoStabilizationMode = scene.overrideVideoStabilizationMode
     val fillFrame = scene.fillFrame
+    val faceEffectsEnabled = scene.faceEffectsEnabled
     Section(
         header = localized("Video source"),
-        footer = if (showAllSettings) {
-            localized("Enable Override video stabilization to override Settings → Camera → Video stabilization in this scene.")
-        } else {
-            null
-        },
+        footer = localized("Enable Override video stabilization to override Settings → Camera → Video stabilization in this scene."),
     ) {
         NavigationLink(
             destination = {
-                InlinePickerView(
+                VideoSourcePickerView(
+                    model = model,
                     title = "Name",
                     onChange = { cameraId ->
                         model.sceneSetCamera(
@@ -202,7 +199,6 @@ private fun VideoSourceView(
                                 "auto cameras do not perform well when zoom is 0.5-1.0x since the ultra wide camera " +
                                 "will be used.",
                         ),
-                        "",
                         localized(
                             "Auto cameras use more energy as multiple cameras are powered on, even if only " +
                                 "one is used at a time. This allows the phone to quickly change camera when zooming.",
@@ -221,45 +217,51 @@ private fun VideoSourceView(
             }
             GrayTextView(model.getCameraPositionName(scene = scene))
         }
-        if (showAllSettings) {
-            if (videoSource.cameraPosition != null) {
-                VideoSourceRotationView(
-                    selectedRotation = videoSourceRotation,
-                    onSelectedRotationChange = { value ->
-                        scene.videoSourceRotation = value
-                        model.sceneVideoSourceRotationChanged()
-                    },
-                )
-            }
+        if (videoSource.cameraPosition != null) {
+            VideoSourceRotationView(
+                selectedRotation = videoSourceRotation,
+                onSelectedRotationChange = { value ->
+                    scene.videoSourceRotation = value
+                    model.sceneVideoSourceRotationChanged()
+                },
+            )
+        }
+        Toggle(
+            localized("Mirror"),
+            isOn = mirror,
+            onChange = { value ->
+                scene.mirror = value
+                model.sceneVideoSourceSettingsChanged()
+            },
+        )
+        Toggle(
+            localized("Override video stabilization"),
+            isOn = overrideVideoStabilizationMode,
+            onChange = { value ->
+                scene.overrideVideoStabilizationMode = value
+                model.sceneVideoSourceSettingsChanged()
+            },
+        )
+        if (overrideVideoStabilizationMode) {
+            VideoStabilizationView(model = model, scene = scene)
+        }
+        if (videoSource.cameraPosition != null) {
             Toggle(
-                localized("Mirror"),
-                isOn = mirror,
+                localized("Fill frame"),
+                isOn = fillFrame,
                 onChange = { value ->
-                    scene.mirror = value
+                    scene.fillFrame = value
                     model.sceneVideoSourceSettingsChanged()
                 },
             )
             Toggle(
-                localized("Override video stabilization"),
-                isOn = overrideVideoStabilizationMode,
+                localized("Face effects"),
+                isOn = faceEffectsEnabled,
                 onChange = { value ->
-                    scene.overrideVideoStabilizationMode = value
-                    model.sceneVideoSourceSettingsChanged()
+                    scene.faceEffectsEnabled = value
+                    model.sceneUpdated()
                 },
             )
-            if (overrideVideoStabilizationMode) {
-                VideoStabilizationView(model = model, scene = scene)
-            }
-            if (videoSource.cameraPosition != null) {
-                Toggle(
-                    localized("Fill frame"),
-                    isOn = fillFrame,
-                    onChange = { value ->
-                        scene.fillFrame = value
-                        model.sceneVideoSourceSettingsChanged()
-                    },
-                )
-            }
         }
     }
     Alert(
@@ -336,9 +338,27 @@ private fun SceneMicView(
     scene: SettingsScene,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
-    val showAllSettings = database.showAllSettings
+    val audioMixer by database.debug.audioMixer.collectAsState()
     val overrideMic = scene.overrideMic
-    if (showAllSettings) {
+    if (audioMixer) {
+        Section(
+            header = localized("Mic"),
+        ) {
+            NavigationLink(
+                destination = {
+                    MicMixerView(
+                        model = model,
+                        audio = database.audio,
+                        mics = database.mics,
+                        sceneSelector = model.sceneSelector,
+                        sceneId = scene.id,
+                    )
+                },
+            ) {
+                Label(title = localized("Audio mixer"), systemImage = "slider.vertical.3")
+            }
+        }
+    } else {
         Section(
             header = localized("Mic"),
             footer = localized("Enable Override to automatically switch to selected mic (if available) when switching to this scene."),
@@ -371,7 +391,7 @@ private fun WidgetsView(
 
     fun deleteSceneWidget(offsets: IndexSet) {
         var attachCamera = false
-        if (scene.id == model.getSelectedScene()?.id) {
+        if (model.isSceneShownInSelectedScene(scene = scene)) {
             for (offset in offsets) {
                 val widget = model.findWidget(id = scene.widgets[offset].widgetId)
                 if (widget != null) {
@@ -486,7 +506,6 @@ fun SceneSettingsView(
         WidgetsView(model = model, database = database, scene = scene, onNavigate = onNavigate)
         VideoSourceView(
             model = model,
-            database = database,
             scene = scene,
             videoSources = model.videoSources,
             onNavigate = onNavigate,
@@ -494,5 +513,6 @@ fun SceneSettingsView(
         QuickSwitchGroupView(model = model, database = database, scene = scene)
         SceneMicView(model = model, database = database, scene = scene, onNavigate = onNavigate)
         SceneColorView(model = model, scene = scene)
+        FeatureVideosSectionView(videos = listOf(FeatureVideo.widgetPositioning))
     }
 }

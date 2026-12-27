@@ -8,7 +8,7 @@ import com.moblin.android.various.model.CreateWidgetWizard
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetBingoCard
-import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardSelectScenesNavigationView
+import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
 import com.moblin.android.view.settings.scenes.widgets.widget.bingocard.BingCardWidgetSquaresView
 import com.moblin.android.view.utils.CloseToolbar
@@ -40,9 +40,8 @@ fun WidgetWizardBingoCardSettingsView(
             value = squaresText.value,
             onValueChange = { squaresText.value = it },
         )
-        WidgetWizardSelectScenesNavigationView(
+        WidgetWizardCreateButtonView(
             model = model,
-            database = database,
             createWidgetWizard = createWidgetWizard,
             presentingCreateWizard = presentingCreateWizard,
             onPresentingCreateWizardChange = onPresentingCreateWizardChange,

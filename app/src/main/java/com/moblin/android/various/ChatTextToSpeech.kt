@@ -73,6 +73,7 @@ class ChatTextToSpeech {
     private var pauseBetweenMessages: Double = 0.5
     private var voices: Map<String, SettingsVoice> = emptyMap()
     private var messageQueue: ArrayDeque<TextToSpeechMessage> = ArrayDeque()
+    private var prioritizedMessageQueue: ArrayDeque<TextToSpeechMessage> = ArrayDeque()
     private val synthesizer = SpeechSynthesizer(queue = CoroutineScope(textToSpeechDispatchQueue))
     private var latestUserThatSaidSomething: String? = null
     private var sayLatestUserThatSaidSomethingAgain: Long = System.nanoTime()
@@ -102,6 +103,25 @@ class ChatTextToSpeech {
                     user = user,
                     message = message,
                     isRedemption = isRedemption,
+                    isPreview = false,
+                )
+            )
+            trySayNextMessage()
+        }
+    }
+
+    fun sayPrioritized(user: String, message: String) {
+        scope.launch {
+            if (!running) {
+                return@launch
+            }
+            prioritizedMessageQueue.addLast(
+                TextToSpeechMessage(
+                    messageId = null,
+                    userId = null,
+                    user = user,
+                    message = message,
+                    isRedemption = false,
                     isPreview = false,
                 )
             )
@@ -236,6 +256,7 @@ class ChatTextToSpeech {
             currentlyPlayingMessage = null
             latestUserThatSaidSomething = null
             messageQueue.clear()
+            prioritizedMessageQueue.clear()
         }
     }
 
@@ -395,7 +416,7 @@ class ChatTextToSpeech {
 
     private fun findNextMessageToSay(): Triple<TextToSpeechMessage, TextToSpeechVoice, String>? {
         while (true) {
-            val message = messageQueue.removeFirstOrNull() ?: return null
+            val message = prioritizedMessageQueue.removeFirstOrNull() ?: messageQueue.removeFirstOrNull() ?: return null
             val result = getVoice(message = message.message) ?: continue
             return Triple(message, result.first, result.second)
         }

@@ -324,7 +324,7 @@ class TwitchApi(accessToken: String) {
         }
     }
 
-    fun getUsers(onComplete: (TwitchApiUsers?) -> Unit) {
+    private fun getUsers(onComplete: (TwitchApiUsers?) -> Unit) {
         doGet(subPath = "users") { result ->
             when (result) {
                 is NetworkResponse.Success -> onComplete(

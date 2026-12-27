@@ -1,9 +1,14 @@
 package com.moblin.android.view.settings.chat
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,18 +21,25 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.moblin.android.LocalModel
 import com.moblin.android.common.various.RgbColor
 import com.moblin.android.common.various.cleanUrl
 import com.moblin.android.common.various.isValidHttpUrl
 import com.moblin.android.localized
+import com.moblin.android.platform.swiftui.Button
 import com.moblin.android.platform.swiftui.ForEach
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.NavigationLink
+import com.moblin.android.platform.swiftui.NavigationStack
 import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
+import com.moblin.android.platform.swiftui.Sheet
 import com.moblin.android.platform.swiftui.Toggle
+import com.moblin.android.platform.swiftui.binding
+import com.moblin.android.platform.swiftui.formBodyStyle
+import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.platform.swiftui.move
 import com.moblin.android.platform.swiftui.remove
 import com.moblin.android.various.model.Model
@@ -45,8 +57,10 @@ import com.moblin.android.view.settings.scenes.widgets.widget.text.TextFormatWar
 import com.moblin.android.view.settings.scenes.widgets.widget.text.TextWidgetSuggestionsView
 import com.moblin.android.view.settings.scenes.widgets.widget.text.TextWidgetTextView
 import com.moblin.android.view.settings.streams.stream.GrayTextView
+import com.moblin.android.view.utils.CloseToolbar
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.CreateButtonView
+import com.moblin.android.view.utils.FormFieldError
 import com.moblin.android.view.utils.OpenAiSettingsView
 import com.moblin.android.view.utils.TextEditNavigationView
 import com.moblin.android.view.utils.TextEditView
@@ -199,7 +213,7 @@ private fun ReactionPermissionsSettingsView(permissions: SettingsChatBotPermissi
             Text("")
             Text(
                 localized(
-                    "<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef or poop.",
+                    "<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef, clown, poop, dragon, megacook or swarmit.",
                 ),
             )
         }
@@ -310,6 +324,12 @@ private fun LocationPermissionsSettingsView(permissions: SettingsChatBotPermissi
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            Text("!moblin location on")
+            Text(localized("Enables location tracking."))
+            Text("")
+            Text("!moblin location off")
+            Text(localized("Disables location tracking."))
+            Text("")
             Text("!moblin location data reset")
             Text(localized("Resets distances, average speed and slope."))
             Text("")
@@ -575,38 +595,46 @@ private fun ChatBotCommandsSettingsView(model: Model = LocalModel.current) {
     }
 }
 
+private fun chatBotAliasError(value: String): String? {
+    if (value.isEmpty()) {
+        return localized("The alias must not be empty.")
+    }
+    if (!value.startsWith("!")) {
+        return localized("The alias must start with !.")
+    }
+    if (value.length <= 1) {
+        return localized("The alias is too short.")
+    }
+    if (value.startsWith("!moblin")) {
+        return localized("The alias must not start with !moblin.")
+    }
+    if (value.split(" ").filter { it.isNotEmpty() }.size != 1) {
+        return localized("The alias must be exactly one word.")
+    }
+    return null
+}
+
+private fun chatBotAliasReplacementError(value: String): String? {
+    if (value.isEmpty()) {
+        return localized("The replacement must not be empty.")
+    }
+    if (!value.startsWith("!moblin")) {
+        return localized("The replacement must start with !moblin.")
+    }
+    if (value.split(" ").filter { it.isNotEmpty() }.size <= 1) {
+        return localized("The replacement must be more than one word.")
+    }
+    return null
+}
+
 @Composable
 private fun ChatBotAliasSettingsView(alias: SettingsChatBotAlias) {
     fun onAliasChange(value: String): String? {
-        if (value.isEmpty()) {
-            return localized("The alias must not be empty.")
-        }
-        if (!value.startsWith("!")) {
-            return localized("The alias must start with !.")
-        }
-        if (value.length <= 1) {
-            return localized("The alias is too short.")
-        }
-        if (value.startsWith("!moblin")) {
-            return localized("The alias must not start with !moblin.")
-        }
-        if (value.split(" ").filter { it.isNotEmpty() }.size != 1) {
-            return localized("The alias must be exactly one word.")
-        }
-        return null
+        return chatBotAliasError(value = value)
     }
 
     fun onReplacementChange(value: String): String? {
-        if (value.isEmpty()) {
-            return localized("The replacement must not be empty.")
-        }
-        if (!value.startsWith("!moblin")) {
-            return localized("The replacement must start with !moblin.")
-        }
-        if (value.split(" ").filter { it.isNotEmpty() }.size <= 1) {
-            return localized("The replacement must be more than one word.")
-        }
-        return null
+        return chatBotAliasReplacementError(value = value)
     }
 
     NavigationLink(destination = {
@@ -681,6 +709,18 @@ private fun ChatBotCustomCommandTextSettingsView(
 }
 
 @Composable
+private fun ChatBotCustomCommandTextLinkView(customCommand: SettingsChatBotCustomCommand) {
+    NavigationLink(destination = {
+        ChatBotCustomCommandTextSettingsView(
+            customCommand = customCommand,
+            value = customCommand.formatString,
+        )
+    }) {
+        TextItemLocalizedView(name = "Text", value = customCommand.formatString)
+    }
+}
+
+@Composable
 private fun ChatBotCustomCommandSettingsView(customCommand: SettingsChatBotCustomCommand) {
     fun onNameChange(value: String): String? {
         if (value.isEmpty()) {
@@ -702,14 +742,7 @@ private fun ChatBotCustomCommandSettingsView(customCommand: SettingsChatBotCusto
                 }) {
                     TextItemLocalizedView(name = "Name", value = customCommand.name)
                 }
-                NavigationLink(destination = {
-                    ChatBotCustomCommandTextSettingsView(
-                        customCommand = customCommand,
-                        value = customCommand.formatString,
-                    )
-                }) {
-                    TextItemLocalizedView(name = "Text", value = customCommand.formatString)
-                }
+                ChatBotCustomCommandTextLinkView(customCommand = customCommand)
             }
             PermissionsSettingsInnerView(permissions = customCommand.permissions)
         }
@@ -723,10 +756,109 @@ private fun ChatBotCustomCommandSettingsView(customCommand: SettingsChatBotCusto
 }
 
 @Composable
+private fun CreateChatBotCustomCommandView(
+    model: Model = LocalModel.current,
+    chat: SettingsChat,
+    presenting: androidx.compose.runtime.MutableState<Boolean>,
+) {
+    val customCommand = remember { SettingsChatBotCustomCommand() }
+    var name by remember { mutableStateOf("") }
+    var createAlias by remember { mutableStateOf(false) }
+
+    fun alias(): String {
+        return "!${name.trim().lowercase()}"
+    }
+
+    fun aliasError(): String? {
+        if (!createAlias || name.trim().isEmpty()) {
+            return null
+        }
+        return chatBotAliasError(value = alias())
+    }
+
+    fun create() {
+        customCommand.name = name.trim()
+        chat.customCommands.add(customCommand)
+        if (createAlias) {
+            val item = SettingsChatBotAlias()
+            item.alias = alias()
+            item.replacement = "!moblin custom ${customCommand.name}"
+            chat.aliases.add(item)
+        }
+        model.chatBotCustomCommandsTextChanged()
+        presenting.value = false
+    }
+
+    NavigationStack {
+        Form(
+            title = "Create command",
+            toolbar = {
+                CloseToolbar(
+                    presenting = presenting.value,
+                    onPresentingChange = { presenting.value = it },
+                )
+            },
+        ) {
+            Section(
+                header = "Name",
+                footer = "Send the text to chat when a user sends !moblin custom <name>.",
+            ) {
+                BasicTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    textStyle = formBodyStyle.copy(color = formPalette().label),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 11.dp),
+                    decorationBox = { innerTextField ->
+                        Box {
+                            if (name.isEmpty()) {
+                                Text(
+                                    text = localized("myCommand"),
+                                    style = formBodyStyle,
+                                    color = formPalette().secondaryLabel,
+                                )
+                            }
+                            innerTextField()
+                        }
+                    },
+                )
+            }
+            Section {
+                ChatBotCustomCommandTextLinkView(customCommand = customCommand)
+            }
+            Section(
+                footerContent = {
+                    val error = aliasError()
+                    if (error != null) {
+                        FormFieldError(error = error)
+                    } else {
+                        Text(localized("Users can send !<name> instead of !moblin custom <name>."))
+                    }
+                },
+            ) {
+                Toggle("Create alias", isOn = createAlias) {
+                    createAlias = it
+                }
+            }
+            Section {
+                Button(
+                    title = "Create",
+                    enabled = name.trim().isNotEmpty() && aliasError() == null,
+                    action = { create() },
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun ChatBotCustomCommandsSettingsView(
     model: Model = LocalModel.current,
     chat: SettingsChat,
 ) {
+    var presentingCreate by remember { mutableStateOf(false) }
+
     Form(title = "Custom commands") {
         Section(footerContent = {
             Column(
@@ -759,7 +891,123 @@ private fun ChatBotCustomCommandsSettingsView(
                 }
             }
             CreateButtonView {
-                chat.customCommands.add(SettingsChatBotCustomCommand())
+                presentingCreate = true
+            }
+            Sheet(
+                isPresented = presentingCreate,
+                onDismissRequest = { presentingCreate = false },
+            ) {
+                CreateChatBotCustomCommandView(
+                    model = model,
+                    chat = chat,
+                    presenting = binding({ presentingCreate }, { presentingCreate = it }),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CreateChatBotAliasView(
+    chat: SettingsChat,
+    presenting: androidx.compose.runtime.MutableState<Boolean>,
+) {
+    var alias by remember { mutableStateOf("") }
+    var replacement by remember { mutableStateOf("") }
+
+    fun aliasError(): String? {
+        if (alias.trim().isEmpty()) {
+            return null
+        }
+        return chatBotAliasError(value = alias.trim())
+    }
+
+    fun replacementError(): String? {
+        if (replacement.trim().isEmpty()) {
+            return null
+        }
+        return chatBotAliasReplacementError(value = replacement.trim())
+    }
+
+    fun create() {
+        val item = SettingsChatBotAlias()
+        item.alias = alias.trim()
+        item.replacement = replacement.trim()
+        chat.aliases.add(item)
+        presenting.value = false
+    }
+
+    NavigationStack {
+        Form(
+            title = "Create alias",
+            toolbar = {
+                CloseToolbar(
+                    presenting = presenting.value,
+                    onPresentingChange = { presenting.value = it },
+                )
+            },
+        ) {
+            Section(
+                header = "Alias",
+                footerContent = {
+                    FormFieldError(error = aliasError() ?: "")
+                },
+            ) {
+                BasicTextField(
+                    value = alias,
+                    onValueChange = { alias = it },
+                    textStyle = formBodyStyle.copy(color = formPalette().label),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 11.dp),
+                    decorationBox = { innerTextField ->
+                        Box {
+                            if (alias.isEmpty()) {
+                                Text(
+                                    text = "!myalias",
+                                    style = formBodyStyle,
+                                    color = formPalette().secondaryLabel,
+                                )
+                            }
+                            innerTextField()
+                        }
+                    },
+                )
+            }
+            Section(
+                header = "Replacement",
+                footerContent = {
+                    FormFieldError(error = replacementError() ?: "")
+                },
+            ) {
+                BasicTextField(
+                    value = replacement,
+                    onValueChange = { replacement = it },
+                    textStyle = formBodyStyle.copy(color = formPalette().label),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 11.dp),
+                    decorationBox = { innerTextField ->
+                        Box {
+                            if (replacement.isEmpty()) {
+                                Text(
+                                    text = "!moblin",
+                                    style = formBodyStyle,
+                                    color = formPalette().secondaryLabel,
+                                )
+                            }
+                            innerTextField()
+                        }
+                    },
+                )
+            }
+            Section {
+                Button(
+                    title = "Create",
+                    enabled = chatBotAliasError(value = alias.trim()) == null &&
+                        chatBotAliasReplacementError(value = replacement.trim()) == null,
+                    action = { create() },
+                )
             }
         }
     }
@@ -767,6 +1015,8 @@ private fun ChatBotCustomCommandsSettingsView(
 
 @Composable
 private fun ChatBotAliasesSettingsView(chat: SettingsChat) {
+    var presentingCreate by remember { mutableStateOf(false) }
+
     Form(title = "Aliases") {
         Section {
             ForEach(
@@ -789,7 +1039,16 @@ private fun ChatBotAliasesSettingsView(chat: SettingsChat) {
                 }
             }
             CreateButtonView {
-                chat.aliases.add(SettingsChatBotAlias())
+                presentingCreate = true
+            }
+            Sheet(
+                isPresented = presentingCreate,
+                onDismissRequest = { presentingCreate = false },
+            ) {
+                CreateChatBotAliasView(
+                    chat = chat,
+                    presenting = binding({ presentingCreate }, { presentingCreate = it }),
+                )
             }
         }
     }

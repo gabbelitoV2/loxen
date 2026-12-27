@@ -10,6 +10,7 @@ private val djiDeviceModelOsmoAction4 = byteArrayOf(0x14, 0x00)
 private val djiDeviceModelOsmoAction5Pro = byteArrayOf(0x15, 0x00)
 private val djiDeviceModelOsmo360 = byteArrayOf(0x17, 0x00)
 private val djiDeviceModelOsmoAction6 = byteArrayOf(0x18, 0x00)
+private val djiDeviceModelOsmoAction6Variant = byteArrayOf(0x18, 0x01)
 private val djiDeviceModelOsmoPocket3 = byteArrayOf(0x20, 0x00)
 private val djiDeviceModelOsmoPocket4 = byteArrayOf(0x21, 0x00)
 private val djiDeviceModelNone = byteArrayOf(0x00, 0x00)
@@ -28,7 +29,7 @@ fun djiModelFromManufacturerData(data: ByteArray): SettingsDjiDeviceModel {
         model.contentEquals(djiDeviceModelOsmoPocket4) -> SettingsDjiDeviceModel.osmoPocket4
         model.contentEquals(djiDeviceModelOsmoAction5Pro) -> SettingsDjiDeviceModel.osmoAction5Pro
         model.contentEquals(djiDeviceModelOsmo360) -> SettingsDjiDeviceModel.osmo360
-        model.contentEquals(djiDeviceModelOsmoAction6) -> SettingsDjiDeviceModel.osmoAction6
+        model.contentEquals(djiDeviceModelOsmoAction6) || model.contentEquals(djiDeviceModelOsmoAction6Variant) -> SettingsDjiDeviceModel.osmoAction6
         model.contentEquals(djiDeviceModelNone) -> fromNoneDevice(data)
         else -> SettingsDjiDeviceModel.unknown
     }

@@ -68,6 +68,7 @@ class AudioEncoder(private val lockQueue: CoroutineDispatcher) {
         if (newInSourceFormat == null || newInSourceFormat.isSameAudioFormat(inSourceFormat)) {
             return
         }
+        inSourceFormat = newInSourceFormat
         ringBuffer = AudioEncoderRingBuffer(newInSourceFormat, numSamplesPerBuffer = samplesPerBuffer())
         audioConverter?.release()
         audioConverter = makeAudioConverter(newInSourceFormat)

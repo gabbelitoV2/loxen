@@ -185,7 +185,7 @@ private fun PostView(
                 if (!chatSettings.compactEvents) {
                     HighlightMessageView(
                         deleted = deleted,
-                        style = style,
+                        style = style.highlightTitleStyle(),
                         highlight = highlight,
                         onLinkUrl = onLinkUrl,
                     )

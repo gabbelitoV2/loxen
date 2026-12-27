@@ -8,7 +8,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -19,22 +22,24 @@ import com.moblin.android.platform.swiftui.ForEach
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.NavigationLink
 import com.moblin.android.platform.swiftui.Section
+import com.moblin.android.platform.swiftui.Sheet
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.remove
 import com.moblin.android.various.model.Model
+import com.moblin.android.various.model.reloadStreamIfEnabled
 import com.moblin.android.various.settings.SettingsStream
 import com.moblin.android.various.settings.SettingsStreamMultiStreaming
 import com.moblin.android.various.settings.SettingsStreamMultiStreamingDestination
-import com.moblin.android.various.utils.makeUniqueName
 import com.moblin.android.view.settings.streams.stream.GrayTextView
 import com.moblin.android.view.settings.streams.stream.url.StreamMultiStreamingUrlView
+import com.moblin.android.view.settings.streams.stream.url.rtmpExamples
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.CreateButtonView
+import com.moblin.android.view.utils.CreateNameUrlSheetView
 import com.moblin.android.view.utils.NameEditView
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
 import com.moblin.android.view.utils.TextItemLocalizedView
 import kotlinx.coroutines.launch
-import com.moblin.android.various.model.reloadStreamIfEnabled
 
 @Composable
 fun DestinationView(
@@ -46,6 +51,7 @@ fun DestinationView(
     val isLive by model.isLive.collectAsState()
     val isRecording by model.isRecording.collectAsState()
     val locked = stream.enabled && (isLive || isRecording)
+    val toggleDisabled = !stream.supportsMultiStreaming() || locked
     val scope = rememberCoroutineScope()
     NavigationLink(
         destination = {
@@ -60,7 +66,7 @@ fun DestinationView(
         Toggle(
             title = destination.name,
             isOn = destination.enabled,
-            enabled = !locked,
+            enabled = !toggleDisabled,
         ) { enabled ->
             destination.enabled = enabled
             scope.launch {
@@ -123,7 +129,9 @@ fun StreamMultiStreamingSettingsView(
     ) {
         Text("Multi streaming")
         Spacer(Modifier.weight(1f))
-        GrayTextView(text = numberOfEnabledDestinations(multiStreaming))
+        if (stream.supportsMultiStreaming()) {
+            GrayTextView(text = numberOfEnabledDestinations(multiStreaming))
+        }
     }
 }
 
@@ -137,6 +145,7 @@ fun MultiStreamingSettingsView(
     val isLive by model.isLive.collectAsState()
     val isRecording by model.isRecording.collectAsState()
     val locked = stream.enabled && (isLive || isRecording)
+    val presentingCreate = remember { mutableStateOf(false) }
     Form(title = "Multi streaming") {
         Section {
             Column(
@@ -147,6 +156,14 @@ fun MultiStreamingSettingsView(
                 Text(localized("Stream to additional destinations directly from this device."))
                 Text("")
                 Text(localized("⚠️ This will increase network bandwidth usage, system load and device heat."))
+            }
+        }
+        if (!stream.supportsMultiStreaming()) {
+            Section {
+                Text(
+                    localized("Only RTMP streams can have additional destinations. This stream uses ") +
+                        stream.protocolString() + ".",
+                )
             }
         }
         Section(
@@ -181,14 +198,28 @@ fun MultiStreamingSettingsView(
             }
             CreateButtonView(
                 action = {
-                    val destination = SettingsStreamMultiStreamingDestination()
-                    destination.name = makeUniqueName(
-                        name = SettingsStreamMultiStreamingDestination.baseName,
-                        existingNames = multiStreaming.destinations,
-                    )
-                    multiStreaming.destinations.add(destination)
+                    presentingCreate.value = true
                 },
             )
+            Sheet(
+                isPresented = presentingCreate,
+            ) {
+                CreateNameUrlSheetView(
+                    title = "Create destination",
+                    existingItems = multiStreaming.destinations,
+                    baseName = SettingsStreamMultiStreamingDestination.baseName,
+                    placeholder = "rtmp://foobar.org:3321/app/5678",
+                    allowedSchemes = listOf("rtmp", "rtmps"),
+                    examples = rtmpExamples,
+                    presenting = presentingCreate,
+                    onCreate = { name, url ->
+                        val destination = SettingsStreamMultiStreamingDestination()
+                        destination.name = name
+                        destination.url = url
+                        multiStreaming.destinations.add(destination)
+                    },
+                )
+            }
         }
     }
 }

@@ -13,6 +13,22 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
+data class SenderPost(
+    val user: String?,
+    var hasDisplayName: Boolean = true,
+    var deleted: Boolean = false,
+)
+
+data class RecentSenderNamesCase(
+    val name: String,
+    val posts: List<SenderPost>,
+    var pendingPosts: List<SenderPost> = emptyList(),
+    val names: List<String>,
+) {
+    val testDescription: String
+        get() = name
+}
+
 @RunWith(RobolectricTestRunner::class)
 class ChatProviderSuite {
     private fun makePost(id: Int): ChatPost {
@@ -92,5 +108,90 @@ class ChatProviderSuite {
         assertEquals(maximumNumberOfChatMessages, chat.posts.value.size)
         assertEquals(count - maximumNumberOfChatMessages, chat.posts.value.firstOrNull()?.id)
         assertEquals(count - 1, chat.posts.value.lastOrNull()?.id)
+    }
+
+    private fun makeSenderPost(senderPost: SenderPost): ChatPost {
+        val post = ChatPost(
+            id = 0,
+            messageId = null,
+            displayName = if (senderPost.hasDisplayName) senderPost.user?.uppercase() else null,
+            user = senderPost.user,
+            userId = null,
+            userColor = RgbColor(red = 0, green = 0, blue = 0),
+            userBadges = emptyList(),
+            segments = emptyList(),
+            timestamp = "",
+            timestampTime = Instant.now(),
+            isAction = false,
+            isSubscriber = false,
+            bits = null,
+            highlight = null,
+            live = true,
+            filter = null,
+            platform = null,
+            sourceChannelIcon = null,
+            state = ChatPostState(),
+        )
+        post.state.deleted.value = senderPost.deleted
+        return post
+    }
+
+    private fun makeChat(testCase: RecentSenderNamesCase): ChatProvider {
+        val chat = ChatProvider()
+        for (post in testCase.posts) {
+            chat.appendMessage(post = makeSenderPost(post))
+        }
+        chat.update()
+        for (post in testCase.pendingPosts) {
+            chat.appendMessage(post = makeSenderPost(post))
+        }
+        return chat
+    }
+
+    @Test
+    fun recentSenderNames() = runMainTest {
+        val testCases = listOf(
+            RecentSenderNamesCase(name = "no chat", posts = emptyList(), names = emptyList()),
+            RecentSenderNamesCase(
+                name = "newest first",
+                posts = listOf(SenderPost(user = "a"), SenderPost(user = "b"), SenderPost(user = "c")),
+                names = listOf("C", "B", "A"),
+            ),
+            RecentSenderNamesCase(
+                name = "duplicates removed",
+                posts = listOf(SenderPost(user = "a"), SenderPost(user = "b"), SenderPost(user = "a")),
+                names = listOf("A", "B"),
+            ),
+            RecentSenderNamesCase(
+                name = "deleted skipped",
+                posts = listOf(SenderPost(user = "a"), SenderPost(user = "b", deleted = true)),
+                names = listOf("A"),
+            ),
+            RecentSenderNamesCase(
+                name = "without user skipped",
+                posts = listOf(SenderPost(user = "a"), SenderPost(user = null)),
+                names = listOf("A"),
+            ),
+            RecentSenderNamesCase(
+                name = "without display name skipped",
+                posts = listOf(SenderPost(user = "a"), SenderPost(user = "b", hasDisplayName = false)),
+                names = listOf("A"),
+            ),
+            RecentSenderNamesCase(
+                name = "pending posts skipped",
+                posts = listOf(SenderPost(user = "a")),
+                pendingPosts = listOf(SenderPost(user = "b")),
+                names = listOf("A"),
+            ),
+            RecentSenderNamesCase(
+                name = "at most 10",
+                posts = (0 until 15).map { SenderPost(user = "u$it") },
+                names = (5 until 15).reversed().map { "U$it" },
+            ),
+        )
+        for (testCase in testCases) {
+            val chat = makeChat(testCase)
+            assertEquals(testCase.names, chat.recentSenderNames(maximum = 10))
+        }
     }
 }

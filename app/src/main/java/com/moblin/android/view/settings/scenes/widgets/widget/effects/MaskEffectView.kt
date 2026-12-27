@@ -69,7 +69,6 @@ import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.videoeffects.makeCatmullRomPath
 import com.moblin.android.view.utils.RgbColorPickerView
 import kotlin.math.hypot
-import com.moblin.android.various.model.getWidgetMaskEffect
 import com.moblin.android.various.model.takeVideoSourcePreviewImage
 import com.moblin.android.various.model.maskEffectSettingsChanged
 

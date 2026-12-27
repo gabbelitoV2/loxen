@@ -17,6 +17,7 @@ import com.moblin.android.various.model.CreateStreamWizard
 import com.moblin.android.various.model.Model
 import com.moblin.android.view.settings.streams.stream.CreateStreamWizardToolbar
 import com.moblin.android.view.settings.streams.stream.wizard.networksetup.myservers.StreamWizardNetworkSetupMyServersSettingsView
+import com.moblin.android.view.settings.streams.stream.wizard.platform.StreamWizardDoinkSettingsView
 import com.moblin.android.localized
 
 @Composable
@@ -75,6 +76,31 @@ fun StreamWizardNetworkSetupSettingsView(
                     Text("BELABOX cloud")
                     SystemImage("arrow.right", fontSize = 17.sp)
                     Text("OBS")
+                    SystemImage("arrow.right", fontSize = 17.sp)
+                    Text(platform)
+                }
+            }
+        }
+        Section(
+            footer = "Uses bonding. Third-party service.",
+        ) {
+            NavigationLink(
+                destination = {
+                    StreamWizardDoinkSettingsView(
+                        model = model,
+                        createStreamWizard = createStreamWizard,
+                        stream = createStreamWizard.doinkStream,
+                        platform = platform,
+                    )
+                },
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(com.moblin.android.localized("Moblin"))
+                    SystemImage("arrow.right", fontSize = 17.sp)
+                    Text("doink.tv")
                     SystemImage("arrow.right", fontSize = 17.sp)
                     Text(platform)
                 }

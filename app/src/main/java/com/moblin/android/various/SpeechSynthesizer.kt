@@ -9,8 +9,9 @@ import kotlinx.coroutines.launch
 
 class SpeechSynthesizer(private val queue: CoroutineScope) : AVSpeechSynthesizerDelegate {
     private val synthesizer = AVSpeechSynthesizer()
-    private var current: AVSpeechUtterance? = null
+    private var synthesizingUtterance: AVSpeechUtterance? = null
     private var onFinished: (() -> Unit)? = null
+    private var volume: Float = 1.0f
 
     init {
         synthesizer.usesApplicationAudioSession = false
@@ -19,23 +20,26 @@ class SpeechSynthesizer(private val queue: CoroutineScope) : AVSpeechSynthesizer
 
     fun speak(utterance: AVSpeechUtterance, volume: Float, onFinished: (() -> Unit)? = null) {
         stop()
-        current = utterance
         this.onFinished = onFinished
+        this.volume = volume
+        synthesizingUtterance = utterance
         utterance.volume = volume
         synthesizer.speak(utterance)
     }
 
     fun stop() {
-        current = null
+        synthesizingUtterance = null
         onFinished = null
         synthesizer.stopSpeaking(at = AVSpeechBoundary.immediate)
     }
 
-    private fun finished(utterance: AVSpeechUtterance) {
-        if (utterance !== current) {
-            return
-        }
-        current = null
+    private fun play() {
+        synthesizingUtterance = null
+        finished()
+    }
+
+    private fun finished() {
+        synthesizingUtterance = null
         val onFinished = onFinished
         this.onFinished = null
         onFinished?.invoke()
@@ -45,13 +49,19 @@ class SpeechSynthesizer(private val queue: CoroutineScope) : AVSpeechSynthesizer
 
     override fun speechSynthesizerDidFinish(synthesizer: AVSpeechSynthesizer, utterance: AVSpeechUtterance) {
         queue.launch {
-            finished(utterance)
+            if (utterance !== synthesizingUtterance) {
+                return@launch
+            }
+            play()
         }
     }
 
     override fun speechSynthesizerDidCancel(synthesizer: AVSpeechSynthesizer, utterance: AVSpeechUtterance) {
         queue.launch {
-            finished(utterance)
+            if (utterance !== synthesizingUtterance) {
+                return@launch
+            }
+            finished()
         }
     }
 }

@@ -85,7 +85,7 @@ fun Model.mediaPlayerSetSeeking(on: Boolean) {
     getCurrentMediaPlayer()?.setSeeking(on = on)
 }
 
-fun Model.getCurrentMediaPlayer(): MediaPlayer? {
+private fun Model.getCurrentMediaPlayer(): MediaPlayer? {
     val scene = getSelectedScene() ?: return null
     if (scene.videoSource.cameraPosition != com.moblin.android.various.settings.SettingsSceneCameraPosition.mediaPlayer) {
         return null

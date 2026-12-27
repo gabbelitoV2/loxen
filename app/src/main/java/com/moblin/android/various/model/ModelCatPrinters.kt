@@ -138,7 +138,7 @@ fun Model.setCurrentCatPrinter(device: SettingsCatPrinter) {
     statusTopRight.catPrinterState.value = getCatPrinterState(device)
 }
 
-fun Model.getCatPrinterState(device: SettingsCatPrinter): CatPrinterState {
+private fun Model.getCatPrinterState(device: SettingsCatPrinter): CatPrinterState {
     return catPrinters[device.id]?.getState() ?: CatPrinterState.disconnected
 }
 

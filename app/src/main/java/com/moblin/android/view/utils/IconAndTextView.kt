@@ -1,6 +1,7 @@
 package com.moblin.android.view.utils
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -36,7 +37,12 @@ fun IconAndTextView(image: String, text: String, longDivider: Boolean = false) {
 }
 
 @Composable
-fun IconAndTextLocalizedView(image: String, text: String, longDivider: Boolean = false) {
+fun IconAndTextLocalizedView(
+    image: String,
+    text: String,
+    longDivider: Boolean = false,
+    imageSlashed: Boolean = false,
+) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -44,12 +50,20 @@ fun IconAndTextLocalizedView(image: String, text: String, longDivider: Boolean =
         if (longDivider) {
             Text("")
         }
-        SystemImage(
-            name = image,
-            fontSize = LocalTextStyle.current.fontSize,
+        Box(
             modifier = Modifier.width(iconWidth.dp),
-            tint = LocalContentColor.current,
-        )
+            contentAlignment = Alignment.Center,
+        ) {
+            if (imageSlashed) {
+                SlashedImageView(systemName = image)
+            } else {
+                SystemImage(
+                    name = image,
+                    fontSize = LocalTextStyle.current.fontSize,
+                    tint = LocalContentColor.current,
+                )
+            }
+        }
         Text(localized(text))
     }
 }

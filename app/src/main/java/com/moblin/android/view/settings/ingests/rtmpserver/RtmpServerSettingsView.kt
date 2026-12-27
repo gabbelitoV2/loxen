@@ -2,33 +2,144 @@ package com.moblin.android.view.settings.ingests.rtmpserver
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.moblin.android.LocalModel
 import com.moblin.android.LocalOnNavigate
 import com.moblin.android.common.various.isValidPort
+import com.moblin.android.common.various.streamKeyInUseError
 import com.moblin.android.localized
 import com.moblin.android.platform.swiftui.ForEach
 import com.moblin.android.platform.swiftui.Form
+import com.moblin.android.platform.swiftui.LocalTint
 import com.moblin.android.platform.swiftui.NavigationLink
 import com.moblin.android.platform.swiftui.Section
+import com.moblin.android.platform.swiftui.Sheet
 import com.moblin.android.platform.swiftui.Toggle
+import com.moblin.android.platform.swiftui.formBodyStyle
+import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.settings.SettingsRtmpServer
-import com.moblin.android.various.settings.SettingsRtmpServerStream
-import com.moblin.android.various.utils.makeUniqueName
-import com.moblin.android.various.utils.randomHumanString
-import com.moblin.android.view.settings.streams.stream.GrayTextView
-import com.moblin.android.view.utils.ContextMenuDeleteButton
-import com.moblin.android.view.utils.CreateButtonView
-import com.moblin.android.view.utils.InfoBannerView
-import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
-import com.moblin.android.view.utils.TextEditNavigationView
 import com.moblin.android.various.model.reloadRtmpServer
 import com.moblin.android.various.model.updateRtmpVideoSourcesAndMics
+import com.moblin.android.various.settings.SettingsRtmpServer
+import com.moblin.android.various.settings.SettingsRtmpServerStream
+import com.moblin.android.various.utils.randomHumanString
+import com.moblin.android.view.settings.streams.stream.GrayTextView
+import com.moblin.android.view.utils.CloseToolbar
+import com.moblin.android.view.utils.ContextMenuDeleteButton
+import com.moblin.android.view.utils.CreateButtonView
+import com.moblin.android.view.utils.CreateNameSectionView
+import com.moblin.android.view.utils.FormFieldError
+import com.moblin.android.view.utils.InfoBannerView
+import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
+import com.moblin.android.view.utils.TextButtonView
+import com.moblin.android.view.utils.TextEditNavigationView
+import com.moblin.android.view.utils.makeCreateName
+import com.moblin.android.view.utils.nameInUseError
+
+@Composable
+private fun CreateRtmpServerStreamView(
+    model: Model = LocalModel.current,
+    rtmpServer: SettingsRtmpServer,
+    presenting: MutableState<Boolean>,
+) {
+    val existingNames = remember { mutableStateOf(emptyList<String>()) }
+    val name = remember { mutableStateOf("") }
+    val streamKey = remember { mutableStateOf("") }
+    val existingStreamKeys = remember { mutableStateOf(emptyList<String>()) }
+    val palette = formPalette()
+
+    fun idError(): String? {
+        return streamKeyInUseError(
+            streamKey = streamKey.value.trim(),
+            existingStreamKeys = existingStreamKeys.value,
+        )
+    }
+
+    fun create() {
+        val stream = SettingsRtmpServerStream()
+        stream.name = makeCreateName(
+            name = name.value,
+            baseName = SettingsRtmpServerStream.baseName,
+            existingNames = rtmpServer.streams,
+        )
+        stream.streamKey = streamKey.value.trim()
+        rtmpServer.streams.add(stream)
+        model.updateRtmpVideoSourcesAndMics()
+        presenting.value = false
+    }
+
+    LaunchedEffect(Unit) {
+        existingNames.value = rtmpServer.streams.map { it.name }
+        existingStreamKeys.value = rtmpServer.streams.map { it.streamKey }
+        do {
+            streamKey.value = randomHumanString()
+        } while (existingStreamKeys.value.contains(streamKey.value))
+    }
+
+    Form(
+        title = localized("Create stream"),
+        toolbar = {
+            CloseToolbar(
+                presenting = presenting.value,
+                onPresentingChange = { presenting.value = it },
+            )
+        },
+    ) {
+        CreateNameSectionView(
+            name = name,
+            baseName = SettingsRtmpServerStream.baseName,
+            existingNames = existingNames.value,
+        )
+        Section(
+            header = localized("Stream key"),
+            footerContent = {
+                FormFieldError(error = idError() ?: "")
+            },
+        ) {
+            BasicTextField(
+                value = streamKey.value,
+                onValueChange = { streamKey.value = it },
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.None,
+                    autoCorrect = false,
+                ),
+                textStyle = formBodyStyle.copy(color = palette.label),
+                cursorBrush = SolidColor(palette.accent),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        Section {
+            val canCreate = nameInUseError(
+                name = name.value.trim(),
+                existingNames = existingNames.value,
+            ) == null && idError() == null
+            CompositionLocalProvider(
+                LocalTint provides if (canCreate) palette.accent else palette.gray,
+            ) {
+                TextButtonView(title = localized("Create")) {
+                    if (canCreate) {
+                        create()
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 fun RtmpServerSettingsView(
@@ -36,9 +147,14 @@ fun RtmpServerSettingsView(
     rtmpServer: SettingsRtmpServer,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
+    val presentingCreate = remember { mutableStateOf(false) }
     NavigationLink(
         destination = {
-            RtmpServerSettingsForm(model = model, rtmpServer = rtmpServer)
+            RtmpServerSettingsForm(
+                model = model,
+                rtmpServer = rtmpServer,
+                presentingCreate = presentingCreate,
+            )
         },
     ) {
         Text(localized("RTMP server"))
@@ -51,6 +167,7 @@ fun RtmpServerSettingsView(
 fun RtmpServerSettingsForm(
     model: Model = LocalModel.current,
     rtmpServer: SettingsRtmpServer,
+    presentingCreate: MutableState<Boolean> = remember { mutableStateOf(false) },
 ) {
     Form(title = localized("RTMP server")) {
         Section {
@@ -122,19 +239,14 @@ fun RtmpServerSettingsForm(
                 }
             }
             CreateButtonView {
-                val stream = SettingsRtmpServerStream()
-                stream.name = makeUniqueName(
-                    SettingsRtmpServerStream.baseName,
-                    rtmpServer.streams,
+                presentingCreate.value = true
+            }
+            Sheet(isPresented = presentingCreate) {
+                CreateRtmpServerStreamView(
+                    model = model,
+                    rtmpServer = rtmpServer,
+                    presenting = presentingCreate,
                 )
-                while (true) {
-                    stream.streamKey = randomHumanString()
-                    if (rtmpServer.streams.none { it.streamKey == stream.streamKey }) {
-                        break
-                    }
-                }
-                rtmpServer.streams.add(stream)
-                model.updateRtmpVideoSourcesAndMics()
             }
         }
     }

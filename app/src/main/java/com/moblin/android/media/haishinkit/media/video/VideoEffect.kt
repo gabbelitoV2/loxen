@@ -1,5 +1,6 @@
 package com.moblin.android.media.haishinkit.media.video
 
+import com.moblin.android.media.haishinkit.media.processorPipelineQueue
 import com.moblin.android.platform.coregraphics.CGRect
 import com.moblin.android.platform.coregraphics.CGSize
 import com.moblin.android.platform.coreimage.CIImage
@@ -9,11 +10,18 @@ import com.moblin.android.platform.video.CVPixelBuffer
 import com.moblin.android.platform.vision.VNFaceObservation
 import com.moblin.android.various.settings.SettingsSceneWidget
 import com.moblin.android.videoeffects.WidgetShape
+import com.moblin.android.videoeffects.cropped
 import com.moblin.android.videoeffects.dewarp360.graphicsEpsilon
-import java.util.UUID
-import com.moblin.android.videoeffects.move
-import com.moblin.android.videoeffects.resizeMirror
+import com.moblin.android.videoeffects.placed
 import com.moblin.android.videoeffects.resizeMirrorMoveComposited
+import com.moblin.android.videoeffects.resized
+import java.util.UUID
+import kotlinx.coroutines.launch
+
+class VideoEffectVideoSourceImages {
+    var ciImages: MutableMap<UUID, CIImage> = mutableMapOf()
+    var metalPetalImages: MutableMap<UUID, MTIImage> = mutableMapOf()
+}
 
 data class VideoEffectInfo(
     val sceneVideoSourceId: UUID,
@@ -22,20 +30,52 @@ data class VideoEffectInfo(
     val presentationTimeStamp: Long,
     val videoUnit: VideoUnit,
     val isFirstAfterAttach: Boolean,
+    val effects: List<VideoEffect>,
+    val videoSourceImages: VideoEffectVideoSourceImages = VideoEffectVideoSourceImages(),
 ) {
-    fun sceneDetections(): Detections? {
-        return detections[sceneVideoSourceId]
-    }
-
-    fun sceneFaceDetections(): List<VNFaceObservation>? {
-        return detections[sceneVideoSourceId]?.face
-    }
-
     fun faceDetections(videoSourceId: UUID): List<VNFaceObservation>? {
         return detections[videoSourceId]?.face
     }
 
-    fun getCiImage(videoSourceId: UUID): CIImage? {
+    fun getCiImage(videoSourceId: UUID, applyVideoSourcesEffects: Boolean): CIImage? {
+        if (!applyVideoSourcesEffects) {
+            return getRawCiImage(videoSourceId)
+        }
+        videoSourceImages.ciImages[videoSourceId]?.let { return it }
+        var image = getRawCiImage(videoSourceId) ?: return null
+        for (effect in effects) {
+            if (effect.videoSourceIds.contains(videoSourceId)) {
+                image = effect.executeVideoSource(
+                    image,
+                    VideoEffectVideoSource(id = videoSourceId, isScene = false),
+                    this,
+                )
+            }
+        }
+        videoSourceImages.ciImages[videoSourceId] = image
+        return image
+    }
+
+    fun getMetalPetalImage(videoSourceId: UUID, applyVideoSourcesEffects: Boolean): MTIImage? {
+        if (!applyVideoSourcesEffects) {
+            return getRawMetalPetalImage(videoSourceId)
+        }
+        videoSourceImages.metalPetalImages[videoSourceId]?.let { return it }
+        var image = getRawMetalPetalImage(videoSourceId) ?: return null
+        for (effect in effects) {
+            if (effect.videoSourceIds.contains(videoSourceId)) {
+                image = effect.executeVideoSourceMetalPetal(
+                    image,
+                    VideoEffectVideoSource(id = videoSourceId, isScene = false),
+                    this,
+                )
+            }
+        }
+        videoSourceImages.metalPetalImages[videoSourceId] = image
+        return image
+    }
+
+    private fun getRawCiImage(videoSourceId: UUID): CIImage? {
         val imageBuffer = detectionJobs
             .firstOrNull { it.videoSourceId == videoSourceId }
             ?.imageBuffer
@@ -43,7 +83,7 @@ data class VideoEffectInfo(
         return videoUnit.makeCiImage(imageBuffer)
     }
 
-    fun getMetalPetalImage(videoSourceId: UUID): MTIImage? {
+    private fun getRawMetalPetalImage(videoSourceId: UUID): MTIImage? {
         val imageBuffer = detectionJobs
             .firstOrNull { it.videoSourceId == videoSourceId }
             ?.imageBuffer
@@ -55,13 +95,33 @@ data class VideoEffectInfo(
 sealed class VideoEffectDetectionsMode {
     object Off : VideoEffectDetectionsMode()
 
-    data class Now(val videoSourceId: UUID?) : VideoEffectDetectionsMode()
+    data class Now(val videoSourceIds: List<UUID?>) : VideoEffectDetectionsMode()
 
     data class Interval(val videoSourceId: UUID?, val interval: Double) : VideoEffectDetectionsMode()
 }
 
+data class VideoEffectVideoSource(val id: UUID, val isScene: Boolean)
+
 open class VideoEffect {
     var effects: MutableList<VideoEffect> = mutableListOf()
+    private var sceneVideoSource = true
+    var videoSourceIds: Set<UUID> = emptySet()
+        private set
+
+    fun setVideoSources(scene: Boolean, ids: Set<UUID>) {
+        processorPipelineQueue.launch {
+            sceneVideoSource = scene
+            videoSourceIds = ids
+        }
+    }
+
+    fun videoSourcesDetectionsMode(): VideoEffectDetectionsMode {
+        val ids = videoSourceIds.map { it as UUID? }.toMutableList()
+        if (sceneVideoSource) {
+            ids.add(null)
+        }
+        return if (ids.isEmpty()) VideoEffectDetectionsMode.Off else VideoEffectDetectionsMode.Now(ids)
+    }
 
     open fun needsFaceDetections(interval: Double): VideoEffectDetectionsMode {
         return VideoEffectDetectionsMode.Off
@@ -80,10 +140,40 @@ open class VideoEffect {
     }
 
     open fun execute(image: CIImage, info: VideoEffectInfo): CIImage {
-        return image
+        if (!sceneVideoSource) {
+            return image
+        }
+        return executeVideoSource(
+            image,
+            VideoEffectVideoSource(id = info.sceneVideoSourceId, isScene = true),
+            info,
+        )
     }
 
     open fun executeMetalPetal(image: MTIImage, info: VideoEffectInfo): MTIImage {
+        if (!sceneVideoSource) {
+            return image
+        }
+        return executeVideoSourceMetalPetal(
+            image,
+            VideoEffectVideoSource(id = info.sceneVideoSourceId, isScene = true),
+            info,
+        )
+    }
+
+    open fun executeVideoSource(
+        image: CIImage,
+        videoSource: VideoEffectVideoSource,
+        info: VideoEffectInfo,
+    ): CIImage {
+        return image
+    }
+
+    open fun executeVideoSourceMetalPetal(
+        image: MTIImage,
+        videoSource: VideoEffectVideoSource,
+        info: VideoEffectInfo,
+    ): MTIImage {
         return image
     }
 
@@ -106,10 +196,18 @@ open class VideoEffect {
         backgroundImageExtent: CGRect,
         info: VideoEffectInfo,
     ): CIImage {
-        val resizedImage = applyEarlyEffects(image, info)
-            .resizeMirror(sceneWidget.layout, backgroundImageExtent.size, mirror)
-        return applyEffects(resizedImage, info)
-            .move(sceneWidget.layout, backgroundImageExtent.size)
+        val croppedImage = applyEarlyEffects(image, info).cropped(sceneWidget.layout.crop, mirror)
+        val shape = WidgetShape(contentRegion = croppedImage.extent)
+        for (effect in effects) {
+            effect.modifyWidgetShape(shape)
+        }
+        shape.contentRegion = croppedImage.extent
+        val placement = shape.placement(sceneWidget.layout, backgroundImageExtent.size)
+        return shape.bordered(
+            applyEffects(croppedImage.resized(placement.rect.size, mirror), info),
+            placement,
+        )
+            .placed(placement.rect, backgroundImageExtent.size)
             .cropped(to = backgroundImageExtent)
     }
 
@@ -122,6 +220,7 @@ open class VideoEffect {
         widgetShape: WidgetShape? = null,
     ): MTIImage {
         val shape = widgetShape?.copy() ?: WidgetShape(contentRegion = image.extent)
+        shape.crop(sceneWidget.layout.crop, mirror)
         val processedImage = applyEffectsMetalPetal(image, info)
         for (effect in effects) {
             effect.modifyWidgetShape(shape)

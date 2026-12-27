@@ -48,15 +48,42 @@ private fun formatCatPrinterState(state: CatPrinterState?): String {
 }
 
 @Composable
+fun CatPrinterSelectDeviceView(
+    device: SettingsCatPrinter,
+    enabled: Boolean = true,
+) {
+    val bluetoothPeripheralId by device.bluetoothPeripheralId.collectAsState()
+    val bluetoothPeripheralName by device.bluetoothPeripheralName.collectAsState()
+
+    fun onDeviceChange(value: String) {
+        val deviceId = runCatching { UUID.fromString(value) }.getOrNull() ?: return
+        val peripheral = catPrinterScanner.discoveredPeripherals.value.firstOrNull { it.identifier == deviceId }
+            ?: return
+        device.bluetoothPeripheralName.value = peripheral.name
+        device.bluetoothPeripheralId.value = deviceId
+    }
+
+    NavigationLink(
+        destination = {
+            CatPrinterScannerSettingsView(
+                onChange = { onDeviceChange(it) },
+                selectedId = bluetoothPeripheralId?.toString() ?: localized("Select device"),
+            )
+        },
+        enabled = enabled,
+    ) {
+        GrayTextView(text = bluetoothPeripheralName ?: localized("Select device"))
+    }
+}
+
+@Composable
 fun CatPrinterSettingsView(
     model: Model = LocalModel.current,
     catPrinters: SettingsCatPrinters,
     device: SettingsCatPrinter,
     status: StatusTopRight,
 ) {
-    val scanner = catPrinterScanner
     val bluetoothPeripheralId by device.bluetoothPeripheralId.collectAsState()
-    val bluetoothPeripheralName by device.bluetoothPeripheralName.collectAsState()
     val enabled by device.enabled.collectAsState()
     val printChat by device.printChat.collectAsState()
     val printSnapshots by device.printSnapshots.collectAsState()
@@ -67,14 +94,6 @@ fun CatPrinterSettingsView(
     fun state(): String = formatCatPrinterState(catPrinterState)
 
     fun canEnable(): Boolean = bluetoothPeripheralId != null
-
-    fun onDeviceChange(value: String) {
-        val deviceId = runCatching { UUID.fromString(value) }.getOrNull() ?: return
-        val peripheral = scanner.discoveredPeripherals.value.firstOrNull { it.identifier == deviceId }
-            ?: return
-        device.bluetoothPeripheralName.value = peripheral.name
-        device.bluetoothPeripheralId.value = deviceId
-    }
 
     DisposableEffect(Unit) {
         model.setCurrentCatPrinter(device = device)
@@ -90,17 +109,10 @@ fun CatPrinterSettingsView(
             )
         }
         Section(header = "Device") {
-            NavigationLink(
-                destination = {
-                    CatPrinterScannerSettingsView(
-                        onChange = { onDeviceChange(it) },
-                        selectedId = bluetoothPeripheralId?.toString() ?: localized("Select device"),
-                    )
-                },
+            CatPrinterSelectDeviceView(
+                device = device,
                 enabled = !model.isCatPrinterEnabled(device = device),
-            ) {
-                GrayTextView(text = bluetoothPeripheralName ?: localized("Select device"))
-            }
+            )
         }
         Section {
             Toggle(

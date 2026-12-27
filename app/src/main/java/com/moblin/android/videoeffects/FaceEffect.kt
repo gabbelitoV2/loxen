@@ -7,6 +7,7 @@ import com.moblin.android.media.haishinkit.media.video.TextDetection
 import com.moblin.android.media.haishinkit.media.video.VideoEffect
 import com.moblin.android.media.haishinkit.media.video.VideoEffectDetectionsMode
 import com.moblin.android.media.haishinkit.media.video.VideoEffectInfo
+import com.moblin.android.media.haishinkit.media.video.VideoEffectVideoSource
 import com.moblin.android.platform.Bundle
 import com.moblin.android.platform.coregraphics.CGPoint
 import com.moblin.android.platform.coregraphics.CGRect
@@ -91,7 +92,7 @@ class FaceEffect : VideoEffect() {
 
     override fun needsFaceDetections(interval: Double): VideoEffectDetectionsMode {
         return if (settings.blurFaces || settings.blurBackground || settings.showMouth) {
-            VideoEffectDetectionsMode.Now(null)
+            videoSourcesDetectionsMode()
         } else {
             VideoEffectDetectionsMode.Off
         }
@@ -99,14 +100,18 @@ class FaceEffect : VideoEffect() {
 
     override fun needsTextDetections(interval: Double): VideoEffectDetectionsMode {
         return if (settings.blurText) {
-            VideoEffectDetectionsMode.Now(null)
+            videoSourcesDetectionsMode()
         } else {
             VideoEffectDetectionsMode.Off
         }
     }
 
-    override fun execute(image: CIImage, info: VideoEffectInfo): CIImage {
-        val detections = info.sceneDetections() ?: return image
+    override fun executeVideoSource(
+        image: CIImage,
+        videoSource: VideoEffectVideoSource,
+        info: VideoEffectInfo
+    ): CIImage {
+        val detections = info.detections[videoSource.id] ?: return image
         var outputImage: CIImage? = image
         if ((settings.blurFaces && detections.face.isNotEmpty()) ||
             (settings.blurText && detections.text.isNotEmpty()) ||
@@ -126,8 +131,12 @@ class FaceEffect : VideoEffect() {
         return outputImage ?: image
     }
 
-    override fun executeMetalPetal(image: MTIImage, info: VideoEffectInfo): MTIImage {
-        val detections = info.sceneDetections() ?: return image
+    override fun executeVideoSourceMetalPetal(
+        image: MTIImage,
+        videoSource: VideoEffectVideoSource,
+        info: VideoEffectInfo
+    ): MTIImage {
+        val detections = info.detections[videoSource.id] ?: return image
         val blurFaces = settings.blurFaces && detections.face.isNotEmpty()
         val blurText = settings.blurText && detections.text.isNotEmpty()
         if (!blurFaces && !blurText && !settings.blurBackground && !settings.showMouth) {

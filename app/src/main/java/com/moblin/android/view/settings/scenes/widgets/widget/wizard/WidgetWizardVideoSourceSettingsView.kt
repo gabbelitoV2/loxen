@@ -14,15 +14,23 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.VideoSources
 import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetVideoSource
-import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardSelectScenesNavigationView
+import com.moblin.android.view.settings.ingests.mobcamclient.MobcamClientStreamDeviceView
+import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
+import com.moblin.android.view.settings.screencapture.ScreenCaptureTargetView
 import com.moblin.android.view.utils.CloseToolbar
+import com.moblin.android.view.utils.IngestsShortcutView
 import com.moblin.android.view.utils.InlinePickerItem
+import com.moblin.android.view.utils.ScreenCapturesShortcutView
+import com.moblin.android.view.utils.ShortcutSectionView
 import com.moblin.android.various.model.cameraIdToSettingsCameraId
 import com.moblin.android.various.model.getCameraId
+import com.moblin.android.various.model.getMobcamStream
+import com.moblin.android.various.model.getScreenCapture
 
 @Composable
 fun WizardVideoSourcePickerView(
+    model: Model = LocalModel.current,
     onChange: (String) -> Unit,
     items: List<InlinePickerItem>,
     selectedId: String,
@@ -32,16 +40,35 @@ fun WizardVideoSourcePickerView(
     if (options.none { it == selected }) {
         options = options + selected
     }
-    Picker(
-        title = "Video source",
-        selection = selected,
-        options = options,
-        text = { id -> items.firstOrNull { it.id == id }?.text ?: "Unknown 😢" },
-        onChange = { id ->
-            selected = id
-            onChange(id)
-        },
-    )
+    Section {
+        Picker(
+            title = "Video source",
+            selection = selected,
+            options = options,
+            text = { id -> items.firstOrNull { it.id == id }?.text ?: "Unknown 😢" },
+            onChange = { id ->
+                selected = id
+                onChange(id)
+            },
+        )
+    }
+    model.getScreenCapture(idString = selected)?.let { screenCapture ->
+        ScreenCaptureTargetView(
+            model = model,
+            screenCapture = screenCapture,
+        )
+    }
+    model.getMobcamStream(idString = selected)?.let { stream ->
+        MobcamClientStreamDeviceView(
+            model = model,
+            mobcamClient = model.database.mobcamClient,
+            stream = stream,
+        )
+    }
+    ShortcutSectionView {
+        IngestsShortcutView(model = model)
+        ScreenCapturesShortcutView(model = model)
+    }
 }
 
 @Composable
@@ -63,24 +90,22 @@ fun WidgetWizardVideoSourceSettingsView(
             )
         },
     ) {
-        Section {
-            WizardVideoSourcePickerView(
-                onChange = { cameraId ->
-                    onCameraChange(
-                        model = model,
-                        videoSource = videoSource,
-                        cameraId = cameraId,
-                    )
-                },
-                items = videoSources.all().map {
-                    InlinePickerItem(id = it.id, text = it.name)
-                },
-                selectedId = model.getCameraId(videoSourceWidget = videoSource),
-            )
-        }
-        WidgetWizardSelectScenesNavigationView(
+        WizardVideoSourcePickerView(
             model = model,
-            database = database,
+            onChange = { cameraId ->
+                onCameraChange(
+                    model = model,
+                    videoSource = videoSource,
+                    cameraId = cameraId,
+                )
+            },
+            items = videoSources.all().map {
+                InlinePickerItem(id = it.id, text = it.name)
+            },
+            selectedId = model.getCameraId(videoSourceWidget = videoSource),
+        )
+        WidgetWizardCreateButtonView(
+            model = model,
             createWidgetWizard = createWidgetWizard,
             presentingCreateWizard = presentingCreateWizard,
             onPresentingCreateWizardChange = onPresentingCreateWizardChange,

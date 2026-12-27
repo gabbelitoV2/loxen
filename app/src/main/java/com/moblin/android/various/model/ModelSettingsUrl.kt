@@ -82,9 +82,16 @@ private fun Model.handleSettingsUrlsDefaultStreams(
                 targetStream.maxKeyFrameInterval = maxKeyFrameInterval
             }
         }
-        val bitrate = stream.audio?.bitrate
-        if (bitrate != null) {
-            targetStream.audioBitrate = bitrate
+        val audio = stream.audio
+        if (audio != null) {
+            val codec = audio.codec
+            if (codec != null) {
+                targetStream.audioCodec = codec
+            }
+            val bitrate = audio.bitrate
+            if (bitrate != null) {
+                targetStream.audioBitrate = bitrate
+            }
         }
         val srt = stream.srt
         if (srt != null) {

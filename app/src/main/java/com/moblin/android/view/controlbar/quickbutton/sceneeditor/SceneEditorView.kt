@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,12 +38,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moblin.android.localized
@@ -52,7 +57,6 @@ import com.moblin.android.platform.coregraphics.CGRect
 import com.moblin.android.platform.swiftui.Button
 import com.moblin.android.platform.swiftui.ButtonRole
 import com.moblin.android.platform.swiftui.ConfirmationDialog
-import com.moblin.android.platform.swiftui.Divider
 import com.moblin.android.platform.swiftui.LocalTint
 import com.moblin.android.platform.swiftui.NavigationStack
 import com.moblin.android.platform.swiftui.Sheet
@@ -86,6 +90,7 @@ import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.various.settings.SettingsWidgetType
 import java.util.UUID
 import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.moblin.android.LocalModel
@@ -94,15 +99,23 @@ import com.moblin.android.various.model.appendWidgetToScene
 import com.moblin.android.various.model.deleteScene
 import com.moblin.android.various.model.deleteWidget
 import com.moblin.android.various.model.sceneEditorCanMoveWidgetInDrawOrder
+import com.moblin.android.various.model.sceneEditorCropWidget
+import com.moblin.android.various.model.sceneEditorLayoutChangeEnded
+import com.moblin.android.various.model.sceneEditorLayoutChangeStarted
 import com.moblin.android.various.model.sceneEditorMoveWidget
 import com.moblin.android.various.model.sceneEditorMoveWidgetInDrawOrder
 import com.moblin.android.various.model.sceneEditorPresentationChanged
 import com.moblin.android.various.model.sceneEditorRemoveWidget
 import com.moblin.android.various.model.sceneEditorResizeWidget
+import com.moblin.android.various.model.sceneEditorResizeWidgetWidthAndHeight
 import com.moblin.android.various.model.sceneEditorScene
 import com.moblin.android.various.model.sceneEditorSelectScene
-import com.moblin.android.various.model.sceneEditorSetWidgetAlignment
+import com.moblin.android.various.model.sceneEditorToggleSceneEnabled
 import com.moblin.android.various.model.sceneEditorToggleWidgetEnabled
+import com.moblin.android.various.model.sceneEditorUndo
+import com.moblin.android.various.settings.SettingsMirrorFrontCamera
+import com.moblin.android.various.settings.widgetLayoutWidthAndHeightRange
+import com.moblin.android.videoeffects.toPixels
 
 private fun widgetOutlineViewRect(rect: CGRect, canvasSize: CGSize, mirror: Boolean, size: CGSize): CGRect {
     val scale = canvasSize.width / size.width
@@ -116,8 +129,33 @@ private fun widgetOutlineViewRect(rect: CGRect, canvasSize: CGSize, mirror: Bool
 }
 
 @Composable
-private fun WidgetOutlineLabelView(widget: SettingsWidget, selected: Boolean = false) {
-    val backgroundColor = if (selected) formPalette().accent else Color.Black.copy(alpha = 0.6f)
+private fun KeepInsideLayout(position: CGPoint, size: CGSize, content: @Composable () -> Unit) {
+    Layout(
+        content = content,
+        modifier = Modifier.size(size.width.dp, size.height.dp),
+    ) { measurables, constraints ->
+        val placeables = measurables.map { it.measure(Constraints()) }
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val px = position.x.dp.roundToPx()
+        val py = position.y.dp.roundToPx()
+        layout(width, height) {
+            placeables.forEach { placeable ->
+                val maxX = max(width - placeable.width, 0)
+                val maxY = max(height - placeable.height, 0)
+                placeable.place(px.coerceIn(0, maxX), py.coerceIn(0, maxY))
+            }
+        }
+    }
+}
+
+@Composable
+private fun WidgetOutlineLabelView(widget: SettingsWidget, selected: Boolean = false, color: Color? = null) {
+    val backgroundColor = if (selected) {
+        formPalette().accent
+    } else {
+        color?.copy(alpha = 0.8f) ?: Color.Black.copy(alpha = 0.6f)
+    }
     Row(
         modifier = Modifier
             .wrapContentSize(unbounded = true)
@@ -139,18 +177,86 @@ private fun WidgetOutlineLabelView(widget: SettingsWidget, selected: Boolean = f
     }
 }
 
+private fun sceneEditorSceneWidgetColors(outlines: List<WidgetOutline>, database: Database): Map<UUID, Color> {
+    val palette = listOf(
+        Color(0xFF34C759),
+        Color(0xFFFF2D55),
+        Color(0xFFAF52DE),
+        Color(0xFF00C7BE),
+        Color(0xFFA2845E),
+        Color(0xFF5856D6),
+    )
+    val sceneIndexes = mutableMapOf<UUID, Int>()
+    database.scenes.forEachIndexed { index, scene ->
+        if (sceneIndexes[scene.id] == null) {
+            sceneIndexes[scene.id] = index
+        }
+    }
+    val widgetIndexes = mutableMapOf<UUID, Int>()
+    database.widgets.forEachIndexed { index, widget ->
+        if (widgetIndexes[widget.id] == null) {
+            widgetIndexes[widget.id] = index
+        }
+    }
+    fun order(outline: WidgetOutline): Pair<Int, Int> = Pair(
+        sceneIndexes[outline.scene.id] ?: Int.MAX_VALUE,
+        widgetIndexes[outline.widget.id] ?: Int.MAX_VALUE,
+    )
+    val sceneWidgetOutlines = outlines
+        .filter { it.widget.type == SettingsWidgetType.scene }
+        .sortedWith(compareBy({ order(it).first }, { order(it).second }))
+    val colors = mutableMapOf<UUID, Color>()
+    sceneWidgetOutlines.forEachIndexed { index, outline ->
+        colors[outline.sceneWidget.id] = palette[index % palette.size]
+    }
+    return colors
+}
+
+private fun sceneEditorSceneWidgetColor(outline: WidgetOutline, colors: Map<UUID, Color>): Color? {
+    if (outline.widget.type == SettingsWidgetType.scene) {
+        return colors[outline.sceneWidget.id]
+    }
+    return outline.parentSceneWidgetId?.let { colors[it] }
+}
+
+private data class SceneWidgetLabelRow(val row: Int, val depth: Int)
+
+private fun sceneWidgetLabelRows(outlines: List<WidgetOutline>): Map<UUID, SceneWidgetLabelRow> {
+    val sceneWidgetOutlines = outlines.filter { it.widget.type == SettingsWidgetType.scene }
+    val rows = mutableMapOf<UUID, SceneWidgetLabelRow>()
+    fun addRows(outlines: List<WidgetOutline>, depth: Int) {
+        for (outline in outlines.reversed()) {
+            if (rows[outline.id] == null) {
+                rows[outline.id] = SceneWidgetLabelRow(row = rows.size, depth = depth)
+                addRows(
+                    sceneWidgetOutlines.filter { it.parentSceneWidgetId == outline.sceneWidget.id },
+                    depth + 1,
+                )
+            }
+        }
+    }
+    addRows(sceneWidgetOutlines.filter { it.parentSceneWidgetId == null }, 0)
+    addRows(sceneWidgetOutlines, 0)
+    return rows
+}
+
 private enum class SceneEditorEditMode {
     move,
     resize,
+    crop,
 }
 
 private data class SceneEditorEdit(
     val outline: WidgetOutline,
     val mode: SceneEditorEditMode,
+    val anchor: SettingsAlignment,
     val startSize: Double,
     val rect: CGRect,
     val guideX: Double? = null,
     val guideY: Double? = null,
+    val edge: SceneEditorEdge = SceneEditorEdge.left,
+    val uncroppedRect: CGRect = CGRect.zero,
+    val startTranslation: CGSize? = null,
 )
 
 private class SceneEditorSelection {
@@ -166,12 +272,6 @@ private class SceneEditorSelection {
 
 private fun distance(first: CGPoint, second: CGPoint): Double =
     hypot(first.x - second.x, first.y - second.y)
-
-private fun movesDiagonally(layout: com.moblin.android.various.settings.SettingsWidgetLayout): Boolean =
-    layout.positioningLock && !layout.alignment.isHorizontalOrVerticalCenter()
-
-private fun diagonalDirection(alignment: SettingsAlignment): CGSize =
-    CGSize(width = if (alignment.isLeft()) 1.0 else -1.0, height = if (alignment.isTop()) 1.0 else -1.0)
 
 @Composable
 private fun SceneEditorCanvasView(
@@ -190,9 +290,10 @@ private fun SceneEditorCanvasView(
 
     val scale = if (size.width != 0.0) canvasSize.width / size.width else 1.0
     val snapThreshold = 4 * scale
-    val editableOutlines = allOutlines.filter { it.inScene }
-    val selectedOutline = editableOutlines.firstOrNull { it.id == selectedId }
+    val selectedOutline = allOutlines.firstOrNull { it.id == selectedId }
     val selectedFill = palette.accent.copy(alpha = 0.25f)
+    val sceneColors = sceneEditorSceneWidgetColors(allOutlines, model.database)
+    val labelRows = sceneWidgetLabelRows(allOutlines)
 
     fun viewRect(rect: CGRect): CGRect = widgetOutlineViewRect(rect, canvasSize, mirror, size)
 
@@ -202,6 +303,20 @@ private fun SceneEditorCanvasView(
         width = translation.width * scale * (if (mirror) -1 else 1),
         height = translation.height * scale,
     )
+
+    fun editDelta(currentEdit: SceneEditorEdit, translation: CGSize): Pair<CGSize, SceneEditorEdit> {
+        var updated = currentEdit
+        if (updated.startTranslation == null && (translation.width != 0.0 || translation.height != 0.0)) {
+            updated = updated.copy(startTranslation = translation)
+        }
+        val start = updated.startTranslation ?: translation
+        return canvasDelta(
+            CGSize(
+                width = translation.width - start.width,
+                height = translation.height - start.height,
+            ),
+        ) to updated
+    }
 
     fun currentRect(outline: WidgetOutline): CGRect {
         val currentEdit = edit
@@ -239,12 +354,17 @@ private fun SceneEditorCanvasView(
         return CGRect(x = x, y = y, width = width, height = height)
     }
 
-    fun outlinesAt(location: CGPoint): List<WidgetOutline> = editableOutlines
-        .asReversed()
-        .map { it to hitRect(it) }
-        .filter { it.second.contains(location) }
-        .sortedBy { it.second.width * it.second.height }
-        .map { it.first }
+    fun outlinesAt(location: CGPoint): List<WidgetOutline> {
+        val rows = labelRows
+        val outlines = allOutlines
+        return outlines
+            .mapIndexed { index, outline ->
+                Triple(outline, hitRect(outline), rows[outline.id]?.row ?: (outlines.size - index))
+            }
+            .filter { it.second.contains(location) }
+            .sortedWith(compareBy({ it.second.width * it.second.height }, { it.third }))
+            .map { it.first }
+    }
 
     fun selectOutline(location: CGPoint) {
         val sameLocation = lastTapLocation?.let { distance(it, location) < 10 } ?: false
@@ -256,39 +376,23 @@ private fun SceneEditorCanvasView(
         )
     }
 
-    fun isResizable(outline: WidgetOutline): Boolean = outline.sized && outline.widget.hasSize()
+    fun isResizable(outline: WidgetOutline): Boolean =
+        outline.sized && (outline.widget.hasSize() || outline.widget.hasWidthAndHeight())
 
-    fun fixedPoint(outline: WidgetOutline): CGPoint = sceneEditorFixedPoint(outline.rect, outline.alignment)
-
-    fun handlePoint(outline: WidgetOutline, rect: CGRect): CGPoint = sceneEditorHandlePoint(rect, outline.alignment)
-
-    fun startEdit(outline: WidgetOutline, mode: SceneEditorEditMode) {
+    fun startEdit(outline: WidgetOutline, mode: SceneEditorEditMode, anchor: SettingsAlignment) {
         edit = SceneEditorEdit(
             outline = outline,
             mode = mode,
+            anchor = anchor,
             startSize = outline.sceneWidget.layout.size,
             rect = outline.rect,
         )
+        model.sceneEditorLayoutChangeStarted(sceneWidget = outline.sceneWidget)
     }
 
-    fun diagonalPosition(
-        alignment: SettingsAlignment,
-        widgetSize: CGSize,
-        position: CGPoint,
-        threshold: Double,
-    ): CGPoint {
-        val direction = diagonalDirection(alignment)
-        val start = CGPoint(
-            x = if (alignment.isLeft()) 0.0 else canvasSize.width - widgetSize.width,
-            y = if (alignment.isTop()) 0.0 else canvasSize.height - widgetSize.height,
-        )
-        val maximum = min(canvasSize.width, canvasSize.height)
-        var offset = ((position.x - start.x) * direction.width + (position.y - start.y) * direction.height) / 2
-        offset = offset.coerceIn(0.0, maximum)
-        if (offset < threshold) {
-            offset = 0.0
-        }
-        return CGPoint(x = start.x + direction.width * offset, y = start.y + direction.height * offset)
+    fun endEdit() {
+        model.sceneEditorLayoutChangeEnded()
+        edit = null
     }
 
     fun snapTargetsX(outline: WidgetOutline): List<Double> =
@@ -297,57 +401,47 @@ private fun SceneEditorCanvasView(
     fun snapTargetsY(outline: WidgetOutline): List<Double> =
         if (outline.sized) listOf(outline.rect.minY, outline.rect.midY, outline.rect.maxY) else listOf(outline.rect.minY)
 
-    fun moveChanged(value: CGSize) {
+    fun isTap(translation: CGSize): Boolean = hypot(translation.width, translation.height) < 2
+
+    fun moveChanged(translation: CGSize) {
         if (edit == null) {
+            if (isTap(translation)) {
+                return
+            }
             val outline = selectedOutline ?: return
             if (!outline.widget.hasPosition()) {
                 return
             }
-            startEdit(outline, SceneEditorEditMode.move)
+            startEdit(outline, SceneEditorEditMode.move, outline.alignment)
         }
         var currentEdit = edit ?: return
         if (currentEdit.mode != SceneEditorEditMode.move) {
             return
         }
-        val delta = canvasDelta(value)
+        val (delta, updatedEdit) = editDelta(currentEdit, translation)
+        currentEdit = updatedEdit
         val rect = currentEdit.outline.rect
         val position = CGPoint(x = rect.minX + delta.width, y = rect.minY + delta.height)
-        val layout = currentEdit.outline.sceneWidget.layout
-        if (movesDiagonally(layout)) {
-            val moved = diagonalPosition(layout.alignment, rect.size, position, snapThreshold)
-            currentEdit = currentEdit.copy(rect = currentEdit.rect.copy(x = moved.x, y = moved.y))
-        } else {
-            val others = allOutlines.filter { it.id != currentEdit.outline.id }
-            val x = if (layout.alignment.isHorizontalCenter()) {
-                SceneEditorSnap(position = rect.minX)
-            } else {
-                sceneEditorSnapAxis(
-                    position = position.x,
-                    length = rect.width,
-                    total = canvasSize.width,
-                    threshold = snapThreshold,
-                    near = layout.alignment.isLeft(),
-                    targets = others.flatMap { snapTargetsX(it) },
-                )
-            }
-            val y = if (layout.alignment.isVerticalCenter()) {
-                SceneEditorSnap(position = rect.minY)
-            } else {
-                sceneEditorSnapAxis(
-                    position = position.y,
-                    length = rect.height,
-                    total = canvasSize.height,
-                    threshold = snapThreshold,
-                    near = layout.alignment.isTop(),
-                    targets = others.flatMap { snapTargetsY(it) },
-                )
-            }
-            currentEdit = currentEdit.copy(
-                rect = currentEdit.rect.copy(x = x.position, y = y.position),
-                guideX = x.guide,
-                guideY = y.guide,
-            )
-        }
+        val others = allOutlines.filter { it.id != currentEdit.outline.id }
+        val x = sceneEditorSnapAxis(
+            position = position.x,
+            length = rect.width,
+            total = canvasSize.width,
+            threshold = snapThreshold,
+            targets = others.flatMap { snapTargetsX(it) },
+        )
+        val y = sceneEditorSnapAxis(
+            position = position.y,
+            length = rect.height,
+            total = canvasSize.height,
+            threshold = snapThreshold,
+            targets = others.flatMap { snapTargetsY(it) },
+        )
+        currentEdit = currentEdit.copy(
+            rect = currentEdit.rect.copy(x = x.position, y = y.position),
+            guideX = x.guide,
+            guideY = y.guide,
+        )
         edit = currentEdit
         model.sceneEditorMoveWidget(sceneWidget = currentEdit.outline.sceneWidget, rect = currentEdit.rect)
     }
@@ -358,11 +452,11 @@ private fun SceneEditorCanvasView(
             return
         }
         val rect = currentEdit.outline.rect
-        val fixed = fixedPoint(currentEdit.outline)
+        val fixed = sceneEditorFixedPoint(rect, currentEdit.outline.alignment, currentEdit.anchor)
         val factors = (1 / currentEdit.startSize)..(100 / currentEdit.startSize)
         var newFactor = factor.coerceIn(factors)
         val others = allOutlines.filter { it.id != currentEdit.outline.id }
-        val threshold = snapThreshold / distance(handlePoint(currentEdit.outline, rect), fixed)
+        val threshold = snapThreshold / distance(sceneEditorHandlePoint(rect, currentEdit.anchor), fixed)
         val x = sceneEditorSnapResizeAxis(
             edges = listOf(rect.minX, rect.maxX, rect.midX),
             fixed = fixed.x,
@@ -392,18 +486,72 @@ private fun SceneEditorCanvasView(
         model.sceneEditorResizeWidget(
             sceneWidget = currentEdit.outline.sceneWidget,
             size = currentEdit.startSize * newFactor,
+            rect = currentEdit.rect,
         )
     }
 
-    fun handleChanged(outline: WidgetOutline, translation: CGSize) {
-        if (edit == null) {
-            startEdit(outline, SceneEditorEditMode.resize)
+    fun widthAndHeightFactors(length: Double, total: Double): ClosedFloatingPointRange<Double> {
+        val range = widgetLayoutWidthAndHeightRange
+        return (toPixels(range.start, total) / length)..(toPixels(range.endInclusive, total) / length)
+    }
+
+    fun resizeWidthAndHeight(start: CGPoint, current: CGPoint) {
+        var currentEdit = edit ?: return
+        if (currentEdit.mode != SceneEditorEditMode.resize) {
+            return
         }
-        val editedOutline = edit?.outline ?: return
-        val fixed = fixedPoint(editedOutline)
-        val start = handlePoint(editedOutline, editedOutline.rect)
-        val delta = canvasDelta(translation)
+        val rect = currentEdit.outline.rect
+        if (!(rect.width > 0 && rect.height > 0)) {
+            return
+        }
+        val fixed = sceneEditorFixedPoint(rect, currentEdit.outline.alignment, currentEdit.anchor)
+        val others = allOutlines.filter { it.id != currentEdit.outline.id }
+        val x = sceneEditorResizeAxis(
+            start = start.x,
+            current = current.x,
+            fixed = fixed.x,
+            edges = listOf(rect.minX, rect.maxX, rect.midX),
+            factors = widthAndHeightFactors(rect.width, canvasSize.width),
+            threshold = snapThreshold,
+            targets = listOf(0.0, canvasSize.width / 2, canvasSize.width) + others.flatMap { snapTargetsX(it) },
+        )
+        val y = sceneEditorResizeAxis(
+            start = start.y,
+            current = current.y,
+            fixed = fixed.y,
+            edges = listOf(rect.minY, rect.maxY, rect.midY),
+            factors = widthAndHeightFactors(rect.height, canvasSize.height),
+            threshold = snapThreshold,
+            targets = listOf(0.0, canvasSize.height / 2, canvasSize.height) + others.flatMap { snapTargetsY(it) },
+        )
+        currentEdit = currentEdit.copy(
+            rect = sceneEditorResizedRect(rect, fixed, x.factor, y.factor),
+            guideX = x.guide,
+            guideY = y.guide,
+        )
+        edit = currentEdit
+        model.sceneEditorResizeWidgetWidthAndHeight(
+            sceneWidget = currentEdit.outline.sceneWidget,
+            rect = currentEdit.rect,
+        )
+    }
+
+    fun handleChanged(outline: WidgetOutline, anchor: SettingsAlignment, translation: CGSize) {
+        if (edit == null) {
+            startEdit(outline, SceneEditorEditMode.resize, anchor)
+        }
+        var currentEdit = edit ?: return
+        val editedOutline = currentEdit.outline
+        val fixed = sceneEditorFixedPoint(editedOutline.rect, editedOutline.alignment, currentEdit.anchor)
+        val start = sceneEditorHandlePoint(editedOutline.rect, currentEdit.anchor)
+        val (delta, updatedEdit) = editDelta(currentEdit, translation)
+        currentEdit = updatedEdit
+        edit = currentEdit
         val current = CGPoint(x = start.x + delta.width, y = start.y + delta.height)
+        if (editedOutline.widget.hasWidthAndHeight()) {
+            resizeWidthAndHeight(start, current)
+            return
+        }
         val startDistance = distance(start, fixed)
         if (startDistance <= 0) {
             return
@@ -411,14 +559,98 @@ private fun SceneEditorCanvasView(
         resize(distance(current, fixed) / startDistance)
     }
 
+    fun isCroppable(outline: WidgetOutline): Boolean = outline.sized && outline.widget.hasCrop()
+
+    fun cropEdges(outline: WidgetOutline): List<SceneEditorEdge> {
+        val rect = viewRect(currentRect(outline))
+        return SceneEditorEdge.entries.filter { edge ->
+            (edit?.mode == SceneEditorEditMode.crop && edit?.edge == edge) ||
+                (if (edge.isHorizontal()) rect.height else rect.width) >= 76
+        }
+    }
+
+    fun cropHandleChanged(outline: WidgetOutline, edge: SceneEditorEdge, translation: CGSize) {
+        if (edit == null) {
+            edit = SceneEditorEdit(
+                outline = outline,
+                mode = SceneEditorEditMode.crop,
+                anchor = outline.alignment,
+                startSize = outline.sceneWidget.layout.size,
+                rect = outline.rect,
+                edge = edge,
+                uncroppedRect = sceneEditorUncroppedRect(outline.rect, outline.sceneWidget.layout.crop),
+            )
+            model.sceneEditorLayoutChangeStarted(sceneWidget = outline.sceneWidget)
+        }
+        var currentEdit = edit ?: return
+        if (currentEdit.mode != SceneEditorEditMode.crop) {
+            return
+        }
+        val currentEdge = currentEdit.edge
+        val rect = currentEdit.outline.rect
+        val (delta, updatedEdit) = editDelta(currentEdit, translation)
+        currentEdit = updatedEdit
+        val start = sceneEditorEdgePoint(rect, currentEdge)
+        val others = allOutlines.filter { it.id != currentEdit.outline.id }
+        val positions = sceneEditorCropEdgeRange(rect, currentEdit.uncroppedRect, canvasSize, currentEdge)
+        val snap = if (currentEdge.isHorizontal()) {
+            sceneEditorSnapEdge(
+                position = start.x + delta.width,
+                positions = positions,
+                threshold = snapThreshold,
+                targets = listOf(0.0, canvasSize.width / 2, canvasSize.width) + others.flatMap { snapTargetsX(it) },
+            )
+        } else {
+            sceneEditorSnapEdge(
+                position = start.y + delta.height,
+                positions = positions,
+                threshold = snapThreshold,
+                targets = listOf(0.0, canvasSize.height / 2, canvasSize.height) + others.flatMap { snapTargetsY(it) },
+            )
+        }
+        currentEdit = currentEdit.copy(
+            rect = sceneEditorCroppedRect(rect, currentEdge, snap.position),
+            guideX = if (currentEdge.isHorizontal()) snap.guide else null,
+            guideY = if (currentEdge.isHorizontal()) null else snap.guide,
+        )
+        edit = currentEdit
+        model.sceneEditorCropWidget(
+            sceneWidget = currentEdit.outline.sceneWidget,
+            rect = currentEdit.rect,
+            uncroppedRect = currentEdit.uncroppedRect,
+        )
+    }
+
+    fun croppedEdges(outline: WidgetOutline): List<SceneEditorEdge> {
+        if (!isCroppable(outline)) {
+            return emptyList()
+        }
+        return sceneEditorCroppedEdges(outline.sceneWidget.layout.crop)
+    }
+
     val onCanvasTap by rememberUpdatedState(newValue = { location: CGPoint ->
-        selectOutline(location)
+        if (edit == null) {
+            selectOutline(location)
+        }
+        endEdit()
     })
     val onMoveDrag by rememberUpdatedState(newValue = { translation: CGSize ->
         moveChanged(translation)
     })
-    val onHandleDrag by rememberUpdatedState(newValue = { outline: WidgetOutline, translation: CGSize ->
-        handleChanged(outline, translation)
+    val onMoveDragEnd by rememberUpdatedState(newValue = {
+        endEdit()
+    })
+    val onHandleDrag by rememberUpdatedState(newValue = { outline: WidgetOutline, anchor: SettingsAlignment, translation: CGSize ->
+        handleChanged(outline, anchor, translation)
+    })
+    val onHandleDragEnd by rememberUpdatedState(newValue = {
+        endEdit()
+    })
+    val onCropDrag by rememberUpdatedState(newValue = { outline: WidgetOutline, edge: SceneEditorEdge, translation: CGSize ->
+        cropHandleChanged(outline, edge, translation)
+    })
+    val onCropDragEnd by rememberUpdatedState(newValue = {
+        endEdit()
     })
 
     Box(
@@ -439,8 +671,8 @@ private fun SceneEditorCanvasView(
                             ),
                         )
                     },
-                    onDragEnd = { edit = null },
-                    onDragCancel = { edit = null },
+                    onDragEnd = { onMoveDragEnd() },
+                    onDragCancel = { onMoveDragEnd() },
                 )
             }
             .pointerInput(Unit) {
@@ -458,32 +690,43 @@ private fun SceneEditorCanvasView(
             fun drawOutline(outline: WidgetOutline) {
                 val selected = outline.id == selectedId
                 val rect = viewRect(currentRect(outline))
-                val color = if (selected) palette.accent else if (outline.inScene) Color.White else palette.gray
-                val dash = if (outline.inScene && outline.enabled) null else floatArrayOf(4f, 4f)
+                val sceneColor = sceneEditorSceneWidgetColor(outline, sceneColors)
+                val color = if (selected) {
+                    palette.accent
+                } else {
+                    sceneColor ?: (if (outline.inScene) Color.White else palette.gray)
+                }
+                val dash = if (outline.inScene && outline.enabled && outline.front) null else floatArrayOf(4f, 4f)
                 val strokeWidth = if (selected) 2.dp.toPx() else 1.dp.toPx()
+                val pathEffect = dash?.let { values ->
+                    PathEffect.dashPathEffect(values.map { it.dp.toPx() }.toFloatArray())
+                }
                 if (outline.sized) {
                     val topLeft = Offset(rect.minX.dp.toPx(), rect.minY.dp.toPx())
                     val rectSize = Size(rect.width.dp.toPx(), rect.height.dp.toPx())
                     if (selected) {
                         drawRect(color = selectedFill, topLeft = topLeft, size = rectSize)
-                    } else if (outline.widget.type == SettingsWidgetType.scene) {
-                        drawRect(
-                            color = Color.White.copy(alpha = 0.1f),
-                            topLeft = topLeft,
-                            size = rectSize,
-                        )
                     }
                     drawRect(
                         color = color,
                         topLeft = topLeft,
                         size = rectSize,
-                        style = Stroke(
-                            width = strokeWidth,
-                            pathEffect = dash?.let { values ->
-                                PathEffect.dashPathEffect(values.map { it.dp.toPx() }.toFloatArray())
-                            },
-                        ),
+                        style = Stroke(width = strokeWidth, pathEffect = pathEffect),
                     )
+                    if (selected) {
+                        for (edge in croppedEdges(outline)) {
+                            val (start, end) = sceneEditorEdgeLine(currentRect(outline), edge)
+                            val a = viewPoint(start)
+                            val b = viewPoint(end)
+                            drawLine(
+                                color = Color(0xFFFF9500),
+                                start = Offset(a.x.dp.toPx(), a.y.dp.toPx()),
+                                end = Offset(b.x.dp.toPx(), b.y.dp.toPx()),
+                                strokeWidth = 2.dp.toPx(),
+                                pathEffect = pathEffect,
+                            )
+                        }
+                    }
                 } else {
                     val center = Offset(rect.minX.dp.toPx(), rect.minY.dp.toPx())
                     val radius = 16.dp.toPx()
@@ -494,12 +737,7 @@ private fun SceneEditorCanvasView(
                         color = color,
                         radius = radius,
                         center = center,
-                        style = Stroke(
-                            width = strokeWidth,
-                            pathEffect = dash?.let { values ->
-                                PathEffect.dashPathEffect(values.map { it.dp.toPx() }.toFloatArray())
-                            },
-                        ),
+                        style = Stroke(width = strokeWidth, pathEffect = pathEffect),
                     )
                     drawCircle(
                         color = color,
@@ -514,6 +752,20 @@ private fun SceneEditorCanvasView(
             allOutlines.firstOrNull { it.id == selectedId }?.let { drawOutline(it) }
             val currentEdit = edit
             if (currentEdit != null) {
+                if (currentEdit.mode == SceneEditorEditMode.crop) {
+                    val uncroppedRect = viewRect(currentEdit.uncroppedRect)
+                    drawRect(
+                        color = palette.accent,
+                        topLeft = Offset(uncroppedRect.minX.dp.toPx(), uncroppedRect.minY.dp.toPx()),
+                        size = Size(uncroppedRect.width.dp.toPx(), uncroppedRect.height.dp.toPx()),
+                        style = Stroke(
+                            width = 1.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(
+                                floatArrayOf(4.dp.toPx(), 4.dp.toPx()),
+                            ),
+                        ),
+                    )
+                }
                 val guideX = currentEdit.guideX
                 if (guideX != null) {
                     val a = viewPoint(CGPoint(guideX, 0.0))
@@ -536,37 +788,27 @@ private fun SceneEditorCanvasView(
                         strokeWidth = 1.dp.toPx(),
                     )
                 }
-                val layout = currentEdit.outline.sceneWidget.layout
-                if (currentEdit.mode == SceneEditorEditMode.move && movesDiagonally(layout)) {
-                    val direction = diagonalDirection(layout.alignment)
-                    val length = min(canvasSize.width, canvasSize.height)
-                    val corner = CGPoint(
-                        x = if (layout.alignment.isLeft()) 0.0 else canvasSize.width,
-                        y = if (layout.alignment.isTop()) 0.0 else canvasSize.height,
-                    )
-                    val end = CGPoint(
-                        x = corner.x + direction.width * length,
-                        y = corner.y + direction.height * length,
-                    )
-                    val a = viewPoint(corner)
-                    val b = viewPoint(end)
-                    drawLine(
-                        color = Color.Yellow,
-                        start = Offset(a.x.dp.toPx(), a.y.dp.toPx()),
-                        end = Offset(b.x.dp.toPx(), b.y.dp.toPx()),
-                        strokeWidth = 1.dp.toPx(),
-                    )
-                }
             }
         }
         val outlineLabel: @Composable (WidgetOutline) -> Unit = { outline ->
-            val selected = outline.id == selectedId
             val rect = viewRect(currentRect(outline))
-            val labelY = if (rect.minY > 24 && !outline.sized) rect.minY - 24 else rect.minY + 4
-            Box(
-                modifier = Modifier.offset(x = (rect.minX + 4).dp, y = labelY.dp),
+            val labelRow = labelRows[outline.id] ?: SceneWidgetLabelRow(row = 0, depth = 0)
+            KeepInsideLayout(
+                position = CGPoint(
+                    x = rect.minX + 4 + 16 * labelRow.depth,
+                    y = if (rect.minY > 24 && !outline.sized) {
+                        rect.minY - 24
+                    } else {
+                        rect.minY + 4 + 24 * labelRow.row
+                    },
+                ),
+                size = size,
             ) {
-                WidgetOutlineLabelView(widget = outline.widget, selected = selected)
+                WidgetOutlineLabelView(
+                    widget = outline.widget,
+                    selected = outline.id == selectedId,
+                    color = sceneEditorSceneWidgetColor(outline, sceneColors),
+                )
             }
         }
         for (outline in allOutlines.filter { it.id != selectedId }) {
@@ -579,36 +821,102 @@ private fun SceneEditorCanvasView(
                 outlineLabel(outline)
             }
         }
-        if (selectedOutline != null && isResizable(selectedOutline) && edit?.mode != SceneEditorEditMode.move) {
-            val point = viewPoint(handlePoint(selectedOutline, currentRect(selectedOutline)))
-            Box(
-                modifier = Modifier
-                    .offset(x = (point.x - 22).dp, y = (point.y - 22).dp)
-                    .size(44.dp)
-                    .pointerInput(selectedOutline.id) {
-                        var translation = Offset.Zero
-                        detectDragGestures(
-                            onDragStart = { translation = Offset.Zero },
-                            onDrag = { change, dragAmount ->
-                                change.consume()
-                                translation += dragAmount
-                                onHandleDrag(
-                                    selectedOutline,
-                                    CGSize(
-                                        width = translation.x.toDp().value.toDouble(),
-                                        height = translation.y.toDp().value.toDouble(),
-                                    ),
+        if (selectedOutline != null && isCroppable(selectedOutline) && edit?.mode != SceneEditorEditMode.move) {
+            val outline = selectedOutline
+            for (edge in cropEdges(outline)) {
+                key(edge) {
+                    val point = viewPoint(sceneEditorEdgePoint(currentRect(outline), edge))
+                    val horizontal = edge.isHorizontal()
+                    val cropped = croppedEdges(outline).contains(edge)
+                    val outerWidth = if (horizontal) 44.0 else 32.0
+                    val outerHeight = if (horizontal) 32.0 else 44.0
+                    val innerWidth = if (horizontal) 10.0 else 24.0
+                    val innerHeight = if (horizontal) 24.0 else 10.0
+                    val latestOutline = rememberUpdatedState(newValue = outline)
+                    Box(
+                        modifier = Modifier
+                            .offset(x = (point.x - outerWidth / 2).dp, y = (point.y - outerHeight / 2).dp)
+                            .size(outerWidth.dp, outerHeight.dp)
+                            .pointerInput(outline.id, edge) {
+                                var translation = Offset.Zero
+                                detectDragGestures(
+                                    onDragStart = { translation = Offset.Zero },
+                                    onDrag = { change, dragAmount ->
+                                        change.consume()
+                                        translation += dragAmount
+                                        onCropDrag(
+                                            latestOutline.value,
+                                            edge,
+                                            CGSize(
+                                                width = translation.x.toDp().value.toDouble(),
+                                                height = translation.y.toDp().value.toDouble(),
+                                            ),
+                                        )
+                                    },
+                                    onDragEnd = { onCropDragEnd() },
+                                    onDragCancel = { onCropDragEnd() },
                                 )
                             },
-                            onDragEnd = { edit = null },
-                            onDragCancel = { edit = null },
-                        )
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                Canvas(modifier = Modifier.size(20.dp)) {
-                    drawCircle(color = Color.White, radius = min(this.size.width, this.size.height) / 2)
-                    drawCircle(color = palette.accent, radius = min(this.size.width, this.size.height) / 2 - 2.dp.toPx())
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Canvas(modifier = Modifier.size(innerWidth.dp, innerHeight.dp)) {
+                            val radius = min(this.size.width, this.size.height) / 2
+                            drawRoundRect(
+                                color = if (cropped) Color(0xFFFF9500) else palette.accent,
+                                cornerRadius = CornerRadius(radius, radius),
+                            )
+                            drawRoundRect(
+                                color = Color.White,
+                                cornerRadius = CornerRadius(radius, radius),
+                                style = Stroke(width = 2.dp.toPx()),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        if (selectedOutline != null && isResizable(selectedOutline) && edit?.mode != SceneEditorEditMode.move) {
+            val outline = selectedOutline
+            for (anchor in listOf(
+                SettingsAlignment.topLeft,
+                SettingsAlignment.topRight,
+                SettingsAlignment.bottomLeft,
+                SettingsAlignment.bottomRight,
+            )) {
+                key(anchor) {
+                    val point = viewPoint(sceneEditorHandlePoint(currentRect(outline), anchor))
+                    val latestOutline = rememberUpdatedState(newValue = outline)
+                    Box(
+                        modifier = Modifier
+                            .offset(x = (point.x - 22).dp, y = (point.y - 22).dp)
+                            .size(44.dp)
+                            .pointerInput(outline.id, anchor) {
+                                var translation = Offset.Zero
+                                detectDragGestures(
+                                    onDragStart = { translation = Offset.Zero },
+                                    onDrag = { change, dragAmount ->
+                                        change.consume()
+                                        translation += dragAmount
+                                        onHandleDrag(
+                                            latestOutline.value,
+                                            anchor,
+                                            CGSize(
+                                                width = translation.x.toDp().value.toDouble(),
+                                                height = translation.y.toDp().value.toDouble(),
+                                            ),
+                                        )
+                                    },
+                                    onDragEnd = { onHandleDragEnd() },
+                                    onDragCancel = { onHandleDragEnd() },
+                                )
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Canvas(modifier = Modifier.size(20.dp)) {
+                            drawCircle(color = Color.White, radius = min(this.size.width, this.size.height) / 2)
+                            drawCircle(color = palette.accent, radius = min(this.size.width, this.size.height) / 2 - 2.dp.toPx())
+                        }
+                    }
                 }
             }
         }
@@ -687,64 +995,6 @@ private fun SceneEditorDrawOrderButtonsView(
     }
 }
 
-private fun alignmentImage(alignment: SettingsAlignment): String = when (alignment) {
-    SettingsAlignment.topLeft -> "square.grid.3x3.topleft.filled"
-    SettingsAlignment.topCenter -> "square.grid.3x3.topmiddle.filled"
-    SettingsAlignment.topRight -> "square.grid.3x3.topright.filled"
-    SettingsAlignment.leftCenter -> "square.grid.3x3.middleleft.filled"
-    SettingsAlignment.center -> "square.grid.3x3.middle.filled"
-    SettingsAlignment.rightCenter -> "square.grid.3x3.middleright.filled"
-    SettingsAlignment.bottomLeft -> "square.grid.3x3.bottomleft.filled"
-    SettingsAlignment.bottomCenter -> "square.grid.3x3.bottommiddle.filled"
-    SettingsAlignment.bottomRight -> "square.grid.3x3.bottomright.filled"
-}
-
-@Composable
-private fun SceneEditorAlignmentButtonView(
-    model: Model = LocalModel.current,
-    sceneWidget: SettingsSceneWidget,
-    size: CGSize,
-) {
-    var presentingAlignment by remember { mutableStateOf(false) }
-    val option: @Composable (SettingsAlignment) -> Unit = { alignment ->
-        Button(action = {
-            model.sceneEditorSetWidgetAlignment(sceneWidget = sceneWidget, size = size, alignment = alignment)
-        }) {
-            Box(modifier = Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                SystemImage(
-                    name = if (sceneWidget.layout.alignment == alignment) "square.fill" else "square",
-                    fontSize = 28.sp,
-                )
-            }
-        }
-    }
-    SceneEditorButtonView(image = alignmentImage(sceneWidget.layout.alignment)) {
-        presentingAlignment = true
-    }
-    Sheet(isPresented = presentingAlignment, onDismissRequest = { presentingAlignment = false }) {
-        Column(
-            modifier = Modifier.padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(0.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
-                option(SettingsAlignment.topLeft)
-                option(SettingsAlignment.topCenter)
-                option(SettingsAlignment.topRight)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
-                option(SettingsAlignment.leftCenter)
-                option(SettingsAlignment.center)
-                option(SettingsAlignment.rightCenter)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(0.dp)) {
-                option(SettingsAlignment.bottomLeft)
-                option(SettingsAlignment.bottomCenter)
-                option(SettingsAlignment.bottomRight)
-            }
-        }
-    }
-}
-
 @Composable
 private fun SceneEditorPopoverRowView(
     image: String,
@@ -769,16 +1019,73 @@ private fun SceneEditorPopoverRowView(
 }
 
 @Composable
-private fun SceneEditorPopoverListView(content: @Composable () -> Unit) {
+private fun SceneEditorPopoverTitleView(text: String) {
+    Text(
+        text = text.uppercase(),
+        color = formPalette().secondaryLabel,
+        fontSize = 12.sp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(top = 14.dp, bottom = 4.dp),
+    )
+}
+
+@Composable
+private fun SceneEditorPopoverSectionTitleView(text: String, color: Color?) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 11.dp)
+            .padding(top = 12.dp, bottom = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (color != null) {
+            Canvas(modifier = Modifier.size(8.dp)) {
+                drawCircle(color = color)
+            }
+        }
+        Text(
+            text = text,
+            color = formPalette().secondaryLabel,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun SceneEditorPopoverCreateRowView(text: String, action: () -> Unit) {
+    Box(modifier = Modifier.padding(horizontal = 5.dp)) {
+        SceneEditorPopoverRowView(image = "plus", text = text, action = action)
+    }
+}
+
+@Composable
+private fun SceneEditorPopoverListView(
+    title: String,
+    footer: @Composable () -> Unit = {},
+    content: @Composable () -> Unit,
+) {
     Column(
         modifier = Modifier
-            .padding(5.dp)
             .widthIn(min = 220.dp)
-            .verticalScroll(rememberScrollState()),
+            .padding(bottom = 5.dp),
+        verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+        SceneEditorPopoverTitleView(text = title)
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 5.dp),
+            verticalArrangement = Arrangement.spacedBy(0.dp),
+        ) {
             content()
         }
+        footer()
     }
 }
 
@@ -795,16 +1102,16 @@ private fun SceneEditorScenesButtonView(
         presentingScenes = true
     }
     Sheet(isPresented = presentingScenes, onDismissRequest = { presentingScenes = false }) {
-        SceneEditorPopoverListView {
-            SceneEditorPopoverRowView(
-                image = "plus.square.dashed",
-                text = localized("Create scene"),
-            ) {
-                presentingScenes = false
-                model.createSceneWizard.reset()
-                presentingCreateWizard = true
-            }
-            Divider()
+        SceneEditorPopoverListView(
+            title = localized("Switch to scene"),
+            footer = {
+                SceneEditorPopoverCreateRowView(text = localized("Create scene")) {
+                    presentingScenes = false
+                    model.createSceneWizard.reset()
+                    presentingCreateWizard = true
+                }
+            },
+        ) {
             database.scenes.forEach { itemScene ->
                 key(itemScene.id) {
                     CompositionLocalProvider(LocalTint provides formPalette().label) {
@@ -813,10 +1120,11 @@ private fun SceneEditorScenesButtonView(
                             text = itemScene.name,
                             checked = itemScene === scene,
                         ) {
-                            val widgetId = scene?.widgets
-                                ?.firstOrNull { it.id == selection.sceneWidgetId }?.widgetId
-                            selection.sceneWidgetId = itemScene.widgets.firstOrNull { it.widgetId == widgetId }?.id
+                            val widgetId = model.sceneEditor.outlines.value
+                                .firstOrNull { it.id == selection.sceneWidgetId }?.widget?.id
                             model.sceneEditorSelectScene(id = itemScene.id)
+                            selection.sceneWidgetId = model.sceneEditor.outlines.value
+                                .firstOrNull { it.widget.id == widgetId && it.front }?.id
                             presentingScenes = false
                         }
                     }
@@ -835,6 +1143,22 @@ private fun SceneEditorScenesButtonView(
             },
             model = model,
         )
+    }
+}
+
+@Composable
+private fun SceneEditorUndoButtonView(model: Model = LocalModel.current, sceneEditor: SceneEditor) {
+    val undos by sceneEditor.undos.collectAsState()
+    SceneEditorButtonView(image = "arrow.uturn.backward", disabled = undos.isEmpty()) {
+        model.sceneEditorUndo()
+    }
+}
+
+@Composable
+private fun SceneEditorEnableSceneButtonView(model: Model = LocalModel.current, scene: SettingsScene) {
+    val enabled = scene.enabled
+    SceneEditorButtonView(image = if (enabled) "eye" else "eye.slash") {
+        model.sceneEditorToggleSceneEnabled(scene = scene)
     }
 }
 
@@ -863,30 +1187,125 @@ private fun SceneEditorDeleteSceneButtonView(
     }
 }
 
+private data class SceneEditorWidgetSection(
+    val id: UUID?,
+    val title: String?,
+    val color: Color?,
+    val outlines: List<WidgetOutline>,
+)
+
+@Composable
+private fun SceneEditorSelectWidgetButtonView(
+    database: Database,
+    sceneEditor: SceneEditor,
+    selection: SceneEditorSelection,
+) {
+    var presentingWidgets by remember { mutableStateOf(false) }
+    val outlines by sceneEditor.outlines.collectAsState()
+
+    fun sections(outlines: List<WidgetOutline>): List<SceneEditorWidgetSection> {
+        val colors = sceneEditorSceneWidgetColors(outlines, database)
+        val parentIds = mutableListOf<UUID?>(null)
+        val outlinesByParentId = mutableMapOf<UUID?, MutableList<WidgetOutline>>()
+        for (outline in outlines) {
+            if (outlinesByParentId[outline.parentSceneWidgetId] == null && outline.parentSceneWidgetId != null) {
+                parentIds.add(outline.parentSceneWidgetId)
+            }
+            outlinesByParentId.getOrPut(outline.parentSceneWidgetId) { mutableListOf() }.add(outline)
+        }
+        return parentIds.mapNotNull { parentId ->
+            val parentOutlines = outlinesByParentId[parentId] ?: return@mapNotNull null
+            if (parentId == null) {
+                return@mapNotNull SceneEditorWidgetSection(
+                    id = null,
+                    title = null,
+                    color = null,
+                    outlines = parentOutlines,
+                )
+            }
+            val parent = outlines.firstOrNull { it.sceneWidget.id == parentId }
+            SceneEditorWidgetSection(
+                id = parentId,
+                title = parent?.widget?.name ?: parentOutlines[0].scene.name,
+                color = colors[parentId],
+                outlines = parentOutlines,
+            )
+        }
+    }
+
+    SceneEditorButtonView(image = "list.bullet", disabled = outlines.isEmpty()) {
+        presentingWidgets = true
+    }
+    Sheet(isPresented = presentingWidgets, onDismissRequest = { presentingWidgets = false }) {
+        SceneEditorPopoverListView(title = localized("Select widget")) {
+            sections(outlines).forEach { section ->
+                key(section.id) {
+                    val title = section.title
+                    if (title != null) {
+                        SceneEditorPopoverSectionTitleView(text = title, color = section.color)
+                    }
+                    section.outlines.forEach { outline ->
+                        key(outline.id) {
+                            CompositionLocalProvider(LocalTint provides formPalette().label) {
+                                SceneEditorPopoverRowView(
+                                    image = outline.widget.image(),
+                                    text = outline.widget.name,
+                                ) {
+                                    selection.sceneWidgetId = outline.id
+                                    presentingWidgets = false
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun SceneEditorAddWidgetButtonView(
     model: Model = LocalModel.current,
     database: Database,
     scene: SettingsScene,
+    title: String,
     selection: SceneEditorSelection,
 ) {
     var presentingAddWidget by remember { mutableStateOf(false) }
     var presentingCreateWizard by remember { mutableStateOf(false) }
+    var createWidgetWhenAddWidgetDismissed by remember { mutableStateOf(false) }
+
+    fun selectCreatedWidget() {
+        val widgetId = model.createWidgetWizard.widget.id
+        val sceneWidget = scene.widgets.firstOrNull { it.widgetId == widgetId }
+        if (sceneWidget != null) {
+            selection.sceneWidgetId = sceneWidget.id
+        }
+    }
+
     SceneEditorButtonView(image = "plus") {
         presentingAddWidget = true
     }
     Sheet(isPresented = presentingAddWidget, onDismissRequest = { presentingAddWidget = false }) {
-        SceneEditorPopoverListView {
-            SceneEditorPopoverRowView(
-                image = "plus.square.dashed",
-                text = localized("Create widget"),
-            ) {
-                presentingAddWidget = false
-                model.createWidgetWizard.reset(scene = scene)
-                presentingCreateWizard = true
+        SceneEditorPopoverListView(
+            title = title,
+            footer = {
+                SceneEditorPopoverCreateRowView(text = localized("Create widget")) {
+                    createWidgetWhenAddWidgetDismissed = true
+                    presentingAddWidget = false
+                }
+            },
+        ) {
+            val widgets = model.addableWidgets(scene = scene)
+            if (widgets.isEmpty()) {
+                Text(
+                    text = localized("No widgets to add."),
+                    color = formPalette().secondaryLabel,
+                    fontSize = 17.sp,
+                    modifier = Modifier.padding(11.dp).fillMaxWidth(),
+                )
             }
-            Divider()
-            model.addableWidgets(scene = scene).forEach { widget ->
+            widgets.forEach { widget ->
                 key(widget.id) {
                     CompositionLocalProvider(LocalTint provides formPalette().label) {
                         SceneEditorPopoverRowView(image = widget.image(), text = widget.name) {
@@ -899,8 +1318,22 @@ private fun SceneEditorAddWidgetButtonView(
                 }
             }
         }
+        DisposableEffect(Unit) {
+            onDispose {
+                if (createWidgetWhenAddWidgetDismissed) {
+                    createWidgetWhenAddWidgetDismissed = false
+                    model.createWidgetWizard.reset(scene = scene)
+                    presentingCreateWizard = true
+                }
+            }
+        }
     }
     Sheet(isPresented = presentingCreateWizard, onDismissRequest = { presentingCreateWizard = false }) {
+        DisposableEffect(Unit) {
+            onDispose {
+                selectCreatedWidget()
+            }
+        }
         WidgetWizardSheetView(
             model = model,
             database = database,
@@ -932,70 +1365,91 @@ private fun SceneEditorToolbarView(
     var presentingRemoveWidgetConfirmation by remember { mutableStateOf(false) }
     val palette = formPalette()
 
-    val buttons: @Composable () -> Unit = {
-        SceneEditorButtonGroupView(vertical = vertical) {
-            SceneEditorButtonView(image = "xmark") {
-                model.presentingSceneEditor.value = false
+    val widgetButtons: @Composable (WidgetOutline) -> Unit = { selectedOutline ->
+        val sceneOfWidget = selectedOutline.scene
+        val sceneWidget = selectedOutline.sceneWidget
+        val widget = selectedOutline.widget
+        SceneEditorEnableButtonView(model = model, widget = widget)
+        SceneEditorDrawOrderButtonsView(model = model, scene = sceneOfWidget, sceneWidget = sceneWidget)
+        if (widget.type == SettingsWidgetType.scene) {
+            val sceneId = widget.scene.sceneId
+            val nestedScene = if (sceneId != null) database.findScene(id = sceneId) else null
+            if (nestedScene != null) {
+                SceneEditorAddWidgetButtonView(
+                    model = model,
+                    database = database,
+                    scene = nestedScene,
+                    title = localized("Add widget to ${nestedScene.name}"),
+                    selection = selection,
+                )
             }
         }
-        SceneEditorToolbarSeparator(vertical = vertical)
+        SceneEditorButtonView(image = "slider.horizontal.3") {
+            selection.showingSettings.value = !selection.showingSettings.value
+        }
+        CompositionLocalProvider(LocalTint provides palette.red) {
+            SceneEditorButtonView(image = "trash", role = ButtonRole.destructive) {
+                presentingRemoveWidgetConfirmation = true
+            }
+        }
+        ConfirmationDialog(
+            title = widget.name,
+            isPresented = presentingRemoveWidgetConfirmation,
+            onDismissRequest = { presentingRemoveWidgetConfirmation = false },
+            titleVisibility = Visibility.visible,
+        ) {
+            Button(title = "Remove widget from scene", role = ButtonRole.destructive) {
+                model.sceneEditorRemoveWidget(scene = sceneOfWidget, sceneWidget = sceneWidget)
+                selection.sceneWidgetId = null
+            }
+            Button(title = "Delete widget", role = ButtonRole.destructive) {
+                selection.sceneWidgetId = null
+                model.deleteWidget(widget = widget)
+            }
+        }
+    }
+
+    val closeButton: @Composable () -> Unit = {
+        Box(modifier = Modifier.padding(4.dp)) {
+            SceneEditorButtonGroupView(vertical = vertical) {
+                SceneEditorButtonView(image = "xmark") {
+                    model.presentingSceneEditor.value = false
+                }
+            }
+        }
+    }
+
+    val buttons: @Composable () -> Unit = {
         SceneEditorButtonGroupView(vertical = vertical) {
             SceneEditorScenesButtonView(model = model, database = database, scene = scene, selection = selection)
+            SceneEditorUndoButtonView(model = model, sceneEditor = model.sceneEditor)
         }
         val currentScene = scene
         val currentSelected = selected
-        if (currentScene != null) {
-            if (currentSelected != null) {
-                SceneEditorToolbarSeparator(vertical = vertical)
-                SceneEditorButtonGroupView(vertical = vertical) {
-                    val sceneWidget = currentSelected.sceneWidget
-                    val widget = currentSelected.widget
-                    SceneEditorEnableButtonView(model = model, widget = widget)
-                    if (widget.hasAlignment()) {
-                        SceneEditorAlignmentButtonView(
-                            model = model,
-                            sceneWidget = sceneWidget,
-                            size = currentSelected.rect.size,
-                        )
-                    }
-                    SceneEditorDrawOrderButtonsView(model = model, scene = currentScene, sceneWidget = sceneWidget)
-                    SceneEditorButtonView(image = "slider.horizontal.3") {
-                        selection.showingSettings.value = !selection.showingSettings.value
-                    }
-                    CompositionLocalProvider(LocalTint provides palette.red) {
-                        SceneEditorButtonView(image = "trash", role = ButtonRole.destructive) {
-                            presentingRemoveWidgetConfirmation = true
-                        }
-                    }
-                    ConfirmationDialog(
-                        title = widget.name,
-                        isPresented = presentingRemoveWidgetConfirmation,
-                        onDismissRequest = { presentingRemoveWidgetConfirmation = false },
-                        titleVisibility = Visibility.visible,
-                    ) {
-                        Button(title = "Remove widget from scene", role = ButtonRole.destructive) {
-                            model.sceneEditorRemoveWidget(scene = currentScene, sceneWidget = sceneWidget)
-                            selection.sceneWidgetId = null
-                        }
-                        Button(title = "Delete widget", role = ButtonRole.destructive) {
-                            selection.sceneWidgetId = null
-                            model.deleteWidget(widget = widget)
-                        }
-                    }
+        if (currentSelected != null) {
+            SceneEditorToolbarSeparator(vertical = vertical)
+            SceneEditorButtonGroupView(vertical = vertical) {
+                widgetButtons(currentSelected)
+            }
+        } else if (currentScene != null) {
+            SceneEditorButtonGroupView(vertical = vertical) {
+                SceneEditorEnableSceneButtonView(model = model, scene = currentScene)
+                SceneEditorAddWidgetButtonView(
+                    model = model,
+                    database = database,
+                    scene = currentScene,
+                    title = localized("Add widget to scene"),
+                    selection = selection,
+                )
+                SceneEditorSelectWidgetButtonView(
+                    database = database,
+                    sceneEditor = model.sceneEditor,
+                    selection = selection,
+                )
+                SceneEditorButtonView(image = "slider.horizontal.3") {
+                    selection.showingSettings.value = !selection.showingSettings.value
                 }
-            } else {
-                SceneEditorButtonGroupView(vertical = vertical) {
-                    SceneEditorAddWidgetButtonView(
-                        model = model,
-                        database = database,
-                        scene = currentScene,
-                        selection = selection,
-                    )
-                    SceneEditorButtonView(image = "slider.horizontal.3") {
-                        selection.showingSettings.value = !selection.showingSettings.value
-                    }
-                    SceneEditorDeleteSceneButtonView(model = model, scene = currentScene, selection = selection)
-                }
+                SceneEditorDeleteSceneButtonView(model = model, scene = currentScene, selection = selection)
             }
         }
     }
@@ -1004,23 +1458,43 @@ private fun SceneEditorToolbarView(
         Column(
             modifier = Modifier
                 .width(52.dp)
-                .verticalScroll(rememberScrollState())
-                .padding(4.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+                .fillMaxHeight()
+                .padding(top = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(0.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            buttons()
+            closeButton()
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                buttons()
+            }
         }
     } else {
         Row(
             modifier = Modifier
                 .height(52.dp)
-                .horizontalScroll(rememberScrollState())
-                .padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(0.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            buttons()
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .horizontalScroll(rememberScrollState())
+                    .padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                buttons()
+            }
+            closeButton()
         }
     }
 }
@@ -1095,13 +1569,14 @@ private fun settingsPanel(
                         database = database,
                         sceneWidget = selected.sceneWidget,
                         widget = selected.widget,
+                        size = selected.rect.size,
                     )
                 } else if (scene != null) {
                     SceneSettingsView(database = database, scene = scene)
                 } else {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Text(
-                            text = localized("No widget selected"),
+                            text = localized("No scene selected"),
                             color = formPalette().secondaryLabel,
                         )
                     }
@@ -1131,7 +1606,7 @@ fun SceneEditorView(
     val isPortrait by orientation.isPortrait.collectAsState()
 
     fun mirror(scene: SettingsScene?): Boolean {
-        if (database.mirrorFrontCameraOnStream) {
+        if (database.mirrorFrontCamera != SettingsMirrorFrontCamera.screenOnly) {
             return false
         }
         if (scene != null && !scene.enabled) {
@@ -1141,7 +1616,7 @@ fun SceneEditorView(
     }
 
     fun selectedOutline(): WidgetOutline? =
-        allOutlines.firstOrNull { it.id == selectedSceneWidgetId && it.inScene }
+        allOutlines.firstOrNull { it.id == selectedSceneWidgetId }
 
     val scene = model.sceneEditorScene()
     val selected = selectedOutline()

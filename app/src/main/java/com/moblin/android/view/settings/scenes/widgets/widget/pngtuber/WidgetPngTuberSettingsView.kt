@@ -1,12 +1,9 @@
 package com.moblin.android.view.settings.scenes.widgets.widget.pngtuber
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,28 +24,15 @@ import com.moblin.android.various.settings.SettingsSensitivity
 import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.various.settings.SettingsWidgetPngTuber
 import com.moblin.android.view.settings.streams.stream.GrayTextView
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.InlinePickerItem
-import com.moblin.android.view.utils.InlinePickerView
+import com.moblin.android.view.utils.VideoSourcePickerView
 import com.moblin.android.various.model.cameraIdToSettingsCameraId
 import com.moblin.android.various.model.getCameraId
 import com.moblin.android.various.model.getCameraPositionName
 import com.moblin.android.various.model.pngTuberWidgetSetCamera
 import com.moblin.android.various.model.pngTuberWidgetSettingsChanged
 import com.moblin.android.various.model.resetSelectedScene
-
-@Composable
-private fun PickerView(model: Model = LocalModel.current) {
-    val launcher = com.moblin.android.platform.DocumentPicker.rememberLauncher(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            com.moblin.android.platform.DocumentPicker.copy(uri) { url -> model.onDocumentPickerUrl?.invoke(url) }
-        }
-    }
-    LaunchedEffect(Unit) {
-        launcher.launch(arrayOf("*/*"))
-    }
-}
 
 private fun onUrl(
     model: Model,
@@ -89,7 +73,7 @@ fun WidgetPngTuberPickerView(
     }
     if (showPicker) {
         Sheet(onDismissRequest = { showPicker = false }) {
-            PickerView(model = model)
+            DocumentPickerView(model = model, types = listOf("item"))
         }
     }
 }
@@ -152,8 +136,8 @@ fun WidgetPngTuberSettingsView(
         Section {
             NavigationLink(
                 destination = {
-                    InlinePickerView(
-                        title = localized("Video source"),
+                    VideoSourcePickerView(
+                        model = model,
                         onChange = { cameraId -> onCameraChange(model, widget, cameraId) },
                         items = videoSources.all().map {
                             InlinePickerItem(id = it.id, text = it.name)

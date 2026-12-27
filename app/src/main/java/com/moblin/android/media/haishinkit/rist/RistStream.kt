@@ -205,7 +205,7 @@ class RistStream(
         }
     }
 
-    fun checkConnected() {
+    private fun checkConnected() {
         if (state != RistStreamState.connecting) {
             return
         }

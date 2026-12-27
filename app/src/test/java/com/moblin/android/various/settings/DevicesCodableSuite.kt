@@ -537,8 +537,10 @@ class DevicesCodableSuite {
             """{"zoomSpeed":50.0,"naturalZoom":true,"tracking":true,"functionShutter":"Record",""" +
                 """"shutterSceneId":null,"shutterWidgetId":null,"shutterGimbalPresetId":null,""" +
                 """"shutterMotion":{"kapow":{}},"shutterMacroId":null,"shutterStreamDeckLayoutId":null,""" +
+                """"shutterSoundId":null,""" +
                 """"functionFlip":"Switch scene","flipSceneId":null,"flipWidgetId":null,"flipGimbalPresetId":null,""" +
-                """"flipMotion":{"kapow":{}},"flipMacroId":null,"flipStreamDeckLayoutId":null,"presets":[]}""",
+                """"flipMotion":{"kapow":{}},"flipMacroId":null,"flipStreamDeckLayoutId":null,"flipSoundId":null,""" +
+                """"presets":[]}""",
             toJson(SettingsGimbal.serializer(), SettingsGimbal()),
         )
     }
@@ -684,7 +686,7 @@ class DevicesCodableSuite {
     fun selfieStickEncodesAndDecodesLikeSwift() {
         assertEquals(
             """{"enabled":false,"function":"Switch scene","sceneId":null,"widgetId":null,"gimbalPresetId":null,""" +
-                """"gimbalMotion":{"kapow":{}},"macroId":null,"streamDeckLayoutId":null}""",
+                """"gimbalMotion":{"kapow":{}},"macroId":null,"streamDeckLayoutId":null,"soundId":null}""",
             toJson(SettingsSelfieStick.serializer(), SettingsSelfieStick()),
         )
         val json = """

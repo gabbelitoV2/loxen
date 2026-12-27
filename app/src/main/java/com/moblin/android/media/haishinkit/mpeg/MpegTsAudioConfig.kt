@@ -6,8 +6,9 @@ data class MpegTsAudioConfig(
     val type: AudioObjectType,
     val frequency: SamplingFrequency,
     val channel: ChannelConfiguration,
-    val frameLengthFlag: Boolean = false,
 ) {
+    private val frameLengthFlag: Boolean = false
+
     constructor(formatDescription: MediaFormat) : this(
         type = when (formatDescription.getString(MediaFormat.KEY_MIME)) {
             MediaFormat.MIMETYPE_AUDIO_OPUS -> AudioObjectType.opus

@@ -4,41 +4,27 @@ import androidx.compose.runtime.Composable
 
 @Composable
 fun PositionEditView(
+    title: String,
     number: Double,
     onNumberChange: (Double) -> Unit,
-    value: String,
-    onValueChange: (String) -> Unit,
     onSubmit: () -> Unit,
-    numericInput: Boolean,
-    onNumericInputChange: (Boolean) -> Unit,
     incrementImageName: String,
     decrementImageName: String,
     mirror: Boolean,
-    increment: Double,
+    total: Double,
+    onEditing: (Boolean) -> Unit = {},
 ) {
-    fun submit(value: String): String {
-        val parsed = value.toFloatOrNull()
-        if (parsed != null) {
-            val clamped = parsed.coerceIn(0f, 100f)
-            onSubmit()
-            return clamped.toString()
-        }
-        return value
-    }
-
     ValueEditCompactView(
+        title = title,
         number = number,
         onNumberChange = onNumberChange,
-        value = value,
-        onValueChange = onValueChange,
-        minimum = 0.0,
+        minimum = -100.0,
         maximum = 100.0,
-        onSubmit = { submitted -> submit(submitted) },
-        numericInput = numericInput,
-        onNumericInputChange = onNumericInputChange,
+        total = total,
+        onSubmit = onSubmit,
         incrementImageName = incrementImageName,
         decrementImageName = decrementImageName,
         mirror = mirror,
-        increment = increment,
+        onEditing = onEditing,
     )
 }

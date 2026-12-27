@@ -16,6 +16,7 @@ import com.moblin.android.various.settings.SettingsWidgetGolfScoreboardPlayer
 import com.moblin.android.various.settings.SettingsWidgetModularScoreboardTeam
 import com.moblin.android.various.settings.SettingsWidgetScoreboardClock
 import com.moblin.android.various.settings.SettingsWidgetType
+import com.moblin.android.various.settings.isDefaultSceneMicMode
 import com.moblin.android.various.utils.makeUniqueName
 import com.moblin.android.various.utils.removeAllWhitespaces
 import com.moblin.android.videoeffects.text.TextFormatPart
@@ -104,7 +105,6 @@ private fun Model.applyWidgetTypeUpdate(
     when (widget.type) {
         SettingsWidgetType.text -> updateTextWidget(widget, new, creating)
         SettingsWidgetType.browser -> updateBrowserWidget(widget, new, creating)
-        SettingsWidgetType.crop -> updateCropWidget(widget, new, creating)
         SettingsWidgetType.map -> updateMapWidget(widget, new, creating)
         SettingsWidgetType.scene -> updateSceneWidget(widget, new, creating)
         SettingsWidgetType.qrCode -> updateQrCodeWidget(widget, new, creating)
@@ -118,7 +118,7 @@ private fun Model.applyWidgetTypeUpdate(
         SettingsWidgetType.videoSource -> updateVideoSourceWidget(widget, new, creating)
         SettingsWidgetType.vTuber -> updateVTuberWidget(widget, new, creating)
         SettingsWidgetType.pngTuber -> updatePngTuberWidget(widget, new, creating)
-        SettingsWidgetType.pomodoroTimer -> updatePomodoroTimerWidget(widget, new, creating)
+        SettingsWidgetType.pomodoroTimer -> updatePomodoroTimerWidget(widget, new)
         SettingsWidgetType.scoreboard -> updateScoreboardWidget(widget, new, creating)
         SettingsWidgetType.alerts -> updateAlertsWidget(widget, new, creating)
         else -> {}
@@ -203,30 +203,24 @@ private fun Model.updateBrowserWidget(widget: SettingsWidget, new: SettingsWidge
     val newBrowser = new.browser
     val changes = ChangeTracker()
     applyEffectsUpdate(widget = widget, new = new, changes = changes)
+    changes.apply({ browser.source }, { browser.source = it }, newBrowser.source)
     changes.apply({ browser.url }, { browser.url = it }, newBrowser.url.trim())
     changes.apply({ browser.styleSheet }, { browser.styleSheet = it }, newBrowser.styleSheet.trim())
     changes.apply({ browser.width }, { browser.width = it }, newBrowser.width)
     changes.apply({ browser.height }, { browser.height = it }, newBrowser.height)
+    val matchSceneSizeChanged = changes.apply(
+        { browser.matchSceneSize },
+        { browser.matchSceneSize = it },
+        newBrowser.matchSceneSize,
+    )
     changes.apply({ browser.localOnly }, { browser.localOnly = it }, newBrowser.localOnly)
     changes.apply({ browser.mode }, { browser.mode = it }, newBrowser.mode)
     changes.apply({ browser.baseFps }, { browser.baseFps = it }, newBrowser.baseFps)
     changes.apply({ browser.moblinAccess }, { browser.moblinAccess = it }, newBrowser.moblinAccess)
     changes.apply({ browser.speechToText }, { browser.speechToText = it }, newBrowser.speechToText)
-    if (changes.changed && !creating) {
-        resetSelectedScene(changeScene = false)
-    }
-}
-
-private fun Model.updateCropWidget(widget: SettingsWidget, new: SettingsWidget, creating: Boolean) {
-    val crop = widget.crop
-    val newCrop = new.crop
-    val changes = ChangeTracker()
-    changes.apply({ crop.sourceWidgetId }, { crop.sourceWidgetId = it }, newCrop.sourceWidgetId)
-    changes.apply({ crop.x }, { crop.x = it }, newCrop.x)
-    changes.apply({ crop.y }, { crop.y = it }, newCrop.y)
-    changes.apply({ crop.width }, { crop.width = it }, newCrop.width)
-    changes.apply({ crop.height }, { crop.height = it }, newCrop.height)
-    if (changes.changed && !creating) {
+    if (matchSceneSizeChanged && !creating) {
+        browserWidgetMatchSceneSizeChanged(widget = widget)
+    } else if (changes.changed && !creating) {
         resetSelectedScene(changeScene = false)
     }
 }
@@ -310,12 +304,14 @@ private fun Model.updateChatWidget(widget: SettingsWidget, new: SettingsWidget, 
     changes.apply({ chat.badges }, { chat.badges = it }, newChat.badges)
     changes.apply({ chat.displayStyle }, { chat.displayStyle = it }, newChat.displayStyle)
     changes.apply({ chat.sharedChatIcons }, { chat.sharedChatIcons = it }, newChat.sharedChatIcons)
-    changes.apply({ chat.height }, { chat.height = it }, newChat.height)
+    changes.apply({ chat.animatedEmotes }, { chat.animatedEmotes = it }, newChat.animatedEmotes)
     changes.apply(
         { chat.maximumNumberOfMessages },
         { chat.maximumNumberOfMessages = it },
         newChat.maximumNumberOfMessages,
     )
+    changes.apply({ chat.maximumAge }, { chat.maximumAge = it }, newChat.maximumAge)
+    changes.apply({ chat.maximumAgeEnabled }, { chat.maximumAgeEnabled = it }, newChat.maximumAgeEnabled)
     if (changes.changed && !creating) {
         chatWidgetSettingsChanged(widget = widget)
     }
@@ -431,6 +427,12 @@ private fun Model.updateVideoSourceWidget(widget: SettingsWidget, new: SettingsW
         newVideoSource.trackFaceEnabled,
     )
     settings.apply({ videoSource.trackFaceZoom }, { videoSource.trackFaceZoom = it }, newVideoSource.trackFaceZoom)
+    val faceEffects = ChangeTracker()
+    faceEffects.apply(
+        { videoSource.faceEffectsEnabled },
+        { videoSource.faceEffectsEnabled = it },
+        newVideoSource.faceEffectsEnabled,
+    )
     if (creating) {
         return
     }
@@ -441,6 +443,9 @@ private fun Model.updateVideoSourceWidget(widget: SettingsWidget, new: SettingsW
     }
     if (settings.changed) {
         videoSourceWidgetSettingsChanged(widget = widget)
+    }
+    if (faceEffects.changed) {
+        sceneUpdated()
     }
 }
 
@@ -491,11 +496,7 @@ private fun Model.updatePngTuberWidget(widget: SettingsWidget, new: SettingsWidg
     }
 }
 
-private fun Model.updatePomodoroTimerWidget(
-    widget: SettingsWidget,
-    new: SettingsWidget,
-    creating: Boolean,
-) {
+private fun Model.updatePomodoroTimerWidget(widget: SettingsWidget, new: SettingsWidget) {
     val pomodoroTimer = widget.pomodoroTimer
     val newPomodoroTimer = new.pomodoroTimer
     val changes = ChangeTracker()
@@ -515,7 +516,6 @@ private fun Model.updatePomodoroTimerWidget(
     ) {
         pomodoroTimer.breakDurationChanged()
     }
-    val widthChanged = changes.apply({ pomodoroTimer.width }, { pomodoroTimer.width = it }, newPomodoroTimer.width)
     pomodoroTimer.focusName = newPomodoroTimer.focusName
     pomodoroTimer.breakName = newPomodoroTimer.breakName
     pomodoroTimer.focusIcon = newPomodoroTimer.focusIcon
@@ -532,9 +532,6 @@ private fun Model.updatePomodoroTimerWidget(
     pomodoroTimer.breakToFocusSoundId = newPomodoroTimer.breakToFocusSoundId
     pomodoroTimer.focusToBreakChatMessage = newPomodoroTimer.focusToBreakChatMessage
     pomodoroTimer.breakToFocusChatMessage = newPomodoroTimer.breakToFocusChatMessage
-    if (widthChanged && !creating) {
-        updateWidgetOutlines()
-    }
 }
 
 private fun Model.updateScoreboardWidget(widget: SettingsWidget, new: SettingsWidget, creating: Boolean) {
@@ -619,7 +616,6 @@ private fun Model.updateAlertsWidget(widget: SettingsWidget, new: SettingsWidget
     }
     newAlerts.twitch.cheers = alerts.twitch.cheers
     newAlerts.twitch.redemptions = alerts.twitch.redemptions
-    newAlerts.quickButton = alerts.quickButton
     newAlerts.needsSubtitles = alerts.needsSubtitles
     newAlerts.ttsMonster = alerts.ttsMonster
     widget.alerts = newAlerts
@@ -670,6 +666,12 @@ private fun Model.applySceneVideoSourceUpdate(scene: SettingsScene, new: Setting
         { scene.videoSourceRotation = it },
         new.videoSourceRotation,
     )
+    val faceEffects = ChangeTracker()
+    faceEffects.apply(
+        { scene.faceEffectsEnabled },
+        { scene.faceEffectsEnabled = it },
+        new.faceEffectsEnabled,
+    )
     if (creating) {
         return
     }
@@ -679,6 +681,9 @@ private fun Model.applySceneVideoSourceUpdate(scene: SettingsScene, new: Setting
         sceneVideoSourceSettingsChanged()
     } else if (rotationChanged) {
         sceneVideoSourceRotationChanged()
+    }
+    if (faceEffects.changed) {
+        sceneUpdated()
     }
 }
 
@@ -697,6 +702,17 @@ private fun Model.applySceneMicUpdate(scene: SettingsScene, new: SettingsScene, 
     val changes = ChangeTracker()
     val overrideMicChanged = changes.apply({ scene.overrideMic }, { scene.overrideMic = it }, new.overrideMic)
     val micIdChanged = changes.apply({ scene.micId }, { scene.micId = it }, new.micId)
+    val overrideBuiltInMicChanged = changes.apply(
+        { scene.overrideBuiltInMic },
+        { scene.overrideBuiltInMic = it },
+        new.overrideBuiltInMic,
+    )
+    val builtInMicIdChanged = changes.apply({ scene.builtInMicId }, { scene.builtInMicId = it }, new.builtInMicId)
+    val micModesChanged = changes.apply(
+        { scene.micModes },
+        { scene.micModes = it },
+        new.micModes.filter { !isDefaultSceneMicMode(micId = it.key, mode = it.value) }.toMutableMap(),
+    )
     if (creating) {
         return
     }
@@ -704,6 +720,11 @@ private fun Model.applySceneMicUpdate(scene: SettingsScene, new: SettingsScene, 
         switchMicIfNeededAfterSceneSwitch()
     } else if (micIdChanged) {
         sceneMicChanged(scene = scene)
+    }
+    if (overrideBuiltInMicChanged) {
+        sceneOverrideBuiltInMicChanged(scene = scene)
+    } else if (builtInMicIdChanged || micModesChanged) {
+        updateAudioMixer()
     }
 }
 
@@ -734,7 +755,9 @@ private fun Model.applySceneWidgetsUpdate(scene: SettingsScene, new: SettingsSce
         captureDeviceWidgetIds(scene.widgets) != captureDeviceWidgetIds(new.widgets)
     scene.widgets = remoteControlMergeSceneWidgets(scene.widgets, new.widgets).toMutableList()
     if (removedOrMoved || added || layoutsChanged) {
-        sceneUpdated(attachCamera = getSelectedScene() === scene && captureDeviceWidgetsChanged)
+        sceneUpdated(
+            attachCamera = isSceneShownInSelectedScene(scene = scene) && captureDeviceWidgetsChanged,
+        )
     }
     if (removedOrMoved) {
         sceneSettingsPanelSceneId.value += 1
@@ -808,11 +831,6 @@ private fun Model.applyEffectSettingsUpdate(
             if (changes.apply({ shape.borderColor }, { shape.borderColor = it }, new.shape.borderColor)) {
                 shape.borderColorColor = shape.borderColor.color()
             }
-            changes.apply({ shape.cropEnabled }, { shape.cropEnabled = it }, new.shape.cropEnabled)
-            changes.apply({ shape.cropX }, { shape.cropX = it }, new.shape.cropX)
-            changes.apply({ shape.cropY }, { shape.cropY = it }, new.shape.cropY)
-            changes.apply({ shape.cropWidth }, { shape.cropWidth = it }, new.shape.cropWidth)
-            changes.apply({ shape.cropHeight }, { shape.cropHeight = it }, new.shape.cropHeight)
         }
         SettingsVideoEffectType.dewarp360 -> {
             val dewarp360 = effect.dewarp360

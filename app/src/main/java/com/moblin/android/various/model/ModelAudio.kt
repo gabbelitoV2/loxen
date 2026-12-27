@@ -64,14 +64,20 @@ class AudioProvider {
 
 class Mic {
     val current = MutableStateFlow(noMic)
+    val mixedMics = MutableStateFlow<List<SettingsMicsMic>>(emptyList())
     val inputGain = MutableStateFlow(1.0f)
     val inputGainSettable = MutableStateFlow(false)
     val inputGainTimer = SimpleTimer(queue = processorControlQueue.coroutineContext[ContinuationInterceptor] as CoroutineDispatcher)
     var requested: SettingsMicsMic? = null
     val isSwitchTimerRunning = MutableStateFlow(false)
+    var isUpdatingMics = false
 
     fun setCurrent(current: SettingsMicsMic) {
         this.current.value = current
+    }
+
+    fun setMixedMics(mixedMics: List<SettingsMicsMic>) {
+        this.mixedMics.value = mixedMics
     }
 
     fun setInputGain(inputGain: Float) {
@@ -84,6 +90,16 @@ class Mic {
 
     fun setIsSwitchTimerRunning(isSwitchTimerRunning: Boolean) {
         this.isSwitchTimerRunning.value = isSwitchTimerRunning
+    }
+
+    fun statusText(isMixing: Boolean): String {
+        if (!isMixing) {
+            return current.value.name
+        }
+        if (mixedMics.value.isEmpty()) {
+            return localized("None")
+        }
+        return mixedMics.value.joinToString(separator = " + ") { it.name }
     }
 }
 
@@ -184,6 +200,7 @@ fun Model.setupAudioSession() {
             setAllowHapticsAndSystemSoundsDuringRecording()
         }
     }
+    updateAudioSessionMicsAsync()
 }
 
 fun Model.teardownAudioSession() {
@@ -239,10 +256,12 @@ fun Model.switchMicIfNeededAfterNetworkCameraChange() {
 
 fun Model.markMicAsConnected(id: String) {
     getMicById(id = id)?.let { it._connected.value = true }
+    updateAudioMixer()
 }
 
 fun Model.markMicAsDisconnected(id: String) {
     getMicById(id = id)?.let { it._connected.value = false }
+    updateAudioMixer()
 }
 
 fun Model.updateMics() {
@@ -250,6 +269,7 @@ fun Model.updateMics() {
 }
 
 private fun Model.updateMics(audioSession: List<SettingsMicsMic>) {
+    mic.isUpdatingMics = true
     updateMediaPlayerMics()
     updateRistMics()
     updateSrtlaMics()
@@ -257,8 +277,11 @@ private fun Model.updateMics(audioSession: List<SettingsMicsMic>) {
     updateRtmpMics()
     updateWhipMics()
     updateWhepMics()
+    updateMobcamMics()
     updateScreenCaptureMics()
     syncMics(found = audioSession, isKind = { it.isAudioSession() }, removeMissing = false)
+    mic.isUpdatingMics = false
+    updateAudioMixer()
 }
 
 fun Model.updateRtmpMics() {
@@ -285,6 +308,10 @@ fun Model.updateWhepMics() {
     syncMics(found = listWhepMics(), isKind = { it.isWhep() }, removeMissing = true)
 }
 
+fun Model.updateMobcamMics() {
+    syncMics(found = listMobcamMics(), isKind = { it.isMobcam() }, removeMissing = true)
+}
+
 fun Model.updateMediaPlayerMics() {
     syncMics(found = listMediaPlayerMics(), isKind = { it.isMediaPlayer() }, removeMissing = true)
 }
@@ -298,7 +325,7 @@ fun Model.updateScreenCaptureMics() {
     )
 }
 
-fun Model.updateAudioSessionMicsAsync(onCompleted: (() -> Unit)? = null) {
+private fun Model.updateAudioSessionMicsAsync(onCompleted: (() -> Unit)? = null) {
     processorControlQueue.launch {
         val audioSessionMics = listAudioSessionMics()
         mainScope.launch {
@@ -340,6 +367,9 @@ private fun Model.syncMics(
         }
     }
     database.mics._mics.value = mics
+    if (!this.mic.isUpdatingMics) {
+        updateAudioMixer()
+    }
 }
 
 fun Model.getMicById(id: String): SettingsMicsMic? {
@@ -353,6 +383,10 @@ fun Model.manualSelectMicById(id: String) {
 }
 
 fun Model.updateMicDelay() {
+    if (database.debug.audioMixer.value) {
+        updateAudioMixer()
+        return
+    }
     media.setAudioDelay(delay = getMicById(id = mic.current.value.id)?.delay?.value ?: 0.0)
 }
 
@@ -431,6 +465,12 @@ fun Model.handleAudioRouteChange(notification: Notification) {
     }
 }
 
+fun Model.handleAudioAvailableInputsChange(notification: Notification) {
+    mainScope.launch {
+        updateAudioSessionMicsAsync()
+    }
+}
+
 private fun Model.handleAudioRouteChange() {
     updateIsBluetoothAudioOutput()
     stopTextToSpeechIfOutputNotAllowed()
@@ -496,7 +536,7 @@ private fun Model.setSystemVolume(volume: Float) {
 
 private fun Model.switchMicIfNeededAfterRouteChange() {
     updateAudioSessionMicsAsync {
-        if (database.mics.autoSwitch.value) {
+        if (database.mics.autoSwitch.value && !database.debug.audioMixer.value) {
             autoSwitchMicIfNeededAfterRouteChange()
         } else {
             manualSwitchMicIfNeededAfterRouteChange()
@@ -545,7 +585,10 @@ private fun Model.autoSwitchMicIfNeededAfterRouteChange() {
 }
 
 private fun Model.manualSwitchMicIfNeededAfterRouteChange() {
-    if (mic.current.value.isAudioSession() && getActiveAudioSessionMic() != mic.current.value) {
+    if ((mic.current.value != noMic || !database.debug.audioMixer.value)
+        && mic.current.value.isAudioSession()
+        && getActiveAudioSessionMic() != mic.current.value
+    ) {
         selectMicDefault(mic = mic.current.value)
     }
 }
@@ -559,7 +602,7 @@ private fun Model.getHighestPriorityConnectedMic(): SettingsMicsMic? {
     return database.mics.mics.value.firstOrNull { it.connected.value }
 }
 
-private fun Model.makeMicChangeToast(name: String) {
+fun Model.makeMicChangeToast(name: String) {
     makeToast(title = localized("Switched mic to '$name'"))
 }
 
@@ -623,6 +666,16 @@ private fun Model.listWhepMics(): List<SettingsMicsMic> {
     }
 }
 
+private fun Model.listMobcamMics(): List<SettingsMicsMic> {
+    return supportedMobcamStreams().map {
+        SettingsMicsMic(
+            name = it.camera(),
+            inputUid = it.id.uuidString,
+            connected = activeBufferedVideoIds.contains(it.id),
+        )
+    }
+}
+
 private fun Model.listMediaPlayerMics(): List<SettingsMicsMic> {
     return database.mediaPlayers.players.map {
         SettingsMicsMic(name = it.camera(), inputUid = it.id.uuidString, connected = true)
@@ -631,13 +684,21 @@ private fun Model.listMediaPlayerMics(): List<SettingsMicsMic> {
 
 private fun Model.listScreenCaptureMics(): List<SettingsMicsMic> {
     if (isMac()) {
-        return emptyList()
+        return listOf(
+            SettingsMicsMic(
+                name = screenCaptureCameraName,
+                inputUid = defaultScreenCaptureCameraId.uuidString,
+                connected = true,
+            )
+        ) + database.screenCaptures.captures.map {
+            SettingsMicsMic(name = it.camera(), inputUid = it.id.uuidString, connected = true)
+        }
     }
     return listOf(
         SettingsMicsMic(
             name = screenCaptureCameraName,
-            inputUid = screenCaptureCameraId.uuidString,
-            connected = activeBufferedVideoIds.contains(screenCaptureCameraId),
+            inputUid = defaultScreenCaptureCameraId.uuidString,
+            connected = activeBufferedVideoIds.contains(defaultScreenCaptureCameraId),
         )
     )
 }
@@ -664,7 +725,7 @@ private fun Model.getAvailableMicById(id: String): SettingsMicsMic? {
 }
 
 private fun Model.selectMic(mic: SettingsMicsMic) {
-    if (isChatPhone()) {
+    if (isChatPhone() || database.debug.audioMixer.value) {
         return
     }
     this.mic.requested = mic
@@ -695,14 +756,17 @@ private fun Model.trySwitchMic() {
         attachBufferedAudio(cameraId = getWhipMicCameraId(mic = requestedMic), micId = requestedMic.id)
     } else if (isWhepMic(mic = requestedMic)) {
         attachBufferedAudio(cameraId = getWhepMicCameraId(mic = requestedMic), micId = requestedMic.id)
+    } else if (isMobcamMic(mic = requestedMic)) {
+        attachBufferedAudio(cameraId = getMobcamMicCameraId(mic = requestedMic), micId = requestedMic.id)
     } else if (isMediaPlayerMic(mic = requestedMic)) {
         attachBufferedAudio(cameraId = getMediaPlayerMicCameraId(mic = requestedMic), micId = requestedMic.id)
     } else if (requestedMic.isScreenCapture()) {
-        attachBufferedAudio(cameraId = screenCaptureCameraId, micId = requestedMic.id)
+        attachBufferedAudio(cameraId = runCatching { UUID.fromString(requestedMic.inputUid) }.getOrNull(), micId = requestedMic.id)
     } else {
         selectMicDefault(mic = requestedMic)
     }
     mic.setCurrent(requestedMic)
+    updateMacScreenCaptureMics()
     updateMicDelay()
     updateAudioGain()
     mic.setIsSwitchTimerRunning(true)
@@ -743,6 +807,11 @@ private fun Model.isWhepMic(mic: SettingsMicsMic): Boolean {
     return getWhepStream(id = id) != null
 }
 
+private fun Model.isMobcamMic(mic: SettingsMicsMic): Boolean {
+    val id = runCatching { UUID.fromString(mic.inputUid) }.getOrNull() ?: return false
+    return getMobcamStream(id = id) != null
+}
+
 private fun Model.isMediaPlayerMic(mic: SettingsMicsMic): Boolean {
     val id = runCatching { UUID.fromString(mic.inputUid) }.getOrNull() ?: return false
     return getMediaPlayer(id = id) != null
@@ -773,6 +842,10 @@ private fun Model.getWhepMicCameraId(mic: SettingsMicsMic): UUID? {
     return getWhepStream(idString = mic.inputUid)?.id
 }
 
+private fun Model.getMobcamMicCameraId(mic: SettingsMicsMic): UUID? {
+    return getMobcamStream(idString = mic.inputUid)?.id
+}
+
 private fun Model.getMediaPlayerMicCameraId(mic: SettingsMicsMic): UUID? {
     return getMediaPlayer(idString = mic.inputUid)?.id
 }
@@ -786,26 +859,32 @@ private fun Model.attachBufferedAudio(cameraId: UUID?, micId: String) {
     remoteControlStateChanged(state = RemoteControlState(mic = micId))
 }
 
-private fun Model.startTalkback(mic: SettingsMicsMic) {
-    if (isRtmpMic(mic = mic)) {
-        media.setTalkback(cameraId = getRtmpMicCameraId(mic = mic))
+private fun Model.getMicCameraId(mic: SettingsMicsMic): UUID? {
+    return if (isRtmpMic(mic = mic)) {
+        getRtmpMicCameraId(mic = mic)
     } else if (isSrtlaMic(mic = mic)) {
-        media.setTalkback(cameraId = getSrtlaMicCameraId(mic = mic))
+        getSrtlaMicCameraId(mic = mic)
     } else if (isSrtClientMic(mic = mic)) {
-        media.setTalkback(cameraId = getSrtClientCameraId(mic = mic))
+        getSrtClientCameraId(mic = mic)
     } else if (isRistMic(mic = mic)) {
-        media.setTalkback(cameraId = getRistMicCameraId(mic = mic))
+        getRistMicCameraId(mic = mic)
     } else if (isWhipMic(mic = mic)) {
-        media.setTalkback(cameraId = getWhipMicCameraId(mic = mic))
+        getWhipMicCameraId(mic = mic)
     } else if (isWhepMic(mic = mic)) {
-        media.setTalkback(cameraId = getWhepMicCameraId(mic = mic))
+        getWhepMicCameraId(mic = mic)
+    } else if (isMobcamMic(mic = mic)) {
+        getMobcamMicCameraId(mic = mic)
     } else if (isMediaPlayerMic(mic = mic)) {
-        media.setTalkback(cameraId = getMediaPlayerMicCameraId(mic = mic))
+        getMediaPlayerMicCameraId(mic = mic)
     } else if (mic.isScreenCapture()) {
-        media.setTalkback(cameraId = screenCaptureCameraId)
+        runCatching { UUID.fromString(mic.inputUid) }.getOrNull()
     } else {
-        media.setTalkback(cameraId = null)
+        null
     }
+}
+
+private fun Model.startTalkback(mic: SettingsMicsMic) {
+    media.setTalkback(cameraId = getMicCameraId(mic = mic))
 }
 
 private fun Model.stopTalkback() {

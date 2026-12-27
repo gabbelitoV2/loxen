@@ -14,6 +14,10 @@ import com.moblin.android.view.utils.TextItemLocalizedView
 import com.moblin.android.various.model.reloadSrtClient
 import com.moblin.android.various.model.updateSrtClientVideoSourcesAndMics
 
+val srtClientExamples: List<Pair<String, String>> = listOf(
+    "BELABOX cloud" to "srt://eu.srt.belabox.net:4001?streamid=P3Kd229fslEWF3SGRQAsd",
+)
+
 @Composable
 fun SrtClientStreamSettingsView(
     model: Model = LocalModel.current,
@@ -101,9 +105,7 @@ fun SrtClientStreamUrlSettingsView(
         value = stream.url,
         placeholder = "srt://192.168.1.100:4000",
         allowedSchemes = listOf("srt"),
-        examples = listOf(
-            "BELABOX cloud" to "srt://eu.srt.belabox.net:4001?streamid=P3Kd229fslEWF3SGRQAsd",
-        ),
+        examples = srtClientExamples,
         onSubmitted = { model.reloadSrtClient() },
         onDismiss = rememberDismiss(),
     )

@@ -23,20 +23,20 @@ private const val measurementAccumulatedEnergyFlagIndex = 11
 
 private class PowerMeasurement(value: ByteArray) {
     var instantaneousPower: UShort = 0u
-    var pedalPowerBalance: UByte? = null
-    var accumulatedTorque: UShort? = null
+    private var pedalPowerBalance: UByte? = null
+    private var accumulatedTorque: UShort? = null
     var cumulativeWheelRevolutions: UInt? = null
     var lastWheelEventTime: UShort? = null
     var cumulativeCrankRevolutions: UShort? = null
     var lastCrankEventTime: UShort? = null
-    var maximumForceMagnitude: UShort? = null
-    var minimumForceMagnitude: UShort? = null
-    var maximumTorqueMagnitude: UShort? = null
-    var minimumTorqueMagnitude: UShort? = null
-    var extremeAngles: UShort? = null
-    var topDeadSpotAngle: UShort? = null
-    var bottomDeadSpotAngle: UShort? = null
-    var accumulatedEnergy: UShort? = null
+    private var maximumForceMagnitude: UShort? = null
+    private var minimumForceMagnitude: UShort? = null
+    private var maximumTorqueMagnitude: UShort? = null
+    private var minimumTorqueMagnitude: UShort? = null
+    private var extremeAngles: UShort? = null
+    private var topDeadSpotAngle: UShort? = null
+    private var bottomDeadSpotAngle: UShort? = null
+    private var accumulatedEnergy: UShort? = null
 
     init {
         val reader = ByteReader(data = value)
@@ -102,10 +102,10 @@ private enum class WorkoutDeviceCyclingPowerInstantaneousMeasurementDirection(va
 private class PowerVector(value: ByteArray) {
     var cumulativeCrankRevolutions: UShort? = null
     var lastCrankEventTime: UShort? = null
-    var firstCrankMeasurementAngle: UShort? = null
-    var instantaneousForceMagnitudes: MutableList<UShort>? = null
-    var instantaneousTorqueMagnitudes: MutableList<UShort>? = null
-    var instantaneousMeasurementDirection: WorkoutDeviceCyclingPowerInstantaneousMeasurementDirection? = null
+    private var firstCrankMeasurementAngle: UShort? = null
+    private var instantaneousForceMagnitudes: MutableList<UShort>? = null
+    private var instantaneousTorqueMagnitudes: MutableList<UShort>? = null
+    private var instantaneousMeasurementDirection: WorkoutDeviceCyclingPowerInstantaneousMeasurementDirection? = null
 
     init {
         val reader = ByteReader(data = value)

@@ -117,14 +117,14 @@ val sizeFormatter: ByteCountFormatter
         countStyle = ByteCountFormatter.CountStyle.decimal
     }
 
-val speedFormatterValue: ByteCountFormatter
+private val speedFormatterValue: ByteCountFormatter
     get() = ByteCountFormatter().apply {
         allowsNonnumericFormatting = false
         countStyle = ByteCountFormatter.CountStyle.decimal
         includesUnit = false
     }
 
-val speedFormatterUnit: ByteCountFormatter
+private val speedFormatterUnit: ByteCountFormatter
     get() = ByteCountFormatter().apply {
         allowsNonnumericFormatting = false
         includesCount = false
@@ -176,7 +176,7 @@ private fun createDurationFormatter(): DateComponentsFormatter {
     }
 }
 
-val durationFormatter: DateComponentsFormatter = createDurationFormatter()
+private val durationFormatter: DateComponentsFormatter = createDurationFormatter()
 
 fun formatDate(dateString: String): String? {
     return runCatching {
@@ -304,10 +304,6 @@ fun <T : Number> formatTwoDecimals(value: T): String {
 
 fun <T : Number> formatThreeDecimals(value: T): String {
     return String.format(Locale.US, "%.03f", value.toDouble())
-}
-
-fun <T : Number> formatFourDecimals(value: T): String {
-    return String.format(Locale.US, "%.04f", value.toDouble())
 }
 
 inline fun <reified T> T.deepCopy(): T? {
@@ -541,7 +537,9 @@ private const val cameraPositionRist = "(RIST)"
 private const val cameraPositionRtsp = "(RTSP)"
 private const val cameraPositionWhip = "(WHIP)"
 private const val cameraPositionWhep = "(WHEP)"
+private const val cameraPositionMobcam = "(Mobcam)"
 private const val cameraPositionMediaPlayer = "(Media player)"
+private const val cameraPositionScreenCapture = "(Screen capture)"
 
 fun rtmpCamera(name: String): String {
     return "$name $cameraPositionRtmp"
@@ -599,6 +597,14 @@ fun isWhepCameraOrMic(camera: String): Boolean {
     return camera.endsWith(cameraPositionWhep)
 }
 
+fun mobcamCamera(name: String): String {
+    return "$name $cameraPositionMobcam"
+}
+
+fun isMobcamCameraOrMic(camera: String): Boolean {
+    return camera.endsWith(cameraPositionMobcam)
+}
+
 fun mediaPlayerCamera(name: String): String {
     return "$name $cameraPositionMediaPlayer"
 }
@@ -607,7 +613,15 @@ fun isMediaPlayerCameraOrMic(camera: String): Boolean {
     return camera.endsWith(cameraPositionMediaPlayer)
 }
 
-fun formatAudioLevelDb(level: Float): String {
+fun screenCaptureCamera(name: String): String {
+    return "$name $cameraPositionScreenCapture"
+}
+
+fun isScreenCaptureCameraOrMic(camera: String): Boolean {
+    return camera.endsWith(cameraPositionScreenCapture)
+}
+
+private fun formatAudioLevelDb(level: Float): String {
     return localized("${level.toInt()} dB,")
 }
 
@@ -671,7 +685,7 @@ private fun moda(x: Float, m: Float): Float {
 private class HSL {
     var hue: Float = 0.0f
     var saturation: Float = 0.0f
-    var lightness: Float = 0.0f
+    private var lightness: Float = 0.0f
 
     constructor(hue: Float, saturation: Float, lightness: Float) {
         this.hue = (hue % 360.0f) / 360.0f
@@ -766,7 +780,7 @@ data class RgbColor(
         }
     }
 
-    fun isDark(): Boolean {
+    private fun isDark(): Boolean {
         return (red * 299) + (green * 587) + (blue * 114) < 500 * 255 / 2
     }
 

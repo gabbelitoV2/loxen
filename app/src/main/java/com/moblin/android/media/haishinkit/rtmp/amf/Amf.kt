@@ -5,6 +5,7 @@ import com.moblin.android.media.haishinkit.util.ByteWriter
 import java.time.Instant
 import kotlin.math.roundToLong
 import kotlin.math.truncate
+import com.moblin.android.platform.simd.length
 
 typealias AsObject = Map<String, AsValue>
 
@@ -100,7 +101,7 @@ private enum class Amf0Type(val rawValue: UByte) {
 }
 
 class Amf0Encoder {
-    private val writer = ByteWriter()
+    private var writer = ByteWriter()
 
     var data: ByteArray
         get() = writer.data
@@ -109,9 +110,9 @@ class Amf0Encoder {
         }
 
     var length: Int
-        get() = writer.length
+        get() = writer.data.size
         set(value) {
-            writer.length = value
+            writer = ByteWriter(writer.data.copyOf(value))
         }
 
     fun writeUInt8(value: UByte) {

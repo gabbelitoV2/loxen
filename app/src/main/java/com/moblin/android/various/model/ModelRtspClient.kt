@@ -58,17 +58,17 @@ fun Model.stopRtspClient() {
     ingests.rtsp = mutableListOf()
 }
 
-fun Model.rtspClientConnectedInternal(cameraId: UUID) {
+private fun Model.rtspClientConnectedInternal(cameraId: UUID) {
     val stream = getRtspStream(cameraId) ?: return
     val camera = stream.camera()
     makeToast(title = localized("$camera connected"))
     media.addBufferedVideo(cameraId = cameraId, name = camera, latency = stream.latencySeconds())
 }
 
-fun Model.rtspClientDisconnectedInternal(cameraId: UUID) {
+private fun Model.rtspClientDisconnectedInternal(cameraId: UUID) {
+    media.removeBufferedVideo(cameraId = cameraId)
     val stream = getRtspStream(cameraId) ?: return
     makeToast(title = localized("${stream.camera()} disconnected"))
-    media.removeBufferedVideo(cameraId = cameraId)
 }
 
 class ModelRtspClientDelegate(private val model: Model) : RtspClientDelegate {

@@ -37,7 +37,7 @@ fun Model.getRtmpStream(streamKey: String): SettingsRtmpServerStream? {
     return database.rtmpServer.streams.firstOrNull { it.streamKey == streamKey }
 }
 
-fun Model.stopAllRtmpStreams() {
+private fun Model.stopAllRtmpStreams() {
     for (stream in database.rtmpServer.streams) {
         stopRtmpServerStream(stream = stream, showToast = false)
     }

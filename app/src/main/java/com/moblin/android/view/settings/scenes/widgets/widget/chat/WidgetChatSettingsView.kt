@@ -14,24 +14,24 @@ import com.moblin.android.LocalModel
 import com.moblin.android.common.various.RgbColor
 import com.moblin.android.localized
 import com.moblin.android.platform.swiftui.FormSlider
+import com.moblin.android.platform.swiftui.NavigationLink
 import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.binding
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsChatDisplayStyle
 import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.various.settings.SettingsWidgetChat
-import com.moblin.android.view.settings.chat.sliderValuePercentageWidth
 import com.moblin.android.view.utils.FontSettingsView
 import com.moblin.android.view.utils.RgbColorPickerView
+import com.moblin.android.view.utils.TextEditView
+import com.moblin.android.view.utils.TextItemLocalizedView
 import com.moblin.android.various.model.chatWidgetSettingsChanged
 
 @Composable
 fun WidgetChatSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
     widget: SettingsWidget,
     chat: SettingsWidgetChat,
 ) {
@@ -39,7 +39,17 @@ fun WidgetChatSettingsView(
         model.chatWidgetSettingsChanged(widget = widget)
     }
 
-    val showAllSettings = database.showAllSettings
+    fun submitMaximumAge(value: String) {
+        if (!Regex("[+-]?[0-9]+").matches(value)) {
+            return
+        }
+        val maximumAge = value.toIntOrNull() ?: return
+        if (maximumAge <= 0) {
+            return
+        }
+        chat.maximumAge = maximumAge
+        setEffectSettings()
+    }
 
     Section(header = "Font") {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -60,105 +70,110 @@ fun WidgetChatSettingsView(
                 fontSize = 17.sp,
             )
         }
-        if (showAllSettings) {
-            val font = binding(get = { chat.font }, set = { chat.font = it })
-            FontSettingsView(
-                font = font,
-                onChange = { setEffectSettings() },
-            )
-            Toggle(
-                title = "Bold name",
-                isOn = chat.boldUsername,
-                onChange = {
-                    chat.boldUsername = it
-                    setEffectSettings()
-                },
-            )
-            Toggle(
-                title = "Bold message",
-                isOn = chat.boldMessage,
-                onChange = {
-                    chat.boldMessage = it
-                    setEffectSettings()
-                },
-            )
-        }
+        val font = binding(get = { chat.font }, set = { chat.font = it })
+        FontSettingsView(
+            font = font,
+            onChange = { setEffectSettings() },
+        )
+        Toggle(
+            title = "Bold name",
+            isOn = chat.boldUsername,
+            onChange = {
+                chat.boldUsername = it
+                setEffectSettings()
+            },
+        )
+        Toggle(
+            title = "Bold message",
+            isOn = chat.boldMessage,
+            onChange = {
+                chat.boldMessage = it
+                setEffectSettings()
+            },
+        )
     }
     Section(header = "General") {
         Picker(
             title = "Messages",
             selection = chat.maximumNumberOfMessages,
-            options = listOf(1, 2, 3, 4, 5),
+            options = (1..10).toList(),
             text = { it.toString() },
             onChange = {
                 chat.maximumNumberOfMessages = it
                 setEffectSettings()
             },
         )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(localized("Height"), fontSize = 17.sp)
-            FormSlider(
-                value = chat.height.toFloat(),
-                onValueChange = {
-                    chat.height = it
-                    setEffectSettings()
-                },
-                modifier = Modifier.weight(1f),
-                valueRange = 0.1f..1f,
-            )
-            Text(
-                "${(100 * chat.height).toInt()}%",
-                modifier = Modifier.width(sliderValuePercentageWidth.dp),
-                fontSize = 17.sp,
-            )
-        }
-        if (showAllSettings) {
-            Picker(
-                title = "Display style",
-                selection = chat.displayStyle,
-                options = SettingsChatDisplayStyle.entries,
-                text = { it.toString() },
-                onChange = {
-                    chat.displayStyle = it
-                    setEffectSettings()
-                },
-            )
+        NavigationLink(
+            destination = {
+                TextEditView(
+                    title = localized("Maximum age"),
+                    value = chat.maximumAge.toString(),
+                    footers = listOf(localized("Maximum message age in seconds.")),
+                    onSubmit = { submitMaximumAge(value = it) },
+                )
+            },
+        ) {
             Toggle(
-                title = "Badges",
-                isOn = chat.badges,
+                isOn = chat.maximumAgeEnabled,
                 onChange = {
-                    chat.badges = it
+                    chat.maximumAgeEnabled = it
                     setEffectSettings()
                 },
-            )
-            Toggle(
-                title = "Shared chat icons",
-                isOn = chat.sharedChatIcons,
-                onChange = {
-                    chat.sharedChatIcons = it
-                    setEffectSettings()
-                },
-            )
+            ) {
+                TextItemLocalizedView(name = "Maximum age", value = chat.maximumAge.toString())
+            }
         }
+        Picker(
+            title = "Display style",
+            selection = chat.displayStyle,
+            options = SettingsChatDisplayStyle.entries,
+            text = { it.toString() },
+            onChange = {
+                chat.displayStyle = it
+                setEffectSettings()
+            },
+        )
+        Toggle(
+            title = "Badges",
+            isOn = chat.badges,
+            onChange = {
+                chat.badges = it
+                setEffectSettings()
+            },
+        )
+        Toggle(
+            title = "Animated emotes",
+            isOn = chat.animatedEmotes,
+            onChange = {
+                chat.animatedEmotes = it
+                setEffectSettings()
+            },
+        )
+        Toggle(
+            title = "Shared chat icons",
+            isOn = chat.sharedChatIcons,
+            onChange = {
+                chat.sharedChatIcons = it
+                setEffectSettings()
+            },
+        )
     }
     Section(header = "Colors") {
-        if (showAllSettings) {
-            RgbColorPickerView(
-                title = "Name",
-                color = chat.usernameColorColor,
-                onColorChanged = { chat.usernameColorColor = it },
-            ) { newColor: RgbColor ->
-                chat.usernameColor = newColor
-                setEffectSettings()
-            }
-            RgbColorPickerView(
-                title = "Message",
-                color = chat.messageColorColor,
-                onColorChanged = { chat.messageColorColor = it },
-            ) { newColor: RgbColor ->
-                chat.messageColor = newColor
-                setEffectSettings()
-            }
+        RgbColorPickerView(
+            title = "Name",
+            color = chat.usernameColorColor,
+            onColorChanged = { chat.usernameColorColor = it },
+        ) { newColor: RgbColor ->
+            chat.usernameColor = newColor
+            setEffectSettings()
+        }
+        RgbColorPickerView(
+            title = "Message",
+            color = chat.messageColorColor,
+            onColorChanged = { chat.messageColorColor = it },
+        ) { newColor: RgbColor ->
+            chat.messageColor = newColor
+            setEffectSettings()
         }
         Toggle(
             isOn = chat.backgroundColorEnabled,

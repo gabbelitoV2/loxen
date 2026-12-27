@@ -20,11 +20,11 @@ fun SettingsPrivacyRegion.contains(coordinate: CLLocationCoordinate2D): Boolean 
         cos((longitudeDelta / 2.0).toRadians())
 }
 
-fun toLatitudeDeltaDegrees(meters: Double): Double {
+private fun toLatitudeDeltaDegrees(meters: Double): Double {
     return 360 * meters / 40_075_000
 }
 
-fun toLongitudeDeltaDegrees(meters: Double, latitudeDegrees: Double): Double {
+private fun toLongitudeDeltaDegrees(meters: Double, latitudeDegrees: Double): Double {
     return 360 * meters / (40_075_000 * cos(latitudeDegrees.toRadians()))
 }
 

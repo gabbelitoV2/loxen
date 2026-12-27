@@ -4,6 +4,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import org.junit.Test
 import com.moblin.android.streamingplatforms.Platform
+import com.moblin.android.various.settings.SettingsChatBotAlias
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
@@ -135,11 +136,24 @@ class ChatBotCommandSuite {
             "rai" to ChatBotReactionArgument.rain,
             "balloons" to ChatBotReactionArgument.balloons,
             "balons" to ChatBotReactionArgument.balloons,
+            "megacook" to ChatBotReactionArgument.megaCook,
+            "swarmit" to ChatBotReactionArgument.swarmIt,
         )
         for ((word, expected) in cases) {
             val command = createCommand("!moblin $word")
             assertEquals(expected, command.popFirstArgument<ChatBotReactionArgument>())
         }
+    }
+
+    @Test
+    fun customCommandAlias() {
+        val alias = SettingsChatBotAlias()
+        alias.alias = "!tip"
+        alias.replacement = "!moblin custom My Tip"
+        val message = createMessage(text = "!tip")
+        val command = assertNotNull(ChatBotCommand(message = message, aliases = listOf(alias)))
+        assertEquals(ChatBotMainArgument.custom, command.popFirstArgument<ChatBotMainArgument>())
+        assertEquals("My Tip", command.rest())
     }
 
     private fun createMessage(text: String): ChatBotMessage {

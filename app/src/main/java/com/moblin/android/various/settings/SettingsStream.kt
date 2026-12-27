@@ -14,6 +14,8 @@ import com.moblin.android.platform.swiftui.Published
 import com.moblin.android.platform.swiftui.PublishedList
 import com.moblin.android.platform.video.kCVPixelFormatType_420YpCbCr8BiPlanarFullRange
 import com.moblin.android.platform.video.kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
+import com.moblin.android.streamingplatforms.doink.loadDoinkAccessTokenFromKeychain
+import com.moblin.android.streamingplatforms.doink.storeDoinkAccessTokenInKeychain
 import com.moblin.android.streamingplatforms.kick.loadKickAccessTokenFromKeychain
 import com.moblin.android.streamingplatforms.kick.storeKickAccessTokenInKeychain
 import com.moblin.android.streamingplatforms.twitch.loadTwitchAccessTokenFromKeychain
@@ -292,6 +294,28 @@ enum class SettingsStreamSrtImplementation(val rawValue: String) {
 }
 
 @Serializable
+enum class SettingsStreamSrtlaImplementation(val rawValue: String) {
+    @SerialName("Classic")
+    classic("Classic"),
+
+    @SerialName("Experimental")
+    experimental("Experimental");
+
+    override fun toString(): String {
+        return when (this) {
+            SettingsStreamSrtlaImplementation.classic -> localized("Classic")
+            SettingsStreamSrtlaImplementation.experimental -> localized("Experimental")
+        }
+    }
+
+    companion object {
+        fun fromRawValue(value: String): SettingsStreamSrtlaImplementation? {
+            return SettingsStreamSrtlaImplementation.entries.firstOrNull { it.rawValue == value }
+        }
+    }
+}
+
+@Serializable
 enum class SettingsStreamAudioCodec(val rawValue: String) {
     @SerialName("AAC")
     aac("AAC"),
@@ -310,6 +334,13 @@ enum class SettingsStreamAudioCodec(val rawValue: String) {
         return when (this) {
             SettingsStreamAudioCodec.aac -> "AAC"
             SettingsStreamAudioCodec.opus -> "Opus"
+        }
+    }
+
+    fun mixerSampleRates(): List<SettingsAudioMixerSampleRate> {
+        return when (this) {
+            SettingsStreamAudioCodec.aac -> SettingsAudioMixerSampleRate.entries
+            SettingsStreamAudioCodec.opus -> listOf(SettingsAudioMixerSampleRate.hz48000)
         }
     }
 
@@ -670,6 +701,7 @@ class SettingsStreamSrt(
         SettingsStreamSrtConnectionPriorities(),
     dnsLookupStrategy: SettingsDnsLookupStrategy = SettingsDnsLookupStrategy.system,
     implementation: SettingsStreamSrtImplementation = SettingsStreamSrtImplementation.moblin,
+    srtlaImplementation: SettingsStreamSrtlaImplementation = SettingsStreamSrtlaImplementation.classic,
     bigPackets: Boolean = true,
 ) {
     var latency: Int by Published(latency)
@@ -677,6 +709,7 @@ class SettingsStreamSrt(
     var adaptiveBitrateEnabled: Boolean by Published(adaptiveBitrateEnabled)
     var dnsLookupStrategy: SettingsDnsLookupStrategy by Published(dnsLookupStrategy)
     var implementation: SettingsStreamSrtImplementation by Published(implementation)
+    var srtlaImplementation: SettingsStreamSrtlaImplementation by Published(srtlaImplementation)
     var bigPackets: Boolean by Published(bigPackets)
 
     fun encode(): JsonObject = encodeContainer {
@@ -688,6 +721,7 @@ class SettingsStreamSrt(
         encode("connectionPriorities", connectionPriorities)
         encode("dnsLookupStrategy", dnsLookupStrategy)
         encode("implementation", implementation)
+        encode("srtlaImplementation", srtlaImplementation)
         encode("bigPackets", bigPackets)
     }
 
@@ -709,6 +743,7 @@ class SettingsStreamSrt(
         new.connectionPriorities = connectionPriorities.clone()
         new.dnsLookupStrategy = dnsLookupStrategy
         new.implementation = implementation
+        new.srtlaImplementation = srtlaImplementation
         new.bigPackets = bigPackets
         return new
     }
@@ -736,6 +771,7 @@ class SettingsStreamSrt(
             )
             srt.dnsLookupStrategy = container.decode("dnsLookupStrategy", SettingsDnsLookupStrategy.system)
             srt.implementation = container.decode("implementation", SettingsStreamSrtImplementation.moblin)
+            srt.srtlaImplementation = container.decode("srtlaImplementation", SettingsStreamSrtlaImplementation.classic)
             srt.bigPackets = container.decode("bigPackets", true)
             return srt
         }
@@ -1191,7 +1227,7 @@ class SettingsStreamReplay(
     var y: Double = 0.0,
     var size: Double = 100.0,
     var alignment: SettingsAlignment = SettingsAlignment.topLeft,
-    var positioningLock: Boolean = false,
+    var centerOffsetMigrated: Boolean = true,
     var enterForegroundCountAtLatestUsage: Int? = null,
     var fade: Boolean? = null,
 ) {
@@ -1212,13 +1248,9 @@ class SettingsStreamReplay(
         }
         layout = SettingsWidgetLayout(
             x = x,
-            xString = x.toString(),
             y = y,
-            yString = y.toString(),
             size = size,
-            sizeString = size.toString(),
             alignment = alignment,
-            positioningLock = positioningLock,
         )
     }
 
@@ -1232,7 +1264,7 @@ class SettingsStreamReplay(
         encode("y", layout.y)
         encode("size", layout.size)
         encode("alignment", layout.alignment)
-        encode("positioningLock", layout.positioningLock)
+        encode("centerOffsetMigrated", centerOffsetMigrated)
         encode("enterForegroundCountAtLatestUsage", enterForegroundCountAtLatestUsage)
     }
 
@@ -1245,19 +1277,15 @@ class SettingsStreamReplay(
         new.postTriggerDelay = postTriggerDelay
         new.layout = SettingsWidgetLayout(
             x = layout.x,
-            xString = layout.xString,
             y = layout.y,
-            yString = layout.yString,
             size = layout.size,
-            sizeString = layout.sizeString,
             alignment = layout.alignment,
-            positioningLock = layout.positioningLock,
         )
         new.x = x
         new.y = y
         new.size = size
         new.alignment = alignment
-        new.positioningLock = positioningLock
+        new.centerOffsetMigrated = centerOffsetMigrated
         new.enterForegroundCountAtLatestUsage = enterForegroundCountAtLatestUsage
         return new
     }
@@ -1292,14 +1320,15 @@ class SettingsStreamReplay(
             val size = container.decode("size", 100.0)
             replay.layout = SettingsWidgetLayout(
                 x = x,
-                xString = x.toString(),
                 y = y,
-                yString = y.toString(),
                 size = size,
-                sizeString = size.toString(),
                 alignment = container.decode("alignment", SettingsAlignment.topLeft),
-                positioningLock = container.decode("positioningLock", false),
             )
+            replay.centerOffsetMigrated = container.decode("centerOffsetMigrated", false)
+            if (!replay.centerOffsetMigrated) {
+                replay.layout = replay.layout.resettingCenterOffsets()
+                replay.centerOffsetMigrated = true
+            }
             replay.enterForegroundCountAtLatestUsage = container.decode<Int?>(
                 "enterForegroundCountAtLatestUsage",
                 null,
@@ -1644,7 +1673,7 @@ class SettingsStream(
     url: String = defaultStreamUrl,
     twitchChannelName: String = "",
     var twitchChannelId: String = "",
-    var twitchShowFollows: Boolean? = null,
+    internal var twitchShowFollows: Boolean? = null,
     var twitchChatAlerts: SettingsTwitchAlerts = SettingsTwitchAlerts(),
     var twitchToastAlerts: SettingsTwitchAlerts = SettingsTwitchAlerts(),
     var twitchAccessToken: String = "",
@@ -1675,6 +1704,8 @@ class SettingsStream(
     youTubeScheduleStreamAutoStop: Boolean = true,
     soopChannelName: String = "",
     var soopStreamId: String = "",
+    doinkAccessToken: String = "",
+    doinkChannelName: String = "",
     var openStreamingPlatformUrl: String = "",
     var openStreamingPlatformChannelId: String = "",
     obsWebSocketEnabled: Boolean = false,
@@ -1747,6 +1778,8 @@ class SettingsStream(
     var youTubeScheduleStreamVisibility: YouTubeApiLiveBroadcaseVisibility by Published(youTubeScheduleStreamVisibility)
     var youTubeScheduleStreamAutoStop: Boolean by Published(youTubeScheduleStreamAutoStop)
     var soopChannelName: String by Published(soopChannelName)
+    var doinkAccessToken: String by Published(doinkAccessToken)
+    var doinkChannelName: String by Published(doinkChannelName)
     var obsWebSocketEnabled: Boolean by Published(obsWebSocketEnabled)
     var obsSourceName: String by Published(obsSourceName)
     var streamingDirectlyToObs: Boolean by Published(streamingDirectlyToObs)
@@ -1875,6 +1908,7 @@ class SettingsStream(
             stream.youTubeScheduleStreamAutoStop = container.decode("youTubeScheduleStreamAutoStop", true)
             stream.soopChannelName = container.decode("afreecaTvChannelName", "")
             stream.soopStreamId = container.decode("afreecaTvStreamId", "")
+            stream.doinkChannelName = container.decode("doinkChannelName", "")
             stream.openStreamingPlatformUrl = container.decode("openStreamingPlatformUrl", "")
             stream.openStreamingPlatformChannelId = container.decode("openStreamingPlatformChannelId", "")
             stream.obsWebSocketEnabled = container.decode("obsWebSocketEnabled", false)
@@ -1995,6 +2029,7 @@ class SettingsStream(
         encode("youTubeScheduleStreamAutoStop", youTubeScheduleStreamAutoStop)
         encode("afreecaTvChannelName", soopChannelName)
         encode("afreecaTvStreamId", soopStreamId)
+        encode("doinkChannelName", doinkChannelName)
         encode("openStreamingPlatformUrl", openStreamingPlatformUrl)
         encode("openStreamingPlatformChannelId", openStreamingPlatformChannelId)
         encode("obsWebSocketEnabled", obsWebSocketEnabled)
@@ -2104,6 +2139,11 @@ class SettingsStream(
         new.youTubeScheduleStreamAutoStop = youTubeScheduleStreamAutoStop
         new.soopChannelName = soopChannelName
         new.soopStreamId = soopStreamId
+        new.doinkAccessToken = doinkAccessToken
+        new.doinkChannelName = doinkChannelName
+        if (doinkAccessToken.isNotEmpty()) {
+            storeDoinkAccessTokenInKeychain(new.id, doinkAccessToken)
+        }
         new.openStreamingPlatformUrl = openStreamingPlatformUrl
         new.openStreamingPlatformChannelId = openStreamingPlatformChannelId
         new.obsWebSocketEnabled = obsWebSocketEnabled
@@ -2161,7 +2201,7 @@ class SettingsStream(
         return new
     }
 
-    fun getScheme(): String? {
+    private fun getScheme(): String? {
         return runCatching { URI(url).scheme }.getOrNull()
     }
 
@@ -2202,7 +2242,11 @@ class SettingsStream(
         return getProtocol().rawValue
     }
 
-    fun isRtmps(): Boolean {
+    fun supportsMultiStreaming(): Boolean {
+        return getProtocol() == SettingsStreamProtocol.rtmp
+    }
+
+    private fun isRtmps(): Boolean {
         return getScheme() == "rtmps"
     }
 
@@ -2273,6 +2317,7 @@ class SettingsStream(
     fun removeAccessTokens() {
         twitchAccessToken = ""
         kickAccessToken = ""
+        doinkAccessToken = ""
     }
 
     fun removeSecrets() {
@@ -2315,6 +2360,7 @@ class SettingsStream(
         }
         twitchAccessToken = old.twitchAccessToken
         kickAccessToken = old.kickAccessToken
+        doinkAccessToken = old.doinkAccessToken
     }
 
     private fun secretsRemoved(url: String): String {
@@ -2332,6 +2378,7 @@ class SettingsStream(
     fun loadFromKeychain() {
         twitchAccessToken = loadTwitchAccessTokenFromKeychain(id) ?: ""
         kickAccessToken = loadKickAccessTokenFromKeychain(id) ?: ""
+        doinkAccessToken = loadDoinkAccessTokenFromKeychain(id) ?: ""
         val encoded = loadYouTubeAuthStateFromKeychain(id)
         if (encoded != null) {
             youTubeAuthState = decodeYouTubeAuthState(

@@ -14,6 +14,25 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class SettingsMacrosSuite {
+    data class ReactionValueCase(val value: String, val reaction: SettingsReaction?) {
+        override fun toString(): String = value
+    }
+
+    @Test
+    fun reactionFromValue() {
+        val cases = listOf(
+            ReactionValueCase(value = "dragon", reaction = SettingsReaction.DRAGON),
+            ReactionValueCase(value = "megacook", reaction = SettingsReaction.MEGA_COOK),
+            ReactionValueCase(value = "swarmit", reaction = SettingsReaction.SWARM_IT),
+            ReactionValueCase(value = "megaCook", reaction = null),
+            ReactionValueCase(value = "swarmIt", reaction = null),
+            ReactionValueCase(value = "swarm", reaction = null),
+        )
+        for (testCase in cases) {
+            assertEquals(testCase.reaction, SettingsReaction.fromRawValue(testCase.value))
+        }
+    }
+
     @Test
     fun numbersAreComparedNumerically() {
         assertFalse(SettingsMacrosActionIfComparison.GREATER_THAN.evaluate(value = "9", otherValue = "10"))

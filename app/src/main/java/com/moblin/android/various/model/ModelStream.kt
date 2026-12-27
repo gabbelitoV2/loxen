@@ -5,6 +5,7 @@ import android.media.MediaCodecInfo
 import android.os.Build
 import android.os.SystemClock
 import com.moblin.android.platform.log.Log
+import com.moblin.android.platform.coregraphics.toCGSize
 import android.util.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
@@ -17,6 +18,7 @@ import com.moblin.android.common.various.uptimeFormatter
 import com.moblin.android.localized
 import com.moblin.android.media.MediaSample
 import com.moblin.android.media.haishinkit.codec.audio.AudioEncoderSettings
+import com.moblin.android.media.haishinkit.media.audio.AudioMixerStatus
 import com.moblin.android.media.haishinkit.media.RecorderDataSegment
 import com.moblin.android.media.haishinkit.media.processorControlQueue
 import com.moblin.android.media.haishinkit.mpeg.MpegTsPacket
@@ -82,6 +84,7 @@ class CreateStreamWizard {
     var kickAccessToken = ""
     var kickLoggedIn: Boolean = false
     val youTubeStream = SettingsStream(name = "")
+    val doinkStream = SettingsStream(name = "")
     private val _presenting = MutableStateFlow(false)
     var presenting: Boolean
         get() = _presenting.value
@@ -468,6 +471,7 @@ private fun Model.startNetStreamSrt() {
         networkInterfaceNames = database.networkInterfaceNames,
         connectionPriorities = srt.connectionPriorities,
         dnsLookupStrategy = srt.dnsLookupStrategy,
+        srtlaImplementation = srt.srtlaImplementation,
     )
     updateAdaptiveBitrateSrt(srt = srt)
 }
@@ -511,6 +515,16 @@ fun Model.startPreviewStream() {
         bitrate = stream.value.previewStream.bitrate,
     )
     setIsPreviewStreaming(value = true)
+    if (!isPreviewStreamAudioMixerSampleRateSupported(
+        debug = database.debug,
+        audio = database.audio,
+        codec = stream.value.audioCodec,
+    )) {
+        makeErrorToast(
+            title = localized("Preview stream audio does not support 44.1 kHz"),
+            subTitle = localized("Select 48 kHz mixer output in Audio settings."),
+        )
+    }
 }
 
 fun Model.stopPreviewStream() {
@@ -529,7 +543,7 @@ fun Model.togglePreviewStream() {
     }
 }
 
-fun Model.setIsPreviewStreaming(value: Boolean) {
+private fun Model.setIsPreviewStreaming(value: Boolean) {
     isPreviewStreaming.value = value
     setQuickButton(type = SettingsQuickButtonType.previewStream, isOn = value)
     remoteControlStateChanged(state = RemoteControlState(previewStream = value))
@@ -598,14 +612,7 @@ fun Model.reloadStream() {
     setGraphicsImplementation()
     setAudioStreamBitrate(stream = stream.value)
     setAudioStreamFormat(format = stream.value.audioCodec.toEncoder())
-    setAudioChannelsMap(
-        channelsMap = mapOf(
-            0 to database.audio.outputToInputChannelsMap.channel1,
-            1 to database.audio.outputToInputChannelsMap.channel2,
-        ),
-    )
-    updateAudioGain()
-    updateMicDelay()
+    reloadAudio()
     startRecorderIfNeeded()
     reloadConnections()
     resetChat()
@@ -614,6 +621,18 @@ fun Model.reloadStream() {
     updateStatusStreamText()
     updateKickChannelInfoIfNeeded()
     updatePictureInPicture()
+}
+
+fun Model.reloadAudio() {
+    if (database.debug.audioMixer.value) {
+        startAudioMixer()
+        return
+    }
+    stopAudioMixer()
+    setAudioChannelsMap(channelsMap = makeAudioInputChannelsMap())
+    updateAudioGain()
+    updateMicDelay()
+    updateMacScreenCaptureMics()
 }
 
 fun Model.reloadStreamIfEnabled(stream: SettingsStream) {
@@ -665,7 +684,7 @@ private fun Model.attachStream() {
     }
 }
 
-fun Model.setStreamResolution() {
+private fun Model.setStreamResolution() {
     val resolution: SettingsStreamResolution = if (stream.value.recording.overrideStream) {
         if (stream.value.recording.resolution > stream.value.resolution) {
             stream.value.recording.resolution
@@ -958,7 +977,9 @@ private fun Model.handleBufferedVideoReady(cameraId: UUID) {
             isNetwork = true
         } else if (getWhepStream(id = cameraId) != null) {
             isNetwork = true
-        } else if (cameraId == screenCaptureCameraId && !isMac()) {
+        } else if (getMobcamStream(id = cameraId) != null) {
+            isNetwork = true
+        } else if (cameraId == defaultScreenCaptureCameraId && !isMac()) {
             isNetwork = true
         }
     }
@@ -988,7 +1009,9 @@ private fun Model.handleBufferedVideoRemoved(cameraId: UUID) {
             isNetwork = true
         } else if (getWhepStream(id = cameraId) != null) {
             isNetwork = true
-        } else if (cameraId == screenCaptureCameraId && !isMac()) {
+        } else if (getMobcamStream(id = cameraId) != null) {
+            isNetwork = true
+        } else if (cameraId == defaultScreenCaptureCameraId && !isMac()) {
             isNetwork = true
         }
     }
@@ -1051,7 +1074,7 @@ fun Model.setStreamBitrate(stream: SettingsStream) {
     updateStatusStreamText()
 }
 
-fun Model.setStreamRateControl(stream: SettingsStream) {
+private fun Model.setStreamRateControl(stream: SettingsStream) {
     media.setVideoStreamRateControl(rateControl = stream.rateControl)
 }
 
@@ -1097,7 +1120,12 @@ fun Model.setAudioChannelsMap(channelsMap: Map<Int, Int>) {
 }
 
 fun Model.updateAudioGain() {
-    val gainDb = database.audio.gainDb.value + (getMicById(id = mic.current.value.id)?.gainDb?.value ?: 0f)
+    var gainDb = database.audio.gainDb.value
+    if (database.debug.audioMixer.value) {
+        updateAudioMixer()
+    } else {
+        gainDb += (getMicById(id = mic.current.value.id)?.gainDb?.value ?: 0f)
+    }
     media.setAudioGain(gain = 10.0.pow(gainDb / 20.0).toFloat())
 }
 
@@ -1238,6 +1266,12 @@ fun Model.mediaOnAudioBuffer(sampleBuffer: MediaSample) {
     }
 }
 
+fun Model.mediaOnAudioMixerStatus(status: AudioMixerStatus) {
+    mainScope.launch {
+        handleAudioMixerStatus(status = status)
+    }
+}
+
 fun Model.mediaOnLowFpsImage(lowFpsImage: ByteArray?, frameNumber: ULong) {
     val image = lowFpsImage ?: return
     mainScope.launch {
@@ -1265,6 +1299,13 @@ fun Model.mediaOnBufferedVideoReady(cameraId: UUID) {
 fun Model.mediaOnBufferedVideoRemoved(cameraId: UUID) {
     mainScope.launch {
         handleBufferedVideoRemoved(cameraId = cameraId)
+        sceneEditorVideoSourceSizeChanged(videoSourceId = cameraId, size = null)
+    }
+}
+
+fun Model.mediaOnBufferedVideoSize(cameraId: UUID, size: Size) {
+    mainScope.launch {
+        sceneEditorVideoSourceSizeChanged(videoSourceId = cameraId, size = size.toCGSize())
     }
 }
 

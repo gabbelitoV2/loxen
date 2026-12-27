@@ -88,7 +88,7 @@ fun formatDjiDeviceState(state: DjiDeviceState?): String {
 }
 
 @Composable
-private fun ColumnScope.DjiDeviceSelectDeviceSettingsView(
+fun ColumnScope.DjiDeviceSelectDeviceSettingsView(
     device: SettingsDjiDevice,
     onNavigate: (String) -> Unit,
 ) {

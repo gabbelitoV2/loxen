@@ -172,8 +172,8 @@ private class VideoRangeRelabeler {
         ) {
             return sampleBuffer
         }
-        val width = CVPixelBufferGetWidth(imageBuffer)
-        val height = CVPixelBufferGetHeight(imageBuffer)
+        val width = imageBuffer.width
+        val height = imageBuffer.height
         if (pool == null || poolSize.width != width.toDouble() || poolSize.height != height.toDouble()) {
             val attributes: Map<String, Any> = mapOf(
                 kCVPixelBufferPixelFormatTypeKey to kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange,
@@ -801,10 +801,10 @@ class VideoCaptureSession(colorRange: SettingsStreamColorRange) :
         }
     }
 
-    fun addCameraControls() {
+    private fun addCameraControls() {
     }
 
-    fun removeCameraControls() {
+    private fun removeCameraControls() {
     }
 
     override fun sessionControlsDidBecomeActive(session: AVCaptureSession) {}

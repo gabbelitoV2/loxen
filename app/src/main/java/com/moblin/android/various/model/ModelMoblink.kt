@@ -167,7 +167,7 @@ fun Model.stopMoblinkRelay() {
     stopMoblinkScanner()
 }
 
-fun Model.reloadMoblinkScanner() {
+private fun Model.reloadMoblinkScanner() {
     stopMoblinkScanner()
     val model = this
     moblink.scanner = MoblinkScanner(
@@ -181,7 +181,7 @@ fun Model.reloadMoblinkScanner() {
     moblink.scanner?.start()
 }
 
-fun Model.stopMoblinkScanner() {
+private fun Model.stopMoblinkScanner() {
     moblink.scanner?.stop()
     moblink.scanner = null
     moblink._scannerDiscoveredStreamers.value = emptyList()

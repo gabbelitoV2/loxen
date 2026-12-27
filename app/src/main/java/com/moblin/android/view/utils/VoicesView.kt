@@ -46,6 +46,7 @@ import com.moblin.android.various.SpeechSynthesizer
 import com.moblin.android.various.settings.SettingsVoice
 import com.moblin.android.various.settings.SettingsVoiceType
 import com.moblin.android.various.utils.emojiFlag
+import com.moblin.android.various.utils.isMac
 import com.moblin.android.view.settings.chat.textToSpeechLanguages
 import com.moblin.android.view.settings.chat.textToSpeechLocalize
 import kotlinx.coroutines.CoroutineScope
@@ -421,12 +422,21 @@ private fun LanguageView(
             }
         }
         Section {
-            Text(
-                localized(
-                    "Download enhanced and premium voices in iOS Settings → Accessibility → " +
-                        "Live Speech → Preferred Voices.",
-                ),
-            )
+            if (isMac()) {
+                Text(
+                    localized(
+                        "Download enhanced and premium voices in System Settings → Accessibility → " +
+                            "Live Speech → Voice and click the info icon.",
+                    ),
+                )
+            } else {
+                Text(
+                    localized(
+                        "Download enhanced and premium voices in iOS Settings → Accessibility → " +
+                            "Live Speech → Preferred Voices.",
+                    ),
+                )
+            }
         }
         Section {
             TextButtonView("Reset") {

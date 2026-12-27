@@ -30,6 +30,7 @@ import com.moblin.android.various.model.sceneUpdated
 import com.moblin.android.various.settings.SettingsBeauty
 import com.moblin.android.various.settings.SettingsBeautySettings
 import com.moblin.android.LocalModel
+import com.moblin.android.various.model.makeToastIfNoFaceEffectsVideoSource
 
 @Composable
 private fun SmoothnessView(model: Model = LocalModel.current, beauty: SettingsBeauty) {
@@ -168,7 +169,7 @@ fun StreamOverlayRightBeautyView(model: Model = LocalModel.current, beauty: Sett
                         enabled = it
                         model.updateBeautyButtonState()
                         model.sceneUpdated(updateRemoteScene = false)
-                        if (it) {
+                        if (it && !model.makeToastIfNoFaceEffectsVideoSource()) {
                             model.makeToast(
                                 title = localized("Other widgets will not work with Beauty filters enabled"),
                                 subTitle = localized("Too much work to fix it, sorry."),

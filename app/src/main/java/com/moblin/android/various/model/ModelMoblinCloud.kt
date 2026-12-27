@@ -55,7 +55,6 @@ import com.moblin.android.platform.log.Log
 import com.moblin.android.platform.codable.DataSerializer
 import com.moblin.android.platform.codable.codableJson
 import kotlinx.coroutines.CoroutineScope
-import com.moblin.android.remotecontrol.RemoteControlAppAttest
 import com.moblin.android.remotecontrol.RemoteControlState
 import com.moblin.android.various.network.NetworkResponse
 import com.moblin.android.various.network.httpUrlSession
@@ -78,6 +77,16 @@ import com.moblin.android.platform.devicecheck.DCError
 import java.security.MessageDigest
 import java.util.Base64
 import kotlin.random.Random
+import android.location.Location
+import com.moblin.android.remotecontrol.RemoteControlJsonValue
+import com.moblin.android.remotecontrol.RemoteControlPlace
+import com.moblin.android.remotecontrol.RemoteControlStreamerRequest
+import com.moblin.android.remotecontrol.RemoteControlStreamerResponse
+import com.moblin.android.various.settings.SettingsChat
+import com.moblin.android.various.settings.SettingsMacrosMacro
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.flow.MutableStateFlow
 
 private const val TAG = "MoblinCloud"
 
@@ -153,6 +162,19 @@ class MoblinCloudMediaShare {
     var started = false
     val timer = MainTimer()
     val endedTimer = MainTimer()
+}
+
+class MoblinCloudPlaces {
+    val places = MutableStateFlow<List<RemoteControlPlace>>(emptyList())
+    val more = MutableStateFlow(false)
+    val current = MutableStateFlow<RemoteControlPlace?>(null)
+    val loaded = MutableStateFlow(false)
+    val loading = MutableStateFlow(false)
+    val connected = MutableStateFlow(false)
+}
+
+fun moblinCloudPlaceDay(date: Instant, timeZone: ZoneId): String {
+    return DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(timeZone).format(date)
 }
 
 data class MoblinCloudMediaShareMedia(
@@ -322,28 +344,6 @@ private suspend fun postLive(channels: List<MoblinCloudChannel>, appAttest: Mobl
     }
 }
 
-private suspend fun makeAppAttest(
-    challenge: ByteArray,
-    appAttest: MoblinCloudAppAttest,
-): RemoteControlAppAttest {
-    val assertion = generateAssertion(appAttest = appAttest, clientData = challenge)
-    return RemoteControlAppAttest(
-        keyId = appAttest.keyId,
-        attestation = appAttest.attestationBase64(),
-        attestationChallenge = appAttest.challengeBase64(),
-        assertion = Base64.getEncoder().encodeToString(assertion),
-    )
-}
-
-private suspend fun makeMoblinCloudAppAttest(challenge: ByteArray): RemoteControlAppAttest? {
-    return try {
-        withAttestedKey { makeAppAttest(challenge = challenge, appAttest = it) }
-    } catch (error: Exception) {
-        Log.i(TAG, "moblin-website: App Attest failed: $error")
-        null
-    }
-}
-
 private suspend fun sendLive(channels: List<MoblinCloudChannel>) {
     try {
         withAttestedKey { postLive(channels = channels, appAttest = it) }
@@ -460,9 +460,12 @@ fun Model.updateMoblinCloudStatus() {
     if (ok != statusTopRight.moblinCloudOk.value) {
         statusTopRight.moblinCloudOk.value = ok
     }
+    if (ok != moblinCloudPlaces.connected.value) {
+        moblinCloudPlaces.connected.value = ok
+    }
 }
 
-fun Model.getMoblinCloudWheelOfLuckWidget(): SettingsWidget? {
+private fun Model.getMoblinCloudWheelOfLuckWidget(): SettingsWidget? {
     val id = database.moblinCloud.wheelOfLuckWidgetId ?: return null
     val widget = database.findWidget(id = id) ?: return null
     if (widget.type != SettingsWidgetType.wheelOfLuck) {
@@ -503,6 +506,130 @@ fun Model.moblinCloudSendWheelOfLuck() {
 
 fun Model.moblinCloudSendIcon() {
     moblinCloud?.sendIcon(id = database.iconImage)
+}
+
+fun Model.moblinCloudPlaceToday(): String {
+    return moblinCloudPlaceDay(date = Instant.now(), timeZone = ZoneId.systemDefault())
+}
+
+private fun Model.moblinCloudGetPlacesFailed(offset: Int) {
+    val places = moblinCloudPlaces
+    places.loading.value = false
+    if (offset == 0) {
+        places.loaded.value = false
+    }
+    places.more.value = false
+}
+
+private fun Model.moblinCloudGetPlaces(loaded: List<RemoteControlPlace>, count: Int) {
+    val places = moblinCloudPlaces
+    if (places.loading.value) {
+        return
+    }
+    val moblinCloud = moblinCloud
+    if (moblinCloud == null) {
+        places.loaded.value = false
+        return
+    }
+    places.loading.value = true
+    moblinCloud.performRequest(
+        data = RemoteControlStreamerRequest.GetPlaces(offset = loaded.size),
+        onSuccess = { data ->
+            if (data is RemoteControlStreamerResponse.GetPlaces) {
+                places.loading.value = false
+                val newLoaded = loaded + data.places
+                if (data.more && data.places.isNotEmpty() && newLoaded.size < count) {
+                    moblinCloudGetPlaces(loaded = newLoaded, count = count)
+                } else {
+                    places.places.value = newLoaded
+                    places.more.value = data.more
+                    places.current.value = data.current
+                    places.loaded.value = true
+                }
+            } else {
+                moblinCloudGetPlacesFailed(offset = loaded.size)
+            }
+        },
+        onError = { _ ->
+            moblinCloudGetPlacesFailed(offset = loaded.size)
+        },
+    )
+}
+
+fun Model.moblinCloudLoadPlaces() {
+    moblinCloudGetPlaces(loaded = emptyList(), count = 0)
+}
+
+fun Model.moblinCloudLoadMorePlaces() {
+    moblinCloudGetPlaces(loaded = moblinCloudPlaces.places.value, count = 0)
+}
+
+private fun Model.moblinCloudReloadPlaces() {
+    moblinCloudGetPlaces(loaded = emptyList(), count = moblinCloudPlaces.places.value.size)
+}
+
+fun Model.moblinCloudPlacesDisconnected() {
+    moblinCloudPlaces.loaded.value = false
+}
+
+private fun Model.moblinCloudChangePlaces(request: RemoteControlStreamerRequest) {
+    moblinCloud?.performRequest(
+        data = request,
+        onSuccess = { _ -> moblinCloudReloadPlaces() },
+        onError = { message ->
+            makeErrorToast(title = message ?: localized("Moblin Cloud did not answer"))
+        },
+    )
+}
+
+fun Model.moblinCloudUpdatePlace(place: RemoteControlPlace) {
+    moblinCloudChangePlaces(
+        request = RemoteControlStreamerRequest.UpdatePlace(
+            id = place.id,
+            name = place.name,
+            latitude = place.latitude,
+            longitude = place.longitude,
+            date = place.date,
+            endDate = place.endDate,
+            `public` = place.`public`,
+        ),
+    )
+}
+
+fun Model.moblinCloudDeletePlace(id: String) {
+    moblinCloudChangePlaces(request = RemoteControlStreamerRequest.DeletePlace(id = id))
+}
+
+fun Model.moblinCloudNewPlaceLocation(): Location? {
+    if (!isLocationEnabled()) {
+        return null
+    }
+    val location = locationManager.getLatestKnownLocation() ?: return null
+    if (isLocationInPrivacyRegion(location = location)) {
+        return null
+    }
+    return location
+}
+
+fun Model.moblinCloudCreatePlace(place: RemoteControlPlace, countryCode: String?) {
+    val location = Location("").apply {
+        latitude = place.latitude
+        longitude = place.longitude
+    }
+    if (isLocationInPrivacyRegion(location = location)) {
+        return
+    }
+    moblinCloudChangePlaces(
+        request = RemoteControlStreamerRequest.CreatePlace(
+            name = place.name,
+            latitude = place.latitude,
+            longitude = place.longitude,
+            date = place.date,
+            endDate = place.endDate,
+            `public` = place.`public`,
+            countryCode = countryCode,
+        ),
+    )
 }
 
 private fun Model.getMoblinCloudMediaShareEffect(): BrowserEffect? {
@@ -604,7 +731,7 @@ fun Model.moblinCloudMediaShareEnded(reason: RemoteControlMediaShareEndedReason)
     moblinCloudSendMediaShare()
 }
 
-fun Model.moblinCloudPlayTipAlert(name: String, message: String, amount: String, currency: String) {
+private fun Model.moblinCloudPlayTipAlert(name: String, message: String, amount: String, currency: String) {
     val id = database.moblinCloud.alertsWidgetId ?: return
     val effect = getAlertsEffect(id = id) ?: return
     if (!enabledAlertsEffects.any { it === effect }) {
@@ -816,6 +943,19 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         streamer?.sendMediaShare(state = state)
     }
 
+    open fun performRequest(
+        data: RemoteControlStreamerRequest,
+        onSuccess: (RemoteControlStreamerResponse?) -> Unit,
+        onError: (String?) -> Unit,
+    ) {
+        val streamer = streamer
+        if (streamer == null) {
+            onError(null)
+            return
+        }
+        streamer.performRequest(data = data, onSuccess = onSuccess, onError = onError)
+    }
+
     open fun stateChanged(state: RemoteControlState) {
         if (!requestingStatus) {
             return
@@ -855,15 +995,6 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         model?.setLowFpsImage()
     }
 
-    override fun remoteControlStreamerAppAttest(
-        challenge: ByteArray,
-        onCompleted: (RemoteControlAppAttest?) -> Unit,
-    ) {
-        mainScope.launch {
-            onCompleted(makeMoblinCloudAppAttest(challenge = challenge))
-        }
-    }
-
     override fun remoteControlStreamerConnected() {
         setRequestingStatus(on = false)
         setRequestingPreview(on = false)
@@ -876,6 +1007,7 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
     override fun remoteControlStreamerDisconnected() {
         setRequestingStatus(on = false)
         setRequestingPreview(on = false)
+        model?.moblinCloudPlacesDisconnected()
         model?.tally?.hide()
         model?.updateMoblinCloudStatus()
     }
@@ -905,27 +1037,27 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         )
     }
 
-    override fun remoteControlStreamerSetStream(id: UUID) {
-        model?.remoteControlSetStream(id = id)
+    override fun remoteControlStreamerSetStream(id: UUID): Boolean {
+        return model?.remoteControlSetStream(id = id) ?: false
     }
 
-    override fun remoteControlStreamerSetScene(id: UUID) {
-        model?.selectScene(id = id)
+    override fun remoteControlStreamerSetScene(id: UUID): Boolean {
+        return model?.remoteControlSetScene(id = id) ?: false
     }
 
     override fun remoteControlStreamerSetAutoSceneSwitcher(id: UUID?) {
         model?.setAutoSceneSwitcher(id = id)
     }
 
-    override fun remoteControlStreamerSetMic(id: String) {
-        model?.manualSelectMicById(id = id)
+    override fun remoteControlStreamerSetMic(id: String): Boolean {
+        return model?.remoteControlSetMic(id = id) ?: false
     }
 
     override fun remoteControlStreamerSetTalkbackMic(id: String) {
     }
 
-    override fun remoteControlStreamerSetBitratePreset(id: UUID) {
-        model?.remoteControlSetBitratePreset(id = id)
+    override fun remoteControlStreamerSetBitratePreset(id: UUID): Boolean {
+        return model?.remoteControlSetBitratePreset(id = id) ?: false
     }
 
     override fun remoteControlStreamerSetRecord(on: Boolean) {
@@ -1103,12 +1235,12 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
     override fun remoteControlStreamerStopStats() {
     }
 
-    override fun remoteControlStreamerStartMacro(id: UUID) {
-        model?.startMacro(id = id)
+    override fun remoteControlStreamerStartMacro(id: UUID): Boolean {
+        return model?.remoteControlStartMacro(id = id) ?: false
     }
 
-    override fun remoteControlStreamerStopMacro(id: UUID) {
-        model?.stopMacro(id = id)
+    override fun remoteControlStreamerStopMacro(id: UUID): Boolean {
+        return model?.remoteControlStopMacro(id = id) ?: false
     }
 
     override fun remoteControlStreamerSendMessage(name: String?, text: String) {
@@ -1157,6 +1289,10 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         return model?.remoteControlUpdateScene(scene = scene) ?: false
     }
 
+    override fun remoteControlStreamerPatchScene(id: UUID, patch: RemoteControlJsonValue): Boolean {
+        return model?.remoteControlPatchScene(id = id, patch = patch) ?: false
+    }
+
     override fun remoteControlStreamerDeleteScene(id: UUID): Boolean {
         return model?.remoteControlDeleteScene(id = id) ?: false
     }
@@ -1173,8 +1309,48 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         return model?.remoteControlUpdateStream(stream = stream, secrets = secrets) ?: false
     }
 
+    override fun remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean {
+        return model?.remoteControlPatchStream(id = id, patch = patch) ?: false
+    }
+
     override fun remoteControlStreamerDeleteStream(id: UUID): Boolean {
         return model?.remoteControlDeleteStream(id = id) ?: false
+    }
+
+    override fun remoteControlStreamerGetChat(secrets: Boolean): SettingsChat? {
+        return model?.remoteControlGetChat(secrets = secrets)
+    }
+
+    override fun remoteControlStreamerUpdateChat(chat: SettingsChat, secrets: Boolean): Boolean {
+        return model?.remoteControlUpdateChat(chat = chat, secrets = secrets) ?: false
+    }
+
+    override fun remoteControlStreamerPatchChat(patch: RemoteControlJsonValue): Boolean {
+        return model?.remoteControlPatchChat(patch = patch) ?: false
+    }
+
+    override fun remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
+        return model?.remoteControlGetMacros()
+    }
+
+    override fun remoteControlStreamerCreateMacro(macro: SettingsMacrosMacro): Boolean {
+        return model?.remoteControlCreateMacro(macro = macro) ?: false
+    }
+
+    override fun remoteControlStreamerUpdateMacro(macro: SettingsMacrosMacro): Boolean {
+        return model?.remoteControlUpdateMacro(macro = macro) ?: false
+    }
+
+    override fun remoteControlStreamerDeleteMacro(id: UUID): Boolean {
+        return model?.remoteControlDeleteMacro(id = id) ?: false
+    }
+
+    override fun remoteControlStreamerSetMacrosOrder(ids: List<UUID>): Boolean {
+        return model?.remoteControlSetMacrosOrder(ids = ids) ?: false
+    }
+
+    override fun remoteControlStreamerPatchMacro(id: UUID, patch: RemoteControlJsonValue): Boolean {
+        return model?.remoteControlPatchMacro(id = id, patch = patch) ?: false
     }
 
     override fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {
@@ -1183,6 +1359,10 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
 
     override fun remoteControlStreamerUpdateWidget(widget: SettingsWidget, secrets: Boolean): Boolean {
         return model?.remoteControlUpdateWidget(widget = widget, secrets = secrets) ?: false
+    }
+
+    override fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean {
+        return model?.remoteControlPatchWidget(id = id, patch = patch) ?: false
     }
 
     override fun remoteControlStreamerDeleteWidget(id: UUID): Boolean {

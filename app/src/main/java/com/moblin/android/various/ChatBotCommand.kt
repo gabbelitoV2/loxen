@@ -221,6 +221,8 @@ enum class ChatBotMapZoomArgument(override val rawValue: String) : ChatBotArgume
 }
 
 enum class ChatBotLocationArgument(override val rawValue: String) : ChatBotArgument {
+    on("on"),
+    off("off"),
     `data`("data"),
 }
 
@@ -302,7 +304,11 @@ enum class ChatBotReactionArgument(override val rawValue: String) : ChatBotArgum
     sparkle("sparkle"),
     pope("pope"),
     pizzaChef("pizzachef"),
+    clown("clown"),
     poop("poop"),
+    dragon("dragon"),
+    megaCook("megacook"),
+    swarmIt("swarmit"),
 }
 
 enum class ChatBotTeslaArgument(override val rawValue: String) : ChatBotArgument {

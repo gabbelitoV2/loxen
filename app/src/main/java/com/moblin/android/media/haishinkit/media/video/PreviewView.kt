@@ -31,6 +31,8 @@ class PreviewView(context: Context, attrs: AttributeSet? = null) :
 
     var isMirrored: Boolean = false
 
+    private var appliedIsMirrored: Boolean = false
+
     init {
         setup()
     }
@@ -46,6 +48,7 @@ class PreviewView(context: Context, attrs: AttributeSet? = null) :
                 this@PreviewView.scaleX = scaleX
             }
         )
+        appliedIsMirrored = isMirrored
     }
 
     private fun flushAndRemoveImage() {
@@ -61,7 +64,7 @@ class PreviewView(context: Context, attrs: AttributeSet? = null) :
         layer.retainInFlight(sample)
         mainScope.launch {
             if (layer.status == com.moblin.android.platform.video.AVSampleBufferDisplayLayer.Status.failed) layer.flush()
-            if (isFirstAfterAttach) {
+            if (isFirstAfterAttach && isMirrored != appliedIsMirrored) {
                 flushAndRemoveImage()
                 applyIsMirrored()
             } else {

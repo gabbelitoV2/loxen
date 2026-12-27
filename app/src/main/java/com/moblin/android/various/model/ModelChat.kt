@@ -429,7 +429,7 @@ fun Model.showChatLabelsForAWhile() {
     chatActivityFeed.showLabelForAWhile()
 }
 
-fun Model.printChatMessage(post: ChatPost) {
+private fun Model.printChatMessage(post: ChatPost) {
     mainScope.launch {
         delay(2000)
         val post0 = post

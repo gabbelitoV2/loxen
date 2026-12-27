@@ -1,11 +1,8 @@
 package com.moblin.android.view.settings.importexport
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,21 +20,9 @@ import com.moblin.android.various.model.importSettingsFromClipboard
 import com.moblin.android.various.model.importSettingsFromFile
 import com.moblin.android.various.model.importSettingsWithConfirmation
 import com.moblin.android.various.utils.moblinSettingsFileType
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.HCenter
 import com.moblin.android.view.utils.TextButtonView
-
-@Composable
-private fun SettingsFilePickerView(model: Model = LocalModel.current, onFinished: () -> Unit) {
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        com.moblin.android.platform.DocumentPicker.copy(uri) { url -> model.onDocumentPickerUrl?.invoke(url) }
-        onFinished()
-    }
-    LaunchedEffect(Unit) {
-        launcher.launch(com.moblin.android.platform.DocumentPicker.contentTypes(moblinSettingsFileType))
-    }
-}
 
 private enum class ImportState {
     idle,
@@ -105,9 +90,7 @@ fun ImportSettingsView(model: Model = LocalModel.current) {
     }
     if (showPicker) {
         Sheet(onDismissRequest = { showPicker = false }) {
-            SettingsFilePickerView(model) {
-                showPicker = false
-            }
+            DocumentPickerView(model = model, types = listOf(moblinSettingsFileType))
         }
     }
 }

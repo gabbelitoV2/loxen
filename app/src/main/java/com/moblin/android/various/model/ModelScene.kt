@@ -9,9 +9,11 @@ import com.moblin.android.platform.avfoundation.AVCaptureDevice
 import com.moblin.android.platform.core.ContinuousClock
 import com.moblin.android.platform.coregraphics.CGPoint
 import com.moblin.android.platform.coregraphics.CGRect
+import com.moblin.android.platform.coregraphics.CGSize
 import com.moblin.android.platform.swiftui.Published
 import com.moblin.android.various.settings.*
 import com.moblin.android.various.utils.bestFrontCameraId
+import com.moblin.android.various.utils.isMac
 import com.moblin.android.various.utils.makeUniqueName
 import com.moblin.android.various.utils.truncate
 import com.moblin.android.various.utils.utcTimeDeltaFromNow
@@ -22,7 +24,7 @@ import com.moblin.android.videoeffects.alerts.alertsEffectBackgroundFaceRectangl
 import com.moblin.android.videoeffects.alerts.alertsEffectBackgroundMouthRectangle
 import com.moblin.android.videoeffects.alerts.alertsEffectBackgroundRightEyeRectangle
 import com.moblin.android.videoeffects.browser.BrowserEffect
-import com.moblin.android.videoeffects.browser.WidgetCrop
+import com.moblin.android.videoeffects.browser.browserMatchSceneSizeLayout
 import com.moblin.android.videoeffects.dewarp360.Dewarp360Effect
 import com.moblin.android.videoeffects.scoreboard.ScoreboardEffect
 import com.moblin.android.videoeffects.text.TextEffect
@@ -134,31 +136,31 @@ fun Model.getTextEffects(id: UUID): List<TextEffect> {
     return effects
 }
 
-fun Model.getVideoSourceEffect(id: UUID): VideoSourceEffect? {
+private fun Model.getVideoSourceEffect(id: UUID): VideoSourceEffect? {
     return videoSourceEffects[id]
 }
 
-fun Model.getVTuberEffect(id: UUID): VTuberEffect? {
+private fun Model.getVTuberEffect(id: UUID): VTuberEffect? {
     return vTuberEffects[id]
 }
 
-fun Model.getPngTuberEffect(id: UUID): PngTuberEffect? {
+private fun Model.getPngTuberEffect(id: UUID): PngTuberEffect? {
     return pngTuberEffects[id]
 }
 
-fun Model.getSnapshotEffect(id: UUID): SnapshotEffect? {
+private fun Model.getSnapshotEffect(id: UUID): SnapshotEffect? {
     return snapshotEffects[id]
 }
 
-fun Model.getChatEffect(id: UUID): ChatEffect? {
+private fun Model.getChatEffect(id: UUID): ChatEffect? {
     return chatEffects[id]
 }
 
-fun Model.getChatEmoteComboEffect(id: UUID): ChatEmoteComboEffect? {
+private fun Model.getChatEmoteComboEffect(id: UUID): ChatEmoteComboEffect? {
     return chatEmoteComboEffects[id]
 }
 
-fun Model.getQrCodeEffect(id: UUID): QrCodeEffect? {
+private fun Model.getQrCodeEffect(id: UUID): QrCodeEffect? {
     return qrCodeEffects[id]
 }
 
@@ -191,37 +193,37 @@ fun Model.getScoreboardEffect(id: UUID): ScoreboardEffect? {
     return scoreboardEffects[id]
 }
 
-fun Model.getWidgetShapeEffect(widget: SettingsWidget, effect: SettingsVideoEffect): ShapeEffect? {
+private fun Model.getWidgetShapeEffect(widget: SettingsWidget, effect: SettingsVideoEffect): ShapeEffect? {
     return getWidgetVideoEffect(widget, effect) as? ShapeEffect
 }
 
-fun Model.getWidgetAnamorphicLensEffect(
+private fun Model.getWidgetAnamorphicLensEffect(
     widget: SettingsWidget,
     effect: SettingsVideoEffect,
 ): AnamorphicLensEffect? {
     return getWidgetVideoEffect(widget, effect) as? AnamorphicLensEffect
 }
 
-fun Model.getWidgetDewarp360Effect(
+private fun Model.getWidgetDewarp360Effect(
     widget: SettingsWidget,
     effect: SettingsVideoEffect,
 ): Dewarp360Effect? {
     return getWidgetVideoEffect(widget, effect) as? Dewarp360Effect
 }
 
-fun Model.getWidgetLutEffect(widget: SettingsWidget, effect: SettingsVideoEffect): LutEffect? {
+private fun Model.getWidgetLutEffect(widget: SettingsWidget, effect: SettingsVideoEffect): LutEffect? {
     return getWidgetVideoEffect(widget, effect) as? LutEffect
 }
 
-fun Model.getWidgetOpacityEffect(widget: SettingsWidget, effect: SettingsVideoEffect): OpacityEffect? {
+private fun Model.getWidgetOpacityEffect(widget: SettingsWidget, effect: SettingsVideoEffect): OpacityEffect? {
     return getWidgetVideoEffect(widget, effect) as? OpacityEffect
 }
 
-fun Model.getWidgetMaskEffect(widget: SettingsWidget, effect: SettingsVideoEffect): MaskEffect? {
+private fun Model.getWidgetMaskEffect(widget: SettingsWidget, effect: SettingsVideoEffect): MaskEffect? {
     return getWidgetVideoEffect(widget, effect) as? MaskEffect
 }
 
-fun Model.getWidgetRemoveBackgroundEffect(
+private fun Model.getWidgetRemoveBackgroundEffect(
     widget: SettingsWidget,
     effect: SettingsVideoEffect,
 ): RemoveBackgroundEffect? {
@@ -298,7 +300,7 @@ fun Model.resetSelectedScene(changeScene: Boolean = true, attachCamera: Boolean 
         videoSize = media.getCanvasSize().toCGSize(),
         size = drawOnStreamSize.toCGSize(),
         lines = drawOnStream.lines.value,
-        mirror = streamOverlay.isFrontCameraSelected.value && !database.mirrorFrontCameraOnStream,
+        mirror = isFrontCameraMirroredOnScreenOnly(),
     )
     lutEffects.clear()
     for (lut in database.color.allLuts()) {
@@ -379,6 +381,7 @@ fun Model.sceneUpdated(attachCamera: Boolean = false, updateRemoteScene: Boolean
     val scene = getSelectedScene()
     if (scene == null) {
         sceneUpdatedOff()
+        updateAudioMixer()
         startTextVariableManagers()
         updateWidgetOutlines()
         return
@@ -388,6 +391,7 @@ fun Model.sceneUpdated(attachCamera: Boolean = false, updateRemoteScene: Boolean
     }
     val resolver = makeSceneResolver()
     sceneUpdatedOn(scene = scene, resolver = resolver, attachCamera = attachCamera)
+    updateAudioMixer(resolver = resolver)
     startTextVariableManagers(resolver = resolver)
     if (updateRemoteScene) {
         remoteSceneSettingsUpdated()
@@ -446,10 +450,10 @@ fun Model.deleteScene(scene: SettingsScene) {
 fun Model.deleteWidget(widget: SettingsWidget) {
     database.widgets.removeAll { it === widget }
     removeDeadWidgetsFromScenes()
-    resetSelectedScene()
+    resetSelectedScene(changeScene = false)
 }
 
-fun Model.removeDeadWidgetsFromScenes() {
+private fun Model.removeDeadWidgetsFromScenes() {
     for (scene in database.scenes) {
         scene.widgets = scene.widgets.filter { findWidget(id = it.widgetId) != null }.toMutableList()
     }
@@ -511,6 +515,11 @@ fun Model.attachSingleLayout(scene: SettingsScene, resolver: SceneResolver) {
             scene = scene,
             resolver = resolver,
         )
+        SettingsSceneCameraPosition.mobcam -> attachBufferedCamera(
+            cameraId = scene.videoSource.mobcamCameraId,
+            scene = scene,
+            resolver = resolver,
+        )
         SettingsSceneCameraPosition.mediaPlayer -> {
             mediaPlayers[scene.videoSource.mediaPlayerCameraId]?.activate()
             attachBufferedCamera(
@@ -521,7 +530,7 @@ fun Model.attachSingleLayout(scene: SettingsScene, resolver: SceneResolver) {
         }
         SettingsSceneCameraPosition.external -> attachExternalCamera(scene = scene, resolver = resolver)
         SettingsSceneCameraPosition.screenCapture -> attachBufferedCamera(
-            cameraId = screenCaptureCameraId,
+            cameraId = scene.videoSource.screenCaptureCameraId,
             scene = scene,
             resolver = resolver,
         )
@@ -568,7 +577,7 @@ fun Model.findEnabledScene(id: UUID): SettingsScene? {
     return enabledScenes.firstOrNull { it.id == id }
 }
 
-fun Model.findEnabledSceneIndex(id: UUID): Int? {
+private fun Model.findEnabledSceneIndex(id: UUID): Int? {
     val index = enabledScenes.indexOfFirst { it.id == id }
     return if (index == -1) null else index
 }
@@ -598,7 +607,12 @@ fun Model.drawnWidgetsInSelectedAndRemoteScene(resolver: SceneResolver? = null):
 
 fun Model.sceneWidgetsInSelectedScene(): List<ResolvedSceneWidget> {
     val scene = getSelectedScene() ?: return emptyList()
-    return resolveScene(scene, includeDisabledSceneWidgets = true).firstWidgets()
+    return resolveScene(scene, includeDisabledSceneWidgets = true).widgets.filter { it.front }
+}
+
+fun Model.widgetControlsInSelectedScene(): List<ResolvedSceneWidget> {
+    val scene = getSelectedScene() ?: return emptyList()
+    return resolveScene(scene).drawnWidgets().filter { it.widget.hasQuickButtonControls() }
 }
 
 fun Model.switchToNextSceneRoundRobin() {
@@ -616,7 +630,7 @@ fun Model.appendWidgetToScene(scene: SettingsScene, widget: SettingsWidget) {
     }
     scene.widgets.add(SettingsSceneWidget(widget = widget))
     var attachCamera = false
-    if (scene.id == getSelectedScene()?.id) {
+    if (isSceneShownInSelectedScene(scene = scene)) {
         attachCamera = isCaptureDeviceWidget(widget = widget)
     }
     sceneUpdated(attachCamera = attachCamera)
@@ -708,6 +722,7 @@ fun Model.pngTuberWidgetSetCamera(widget: SettingsWidget, settingsCameraId: Sett
 fun Model.videoSourceWidgetSettingsChanged(widget: SettingsWidget) {
     getVideoSourceEffect(id = widget.id)?.setSettings(settings = widget.videoSource.toEffectSettings())
     updateCameraPreviewWidgets()
+    updateWidgetOutlines()
 }
 
 fun Model.chatEmoteComboWidgetSettingsChanged(widget: SettingsWidget) {
@@ -859,8 +874,12 @@ fun Model.isSceneVideoSourceActive(scene: SettingsScene): Boolean {
         SettingsSceneCameraPosition.rtsp -> activeBufferedVideoIds.contains(scene.videoSource.rtspCameraId)
         SettingsSceneCameraPosition.whip -> activeBufferedVideoIds.contains(scene.videoSource.whipCameraId)
         SettingsSceneCameraPosition.whep -> activeBufferedVideoIds.contains(scene.videoSource.whepCameraId)
+        SettingsSceneCameraPosition.mobcam -> activeBufferedVideoIds.contains(scene.videoSource.mobcamCameraId)
         SettingsSceneCameraPosition.external -> isExternalCameraConnected(
             cameraId = scene.videoSource.externalCameraId,
+        )
+        SettingsSceneCameraPosition.screenCapture -> isScreenCaptureActive(
+            id = scene.videoSource.screenCaptureCameraId,
         )
         else -> true
     }
@@ -968,6 +987,7 @@ private fun Model.getCameraPreviewWidgets(resolvedScene: ResolvedScene): List<Ca
                 rotation = videoSource.rotation,
             ),
         )
+        previewWidget.shape.crop(widget.sceneWidget.layout.crop, videoSource.mirror)
         for (effect in widget.widget.effects) {
             if (effect.enabled && effect.type == SettingsVideoEffectType.shape) {
                 previewWidget.shape.apply(effect.shape.toSettings())
@@ -1008,12 +1028,6 @@ private fun Model.createGlobalVideoEffects() {
     whirlpoolEffect = WhirlpoolEffect(angle = database.whirlpoolAngle)
     pinchEffect = PinchEffect(scale = database.pinchScale)
     fixedHorizonEffect = FixedHorizonEffect()
-    glassesEffect = createGlassesEffect()
-    sparkleEffect = createSparkleEffect()
-    popeHatEffect = createPopeHatEffect()
-    chefHatEffect = createChefHatEffect()
-    moustacheEffect = createMoustacheEffect()
-    poopEffect = createPoopEffect()
     beautyEffect = BeautyEffect(fps = stream.value.fps.toFloat())
     beautyEffect.setSmoothnessSettings(
         radius = database.beauty.smoothnessRadius,
@@ -1026,115 +1040,57 @@ private fun Model.createGlobalVideoEffects() {
     )
 }
 
-private fun Model.createGlassesEffect(): AlertsEffect {
-    val settings = SettingsWidgetAlerts()
-    settings.disableAll()
-    settings.quickButton.enabled = true
-    settings.quickButton.positionType = SettingsWidgetAlertPositionType.face
-    settings.quickButton.facePosition.x = 0.24
-    settings.quickButton.facePosition.y = 0.30
-    settings.quickButton.facePosition.width = 0.49
-    settings.quickButton.facePosition.height = 0.49
-    settings.quickButton.imageId = database.alertsMediaGallery.getGlassesImageId()
-    settings.quickButton.imageLoopCount = 3
-    return AlertsEffect(
-        settings = settings,
-        delegate = this,
-        mediaStorage = alertMediaStorage,
-        bundledImages = database.alertsMediaGallery.bundledImages,
-        bundledSounds = database.alertsMediaGallery.bundledSounds,
-    )
+private fun Model.hasFaceEffectsVideoSource(): Boolean {
+    val scene = getSelectedScene() ?: return false
+    if (scene.faceEffectsEnabled) {
+        return true
+    }
+    val resolvedScene = makeSceneResolver().resolve(scene, includeRemote = true)
+    return makeFaceEffectsVideoSourceIds(drawnWidgets = resolvedScene.drawnWidgets()).isNotEmpty()
 }
 
-private fun Model.createPopeHatEffect(): AlertsEffect {
-    return createFaceReactionEffect(
-        imageId = database.alertsMediaGallery.getPopeHatImageId(),
-        landmark = alertsEffectBackgroundFaceRectangle,
-        centerY = -1.05,
-        height = 1.8,
+fun Model.makeToastIfNoFaceEffectsVideoSource(): Boolean {
+    if (hasFaceEffectsVideoSource()) {
+        return false
+    }
+    makeToast(
+        title = localized("Face effects are off in this scene"),
+        subTitle = localized("Enable them in the scene or one of its video source widgets"),
     )
+    return true
 }
 
-private fun Model.createChefHatEffect(): AlertsEffect {
-    return createFaceReactionEffect(
-        imageId = database.alertsMediaGallery.getChefHatImageId(),
-        landmark = alertsEffectBackgroundFaceRectangle,
-        centerY = -0.85,
-        height = 1.45,
-    )
+private fun Model.makeFaceEffectsVideoSourceIds(drawnWidgets: List<ResolvedSceneWidget>): Set<UUID> {
+    val videoSourceIds = mutableSetOf<UUID>()
+    for (drawnWidget in drawnWidgets) {
+        if (drawnWidget.widget.type != SettingsWidgetType.videoSource) {
+            continue
+        }
+        val videoSource = drawnWidget.widget.videoSource
+        if (videoSource.faceEffectsEnabled) {
+            val videoSourceId = getVideoSourceId(cameraId = videoSource.toCameraId())
+            if (videoSourceId != null) {
+                videoSourceIds.add(videoSourceId)
+            }
+        }
+    }
+    return videoSourceIds
 }
 
-private fun Model.createMoustacheEffect(): AlertsEffect {
-    return createFaceReactionEffect(
-        imageId = database.alertsMediaGallery.getMoustacheImageId(),
-        landmark = alertsEffectBackgroundMouthRectangle,
-        centerY = 0.05,
-        height = 0.3,
-    )
-}
-
-private fun Model.createPoopEffect(): AlertsEffect {
-    return createFaceReactionEffect(
-        imageId = database.alertsMediaGallery.getPoopImageId(),
-        landmark = alertsEffectBackgroundFaceRectangle,
-        centerY = -0.95,
-        height = 1.21,
-    )
-}
-
-private fun Model.createFaceReactionEffect(
-    imageId: UUID,
-    landmark: AlertsEffectBackgroundLandmarkRectangle,
-    centerY: Double,
-    height: Double,
-): AlertsEffect {
-    val settings = SettingsWidgetAlerts()
-    settings.disableAll()
-    settings.quickButton.enabled = true
-    settings.quickButton.positionType = SettingsWidgetAlertPositionType.face
-    val size = height * alertsEffectBackgroundFaceRectangle.height()
-    settings.quickButton.facePosition.x = (landmark.topLeftX + landmark.bottomRightX) / 2 - size / 2
-    settings.quickButton.facePosition.y = landmark.topLeftY + centerY * landmark.height() - size / 2
-    settings.quickButton.facePosition.width = size
-    settings.quickButton.facePosition.height = size
-    settings.quickButton.imageId = imageId
-    return AlertsEffect(
-        settings = settings,
-        delegate = this,
-        mediaStorage = alertMediaStorage,
-        bundledImages = database.alertsMediaGallery.bundledImages,
-        bundledSounds = database.alertsMediaGallery.bundledSounds,
-    )
-}
-
-private fun Model.createSparkleEffect(): AlertsEffect {
-    val settings = SettingsWidgetAlerts()
-    settings.disableAll()
-    settings.quickButton.enabled = true
-    settings.quickButton.positionType = SettingsWidgetAlertPositionType.face
-    settings.quickButton.facePosition.x = (alertsEffectBackgroundRightEyeRectangle.topLeftX +
-        alertsEffectBackgroundRightEyeRectangle.bottomRightX) / 2 + 0.01
-    settings.quickButton.facePosition.y = alertsEffectBackgroundRightEyeRectangle.topLeftY + 0.03
-    settings.quickButton.facePosition.width = alertsEffectBackgroundRightEyeRectangle.width() * 0.8
-    settings.quickButton.facePosition.height = alertsEffectBackgroundRightEyeRectangle.height() * 0.8
-    settings.quickButton.imageId = database.alertsMediaGallery.getWhiteStarImageId()
-    return AlertsEffect(
-        settings = settings,
-        delegate = this,
-        mediaStorage = alertMediaStorage,
-        bundledImages = database.alertsMediaGallery.bundledImages,
-        bundledSounds = database.alertsMediaGallery.bundledSounds,
-    )
-}
-
-private fun Model.registerGlobalVideoEffects(scene: SettingsScene): List<VideoEffect> {
-    val effects = mutableListOf<VideoEffect>()
-    sparkleEffect?.let { effects.add(it) }
-    glassesEffect?.let { effects.add(it) }
-    popeHatEffect?.let { effects.add(it) }
-    chefHatEffect?.let { effects.add(it) }
-    moustacheEffect?.let { effects.add(it) }
-    poopEffect?.let { effects.add(it) }
+private fun Model.registerGlobalVideoEffects(
+    scene: SettingsScene,
+    videoSourceIds: Set<UUID>,
+): List<VideoEffect> {
+    reactionEffect.setVideoSources(scene = scene.faceEffectsEnabled, ids = videoSourceIds)
+    val effects = mutableListOf<VideoEffect>(reactionEffect)
+    if (isFaceEnabled()) {
+        faceEffect.setVideoSources(scene = scene.faceEffectsEnabled, ids = videoSourceIds)
+        effects.add(faceEffect)
+    }
+    if (database.beauty.enabled) {
+        beautyEffect.setVideoSources(scene = scene.faceEffectsEnabled, ids = videoSourceIds)
+        effects.add(beautyEffect)
+    }
     val fixedHorizonStatus: String
     if (isFixedHorizonEnabled(scene = scene)) {
         fixedHorizonEffect.start(portrait = stream.value.portrait)
@@ -1146,9 +1102,6 @@ private fun Model.registerGlobalVideoEffects(scene: SettingsScene): List<VideoEf
     }
     if (fixedHorizonStatus != statusTopRight.fixedHorizonStatus.value) {
         statusTopRight.fixedHorizonStatus.value = fixedHorizonStatus
-    }
-    if (isFaceEnabled()) {
-        effects.add(faceEffect)
     }
     if (isQuickButtonOn(type = SettingsQuickButtonType.cameraMan)) {
         effects.add(cameraManEffect)
@@ -1180,9 +1133,6 @@ private fun Model.registerGlobalVideoEffects(scene: SettingsScene): List<VideoEf
     if (isQuickButtonOn(type = SettingsQuickButtonType.pixellate)) {
         pixellateEffect.setSettings(strength = database.pixellateStrength)
         effects.add(pixellateEffect)
-    }
-    if (database.beauty.enabled) {
-        effects.add(beautyEffect)
     }
     if (isQuickButtonOn(type = SettingsQuickButtonType.crt)) {
         effects.add(crtEffect)
@@ -1305,6 +1255,7 @@ private fun Model.resetBrowserVideoEffects(widgets: List<SettingsWidget>) {
             url = URI(request.url.toString()),
             styleSheet = widget.browser.styleSheet,
             widget = widget.browser,
+            filesDirectory = browserStorage.makePath(id = widget.browser.id),
             moblinAccess = widget.browser.moblinAccess,
             proxyServer = getHttpProxyServerEndpoint(),
         )
@@ -1314,13 +1265,35 @@ private fun Model.resetBrowserVideoEffects(widgets: List<SettingsWidget>) {
     moblinCloudMediaShareEffectsReset()
 }
 
+fun Model.browserWidgetMatchSceneSizeChanged(widget: SettingsWidget) {
+    if (widget.browser.matchSceneSize) {
+        val canvasSize = media.getCanvasSize().toCGSize()
+        val size = CGSize(
+            width = widget.browser.width.toDouble(),
+            height = widget.browser.height.toDouble(),
+        )
+        for (scene in database.scenes) {
+            for (sceneWidget in scene.widgets) {
+                if (sceneWidget.widgetId == widget.id) {
+                    sceneWidget.layout = browserMatchSceneSizeLayout(sceneWidget.layout, size, canvasSize)
+                }
+            }
+        }
+    }
+    resetSelectedScene(changeScene = false)
+}
+
 private fun Model.resetMapVideoEffects(widgets: List<SettingsWidget>) {
     mapEffects.clear()
     for (widget in widgets) {
         if (widget.type != SettingsWidgetType.map) {
             continue
         }
-        val effect = MapEffect(widget = widget.map)
+        val effect: MapEffect = if (database.debug.smoothMap.value) {
+            SmoothMapEffect(widget = widget.map)
+        } else {
+            MapEffect(widget = widget.map)
+        }
         effect.effects = widget.getEffects(model = this).toMutableList()
         mapEffects[widget.id] = effect
     }
@@ -1392,7 +1365,7 @@ private fun Model.resetVTuberVideoEffects(widgets: List<SettingsWidget>) {
                 )
             }
             SettingsWidgetVTuberType.live2D -> {
-                vTuberEffects[widget.id] = VTuberLive2DEffect(directory = path)
+                vTuberEffects[widget.id] = VTuberLive2DEffect(directory = path, onLoaded = { updateWidgetOutlines() })
             }
             else -> {}
         }
@@ -1585,14 +1558,21 @@ private fun Model.sceneUpdatedOn(scene: SettingsScene, resolver: SceneResolver, 
         val lutEffect = lutEffects[lut.id] ?: continue
         effects.add(lutEffect)
     }
-    effects.addAll(registerGlobalVideoEffects(scene = scene))
     var needsSpeechToText = false
     enabledAlertsEffects.clear()
     enabledSnapshotEffects.clear()
     enabledChatEffects.clear()
     enabledChatEmoteComboEffects.clear()
+    val faceEffectsVideoSourceIds =
+        makeFaceEffectsVideoSourceIds(drawnWidgets = resolvedScene.drawnWidgets())
+    effects.addAll(
+        registerGlobalVideoEffects(scene = scene, videoSourceIds = faceEffectsVideoSourceIds),
+    )
     if (addSceneEffects(resolvedScene.drawnWidgets(), effects)) {
         needsSpeechToText = true
+    }
+    for (effect in enabledAlertsEffects) {
+        effect.setVideoSources(scene = scene.faceEffectsEnabled, ids = faceEffectsVideoSourceIds)
     }
     if (drawOnStream.lines.value.isNotEmpty()) {
         effects.add(drawOnStreamEffect)
@@ -1605,7 +1585,7 @@ private fun Model.sceneUpdatedOn(scene: SettingsScene, resolver: SceneResolver, 
     )
     for (effect in browserEffects.values) {
         if (!effects.contains(effect)) {
-            effect.setSceneWidget(sceneWidget = null, crops = emptyList())
+            effect.setSceneWidget(sceneWidget = null)
         }
     }
     for (effect in mapEffects.values) {
@@ -1637,7 +1617,7 @@ private fun Model.sceneUpdatedOn(scene: SettingsScene, resolver: SceneResolver, 
             videoSize = media.getCanvasSize().toCGSize(),
             size = drawOnStreamSize.toCGSize(),
             lines = drawOnStream.lines.value,
-            mirror = streamOverlay.isFrontCameraSelected.value && !database.mirrorFrontCameraOnStream,
+            mirror = isFrontCameraMirroredOnScreenOnly(),
         )
     }
 }
@@ -1658,11 +1638,10 @@ private fun Model.addSceneEffects(
                 }
             }
             SettingsWidgetType.browser -> {
-                if (addSceneBrowserEffects(sceneWidget, widget, drawnWidgets, effects)) {
+                if (addSceneBrowserEffects(sceneWidget, widget, effects)) {
                     needsSpeechToText = true
                 }
             }
-            SettingsWidgetType.crop -> addSceneCropEffects(widget, drawnWidgets, effects)
             SettingsWidgetType.map -> addSceneMapEffects(sceneWidget, widget, effects)
             SettingsWidgetType.scene -> {}
             SettingsWidgetType.slideshow -> addSceneSlideshowEffects(sceneWidget, widget, effects)
@@ -1718,7 +1697,6 @@ private fun Model.addSceneTextEffects(
 private fun Model.addSceneBrowserEffects(
     sceneWidget: SettingsSceneWidget,
     widget: SettingsWidget,
-    drawnWidgets: List<ResolvedSceneWidget>,
     effects: MutableList<VideoEffect>,
 ): Boolean {
     val effect = browserEffects[widget.id] ?: return false
@@ -1727,28 +1705,10 @@ private fun Model.addSceneBrowserEffects(
     }
     effect.setSceneWidget(
         sceneWidget = sceneWidget.clone(),
-        crops = findWidgetCrops(drawnWidgets, widget.id),
+        canvasSize = media.getCanvasSize().toCGSize(),
     )
     effects.add(effect)
     return widget.browser.moblinAccess && widget.browser.speechToText
-}
-
-private fun Model.addSceneCropEffects(
-    widget: SettingsWidget,
-    drawnWidgets: List<ResolvedSceneWidget>,
-    effects: MutableList<VideoEffect>,
-) {
-    val sourceWidgetId = widget.crop.sourceWidgetId
-    val effect = browserEffects[sourceWidgetId] ?: return
-    if (effects.contains(effect)) {
-        return
-    }
-    val sceneWidget = drawnWidgets.firstOrNull { it.widget.id == sourceWidgetId }?.sceneWidget
-    effect.setSceneWidget(
-        sceneWidget = sceneWidget?.clone(),
-        crops = findWidgetCrops(drawnWidgets, sourceWidgetId),
-    )
-    effects.add(effect)
 }
 
 private fun Model.addSceneMapEffects(
@@ -1919,7 +1879,10 @@ private fun Model.addSceneChatEffects(
     if (effects.contains(effect)) {
         return
     }
-    effect.setSceneWidget(sceneWidget = sceneWidget.clone())
+    effect.setSceneWidget(
+        sceneWidget = sceneWidget.clone(),
+        canvasSize = media.getCanvasSize().toCGSize().toComposeSize(),
+    )
     effect.start()
     enabledChatEffects.add(effect)
     effects.add(effect)
@@ -2006,13 +1969,9 @@ private fun Model.getLocalAndRemoteWidgets(): List<SettingsWidget> {
     return database.widgets + remoteSceneWidgets
 }
 
-private fun Model.findWidgetCrops(
-    drawnWidgets: List<ResolvedSceneWidget>,
-    sourceWidgetId: UUID,
-): List<WidgetCrop> {
-    return drawnWidgets
-        .filter { it.widget.type == SettingsWidgetType.crop && it.widget.crop.sourceWidgetId == sourceWidgetId }
-        .map { WidgetCrop(crop = it.widget.crop.clone(), sceneWidget = it.sceneWidget.clone()) }
+fun Model.isSceneShownInSelectedScene(scene: SettingsScene): Boolean {
+    val selectedScene = getSelectedScene() ?: return false
+    return selectedScene === scene || resolveScene(selectedScene).showsScene(scene)
 }
 
 fun Model.isCaptureDeviceWidget(widget: SettingsWidget): Boolean {
@@ -2027,11 +1986,16 @@ fun Model.isCaptureDeviceWidget(widget: SettingsWidget): Boolean {
                 it.widget.type != SettingsWidgetType.scene && isCaptureDeviceWidget(widget = it.widget)
             }
         }
-        SettingsWidgetType.videoSource -> widget.videoSource.videoSource.isCaptureDevice()
-        SettingsWidgetType.vTuber -> widget.vTuber.videoSource.isCaptureDevice()
-        SettingsWidgetType.pngTuber -> widget.pngTuber.videoSource.isCaptureDevice()
+        SettingsWidgetType.videoSource -> isCaptureDeviceVideoSource(videoSource = widget.videoSource.videoSource)
+        SettingsWidgetType.vTuber -> isCaptureDeviceVideoSource(videoSource = widget.vTuber.videoSource)
+        SettingsWidgetType.pngTuber -> isCaptureDeviceVideoSource(videoSource = widget.pngTuber.videoSource)
         else -> false
     }
+}
+
+private fun Model.isCaptureDeviceVideoSource(videoSource: SettingsVideoSource): Boolean {
+    return videoSource.isCaptureDevice() ||
+        (isMac() && videoSource.cameraPosition == SettingsSceneCameraPosition.screenCapture)
 }
 
 private fun Model.updateTextWidgetsLapTimes(now: Instant) {

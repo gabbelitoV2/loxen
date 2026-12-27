@@ -19,6 +19,8 @@ import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.binding
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.settings.Database
+import com.moblin.android.various.utils.isMac
+import com.moblin.android.view.settings.ingests.mobcamclient.MobcamClientSettingsView
 import com.moblin.android.view.settings.ingests.ristserver.RistServerSettingsView
 import com.moblin.android.view.settings.ingests.rtmpserver.RtmpServerSettingsView
 import com.moblin.android.view.settings.ingests.rtspclient.RtspClientSettingsView
@@ -97,6 +99,9 @@ fun IngestsSettingsView(
             RtspClientSettingsView(model = model, rtspClient = database.rtspClient)
             WhipServerSettingsView(whipServer = database.whipServer)
             WhepClientSettingsView(model = model, whepClient = database.whepClient)
+            if (isMac()) {
+                MobcamClientSettingsView(model = model, mobcamClient = database.mobcamClient)
+            }
             if (showWiFiAware) {
                 NavigationLink(
                     destination = {

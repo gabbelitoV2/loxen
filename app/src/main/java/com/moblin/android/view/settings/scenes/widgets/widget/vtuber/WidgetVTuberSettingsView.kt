@@ -1,12 +1,9 @@
 package com.moblin.android.view.settings.scenes.widgets.widget.vtuber
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,16 +30,16 @@ import com.moblin.android.various.settings.SettingsWidgetVTuber
 import com.moblin.android.various.settings.SettingsWidgetVTuberType
 import com.moblin.android.view.settings.scenes.widgets.widget.pngtuber.WidgetSensitivityView
 import com.moblin.android.view.settings.streams.stream.GrayTextView
+import com.moblin.android.view.utils.DocumentPickerView
 import com.moblin.android.view.utils.InlinePickerItem
-import com.moblin.android.view.utils.InlinePickerView
 import com.moblin.android.view.utils.TextButtonView
+import com.moblin.android.view.utils.VideoSourcePickerView
 import java.io.File
 import java.util.UUID
 import java.util.zip.ZipFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.moblin.android.various.model.getVTuberEffect
 import com.moblin.android.various.model.resetSelectedScene
 import com.moblin.android.various.model.sceneUpdated
 import com.moblin.android.various.model.vTuberWidgetSetCamera
@@ -69,18 +66,6 @@ private fun unzipLive2DModel(from: String, to: File) {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun PickerView(model: Model = LocalModel.current) {
-    val launcher = com.moblin.android.platform.DocumentPicker.rememberLauncher(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        com.moblin.android.platform.DocumentPicker.copy(uri) { url -> model.onDocumentPickerUrl?.invoke(url) }
-    }
-    LaunchedEffect(Unit) {
-        launcher.launch(arrayOf("*/*"))
     }
 }
 
@@ -140,7 +125,7 @@ fun WidgetVTuberPickerView(
         }
         if (showPicker) {
             Sheet(onDismissRequest = { showPicker = false }) {
-                PickerView(model = model)
+                DocumentPickerView(model = model, types = listOf("item"))
             }
         }
     }
@@ -175,8 +160,8 @@ fun WidgetVTuberSettingsView(
     Section {
         NavigationLink(
             destination = {
-                InlinePickerView(
-                    title = localized("Video source"),
+                VideoSourcePickerView(
+                    model = model,
                     onChange = { onCameraChange(it) },
                     items = videoSources.all().map {
                         InlinePickerItem(id = it.id, text = it.name)

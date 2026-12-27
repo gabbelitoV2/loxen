@@ -77,7 +77,7 @@ fun MusicArtistView(artist: String) {
     )
 }
 
-fun formatMusicDuration(duration: Int): String {
+private fun formatMusicDuration(duration: Int): String {
     val seconds = (duration % 60).toString().padStart(2, '0')
     if (duration < 3600) {
         return "${duration / 60}:$seconds"

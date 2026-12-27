@@ -62,12 +62,12 @@ fun Model.getLatestKnownLocation(): Pair<Double, Double>? {
     }
 }
 
-fun Model.isRealtimeIrlConfigured(): Boolean {
+private fun Model.isRealtimeIrlConfigured(): Boolean {
     return stream.value.realtimeIrlEnabled && stream.value.realtimeIrlBaseUrl.isNotEmpty() &&
         stream.value.realtimeIrlPushKey.isNotEmpty()
 }
 
-fun Model.reloadRealtimeIrl() {
+private fun Model.reloadRealtimeIrl() {
     realtimeIrl?.stop()
     realtimeIrl = null
     if (isRealtimeIrlConfigured()) {

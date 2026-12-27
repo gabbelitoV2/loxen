@@ -1,10 +1,13 @@
 package com.moblin.android.videoeffects.browser
 
+import com.moblin.android.common.various.clamped
 import com.moblin.android.media.haishinkit.media.processorPipelineQueue
 import com.moblin.android.media.haishinkit.media.video.VideoEffect
 import com.moblin.android.media.haishinkit.media.video.VideoEffectInfo
 import com.moblin.android.platform.core.ContinuousClock
+import com.moblin.android.platform.coregraphics.CGPoint
 import com.moblin.android.platform.coregraphics.CGRect
+import com.moblin.android.platform.coregraphics.CGSize
 import com.moblin.android.platform.coreimage.CIImage
 import com.moblin.android.platform.metalpetal.MTIImage
 import com.moblin.android.platform.network.NWEndpoint
@@ -21,26 +24,21 @@ import com.moblin.android.various.network.setHttpProxy
 import com.moblin.android.various.settings.SettingsSceneWidget
 import com.moblin.android.various.settings.SettingsWidgetBrowser
 import com.moblin.android.various.settings.SettingsWidgetBrowserMode
-import com.moblin.android.various.settings.SettingsWidgetCrop
 import com.moblin.android.various.settings.SettingsWidgetLayout
+import com.moblin.android.various.settings.widgetLayoutWidthAndHeightRange
 import com.moblin.android.various.utils.loadStringResource
 import com.moblin.android.various.utils.screenScale
 import com.moblin.android.videoeffects.EffectImageCgImage
 import com.moblin.android.videoeffects.WidgetShape
-import com.moblin.android.videoeffects.move
-import com.moblin.android.videoeffects.resizeMirror
-import com.moblin.android.videoeffects.resizeMirrorMoveComposited
 import com.moblin.android.videoeffects.toEffectImage
+import com.moblin.android.videoeffects.toPixels
 import java.util.Base64
 import kotlin.time.Duration
 import kotlin.time.DurationUnit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import com.moblin.android.platform.uikit.cgImage
-import com.moblin.android.videoeffects.translated
 import com.moblin.android.common.various.seconds
-
-data class WidgetCrop(val crop: SettingsWidgetCrop, val sceneWidget: SettingsSceneWidget)
 
 private fun createStyleSheetSource(styleSheet: String): String? {
     if (styleSheet.isEmpty()) {
@@ -57,7 +55,41 @@ private fun createStyleSheetSource(styleSheet: String): String? {
         """.trimIndent()
 }
 
-private fun viewportScript(width: Int): String {
+fun browserWebViewSize(layout: SettingsWidgetLayout, canvasSize: CGSize): CGSize {
+    return CGSize(
+        width = Math.round(toPixels(layout.width, canvasSize.width)).toDouble(),
+        height = Math.round(toPixels(layout.height, canvasSize.height)).toDouble(),
+    )
+}
+
+fun browserUnscaledLayout(
+    layout: SettingsWidgetLayout,
+    size: CGSize,
+    canvasSize: CGSize,
+): SettingsWidgetLayout {
+    return layout.copy(
+        size = 100 * maxOf(
+            layout.crop.width * size.width / canvasSize.width,
+            layout.crop.height * size.height / canvasSize.height,
+        )
+    )
+}
+
+fun browserMatchSceneSizeLayout(
+    layout: SettingsWidgetLayout,
+    size: CGSize,
+    canvasSize: CGSize,
+): SettingsWidgetLayout {
+    val shape = WidgetShape(contentRegion = CGRect(origin = CGPoint.zero, size = size))
+    shape.crop(layout.crop, false)
+    val scale = shape.placement(layout = layout, streamSize = canvasSize).scale
+    return layout.copy(
+        width = (100 * size.width * scale / canvasSize.width).clamped(to = widgetLayoutWidthAndHeightRange),
+        height = (100 * size.height * scale / canvasSize.height).clamped(to = widgetLayoutWidthAndHeightRange),
+    )
+}
+
+private fun viewportScript(width: String): String {
     return """
         (() => {
             const meta = document.createElement('meta');
@@ -88,14 +120,18 @@ class BrowserEffect(
     url: java.net.URI,
     styleSheet: String,
     widget: SettingsWidgetBrowser,
+    filesDirectory: java.io.File,
     moblinAccess: Boolean,
     proxyServer: java.net.InetSocketAddress?,
 ) : VideoEffect(), BrowserEffectServerDelegate {
     val webView: WKWebView
     private var snapshot: EffectImageCgImage? = null
     private val snapshotQueue = ArrayDeque<EffectImageCgImage>()
-    val width: Double
-    val height: Double
+    var width: Double
+        private set
+    var height: Double
+        private set
+    private val matchSceneSize: Boolean
     private var request: URLRequest?
     var isLoaded: Boolean = false
         private set
@@ -108,7 +144,6 @@ class BrowserEffect(
     private var nextSnapshotTime: ContinuousClock.Instant = ContinuousClock.now
     private val scale: Double
     private var sceneWidget: SettingsSceneWidget? = null
-    private var crops: List<WidgetCrop> = emptyList()
     private val server: BrowserEffectServer
     private val speechToText: Boolean
     private var stopped = false
@@ -135,19 +170,24 @@ class BrowserEffect(
         speechToText = widget.speechToText
         width = widget.width.toDouble()
         height = widget.height.toDouble()
+        matchSceneSize = widget.matchSceneSize
         snapshotConfiguration = WKSnapshotConfiguration()
         snapshotConfiguration.snapshotWidth = width / scale
         val configuration = WKWebViewConfiguration()
         configuration.allowsInlineMediaPlayback = true
         configuration.allowsPictureInPictureMediaPlayback = false
         configuration.mediaTypesRequiringUserActionForPlayback = emptySet()
+        configuration.setURLSchemeHandler(
+            BrowserEffectFilesSchemeHandler(directory = filesDirectory),
+            forURLScheme = browserFilesScheme,
+        )
         val source = createStyleSheetSource(styleSheet)
         if (source != null) {
             addScript(configuration, source, WKUserScriptInjectionTime.atDocumentEnd)
         }
         configuration.userContentController.addUserScript(
             WKUserScript(
-                source = viewportScript(widget.width),
+                source = viewportScript(if (widget.matchSceneSize) "device-width" else widget.width.toString()),
                 injectionTime = WKUserScriptInjectionTime.atDocumentStart,
                 forMainFrameOnly = true,
             )
@@ -215,11 +255,19 @@ class BrowserEffect(
         load()
     }
 
-    fun setSceneWidget(sceneWidget: SettingsSceneWidget?, crops: List<WidgetCrop>) {
+    fun setSceneWidget(sceneWidget: SettingsSceneWidget?, canvasSize: CGSize = CGSize.zero) {
+        if (matchSceneSize && sceneWidget != null) {
+            val size = browserWebViewSize(sceneWidget.layout, canvasSize)
+            sceneWidget.layout = browserUnscaledLayout(sceneWidget.layout, size, canvasSize)
+            width = size.width
+            height = size.height
+            webView.frame = webView.frame.copy(width = size.width, height = size.height)
+            snapshotConfiguration.snapshotWidth = width / scale
+        }
         layout.value = sceneWidget?.layout
         stopTakeSnapshots()
-        if (sceneWidget != null || crops.isNotEmpty()) {
-            setSceneWidgetEnabled(sceneWidget = sceneWidget, crops = crops)
+        if (sceneWidget != null) {
+            setSceneWidgetEnabled(sceneWidget = sceneWidget)
         } else if (isLoaded) {
             setSceneWidgetDisabled()
         }
@@ -240,23 +288,6 @@ class BrowserEffect(
             image = applyEffectsResizeMirrorMove(snapshot, sceneWidget, false, image.extent, info)
                 .composited(over = image)
         }
-        for (crop in crops) {
-            val y = snapshot.extent.height.toInt() - crop.crop.y - crop.crop.height
-            image = snapshot
-                .cropped(
-                    to = CGRect(
-                        x = crop.crop.x,
-                        y = y,
-                        width = crop.crop.width,
-                        height = crop.crop.height,
-                    )
-                )
-                .translated(x = -crop.crop.x.toDouble(), y = y.toDouble())
-                .resizeMirror(crop.sceneWidget.layout, image.extent.size, false)
-                .move(crop.sceneWidget.layout, image.extent.size)
-                .cropped(to = image.extent)
-                .composited(over = image)
-        }
         return image
     }
 
@@ -271,20 +302,6 @@ class BrowserEffect(
                 false,
                 image,
                 info,
-            )
-        }
-        for (crop in crops) {
-            val contentRegion = CGRect(
-                x = crop.crop.x,
-                y = crop.crop.y,
-                width = crop.crop.width,
-                height = crop.crop.height,
-            )
-            image = snapshot.resizeMirrorMoveComposited(
-                crop.sceneWidget.layout,
-                false,
-                image,
-                WidgetShape(contentRegion = contentRegion),
             )
         }
         return image
@@ -316,10 +333,9 @@ class BrowserEffect(
         snapshotQueue.clear()
     }
 
-    private fun setSceneWidgetEnabled(sceneWidget: SettingsSceneWidget?, crops: List<WidgetCrop>) {
+    private fun setSceneWidgetEnabled(sceneWidget: SettingsSceneWidget) {
         processorPipelineQueue.launch {
             this@BrowserEffect.sceneWidget = sceneWidget
-            this@BrowserEffect.crops = crops
         }
         if (!isLoaded) {
             load()
