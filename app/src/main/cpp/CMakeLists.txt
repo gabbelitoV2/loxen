@@ -29,6 +29,29 @@ set(ENABLE_ENCRYPTION ON CACHE BOOL "" FORCE)
 add_subdirectory(srt EXCLUDE_FROM_ALL)
 target_compile_definitions(srt_virtual PRIVATE MBEDTLS_USER_CONFIG_FILE="${MBEDTLS_USER_CONFIG_FILE}")
 
+file(GLOB MOBLIN_SRT_JNI ${CMAKE_CURRENT_SOURCE_DIR}/jni/*.cpp)
+if(MOBLIN_SRT_JNI)
+    add_library(moblin_srt SHARED ${MOBLIN_SRT_JNI})
+    target_compile_definitions(moblin_srt PRIVATE ENABLE_MAXREXMITBW=1)
+    target_include_directories(moblin_srt PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/srt/srtcore
+        ${CMAKE_CURRENT_BINARY_DIR}/srt)
+    target_link_libraries(moblin_srt srt_static mbedtls mbedx509 mbedcrypto)
+    if(ANDROID)
+        target_link_libraries(moblin_srt log)
+    else()
+        find_package(JNI REQUIRED)
+        target_compile_options(moblin_srt PRIVATE -fpermissive -w)
+        target_include_directories(moblin_srt PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../test/cpp/include
+            ${JNI_INCLUDE_DIRS})
+    endif()
+endif()
+
+if(NOT ANDROID)
+    return()
+endif()
+
 set(LIBSRTP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/libdatachannel/deps/libsrtp)
 set(LIBSRTP_PATCH ${CMAKE_CURRENT_SOURCE_DIR}/patches/libsrtp.patch)
 if(NOT EXISTS ${LIBSRTP_DIR}/srtp/srtp.c)
@@ -67,16 +90,6 @@ set(LIBSRTP_TEST_APPS OFF CACHE BOOL "" FORCE)
 add_subdirectory(libdatachannel EXCLUDE_FROM_ALL)
 
 include(cmake/librist.cmake)
-
-file(GLOB MOBLIN_SRT_JNI ${CMAKE_CURRENT_SOURCE_DIR}/jni/*.cpp)
-if(MOBLIN_SRT_JNI)
-    add_library(moblin_srt SHARED ${MOBLIN_SRT_JNI})
-    target_compile_definitions(moblin_srt PRIVATE ENABLE_MAXREXMITBW=1)
-    target_include_directories(moblin_srt PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/srt/srtcore
-        ${CMAKE_CURRENT_BINARY_DIR}/srt)
-    target_link_libraries(moblin_srt srt_static mbedtls mbedx509 mbedcrypto log)
-endif()
 
 file(GLOB MOBLIN_DATACHANNEL_JNI ${CMAKE_CURRENT_SOURCE_DIR}/jni/datachannel/*.cpp)
 if(MOBLIN_DATACHANNEL_JNI)

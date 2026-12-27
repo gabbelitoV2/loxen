@@ -103,6 +103,7 @@ object PipelineThread {
         val result = AtomicReference<Result<T>?>(null)
         val posted = handler.post {
             result.set(runCatching(block))
+            PixelBufferTurn.end()
             latch.countDown()
         }
         if (!posted) {

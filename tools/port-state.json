@@ -20277,5 +20277,31 @@
     "seconds": 0.2,
     "ported_at": "2026-12-26T23:49:38+00:00",
     "reused": true
+  },
+  "MoblinTests/Moblin/Media/Srtla/SrtlaServerSuite.swift": {
+    "status": "ok",
+    "sha256": "b1bab167ce1b01c81ce7242ab274ef36b59c7ec2b0d9d04e62e8e7681089f338",
+    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "mode": "full",
+    "tier": "test",
+    "kotlin_path": "app/src/test/java/com/moblin/android/media/srtla/SrtlaServerSuite.kt",
+    "notes": [
+      "libsrt calls go through SrtNative; SRTSOCKET is Int and SRT_ERROR/SRTS_CONNECTED come from SrtNative.",
+      "srt_getsockstate is not in the SrtNative shim, so it is reproduced with the declared srt_getsockflag(SRTO_STATE) overload, which is exactly how libsrt implements it.",
+      "sockaddr_in construction collapses to SrtNative.sockaddrIn(\"127.0.0.1\", port) plus srt_connect(socket, addr, addr.size).",
+      "Required port optionals (stream.srtPort) are force-unwrapped with !! as in Swift.",
+      "Delegate records UUIDs in Atomic<List<UUID>> by reassigning the MutableRef value instead of appending in place.",
+      "waitUntil takes kotlin.time.Duration, so timeouts are written as 10.seconds.",
+      "try #require(socket) becomes val clientSocket = assertNotNull(socket).",
+      "colorRange uses SettingsStreamColorRange.limited for Swift .limited."
+    ],
+    "unsupported": [],
+    "model": "deepseek-flash",
+    "backend": "api",
+    "tokens_in": 35890,
+    "tokens_out": 8271,
+    "seconds": 0.0,
+    "ported_at": "2026-12-27T05:55:03+00:00",
+    "reused": true
   }
 }

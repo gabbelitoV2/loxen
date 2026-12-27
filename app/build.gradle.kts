@@ -149,6 +149,28 @@ tasks.withType<Test>().configureEach {
     timeout.set(Duration.ofMinutes(20))
 }
 
+if (System.getProperty("os.name") == "Linux") {
+    val hostNativeDirectory = layout.buildDirectory.dir("host-native").get().asFile.path
+    val configureHostNative = tasks.register<Exec>("configureHostNative") {
+        environment("JAVA_HOME", System.getProperty("java.home"))
+        commandLine(
+            "cmake",
+            "-S", file("src/main/cpp").path,
+            "-B", hostNativeDirectory,
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+        )
+    }
+    val buildHostNative = tasks.register<Exec>("buildHostNative") {
+        dependsOn(configureHostNative)
+        commandLine("cmake", "--build", hostNativeDirectory, "--target", "moblin_srt", "--parallel", "4")
+    }
+    tasks.withType<Test>().configureEach {
+        dependsOn(buildHostNative)
+        systemProperty("java.library.path", hostNativeDirectory)
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
