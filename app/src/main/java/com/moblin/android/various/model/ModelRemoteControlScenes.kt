@@ -152,13 +152,13 @@ fun Model.remoteControlUpdateWidget(widget: SettingsWidget, secrets: Boolean): B
     return true
 }
 
-fun Model.remoteControlPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean {
+fun Model.remoteControlPatchWidget(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
     val widget = database.findWidget(id) ?: return false
     val patched = remoteControlPatched(widget, patch) ?: return false
     if (patched.id != id) {
         return false
     }
-    return remoteControlUpdateWidget(widget = patched, secrets = true)
+    return remoteControlUpdateWidget(widget = patched, secrets = secrets)
 }
 
 fun Model.remoteControlDeleteWidget(id: UUID): Boolean {

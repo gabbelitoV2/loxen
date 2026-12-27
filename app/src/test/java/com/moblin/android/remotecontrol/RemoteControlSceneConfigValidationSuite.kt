@@ -235,12 +235,6 @@ class RemoteControlSceneConfigValidationSuite {
             WidgetCase("Empty text", SettingsWidgetType.text) { _, widget ->
                 widget.text.formatString = ""
             },
-            WidgetCase("Empty browser URL", SettingsWidgetType.browser) { _, widget ->
-                widget.browser.url = ""
-            },
-            WidgetCase("Blank browser URL", SettingsWidgetType.browser) { _, widget ->
-                widget.browser.url = " "
-            },
             WidgetCase("Invalid browser URL", SettingsWidgetType.browser) { _, widget ->
                 widget.browser.url = "no url"
             },
@@ -280,6 +274,12 @@ class RemoteControlSceneConfigValidationSuite {
     fun createIsAccepted() {
         val testCases = listOf(
             WidgetCase("Default padel players", SettingsWidgetType.scoreboard),
+            WidgetCase("Empty browser URL", SettingsWidgetType.browser) { _, widget ->
+                widget.browser.url = ""
+            },
+            WidgetCase("Blank browser URL", SettingsWidgetType.browser) { _, widget ->
+                widget.browser.url = " "
+            },
             WidgetCase("Browser files without URL", SettingsWidgetType.browser) { _, widget ->
                 widget.browser.source = SettingsWidgetBrowserSource.files
                 widget.browser.url = ""

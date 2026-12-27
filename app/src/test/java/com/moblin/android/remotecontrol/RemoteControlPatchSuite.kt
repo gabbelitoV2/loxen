@@ -18,6 +18,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlin.test.fail
 import kotlinx.serialization.serializer
 import org.junit.Test
@@ -66,6 +67,14 @@ class RemoteControlPatchSuite {
             MergeCase("member the value does not have", """{"a":1}""", """{"b":{"c":2}}""", """{"a":1,"b":{"c":2}}"""),
             MergeCase("null member gets a value", """{"a":null}""", """{"a":{"b":1}}""", """{"a":{"b":1}}"""),
             MergeCase("null member stays null", """{"a":null}""", """{"a":null}""", """{"a":null}"""),
+            MergeCase("number is cleared", """{"a":1,"b":2}""", """{"a":null}""", """{"a":null,"b":2}"""),
+            MergeCase("object is cleared", """{"a":{"b":1}}""", """{"a":null}""", """{"a":null}"""),
+            MergeCase(
+                "array element member is cleared",
+                """{"a":[{"id":"1","b":1,"c":2}]}""",
+                """{"a":[{"id":"1","b":null}]}""",
+                """{"a":[{"id":"1","b":null,"c":2}]}""",
+            ),
             MergeCase("array of numbers is replaced", """{"a":[1,2,3]}""", """{"a":[4]}""", """{"a":[4]}"""),
             MergeCase(
                 "array of objects without id is replaced",
@@ -127,8 +136,6 @@ class RemoteControlPatchSuite {
             RejectedMergeCase("number for an object", """{"a":{"b":1}}""", """{"a":1}"""),
             RejectedMergeCase("object for an array", """{"a":[1]}""", """{"a":{"b":1}}"""),
             RejectedMergeCase("nested string for a number", """{"a":{"b":1}}""", """{"a":{"b":"big"}}"""),
-            RejectedMergeCase("null for a number", """{"a":1}""", """{"a":null}"""),
-            RejectedMergeCase("null for an object", """{"a":{"b":1}}""", """{"a":null}"""),
             RejectedMergeCase("array instead of an object", """{"a":1}""", "[1]"),
             RejectedMergeCase(
                 "array element without id",
@@ -208,7 +215,10 @@ class RemoteControlPatchSuite {
             WidgetCase("fraction for an integer", """{"text":{"fontSize":40.5}}"""),
             WidgetCase("unknown type", """{"type":"Hologram"}"""),
             WidgetCase("member of another widget type", """{"browser":{"url":"https://example.com"}}"""),
-            WidgetCase("null", """{"name":null}"""),
+            WidgetCase("null for a string", """{"name":null}"""),
+            WidgetCase("null for a number", """{"text":{"fontSize":null}}"""),
+            WidgetCase("null for an object", """{"text":null}"""),
+            WidgetCase("null for an array", """{"effects":null}"""),
             WidgetCase("not an object", """"Other""""),
         )
         for (widgetCase in cases) {
@@ -219,12 +229,13 @@ class RemoteControlPatchSuite {
     @Test
     fun patchWidgetRequestDecodes() {
         val request = RemoteControlRequest.fromJson(
-            """{"patchWidget":{"id":"${widgetId}","patch":{"text":{"fontSize":40}}}}""",
+            """{"patchWidget":{"id":"${widgetId}","patch":{"text":{"fontSize":40}},"secrets":false}}""",
         )
         when (request) {
             is RemoteControlRequest.PatchWidget -> {
                 assertEquals(widgetId, request.id.uuidString)
                 assertEquals(json("""{"text":{"fontSize":40}}"""), request.patch)
+                assertFalse(request.secrets)
             }
             else -> fail("Not patchWidget")
         }
@@ -288,12 +299,13 @@ class RemoteControlPatchSuite {
     @Test
     fun patchStreamRequestDecodes() {
         val request = RemoteControlRequest.fromJson(
-            """{"patchStream":{"id":"${widgetId}","patch":{"name":"Other"}}}""",
+            """{"patchStream":{"id":"${widgetId}","patch":{"name":"Other"},"secrets":true}}""",
         )
         when (request) {
             is RemoteControlRequest.PatchStream -> {
                 assertEquals(widgetId, request.id.uuidString)
                 assertEquals(json("""{"name":"Other"}"""), request.patch)
+                assertTrue(request.secrets)
             }
             else -> fail("Not patchStream")
         }
@@ -323,11 +335,12 @@ class RemoteControlPatchSuite {
     @Test
     fun patchChatRequestDecodes() {
         val request = RemoteControlRequest.fromJson(
-            """{"patchChat":{"patch":{"name":"Other"}}}""",
+            """{"patchChat":{"patch":{"name":"Other"},"secrets":false}}""",
         )
         when (request) {
             is RemoteControlRequest.PatchChat -> {
                 assertEquals(json("""{"name":"Other"}"""), request.patch)
+                assertFalse(request.secrets)
             }
             else -> fail("Not patchChat")
         }
@@ -355,6 +368,30 @@ class RemoteControlPatchSuite {
         assertEquals(listOf(first.id, second.id), patched.actions.map { it.id })
         assertEquals(10.0, patched.actions[1].delay)
         assertEquals("Hi", patched.actions[1].chatMessage)
+    }
+
+    @Test
+    fun macroActionOptionalMemberIsCleared() {
+        val macro = SettingsMacrosMacro()
+        val action = SettingsMacrosAction()
+        action.function = SettingsMacrosActionFunction.DELAY
+        action.sceneId = UUID.randomUUID()
+        action.chatMessage = "Hi"
+        macro.actions = mutableListOf(action)
+        val patch = """{"actions":[{"id":"${action.id.uuidString}","sceneId":null}]}"""
+        val patched = assertNotNull(remoteControlPatched(macro, json(patch)))
+        assertNull(patched.actions[0].sceneId)
+        assertEquals(SettingsMacrosActionFunction.DELAY, patched.actions[0].function)
+        assertEquals("Hi", patched.actions[0].chatMessage)
+    }
+
+    @Test
+    fun chatOptionalMemberIsCleared() {
+        val chat = SettingsChat()
+        chat.textToSpeechDefaultLanguage = "en"
+        val patch = """{"textToSpeechDefaultLanguage":null}"""
+        val patched = assertNotNull(remoteControlPatched(chat, json(patch)))
+        assertNull(patched.textToSpeechDefaultLanguage)
     }
 
     @Test

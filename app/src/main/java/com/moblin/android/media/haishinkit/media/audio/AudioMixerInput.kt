@@ -20,8 +20,8 @@ import kotlin.math.max
 import kotlin.math.min
 
 private const val maximumFrames = 16384
-private const val ringFrames = 1 shl 19
-private const val ringMask: Long = (1L shl 19) - 1L
+private const val ringFrames = 1 shl 18
+private const val ringMask: Long = (1L shl 18) - 1L
 private const val TAG = "AudioMixerInput"
 
 private fun Double.audioMixerRounded(): Double =
@@ -84,7 +84,7 @@ class AudioMixerInput(isBuiltin: Boolean, sampleRate: Double) {
     }
 
     fun startMeasuringLatency() {
-        if (isMeasuringLatency) {
+        if (!isBuiltin || isMeasuringLatency) {
             return
         }
         isMeasuringLatency = true

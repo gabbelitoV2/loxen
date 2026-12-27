@@ -322,7 +322,12 @@ class RistStream(
         if (!bonding) {
             return
         }
-        val interfaces = path.uniqueAvailableInterfaces()
+        val interfaceTypes = listOf(
+            NWInterface.InterfaceType.cellular,
+            NWInterface.InterfaceType.wifi,
+            NWInterface.InterfaceType.wiredEthernet,
+        )
+        val interfaces = path.uniqueAvailableInterfaces().filter { interfaceTypes.contains(it.type) }
         val removedInterfaceNames = mutableListOf<String>()
         for (peer in peers) {
             if (peer.relayEndpoint != null) {

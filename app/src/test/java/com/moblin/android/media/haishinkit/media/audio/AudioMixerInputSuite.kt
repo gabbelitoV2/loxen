@@ -253,9 +253,9 @@ class AudioMixerInputSuite {
         input.read(0, (1L shl 20) - 4L, 8, wrapped)
         input.read(0, input.oldestIndex - 4L, 8, oldest)
         assertEquals(startIndex + 600L * 1024, input.writeIndex)
-        assertEquals(startIndex + 600L * 1024 - (1L shl 19), input.oldestIndex)
+        assertEquals(startIndex + 600L * 1024 - (1L shl 18), input.oldestIndex)
         assertEquals(createNoise(0, 568_572 until 568_580), wrapped.toList())
-        assertEquals(listOf(0f, 0f, 0f, 0f) + createNoise(0, 90112 until 90116), oldest.toList())
+        assertEquals(listOf(0f, 0f, 0f, 0f) + createNoise(0, 352_256 until 352_260), oldest.toList())
     }
 
     @Test

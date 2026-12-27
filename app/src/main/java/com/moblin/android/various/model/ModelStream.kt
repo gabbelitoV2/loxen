@@ -306,6 +306,9 @@ fun Model.startStream(delayed: Boolean = false) {
     }
     macrosEventOccurred(MacroEvent(event = SettingsMacrosEvent.GO_LIVE))
     setIsLive(value = true)
+    if (database.moblinCloud.enabled && database.moblinCloud.addPlaceWhenGoingLive) {
+        moblinCloudCheckIn()
+    }
     streaming = true
     streamTotalBytes = 0L
     updateScreenAutoOff()
@@ -1052,6 +1055,7 @@ fun Model.toggleStream() {
 
 fun Model.setIsLive(value: Boolean) {
     isLive.value = value
+    moblinCloudSendLive()
     updateLiveActivity()
     updateMacStatusItem()
     updatePictureInPicture()

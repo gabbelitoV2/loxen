@@ -39,10 +39,7 @@ import com.moblin.android.various.model.browserWidgetMatchSceneSizeChanged
 
 private fun submitUrl(model: Model, browser: SettingsWidgetBrowser, value: String) {
     val trimmed = value.trim()
-    if (trimmed.isEmpty()) {
-        return
-    }
-    if (runCatching { java.net.URI(trimmed) }.isFailure) {
+    if (trimmed.isNotEmpty() && runCatching { java.net.URI(trimmed) }.isFailure) {
         return
     }
     browser.url = trimmed

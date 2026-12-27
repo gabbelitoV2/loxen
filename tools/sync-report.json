@@ -1,9 +1,101 @@
 {
-  "upstream": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+  "upstream": "079e7831716a6b70f8767e81888f9c5947bec123",
   "sync_error": null,
   "build": [],
   "pbswift": null,
-  "held_back": [],
+  "held_back": [
+    {
+      "swift": "Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioMixer.kt",
+      "reason": "dependency",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioUnit.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "206: Unresolved reference 'AudioMixerDelegate'.",
+        "506: Unresolved reference 'delegate'.",
+        "516: Unresolved reference 'setManualOutput'.",
+        "681: No value passed for parameter 'cameraId'.",
+        "707: 'audioMixerGetBufferedSampleBuffer' overrides nothing.",
+        "708: Unresolved reference 'getNextSampleBuffer'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Media/HaishinKit/Media/Audio/BufferedAudio.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/audio/BufferedAudio.kt",
+      "reason": "dependency",
+      "ported_from": "c861d40e79a6198cbded1604ce80c3de3707b035",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerSuite.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "862: Null cannot be a value of a non-null type 'Function0<Long>'.",
+        "862: Too many arguments for 'fun measureLatency(now: () -> Long): Unit'.",
+        "884: Null cannot be a value of a non-null type 'Function0<Long>'.",
+        "884: Too many arguments for 'fun measureLatency(now: () -> Long): Unit'.",
+        "903: Null cannot be a value of a non-null type 'Function0<Long>'.",
+        "903: Too many arguments for 'fun measureLatency(now: () -> Long): Unit'.",
+        "915: Null cannot be a value of a non-null type 'Function0<Long>'.",
+        "915: Too many arguments for 'fun measureLatency(now: () -> Long): Unit'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/BufferedAudioSuite.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/media/haishinkit/media/audio/BufferedAudioSuite.kt",
+      "reason": "compile",
+      "ported_from": "c861d40e79a6198cbded1604ce80c3de3707b035",
+      "errors": [
+        "174: No parameter with name 'before' found.",
+        "174: No value passed for parameter 'presentationTimeStamp'.",
+        "182: No parameter with name 'before' found.",
+        "182: No value passed for parameter 'presentationTimeStamp'.",
+        "185: No parameter with name 'before' found.",
+        "185: No value passed for parameter 'presentationTimeStamp'.",
+        "192: Unresolved reference 'zip'.",
+        "192: Cannot infer type for this parameter. Specify it explicitly.",
+        "192: Function 'component1()' is ambiguous for this expression:",
+        "192: Function 'component2()' is ambiguous for this expression:",
+        "192: Unresolved reference 'data'.",
+        "192: Unresolved reference 'data'.",
+        "200: No parameter with name 'before' found.",
+        "200: No value passed for parameter 'presentationTimeStamp'.",
+        "203: No parameter with name 'before' found.",
+        "203: No value passed for parameter 'presentationTimeStamp'.",
+        "207: No parameter with name 'before' found.",
+        "207: No value passed for parameter 'presentationTimeStamp'.",
+        "209: No parameter with name 'before' found.",
+        "209: No value passed for parameter 'presentationTimeStamp'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "40: Unresolved reference 'CLLocation'.",
+        "394: Unresolved reference 'CLLocation'.",
+        "411: Unresolved reference 'CLLocation'.",
+        "433: Unresolved reference 'CLLocation'.",
+        "441: Unresolved reference 'CLLocation'."
+      ],
+      "hooks": []
+    }
+  ],
   "port_failures": [],
   "hooks": [],
   "hand_ported": [],

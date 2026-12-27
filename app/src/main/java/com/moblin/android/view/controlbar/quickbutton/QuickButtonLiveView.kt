@@ -21,6 +21,7 @@ import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsDebug
 import com.moblin.android.various.settings.SettingsMoblinCloud
 import com.moblin.android.various.settings.SettingsStream
+import com.moblin.android.view.settings.moblincloud.MoblinCloudSettingsView
 import com.moblin.android.view.settings.streams.stream.DiscordLogoAndNameView
 import com.moblin.android.view.settings.streams.stream.KickLogoAndNameView
 import com.moblin.android.view.settings.streams.stream.SoopLogoAndNameView
@@ -141,6 +142,7 @@ private fun GoLiveNotificationView(
 @Composable
 private fun ShortcutView(
     model: Model = LocalModel.current,
+    database: Database,
     stream: SettingsStream,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
@@ -152,6 +154,18 @@ private fun ShortcutView(
             },
             label = {
                 Label("Go live notification", systemImage = "dot.radiowaves.left.and.right")
+            },
+        )
+        NavigationLink(
+            destination = {
+                MoblinCloudSettingsView(
+                    model = model,
+                    database = database,
+                    moblinCloud = database.moblinCloud
+                )
+            },
+            label = {
+                Label("Moblin Cloud", systemImage = "cloud")
             },
         )
     }
@@ -274,6 +288,7 @@ fun QuickButtonLiveView(
             MoblinCloudView(model = model, moblinCloud = database.moblinCloud)
             ShortcutView(
                 model = model,
+                database = database,
                 stream = stream,
                 onNavigate = onNavigate,
             )

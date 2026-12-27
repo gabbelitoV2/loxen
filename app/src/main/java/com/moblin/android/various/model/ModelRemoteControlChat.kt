@@ -63,9 +63,9 @@ fun Model.remoteControlGetChat(secrets: Boolean): SettingsChat? {
     return copy
 }
 
-fun Model.remoteControlPatchChat(patch: RemoteControlJsonValue): Boolean {
+fun Model.remoteControlPatchChat(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
     val patched = remoteControlPatched(database.chat, patch) ?: return false
-    return remoteControlUpdateChat(chat = patched, secrets = true)
+    return remoteControlUpdateChat(chat = patched, secrets = secrets)
 }
 
 fun Model.remoteControlUpdateChat(chat: SettingsChat, secrets: Boolean): Boolean {

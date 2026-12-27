@@ -20,6 +20,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -42,6 +43,7 @@ import com.moblin.android.platform.SystemImage
 import com.moblin.android.platform.mapkit.Map
 import com.moblin.android.platform.mapkit.MapCameraPosition
 import com.moblin.android.platform.swiftui.AssetImage
+import com.moblin.android.platform.swiftui.Button
 import com.moblin.android.platform.swiftui.ForEach
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.FormRow
@@ -69,10 +71,14 @@ import com.moblin.android.view.utils.SwipeLeftToDeleteButtonView
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
 import com.moblin.android.view.utils.TextButtonView
 import com.moblin.android.various.model.Model
+import com.moblin.android.various.model.MoblinCloudCheckIn
 import com.moblin.android.various.model.MoblinCloudPlaces
 import com.moblin.android.various.model.*
+import com.moblin.android.various.settings.SettingsLocation
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDate
@@ -579,6 +585,181 @@ private fun PlaceRowView(
 }
 
 @Composable
+fun MoblinCloudPlaceLocationView(
+    model: Model = LocalModel.current,
+    location: SettingsLocation,
+    text: String,
+    ownSection: Boolean = false,
+) {
+    val enabled = location.enabled
+    var previousEnabled by remember { mutableStateOf(enabled) }
+    LaunchedEffect(enabled) {
+        if (enabled != previousEnabled) {
+            previousEnabled = enabled
+            model.reloadLocation()
+        }
+    }
+    if (!enabled) {
+        if (ownSection) {
+            Section {
+                MoblinCloudPlaceLocationRows(
+                    location = location,
+                    text = text,
+                )
+            }
+        } else {
+            MoblinCloudPlaceLocationRows(
+                location = location,
+                text = text,
+            )
+        }
+    }
+}
+
+@Composable
+private fun MoblinCloudPlaceLocationRows(
+    location: SettingsLocation,
+    text: String,
+) {
+    Text(localized(text))
+    Toggle(title = "Location", isOn = location.enabled) {
+        location.enabled = it
+    }
+}
+
+private data class PlaceCheckInSituation(
+    val locationEnabled: Boolean,
+    val current: RemoteControlPlace?,
+)
+
+@Composable
+private fun PlaceCheckInView(
+    model: Model = LocalModel.current,
+    places: MoblinCloudPlaces,
+    location: SettingsLocation,
+    presentingCreate: MutableState<Boolean>,
+) {
+    val current by places.current.collectAsState()
+    val loading by places.loading.collectAsState()
+    var here by remember { mutableStateOf<Location?>(null) }
+    var plan by remember { mutableStateOf<MoblinCloudCheckIn?>(null) }
+    var plannedCurrent by remember { mutableStateOf<RemoteControlPlace?>(null) }
+    var sending by remember { mutableStateOf(false) }
+    val palette = formPalette()
+
+    fun help(): String {
+        if (here == null) {
+            return localized("Opens the form to pick the spot.")
+        }
+        return when (val p = plan) {
+            is MoblinCloudCheckIn.Create -> localized("Adds ${p.place.name}, dated today.")
+            is MoblinCloudCheckIn.Extend -> localized("Extends ${p.place.name} to today.")
+            is MoblinCloudCheckIn.Stay -> localized("Still in ${p.place.name}.")
+            null -> localized("Looking up where you are…")
+        }
+    }
+
+    fun isAvailable(): Boolean {
+        if (sending) {
+            return false
+        }
+        return when (plan) {
+            is MoblinCloudCheckIn.Create, is MoblinCloudCheckIn.Extend -> plannedCurrent == current
+            is MoblinCloudCheckIn.Stay -> false
+            null -> here == null
+        }
+    }
+
+    fun checkIn() {
+        val p = plan
+        if (p != null) {
+            sending = true
+            model.moblinCloudPerformCheckIn(plan = p) { ok ->
+                if (!ok || !places.loading.value) {
+                    sending = false
+                }
+            }
+        } else {
+            presentingCreate.value = true
+        }
+    }
+
+    fun isMoved(location: Location?): Boolean {
+        return location?.latitude != here?.latitude ||
+            location?.longitude != here?.longitude
+    }
+
+    suspend fun follow() {
+        here = null
+        plan = null
+        sending = false
+        while (true) {
+            val location = model.moblinCloudCheckInLocation()
+            if (isMoved(location)) {
+                here = location
+                plan = null
+                if (location != null) {
+                    val currentPlace = places.current.value
+                    val planned = model.moblinCloudPlanCheckIn(
+                        location = location,
+                        current = currentPlace,
+                    )
+                    if (!currentCoroutineContext().isActive) {
+                        return
+                    }
+                    plannedCurrent = currentPlace
+                    plan = planned
+                }
+            }
+            delay(5000)
+        }
+    }
+
+    var previousLoading by remember { mutableStateOf(loading) }
+    LaunchedEffect(loading) {
+        if (loading != previousLoading) {
+            previousLoading = loading
+            if (!loading) {
+                sending = false
+            }
+        }
+    }
+
+    val situation = PlaceCheckInSituation(
+        locationEnabled = location.enabled,
+        current = current,
+    )
+    LaunchedEffect(situation) {
+        follow()
+    }
+
+    Button(
+        action = { checkIn() },
+        enabled = isAvailable(),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("")
+            Spacer(Modifier.weight(1f))
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(localized("I'm here"))
+                Text(
+                    text = help(),
+                    style = formFootnoteStyle,
+                    color = palette.gray,
+                )
+            }
+            Spacer(Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
 private fun PlacesView(
     model: Model = LocalModel.current,
     places: MoblinCloudPlaces,
@@ -603,7 +784,19 @@ private fun PlacesView(
 
     Form {
         if (loaded) {
+            MoblinCloudPlaceLocationView(
+                model = model,
+                location = model.database.location,
+                text = "⚠️ Enable Location to add the place you are at.",
+                ownSection = true,
+            )
             Section {
+                PlaceCheckInView(
+                    model = model,
+                    places = places,
+                    location = model.database.location,
+                    presentingCreate = binding({ presentingCreate }, { presentingCreate = it }),
+                )
                 CreateButtonView {
                     presentingCreate = true
                 }
@@ -633,6 +826,12 @@ private fun PlacesView(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(localized("The published place you are at today is current, by its dates."))
+                        Text("")
+                        Text(
+                            localized(
+                                "I'm here publishes the place you are at, dated today, or keeps your current place when it is within 25 km.",
+                            ),
+                        )
                         Text("")
                         SwipeLeftToDeleteHelpView(kind = localized("a place"))
                         Text("")

@@ -805,6 +805,7 @@ class RemoteControlAssistant(
             is RemoteControlEvent.WheelOfLuck -> {}
             is RemoteControlEvent.Icon -> {}
             is RemoteControlEvent.MediaShare -> {}
+            is RemoteControlEvent.Live -> {}
             is RemoteControlEvent.Stats -> delegate?.remoteControlAssistantStats(data = data.data)
         }
     }

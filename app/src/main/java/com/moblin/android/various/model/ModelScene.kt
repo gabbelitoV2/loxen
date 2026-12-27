@@ -1250,9 +1250,8 @@ private fun Model.resetBrowserVideoEffects(widgets: List<SettingsWidget>) {
         if (widget.type != SettingsWidgetType.browser) {
             continue
         }
-        val request = widget.browser.getRequest() ?: continue
         val effect = BrowserEffect(
-            url = URI(request.url.toString()),
+            url = widget.browser.getRequest()?.let { URI(it.url.toString()) },
             styleSheet = widget.browser.styleSheet,
             widget = widget.browser,
             filesDirectory = browserStorage.makePath(id = widget.browser.id),

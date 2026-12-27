@@ -102,13 +102,13 @@ fun Model.remoteControlUpdateStream(stream: SettingsStream, secrets: Boolean): B
     return remoteControlApplyStreamUpdate(stream = oldStream, new = stream, creating = false)
 }
 
-fun Model.remoteControlPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean {
+fun Model.remoteControlPatchStream(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
     val stream = findStream(id = id) ?: return false
     val patched = remoteControlPatched(stream, patch) ?: return false
     if (patched.id != id) {
         return false
     }
-    return remoteControlUpdateStream(stream = patched, secrets = true)
+    return remoteControlUpdateStream(stream = patched, secrets = secrets)
 }
 
 fun Model.remoteControlDeleteStream(id: UUID): Boolean {

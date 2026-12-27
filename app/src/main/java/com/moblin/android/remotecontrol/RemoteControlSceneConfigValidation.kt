@@ -89,7 +89,7 @@ fun isValidRemoteControlWidgetUpdate(
     return when (widget.type) {
         SettingsWidgetType.text -> isValidTextUpdate(widget.text, new.text, creating, editableTextTimers)
         SettingsWidgetType.browser ->
-            isValidBrowserUpdate(widget.browser, new.browser, creating) &&
+            isValidBrowserUpdate(widget.browser, new.browser) &&
                 isValidEffectsUpdate(widget, new, database)
         SettingsWidgetType.map ->
             isValidChange(widget.map.size, new.map.size) { it in 500.0..10000.0 } &&
@@ -245,12 +245,8 @@ private fun isValidTextUpdate(
 private fun isValidBrowserUpdate(
     browser: SettingsWidgetBrowser,
     newBrowser: SettingsWidgetBrowser,
-    creating: Boolean,
 ): Boolean {
-    val url = newBrowser.url.trim()
-    return (!creating || newBrowser.source == SettingsWidgetBrowserSource.files ||
-        url.isNotEmpty() && isValidHttpUrl(url) == null) &&
-        isValidChange(browser.url, newBrowser.url) { isValidHttpUrl(it.trim()) == null } &&
+    return isValidChange(browser.url, newBrowser.url) { isValidHttpUrl(it.trim()) == null } &&
         isValidChange(browser.width, newBrowser.width) { it > 0 && it < 4000 } &&
         isValidChange(browser.height, newBrowser.height) { it > 0 && it < 4000 } &&
         isValidChange(browser.baseFps, newBrowser.baseFps) { it in 1.0..15.0 }

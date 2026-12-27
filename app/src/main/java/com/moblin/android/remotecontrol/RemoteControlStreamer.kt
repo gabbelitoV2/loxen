@@ -99,11 +99,11 @@ interface RemoteControlStreamerDelegate {
     fun remoteControlStreamerGetStream(id: UUID, secrets: Boolean): SettingsStream?
     fun remoteControlStreamerCreateStream(stream: SettingsStream, secrets: Boolean): Boolean
     fun remoteControlStreamerUpdateStream(stream: SettingsStream, secrets: Boolean): Boolean
-    fun remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean
+    fun remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean
     fun remoteControlStreamerDeleteStream(id: UUID): Boolean
     fun remoteControlStreamerGetChat(secrets: Boolean): SettingsChat?
     fun remoteControlStreamerUpdateChat(chat: SettingsChat, secrets: Boolean): Boolean
-    fun remoteControlStreamerPatchChat(patch: RemoteControlJsonValue): Boolean
+    fun remoteControlStreamerPatchChat(patch: RemoteControlJsonValue, secrets: Boolean): Boolean
     fun remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>?
     fun remoteControlStreamerCreateMacro(macro: SettingsMacrosMacro): Boolean
     fun remoteControlStreamerUpdateMacro(macro: SettingsMacrosMacro): Boolean
@@ -112,7 +112,7 @@ interface RemoteControlStreamerDelegate {
     fun remoteControlStreamerPatchMacro(id: UUID, patch: RemoteControlJsonValue): Boolean
     fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean
     fun remoteControlStreamerUpdateWidget(widget: SettingsWidget, secrets: Boolean): Boolean
-    fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean
+    fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean
     fun remoteControlStreamerDeleteWidget(id: UUID): Boolean
     fun remoteControlStreamerGetAlertsMediaGallery(): SettingsAlertsMediaGallery
     fun remoteControlStreamerGetVideoSources(): List<RemoteControlVideoSource>
@@ -254,6 +254,13 @@ class RemoteControlStreamer(
             return
         }
         send(RemoteControlMessageToAssistant.Event(RemoteControlEvent.MediaShare(state)))
+    }
+
+    fun sendLive(on: Boolean) {
+        if (!connected) {
+            return
+        }
+        send(RemoteControlMessageToAssistant.Event(RemoteControlEvent.Live(on)))
     }
 
     fun performRequest(
@@ -771,7 +778,7 @@ class RemoteControlStreamer(
                 )
             }
             is RemoteControlRequest.PatchWidget -> {
-                val ok = delegate.remoteControlStreamerPatchWidget(data.id, data.patch)
+                val ok = delegate.remoteControlStreamerPatchWidget(data.id, data.patch, data.secrets)
                 sendResultResponse(id, ok)
             }
             is RemoteControlRequest.DeleteWidget -> {
@@ -804,7 +811,7 @@ class RemoteControlStreamer(
                 )
             }
             is RemoteControlRequest.PatchStream -> {
-                val ok = delegate.remoteControlStreamerPatchStream(data.id, data.patch)
+                val ok = delegate.remoteControlStreamerPatchStream(data.id, data.patch, data.secrets)
                 sendResultResponse(id, ok)
             }
             is RemoteControlRequest.DeleteStream -> {
@@ -829,7 +836,8 @@ class RemoteControlStreamer(
                 sendResultResponse(id, ok)
             }
             is RemoteControlRequest.PatchChat -> {
-                sendResultResponse(id, delegate.remoteControlStreamerPatchChat(data.patch))
+                val ok = delegate.remoteControlStreamerPatchChat(data.patch, data.secrets)
+                sendResultResponse(id, ok)
             }
             is RemoteControlRequest.GetMacros -> {
                 val macros = delegate.remoteControlStreamerGetMacros()

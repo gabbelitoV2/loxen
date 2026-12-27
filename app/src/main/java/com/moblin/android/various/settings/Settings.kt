@@ -1640,6 +1640,7 @@ class SettingsMoblinCloud(
     alertsWidgetId: UUID? = null,
     mediaWidgetId: UUID? = null,
     url: String = moblinCloudApiUrl,
+    addPlaceWhenGoingLive: Boolean = false,
 ) {
     var enabled: Boolean by Published(enabled)
     var key: String by Published(key)
@@ -1647,6 +1648,7 @@ class SettingsMoblinCloud(
     var alertsWidgetId: UUID? by Published(alertsWidgetId)
     var mediaWidgetId: UUID? by Published(mediaWidgetId)
     var url: String by Published(url)
+    var addPlaceWhenGoingLive: Boolean by Published(addPlaceWhenGoingLive)
 
     fun encode(): JsonObject = encodeContainer {
         encode("enabled", enabled)
@@ -1655,6 +1657,7 @@ class SettingsMoblinCloud(
         encode("alertsWidgetId", alertsWidgetId)
         encode("mediaWidgetId", mediaWidgetId)
         encode("url", url)
+        encode("addPlaceWhenGoingLive", addPlaceWhenGoingLive)
     }
 
     companion object {
@@ -1666,6 +1669,7 @@ class SettingsMoblinCloud(
             moblinCloud.alertsWidgetId = container.decode<UUID?>("alertsWidgetId", null)
             moblinCloud.mediaWidgetId = container.decode<UUID?>("mediaWidgetId", null)
             moblinCloud.url = container.decode("url", moblinCloudApiUrl)
+            moblinCloud.addPlaceWhenGoingLive = container.decode("addPlaceWhenGoingLive", false)
             return moblinCloud
         }
     }

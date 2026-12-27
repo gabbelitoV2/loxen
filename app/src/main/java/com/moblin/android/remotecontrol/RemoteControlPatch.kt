@@ -53,6 +53,7 @@ fun remoteControlMergePatch(
         value is RemoteControlJsonValue.Array && patch is RemoteControlJsonValue.Array ->
             mergeArray(value.value, patch.value)
         value is RemoteControlJsonValue.Null ||
+            patch is RemoteControlJsonValue.Null ||
             (value is RemoteControlJsonValue.Bool && patch is RemoteControlJsonValue.Bool) ||
             (value is RemoteControlJsonValue.Number && patch is RemoteControlJsonValue.Number) ||
             (value is RemoteControlJsonValue.String && patch is RemoteControlJsonValue.String) ->

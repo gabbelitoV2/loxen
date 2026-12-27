@@ -43,7 +43,7 @@ fun WidgetWizardBrowserSettingsView(
     fun isValid(): Boolean {
         return when (browser.source) {
             SettingsWidgetBrowserSource.url ->
-                isValidHttpUrl(browser.url) == null && browser.url.isNotEmpty()
+                isValidHttpUrl(browser.url) == null
             SettingsWidgetBrowserSource.files -> browser.fileName.isNotEmpty()
         }
     }

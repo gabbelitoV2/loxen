@@ -117,7 +117,7 @@ class BrowserEffectMinimized {
 }
 
 class BrowserEffect(
-    url: java.net.URI,
+    url: java.net.URI?,
     styleSheet: String,
     widget: SettingsWidgetBrowser,
     filesDirectory: java.io.File,
@@ -156,7 +156,7 @@ class BrowserEffect(
 
     init {
         scale = screenScale().toDouble()
-        this.request = URLRequest(url = url)
+        this.request = url?.let { URLRequest(url = it) }
         baseFps = widget.baseFps.toDouble()
         fps = baseFps
         isLoaded = false

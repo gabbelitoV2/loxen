@@ -5479,22 +5479,22 @@
   },
   "Moblin/Media/HaishinKit/Rist/RistStream.swift": {
     "status": "ok",
-    "sha256": "c973ec8545c08fa7fa3a87748fdb7e86b511dfcf49e84ef4b491700369007ec2",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "64e9a8b294f485dd00fd70a56d78a6fea0021da9a8f87c09a280ce73c5dd3546",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/rist/RistStream.kt",
     "notes": [
-      "Only change: checkConnected() is now private, matching the Swift visibility change. All call sites are inside RistStream."
+      "Only the network path interface filtering changed; the rest of the Kotlin file is preserved byte-for-byte.",
+      "Android keeps its existing idempotent URL builders and explicit peer close handling."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 44663,
-    "tokens_out": 3858,
-    "seconds": 0.4,
-    "ported_at": "2026-12-26T23:48:47+00:00",
-    "reused": true
+    "tokens_in": 44872,
+    "tokens_out": 3984,
+    "seconds": 8.6,
+    "ported_at": "2026-12-27T19:13:51+00:00"
   },
   "Moblin/Media/Srtla/Client/RemoteConnection.swift": {
     "status": "ok",
@@ -5569,49 +5569,42 @@
   },
   "Moblin/RemoteControl/RemoteControlStreamer.swift": {
     "status": "ok",
-    "sha256": "2c286f31e5a74db4c0988c272fc0952d70acd44ad4938f044cd93c62c1bcacae",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "3153ea7f7d1f31ca357cf072681eebfbd6dea5b79f13e56956c6609ba84eccb0",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamer.kt",
     "notes": [
-      "Request/response correlation added with nextId, a pending requests map, a 10s main-thread timeout coroutine and failRequests() on disconnect.",
-      "Delegate callbacks for setStream/setScene/setMic/setBitratePreset/startMacro/stopMacro now return Boolean and are answered with sendResultResponse.",
-      "Delegate app attest callback and its handleHello call were removed; identify now sends only streamerId and hash.",
-      "New delegate methods for patchScene/patchStream/patchChat/patchWidget, chat and macros added, plus patchWidget/patchScene/patchStream/patchChat/patchMacro handling in handleRequest.",
-      "handleMessage now decodes RemoteControlMessageToStreamer.Response and dispatches to handleResponse.",
-      "New request cases (chat, macros, patches) are translated assuming the updated RemoteControlRequest/RemoteControlResponse sealed classes mirror the new Swift schema.",
-      "The streamer response error case is checked as RemoteControlStreamerResponse.Error with a message property, matching Swift .error(message:)."
+      "Added secrets parameter to delegate patch methods and their call sites.",
+      "Added sendLive(on) emitting RemoteControlEvent.Live.",
+      "PatchChat now sends result via sendResultResponse."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 73102,
-    "tokens_out": 22721,
-    "seconds": 0.5,
-    "ported_at": "2026-12-26T23:49:41+00:00",
-    "reused": true
+    "tokens_in": 71989,
+    "tokens_out": 8666,
+    "seconds": 17.8,
+    "ported_at": "2026-12-27T19:14:36+00:00"
   },
   "Moblin/RemoteControl/RemoteControlAssistant.swift": {
     "status": "ok",
-    "sha256": "ceceb9d11c7d6665e9d95bd3e928f731f93b28fef679c5472d0adb987bd65dcd",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "4a72536803dd2584fb581e63da62723afc4c268ee89984dade49889252dde6ce",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAssistant.kt",
     "notes": [
-      "handleStringMessage now handles a Request message from the streamer and replies with Response(unknownRequest).",
-      "The removal of the appAttest field on Identify needs no Kotlin change because the existing branch only reads parsed.authentication.",
-      "The removed commented-out logger line had no Kotlin counterpart."
+      "Only added the missing RemoteControlEvent.Live branch in handleEvent, matching the new Swift `.live` case.",
+      "Used `is RemoteControlEvent.Live -> {}` consistent with the surrounding sealed-class branches."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 78567,
-    "tokens_out": 10607,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:49:23+00:00",
-    "reused": true
+    "tokens_in": 78585,
+    "tokens_out": 10103,
+    "seconds": 19.4,
+    "ported_at": "2026-12-27T19:14:18+00:00"
   },
   "Moblin/RemoteControl/RemoteControlWeb.swift": {
     "status": "ok",
@@ -11555,28 +11548,23 @@
   },
   "Moblin/VideoEffects/Browser/BrowserEffect.swift": {
     "status": "ok",
-    "sha256": "8d5e658fac70adebd9194231b51f8c729549e0840334e583a0d8c199163a2c9b",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "11876f66de780e3498124a50c938c03de80b09b5cc18f022095e8c4f6c336a08",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffect.kt",
     "notes": [
-      "Removed WidgetCrop data class and the crops parameter/property; crop compositing loops dropped from execute and executeMetalPetal.",
-      "Added top-level browserWebViewSize, browserUnscaledLayout and browserMatchSceneSizeLayout; layout writes use SettingsWidgetLayout.copy.",
-      "viewportScript now takes a String width; matchSceneSize passes \"device-width\".",
-      "width/height are now private-set vars and BrowserEffect has a private matchSceneSize flag.",
-      "BrowserEffect constructor gained a filesDirectory parameter and registers BrowserEffectFilesSchemeHandler for browserFilesScheme.",
-      "setSceneWidget now takes canvasSize instead of crops and resizes the web view frame and snapshot width when matchSceneSize is on.",
-      "setSceneWidgetEnabled takes a non-null SettingsSceneWidget; unused crop-related imports removed."
+      "Constructor parameter `url` made nullable to match the Swift `request: URLRequest?` change; `request` is now built with `url?.let { URLRequest(url = it) }`.",
+      "Android keeps `url: java.net.URI` instead of `URLRequest` as the constructor parameter, as before.",
+      "Everything else is byte-identical to the previous Kotlin port."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 69595,
-    "tokens_out": 13290,
-    "seconds": 0.4,
-    "ported_at": "2026-12-26T23:49:24+00:00",
-    "reused": true
+    "tokens_in": 68597,
+    "tokens_out": 4209,
+    "seconds": 9.9,
+    "ported_at": "2026-12-27T19:14:16+00:00"
   },
   "Moblin/VideoEffects/DrawOnStreamEffect.swift": {
     "status": "ok",
@@ -14252,27 +14240,22 @@
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift": {
     "status": "ok",
-    "sha256": "a273371db972458ed6707de537e9b1bcd9373f7778c3583f1cb763231d8d1bef",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "bc2c154d4060f70f780f3ce843647190203409859d037f0aa2a1448e04a14447",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/browser/WidgetBrowserSettingsView.kt",
     "notes": [
-      "Added private helper matchSceneSizeChanged(model, widget) calling model.browserWidgetMatchSceneSizeChanged(widget = widget).",
-      "Source picker uses SettingsWidgetBrowserSource.entries with manual assignment in Picker.onChange, mirroring the existing SettingsWidgetBrowserMode pattern (.name/.toString()).",
-      "URL row now only shown when browser.source == SettingsWidgetBrowserSource.url; WidgetBrowserFilesPickerView (same package) shown when source == files.",
-      "Style sheet, Match size in scene toggle and Width/Height rows moved into their own Section with a footer; Width/Height are hidden when browser.matchSceneSize is true.",
-      "Added imports for Picker and SettingsWidgetBrowserSource.",
-      "Toggle onChange keeps the existing convention of assigning the property inside the lambda before calling the model."
+      "submitUrl now accepts an empty URL: only non-empty values are URI-validated before being stored.",
+      "No other part of the file changed."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 48963,
-    "tokens_out": 4610,
-    "seconds": 0.1,
-    "ported_at": "2026-12-26T23:49:26+00:00",
-    "reused": true
+    "tokens_in": 48810,
+    "tokens_out": 2436,
+    "seconds": 5.9,
+    "ported_at": "2026-12-27T19:14:12+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsTwitchSettingsView.swift": {
     "status": "ok",
@@ -14957,29 +14940,22 @@
   },
   "Moblin/RemoteControl/RemoteControl.swift": {
     "status": "ok",
-    "sha256": "9f1d2bfc6b0ebab550011d1d3ac926cffa9d45dc781faea45e650972f5f58bf6",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "b45b7c8bf7d4e757ee6d73cea095bc329cb9efa177bf17e974d687237cc5fd96",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControl.kt",
     "notes": [
-      "Added patchScene/patchWidget/patchStream/patchChat/patchMacro request cases, encoding and decoding patch via RemoteControlJsonValue.Serializer.",
-      "Added chat and macro request/response cases (GetChat, UpdateChat, GetMacros, CreateMacro, UpdateMacro, DeleteMacro, SetMacrosOrder) with String-keyed JSON matching Swift synthesized Codable.",
-      "Added RemoteControlStreamerRequest, RemoteControlStreamerResponse and RemoteControlPlace; the `public` field is backticked in Kotlin and serialized as key \"public\".",
-      "RemoteControlReaction gains clown, dragon, megaCook, swarmIt and maps them to SettingsReaction.CLOWN/DRAGON/MEGA_COOK/SWARM_IT.",
-      "Remote scene widget layout now carries optional cropX/cropY/cropWidth/cropHeight copied to/from SettingsWidgetLayoutCrop.",
-      "Browser widget conversion now rejects non-URL sources and carries matchSceneSize.",
-      "Removed RemoteControlAppAttest and the identify.appAttest field; added message-to-assistant request case.",
-      "RemoteControlEditorOptions gained djiDevices."
+      "Added secrets parameter to PatchWidget, PatchStream and PatchChat, including JSON encoding and decoding.",
+      "Added Live event to RemoteControlEvent with JSON encoding and parsing."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 104063,
-    "tokens_out": 48278,
-    "seconds": 0.6,
-    "ported_at": "2026-12-26T23:49:40+00:00",
-    "reused": true
+    "tokens_in": 106255,
+    "tokens_out": 32242,
+    "seconds": 60.0,
+    "ported_at": "2026-12-27T19:15:14+00:00"
   },
   "Moblin/View/Settings/MediaPlayer/MediaPlayersSettingsView.swift": {
     "status": "ok",
@@ -15045,77 +15021,63 @@
   },
   "Moblin/Various/Model/ModelRemoteControl.swift": {
     "status": "ok",
-    "sha256": "1009cf91aafdc49857db853499942231cd21e553ffd1224378d9e4b45cb7edfa",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "f1ff9375a3a00c0ee286c7332427705b356635a9da7cac83e2d14406bde543b0",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControl.kt",
     "notes": [
-      "Made isRemoteControlStreamerConfigured, remoteControlAssistantStartStats, remoteControlAssistantStopStats and isRemoteControlRelayConfigured file-private to match Swift.",
-      "Remote-control set operations now return Boolean and were updated in both Model extensions and streamer delegate adapters.",
-      "Added patch, chat and macro remote-control streamer methods and adapter overrides to match the new delegate surface.",
-      "Removed remoteControlStreamerAppAttest and its unused import.",
-      "remoteControlWebSetMic and remoteControlWebSetBitratePreset now call the direct setters.",
-      "Mic status text now uses mic.statusText(isMixing = database.debug.audioMixer.value), matching the existing Android SettingsDebug flow usage."
+      "Applied the Swift diff: remoteControlStreamerPatchStream, remoteControlStreamerPatchChat and remoteControlStreamerPatchWidget now take and forward secrets.",
+      "Updated the matching RemoteControlStreamerDelegateAdapter overrides to the new signatures enforced by RemoteControlStreamerDelegate."
     ],
-    "unsupported": [],
+    "unsupported": [
+      "TODO(\"map found song\") in remoteControlMusic Find handling"
+    ],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 104208,
-    "tokens_out": 42294,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:49:49+00:00",
-    "reused": true
+    "tokens_in": 103599,
+    "tokens_out": 22813,
+    "seconds": 45.9,
+    "ported_at": "2026-12-27T19:15:33+00:00"
   },
   "Moblin/Various/Model/ModelStream.swift": {
     "status": "ok",
-    "sha256": "51eed13c58a1a1da8b017877fdce796a1958414db4e26c5459da36f31bd457d6",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "062fa0f6f7fc7f218986c70e2ce6fd69c9a725653cda94d4411fe69692c07ab3",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelStream.kt",
     "notes": [
-      "Added doinkStream to CreateStreamWizard and passed srtlaImplementation to media.srtStartStream.",
-      "Added preview-stream 44.1 kHz mixer support warning using isPreviewStreamAudioMixerSampleRateSupported.",
-      "Added reloadAudio() and routed reloadStream() through it.",
-      "Made setIsPreviewStreaming, setStreamResolution and setStreamRateControl private.",
-      "Updated updateAudioGain to call updateAudioMixer when the audio mixer is enabled.",
-      "Added mediaOnAudioMixerStatus and mediaOnBufferedVideoSize callbacks, and notifies scene editor on buffered video removal/size."
+      "Applied only the two Swift diff changes: moblinCloudCheckIn() after setIsLive in startStream, and moblinCloudSendLive() at the start of setIsLive.",
+      "Everything else was kept byte-identical to the existing Kotlin translation."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 92122,
-    "tokens_out": 17926,
-    "seconds": 0.5,
-    "ported_at": "2026-12-26T23:49:44+00:00",
-    "reused": true
+    "tokens_in": 91529,
+    "tokens_out": 12462,
+    "seconds": 26.0,
+    "ported_at": "2026-12-27T19:14:47+00:00"
   },
   "Moblin/Various/Model/ModelScene.swift": {
     "status": "ok",
-    "sha256": "8dadddfee85d86a8735cb9016e6b6b1ae537d8da64b02dbd11230e83dd37362e",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "b4ff0cbe08a27ebbab25e50e59d2b8a92cb258ef7c48a93274c80d270155feb2",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelScene.kt",
     "notes": [
-      "Applied the Swift diff incrementally on top of the existing Kotlin translation; untouched lines kept byte-identical.",
-      "Visibility of getVideoSourceEffect/getVTuberEffect/getPngTuberEffect/getSnapshotEffect/getChatEffect/getChatEmoteComboEffect/getQrCodeEffect, getWidget*Effect, removeDeadWidgetsFromScenes and findEnabledSceneIndex narrowed to private.",
-      "Removed the glasses/sparkle/popeHat/chefHat/moustache/poop AlertsEffect factories and the old crop widget helpers (addSceneCropEffects, findWidgetCrops) since they no longer exist in Swift.",
-      "New functions added: hasFaceEffectsVideoSource, makeToastIfNoFaceEffectsVideoSource, makeFaceEffectsVideoSourceIds, widgetControlsInSelectedScene, browserWidgetMatchSceneSizeChanged, isSceneShownInSelectedScene, isCaptureDeviceVideoSource.",
-      "Browser/Chat effects now receive canvasSize from media.getCanvasSize(); translated with the existing .toCGSize() conversion used elsewhere in this port.",
-      "VTuberLive2DEffect is constructed with a trailing lambda that calls updateWidgetOutlines(); the Kotlin coroutine-based variant of the throttled update is unchanged.",
-      "resetMapVideoEffects picks SmoothMapEffect when database.debug.smoothMap is true, using the existing StateFlow .value access used for other debug flags.",
-      "registerGlobalVideoEffects now takes the set of face-effect video source ids and sets them on reactionEffect, faceEffect, beautyEffect and every enabled alerts effect."
+      "Only resetBrowserVideoEffects changed: the guard skipping browser widgets without a request was removed; the request is now passed through as nullable to BrowserEffect.",
+      "In Kotlin the request is converted to a nullable URI via `widget.browser.getRequest()?.let { URI(it.url.toString()) }`, mirroring the Swift optional request.",
+      "Everything else in the file is unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 109608,
-    "tokens_out": 26730,
-    "seconds": 0.4,
-    "ported_at": "2026-12-26T23:49:55+00:00",
-    "reused": true
+    "tokens_in": 103471,
+    "tokens_out": 19937,
+    "seconds": 42.0,
+    "ported_at": "2026-12-27T19:15:30+00:00"
   },
   "Moblin/View/ControlBar/StreamButton.swift": {
     "status": "ok",
@@ -15180,47 +15142,42 @@
   },
   "Moblin/View/Settings/About/AboutVersionHistorySettingsView.swift": {
     "status": "ok",
-    "sha256": "5650423499ec152f2f8a7813ba02722edddb7c4c8f05a70373fa6fe03d5359b1",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "c569ef1b807ed80cbb61bba096eb54505d21749fe2d0f8aada6d9be20ea33753",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/about/AboutVersionHistorySettingsView.kt",
     "notes": [
-      "Added the four new version entries (41.1.0, 41.0.0, 40.934.0, 40.2.0) at the top of the versions list, matching the Swift diff; the view code is unchanged."
+      "Added the 41.2.0 Version entry at the top of the versions list, translated line for line.",
+      "All other lines are unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 154045,
-    "tokens_out": 20522,
-    "seconds": 0.4,
-    "ported_at": "2026-12-26T23:49:50+00:00",
-    "reused": true
+    "tokens_in": 155256,
+    "tokens_out": 19603,
+    "seconds": 44.3,
+    "ported_at": "2026-12-27T19:15:18+00:00"
   },
   "Moblin/Various/Settings/Settings.swift": {
     "status": "ok",
-    "sha256": "0ee0d4b780ef3020fb79ab79825b5b7f26b20da9df0074581dae5da23b8b13a6",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "25698fc9c3c1a3a15cd5f4575bde0d397ccd9549b99506b1ed29cdb777cc5715",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/Settings.kt",
     "notes": [
-      "Added SettingsMirrorFrontCamera and Database mirrorFrontCamera decode migration from mirrorFrontCameraOnStream.",
-      "Added RemovedWidget decode path to remove Crop widgets and references from scenes.",
-      "Added Database layout migration methods and invoke them at end of decode.",
-      "Made diskLuts, audioBar, srtlaRelay and cycling power properties private as in Swift.",
-      "Added mobcam/screenCapture camera IDs and mobcamClient, screenCaptures database fields.",
-      "Updated quick button defaults and export directories for new or reordered entries.",
-      "Removed obsolete bundled gallery images and helper image ID functions."
+      "Only SettingsMoblinCloud changed: added persisted addPlaceWhenGoingLive boolean with CodingKey and encode/decode support.",
+      "Kotlin property is Published-backed and defaults to false, matching Swift.",
+      "All other code remains unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 124070,
-    "tokens_out": 55750,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:49:55+00:00",
-    "reused": true
+    "tokens_in": 120781,
+    "tokens_out": 30266,
+    "seconds": 60.0,
+    "ported_at": "2026-12-27T19:16:13+00:00"
   },
   "Moblin/View/Settings/Display/QuickButtons/QuickButtonsSettingsView.swift": {
     "status": "ok",
@@ -15403,25 +15360,23 @@
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonLiveView.swift": {
     "status": "ok",
-    "sha256": "c8b462d5e0eb92e3a9fbc7a86c383d9e91340b503a12479a18c66fbdd5aeb4c6",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "e2d1601ac389ac79f8ba55488208a87cefec12396b51a7581d00fe9d3099a833",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonLiveView.kt",
     "notes": [
-      "Added MoblinCloudView composable wrapping the place view in a Section, gated by moblinCloud.enabled and Loxen.hidesMoblinCloud as required.",
-      "ShortcutView no longer takes database; the Go live notification NavigationLink is always shown.",
-      "QuickButtonLiveView now calls model.moblinCloudLoadPlaces() in the onAppear LaunchedEffect and shows MoblinCloudView before ShortcutView.",
-      "onNavigate parameters already present in Kotlin are kept untouched."
+      "ShortcutView gains a database parameter and a NavigationLink to MoblinCloudSettingsView.",
+      "Added import for MoblinCloudSettingsView.",
+      "Call site passes database to ShortcutView; Android-only parameters such as onNavigate are kept."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 52836,
-    "tokens_out": 3216,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:49:49+00:00",
-    "reused": true
+    "tokens_in": 53361,
+    "tokens_out": 3112,
+    "seconds": 8.3,
+    "ported_at": "2026-12-27T19:15:39+00:00"
   },
   "Moblin/View/Stream/Overlay/StreamOverlayRightView.swift": {
     "status": "ok",
@@ -15775,25 +15730,21 @@
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift": {
     "status": "ok",
-    "sha256": "9209669fa4ff797d9200cb748cc2af206fe2e047bc1d05b5c80b3bcd33732277",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "fc83384558c9e9103d27329d7aa1758885a082246c27c8d5d784d697a9f32b9d",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardBrowserSettingsView.kt",
     "notes": [
-      "Added the browser source Picker using SettingsWidgetBrowserSource.entries.",
-      "Replaced the scenes navigation view with the URL section and WidgetBrowserFilesPickerView switch branches.",
-      "Added local isValid() matching the Swift validation and passed it as enabled to WidgetWizardCreateButtonView.",
-      "Text field, URL footer validation, form title and close toolbar remain unchanged."
+      "Removed the empty-URL check from isValid(); only isValidHttpUrl(browser.url) == null is tested now, matching the updated Swift."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 46797,
-    "tokens_out": 4142,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:49:59+00:00",
-    "reused": true
+    "tokens_in": 46789,
+    "tokens_out": 1051,
+    "seconds": 2.9,
+    "ported_at": "2026-12-27T19:15:37+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift": {
     "status": "ok",
@@ -17440,52 +17391,49 @@
   },
   "Moblin/View/Settings/MoblinCloud/MoblinCloudSettingsView.swift": {
     "status": "ok",
-    "sha256": "6ec72187a4a6b341ac7b2237c2a72a503e20efe31a680681a33847c763a2e29f",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "5116465d51730ea5744d316100b1e16c35092df81788cbce4ad7be186188020d",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/moblincloud/MoblinCloudSettingsView.kt",
     "notes": [
-      "Added a conditional Section showing QuickButtonLivePlaceView when moblinCloud.enabled is true.",
-      "Added a DisposableEffect(Unit) at the end of the Form to call model.moblinCloudLoadPlaces() on appear.",
-      "New imports: QuickButtonLivePlaceView, moblinCloudLoadPlaces and DisposableEffect."
+      "Replaced Swift .id(moblinCloud.url) with Compose key(moblinCloud.url) around TextEditNavigationView.",
+      "The Get started section now renders only when moblinCloud.key is empty.",
+      "The guide section moved to the end of the Form, and the URL Reset button appears when the URL differs from moblinCloudApiUrl.",
+      "The three widget pickers are merged into one Section with the new Widgets header and combined footer.",
+      "Added the add-place toggle and conditional MoblinCloudPlaceLocationView in the enabled section."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 51155,
-    "tokens_out": 2813,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:49:56+00:00",
-    "reused": true
+    "tokens_in": 52979,
+    "tokens_out": 13441,
+    "seconds": 47.2,
+    "ported_at": "2026-12-27T19:16:05+00:00"
   },
   "Moblin/Various/Model/ModelMoblinCloud.swift": {
     "status": "ok",
-    "sha256": "485ca160ce67ddb26049afad34242c5c62bf1b6fa3f8bf54ab08ffcb254f0d1e",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "4a8982753a9de83cb37cad6cf8adcd8796c51563f5948a0e57a7c8415483bacb",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMoblinCloud.kt",
     "notes": [
-      "Added MoblinCloudPlaces (MutableStateFlow properties like other ObservableObject models) and top-level moblinCloudPlaceDay using java.time.",
-      "CoreLocation's CLLocation is represented with android.location.Location; the new place helpers use Location(\"\") with latitude/longitude applied.",
-      "Removed the App Attest delegate override and its private helpers together with the RemoteControlAppAttest import, since the delegate method was dropped from the protocol.",
-      "Added MoblinCloud.performRequest plus the new delegate methods for scenes/streams/chat/macros/widgets patches, taking RemoteControlJsonValue and requiring the updated RemoteControlStreamerDelegate.",
-      "RemoteControlPlace and the request/response fields named `public` are accessed with backticks in Kotlin.",
-      "moblinCloudNewPlaceLocation uses locationManager.getLatestKnownLocation() and isLocationInPrivacyRegion as in Swift; return type is android.location.Location?.",
-      "moblinCloudPlaceToday passes Instant.now() and ZoneId.systemDefault() for .now/.current.",
-      "RemoteControlStreamerRequest/Response case names are assumed to be UpperCamel nested classes (GetPlaces, UpdatePlace, DeletePlace, CreatePlace)."
+      "CLLocation maps to android.location.Location and CLGeocoder.reverseGeocodeLocation to android.location.Geocoder on Dispatchers.IO, producing an Address for moblinCloudPlaceName.",
+      "MoblinCloudPlace.copy is avoided: places are rebuilt with RemoteControlPlace(id, name, latitude, longitude, date, endDate, public) matching the Swift memberwise initialiser.",
+      "MoblinCloudPlaceWithDay compares ISO day strings with minOf/maxOf, exactly as the Swift code compares dates.",
+      "moblinCloudRoundPlaceLocation uses Math.round(x * 100) / 100.0 to match Swift rounded() half-away-from-zero.",
+      "moblinCloudPlanCheckIn and moblinCloudCheckIn run their async part in mainScope.launch like Swift Task { @MainActor }.",
+      "remoteControlStreamerPatchStream/Chat/Widget gained the secrets parameter and forward it to Model.",
+      "MoblinCloud.sendLive(on:) was added and is called from remoteControlStreamerConnected via moblinCloudSendLive()."
     ],
-    "unsupported": [
-      "Existing TODO(\"RemoteControlResult.error\") in remoteControlStreamerMusic kept untouched."
-    ],
+    "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 91099,
-    "tokens_out": 26783,
-    "seconds": 0.5,
-    "ported_at": "2026-12-26T23:49:48+00:00",
-    "reused": true
+    "tokens_in": 93295,
+    "tokens_out": 23985,
+    "seconds": 59.1,
+    "ported_at": "2026-12-27T19:15:37+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsMoblinCloudSettingsView.swift": {
     "status": "ok",
@@ -17808,50 +17756,41 @@
   },
   "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift": {
     "status": "ok",
-    "sha256": "d0df40faf4e68a48f5b0dc0564fbccd540d16bf66897dae3865c4cc9477899ab",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "ffa4a49e9202f3a680d8b292f5c31e1f1032103b154799e258e9c73622ab453a",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidation.kt",
     "notes": [
-      "remoteControlVideoSourceRotations is now file-private, matching the Swift change.",
-      "isValidLayoutChange now takes the widget and validates width/height via widgetLayoutWidthAndHeightRange and crop via isValidLayoutCrop.",
-      "Removed the SettingsWidgetType.crop branch and isValidCropUpdate; isValidSceneWidgetUpdate now takes SettingsWidgetScene.",
-      "introducesDuplicatedWidgets was replaced by widgetCounts, addsSameWidgetTwice and addsSceneWidgetShowingItsScene.",
-      "isValidRemoteControlWidgetScenes now only checks uniqueness and existence of scene ids.",
-      "isValidBrowserUpdate accepts the .files source without a URL; isValidChatUpdate checks maximumAge (1..10 messages) and drops height.",
-      "Pomodoro width check and shape crop checks were removed from validation."
+      "Removed the `creating` parameter from isValidBrowserUpdate and the creation-only URL check, matching the Swift change.",
+      "Removed the now-superfluous `url` local in isValidBrowserUpdate.",
+      "isValidHttpUrl import is still needed elsewhere and was kept."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 63236,
-    "tokens_out": 14054,
-    "seconds": 0.7,
-    "ported_at": "2026-12-26T23:49:46+00:00",
-    "reused": true
+    "tokens_in": 60521,
+    "tokens_out": 5822,
+    "seconds": 12.3,
+    "ported_at": "2026-12-27T19:14:46+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlScenes.swift": {
     "status": "ok",
-    "sha256": "c84709ca2cef78a281ac6c57ac4f8f8f3b9de192d1e28b3ec0a3311e20b0d635",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "59629a78e1eb504a6801d7fd31ac69178f9aaa0bc551446a49e64b92c683cf19",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt",
     "notes": [
-      "Added djiDevices to RemoteControlEditorOptions construction in both empty options and editor options.",
-      "showAllSettings is now always true in empty options and editor options, matching the Swift change.",
-      "Added remoteControlPatchScene and remoteControlPatchWidget using remoteControlPatched and the existing update functions.",
-      "djiDevices is read from database.djiDevices.devices as a plain list like workoutDevices."
+      "remoteControlPatchWidget now takes a secrets flag and forwards it to remoteControlUpdateWidget instead of hard-coding true."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 53905,
-    "tokens_out": 3860,
-    "seconds": 0.1,
-    "ported_at": "2026-12-26T23:49:56+00:00",
-    "reused": true
+    "tokens_in": 53932,
+    "tokens_out": 2546,
+    "seconds": 5.9,
+    "ported_at": "2026-12-27T19:15:21+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift": {
     "status": "ok",
@@ -17881,25 +17820,22 @@
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift": {
     "status": "ok",
-    "sha256": "3e38a3607dc3d628a59c734e2d808918e03c778d13dd7aa134f9b2dc683f5b95",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "5e0c1f9a14717d6534b3804d2a69ee1684fa0d7700b49a0661a0fe8133edb3be",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidationSuite.kt",
     "notes": [
-      "Updated tests to drop removed crop widget cases and add browser source, screen capture, built-in mic and mic mode cases.",
-      "Scene layout crop tests use SettingsWidgetLayoutCrop copied into SettingsWidgetLayout.",
-      "Removed the deleted partial crop decoding test and its now-unused imports.",
-      "Changed scene/nested-scene widget cases to accepted as in the new Swift suite."
+      "Moved the 'Empty browser URL' and 'Blank browser URL' test cases from createIsRejected to createIsAccepted, matching the Swift diff.",
+      "All other Kotlin code stays byte-identical to the previous translation."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 77341,
-    "tokens_out": 41831,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:49:59+00:00",
-    "reused": true
+    "tokens_in": 75097,
+    "tokens_out": 11471,
+    "seconds": 22.6,
+    "ported_at": "2026-12-27T19:15:44+00:00"
   },
   "Moblin/Various/Model/ModelTally.swift": {
     "status": "ok",
@@ -18105,25 +18041,21 @@
   },
   "Moblin/Various/Model/ModelRemoteControlStreams.swift": {
     "status": "ok",
-    "sha256": "54f223023b4d2e2058babef855f74f4014cad15d89772530f19ed833560b73c7",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "716cefbf35326f2f278a78722e122eeac9b7abd982816d99c54e6ba1edf3af0f",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
     "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlStreams.kt",
     "notes": [
-      "Added Doink token removal when creating a stream.",
-      "Added remoteControlPatchStream using existing remoteControlPatched helper.",
-      "Added reload tracking for srtlaImplementation.",
-      "Replay layout update no longer tracks positioningLock and no longer regenerates X/Y/size strings after a change."
+      "remoteControlPatchStream now takes a secrets flag and forwards it to remoteControlUpdateStream instead of hard-coding true."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 58373,
-    "tokens_out": 7606,
-    "seconds": 0.4,
-    "ported_at": "2026-12-26T23:49:19+00:00",
-    "reused": true
+    "tokens_in": 58303,
+    "tokens_out": 6406,
+    "seconds": 12.9,
+    "ported_at": "2026-12-27T19:14:06+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift": {
     "status": "ok",
@@ -18668,28 +18600,21 @@
   },
   "Moblin/Various/Model/ModelRemoteControlChat.swift": {
     "status": "ok",
-    "sha256": "17533c67be19f142a23e3b72c4236eb1bd0ab957c0bea85f657f4a45cca78da7",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "mode": "full",
+    "sha256": "eb71a77bac085a6b645ae6e09ac8458edee71e3ee78d5be214e37aa2a64e20ad",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlChat.kt",
     "notes": [
-      "Swift's `remoteControlUpdateChat(chat new:secrets:)` keeps its external label `chat` as the Kotlin parameter name; the Swift local `let chat = database.chat` is renamed `current` to avoid the clash.",
-      "`ChatUpdateEffects` is a private data class. Kotlin data classes are reference types, so the Swift `inout` accumulator is one shared instance across the helper functions and its `textToSpeechOff` flag propagates.",
-      "`ChangeTracker.apply(&prop, new)` becomes `apply({ prop }, { prop = it }, new)` because Kotlin has no inout property references.",
-      "`ChangeTracker.applyItems` takes a read-only `List`, so `chat.customCommands` is explicitly reassigned from the mapped list after the call.",
-      "Settings list/map assignments use `toMutableList()`/`toMutableMap()` to mirror Swift value-type array/dictionary copies and work for both List and MutableList (Map and MutableMap) properties.",
-      "Methods on `chatTextToSpeech`, `cleanUrl` and the `SettingsChat` secrets helpers are called positionally because their parameter names live in other files.",
-      "`updateChatBotAliases` and `updateChatBotPermissions` stay top-level functions as in Swift; the appearance/layout/TTS/bot helpers stay private Model extensions."
+      "Added the `secrets` parameter to `remoteControlPatchChat` and forward it to `remoteControlUpdateChat`."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 49458,
-    "tokens_out": 34105,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:48:56+00:00",
-    "reused": true
+    "tokens_in": 52751,
+    "tokens_out": 2863,
+    "seconds": 6.5,
+    "ported_at": "2026-12-27T19:13:57+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift": {
     "status": "ok",
@@ -19748,28 +19673,23 @@
   },
   "Moblin/Media/HaishinKit/Media/Audio/AudioMixerInput.swift": {
     "status": "ok",
-    "sha256": "afe77cf25cedf92c3b1c61f552d563f3a05f80730d0e1d76af423e46bcf3afeb",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "mode": "full",
+    "sha256": "7672c3ae79314b2b9e2ae6c4912e07ed84fdb80ea73427ce942688021f74676b",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerInput.kt",
     "notes": [
-      "AudioStreamBasicDescription and AVAudioFormat map to android.media.MediaFormat, reading sample rate/channel count from KEY_SAMPLE_RATE/KEY_CHANNEL_COUNT and PCM encoding from KEY_PCM_ENCODING.",
-      "CMBlockBuffer, AudioBufferList and vDSP calls are replaced by direct little-endian reads from MediaSample.data using ByteBuffer.",
-      "AVAudioConverter resampling uses the shim convert(to, from) with makePcmFormat output; the resulting 16-bit PCM is expanded to FloatArray scratch samples.",
-      "read() adds an optional outputOffset defaulting to 0 to preserve Swift pointer offsets.",
-      "Swift deinit and manual buffer deallocation are omitted; Kotlin garbage collection owns the FloatArrays.",
-      "CMTime presentation timestamps are Long microseconds with kCMTimeInvalidUs as the invalid sentinel.",
-      "converterInputBlock and isConverterInputConsumed are not needed because the shim's PCM convert(to, from) API is used."
+      "Ring buffer size halved to 1 << 18 frames and ringMask updated accordingly.",
+      "startMeasuringLatency now returns early when the input is not the builtin microphone.",
+      "All other code preserved unchanged from the current Kotlin file."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 49581,
-    "tokens_out": 57481,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:48:22+00:00",
-    "reused": true
+    "tokens_in": 54955,
+    "tokens_out": 4860,
+    "seconds": 10.7,
+    "ported_at": "2026-12-27T19:13:53+00:00"
   },
   "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerTestUtils.swift": {
     "status": "ok",
@@ -19819,27 +19739,21 @@
   },
   "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerInputSuite.swift": {
     "status": "ok",
-    "sha256": "8b7255cc0571be9cb6b5c2a1fbc616a797cdf97c62812999295a6403931c1206",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "mode": "full",
+    "sha256": "deb522f97de6fa1a76f116ab4061007697b4665bf0efabfe10eeb6895d697184",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerInputSuite.kt",
     "notes": [
-      "Swift Testing parameterized tests are translated to one JUnit @Test per method with loops over the argument list.",
-      "CMTime values are represented as Long microseconds and converted through a private cmTimeUs helper using the Swift value/timescale arithmetic.",
-      "The private createSampleBuffers test helper is preserved and uses the shared createFormat/createSampleBuffer helpers.",
-      "CustomTestStringConvertible is replaced by a computed testDescription property on the case classes.",
-      "Format cases use AVAudioCommonFormat constants, matching the Int parameter of createFormat.",
-      "Ring-buffer and crossfade helpers operate on FloatArray values and comparisons convert to List<Float> for structural equality."
+      "Only the two changed expectations in readsAcrossRingWraparound were updated: ring capacity 1 << 18 and oldest noise range 352_256 until 352_260."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 45564,
-    "tokens_out": 29019,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:48:35+00:00",
-    "reused": true
+    "tokens_in": 50394,
+    "tokens_out": 3760,
+    "seconds": 8.0,
+    "ported_at": "2026-12-27T19:13:50+00:00"
   },
   "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift": {
     "status": "ok",
@@ -20160,53 +20074,44 @@
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonLivePlaceView.swift": {
     "status": "ok",
-    "sha256": "60dd1ac37c2466b2ca0c4dd1127b876226a9146ded8c287285dcdf07ec44a6c2",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "mode": "full",
+    "sha256": "6759e1901f9fe1c7ea1d0e05a17311d6190858eb1786546d3239f2a61be51f8e",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonLivePlaceView.kt",
     "notes": [
-      "DatePicker is implemented with Android's platform DatePickerDialog behind a FormRow; date formatting uses java.time formatters approximating Date.FormatStyle and Date.IntervalFormatStyle.",
-      "Modifier listRowInsets and navigationBarTitleDisplayMode have no platform counterpart and were omitted.",
-      "SwiftUI .id(places.loading) plus .onAppear is approximated with key(loading) and LaunchedEffect(loading).",
-      "TextField is rendered with BasicTextField inside FormRow because no SwiftUI TextField composable exists in the platform layer.",
-      "TextButtonView has no enabled parameter, so the Create/Save disabled state is approximated with an alpha wrapper and a guard in the action.",
-      "MoblinCloudPlaces is an ObservableObject, so its published properties are collected with collectAsState; PlacesView and QuickButtonLivePlaceView track connected changes with a remembered previous value.",
-      "MapKit Map is translated using the platform Map/MapCameraPosition.region shim; CoreLocation reverse geocoding uses the CLGeocoder shim."
+      "Added MoblinCloudPlaceLocationView plus private PlaceCheckInSituation and PlaceCheckInView, inserted between PlaceRowView and PlacesView as in the Swift file.",
+      "onChange(of:) for location.enabled and places.loading is emulated with a remembered previous value and LaunchedEffect, matching the existing PlacesView pattern.",
+      "PlaceCheckInView assumes MoblinCloudCheckIn has Create, Extend and Stay subclasses and calls the Model check-in extensions with their Swift argument labels.",
+      "SettingsLocation.enabled is read directly in Compose, as required for settings classes, and updated through the Toggle callback.",
+      ".buttonStyle(.borderless) is omitted because the platform Button already draws the plain iOS button/row style.",
+      "Map, MKCoordinateRegion and Location keep using the existing Android shims; geocoding and date pickers remain the Android implementations already in this file."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 54185,
-    "tokens_out": 41970,
-    "seconds": 0.1,
-    "ported_at": "2026-12-26T23:49:13+00:00",
-    "reused": true
+    "tokens_in": 63427,
+    "tokens_out": 27199,
+    "seconds": 161.8,
+    "ported_at": "2026-12-27T19:16:34+00:00"
   },
   "Moblin/RemoteControl/RemoteControlPatch.swift": {
     "status": "ok",
-    "sha256": "3345742913e859e645eb994cf248c76d33ddb77f37db4f6878121a052eec7063",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "mode": "full",
+    "sha256": "bb1032dc713dc3db03a8e02b0f67a7d4177e8a4ca3c5bc70fec2373e45ba765b",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlPatch.kt",
     "notes": [
-      "Swift's single-value Codable container has no keyed shim, so RemoteControlJsonValue gets a custom KSerializer that maps directly to/from JsonElement instead of the keyed container pattern.",
-      "JSON decoding mirrors Swift's singleValueContainer order: JsonNull, then object/array, then primitive where isString wins, otherwise boolean, otherwise number.",
-      "Integral Doubles are emitted as integer JsonPrimitives so Foundation-style JSON (1 instead of 1.0) still decodes into Int fields when T is re-decoded.",
-      "jsonValue and remoteControlPatched are inline reified so call sites keep Swift's generic shape; the helpers they inline into are @PublishedApi internal.",
-      "Sealed case classes use the capitalised Swift case names; inside the sealed class kotlin.String is fully qualified because RemoteControlJsonValue.String shadows it.",
-      "The parameter named object is backticked (object is a Kotlin keyword), matching how the platform Notification shim does it.",
-      "isKept keeps Swift's number comparison: exact Double equality OR Float-rounded equality via toFloat()."
+      "Only change: the merge-patch condition now also treats a null patch as a replacement, so `patch is RemoteControlJsonValue.Null` was added to the fallback-replacement branch."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 32371,
-    "tokens_out": 34394,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:48:18+00:00",
-    "reused": true
+    "tokens_in": 34719,
+    "tokens_out": 2214,
+    "seconds": 5.8,
+    "ported_at": "2026-12-27T19:13:48+00:00"
   },
   "MoblinTests/Moblin/Various/Network/PortsSuite.swift": {
     "status": "ok",
@@ -20254,29 +20159,25 @@
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlPatchSuite.swift": {
     "status": "ok",
-    "sha256": "58318d5b20e83652ab232da66f5074f5802af1a8d40ed8d7acf9cf3cae7edf9f",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "mode": "full",
+    "sha256": "37d2c78fb57be9ad0ad0725da6d0e9cb77d8d606516d7e5b455eb53ec9542012",
+    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlPatchSuite.kt",
     "notes": [
-      "Swift Testing @Test(arguments:) suites are translated into single @Test loops that create their objects inside the loop.",
-      "The Swift json() helper decodes through RemoteControlJsonValue.Serializer with codableJson.",
-      "The generic encoded() helper uses kotlinx.serialization serializer<T>() with codableJson.",
-      "UUID interpolation uses the platform UUID.uuidString extension to keep Swift's uppercase UUID text.",
-      "SettingsWidgetLayout is a data class, so second.layout.y = 20 becomes second.layout = second.layout.copy(y = 20.0).",
-      "Double-typed settings fields delay, fontSize and layout x/y are asserted with Decimal literals; Int fields fontSize (text), latency and overheadBandwidth use Int literals.",
-      "RemoteControlRequest decoding uses RemoteControlRequest.serializer(); cast branches use is RemoteControlRequest.PatchWidget and similar.",
-      "SettingsWidgetType.allCases becomes SettingsWidgetType.entries."
+      "Added the three new merge cases (null clearing number, object and array element member) to patchIsMerged.",
+      "Removed the two now-valid null-for-number and null-for-object rejection cases.",
+      "Replaced the single null widget rejection case with four typed null rejection cases.",
+      "PatchWidget, PatchStream and PatchChat decode tests now assert the new secrets flag; added kotlin.test.assertTrue import.",
+      "Added macroActionOptionalMemberIsCleared and chatOptionalMemberIsCleared tests before patchMacroRequestDecodes."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 50678,
-    "tokens_out": 59579,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:49:38+00:00",
-    "reused": true
+    "tokens_in": 57315,
+    "tokens_out": 5614,
+    "seconds": 12.6,
+    "ported_at": "2026-12-27T19:14:29+00:00"
   },
   "MoblinTests/Moblin/Media/Srtla/SrtlaServerSuite.swift": {
     "status": "ok",

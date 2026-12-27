@@ -1487,8 +1487,8 @@ fun Model.remoteControlStreamerUpdateStream(stream: SettingsStream, secrets: Boo
     return remoteControlUpdateStream(stream = stream, secrets = secrets)
 }
 
-fun Model.remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean {
-    return remoteControlPatchStream(id = id, patch = patch)
+fun Model.remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+    return remoteControlPatchStream(id = id, patch = patch, secrets = secrets)
 }
 
 fun Model.remoteControlStreamerDeleteStream(id: UUID): Boolean {
@@ -1503,8 +1503,8 @@ fun Model.remoteControlStreamerUpdateChat(chat: SettingsChat, secrets: Boolean):
     return remoteControlUpdateChat(chat = chat, secrets = secrets)
 }
 
-fun Model.remoteControlStreamerPatchChat(patch: RemoteControlJsonValue): Boolean {
-    return remoteControlPatchChat(patch = patch)
+fun Model.remoteControlStreamerPatchChat(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+    return remoteControlPatchChat(patch = patch, secrets = secrets)
 }
 
 fun Model.remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
@@ -1539,8 +1539,8 @@ fun Model.remoteControlStreamerUpdateWidget(widget: SettingsWidget, secrets: Boo
     return remoteControlUpdateWidget(widget = widget, secrets = secrets)
 }
 
-fun Model.remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean {
-    return remoteControlPatchWidget(id = id, patch = patch)
+fun Model.remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+    return remoteControlPatchWidget(id = id, patch = patch, secrets = secrets)
 }
 
 fun Model.remoteControlStreamerDeleteWidget(id: UUID): Boolean {
@@ -2187,8 +2187,8 @@ private class RemoteControlStreamerDelegateAdapter(
         return model.remoteControlStreamerUpdateStream(stream = stream, secrets = secrets)
     }
 
-    override fun remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean {
-        return model.remoteControlStreamerPatchStream(id = id, patch = patch)
+    override fun remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model.remoteControlStreamerPatchStream(id = id, patch = patch, secrets = secrets)
     }
 
     override fun remoteControlStreamerDeleteStream(id: UUID): Boolean {
@@ -2203,8 +2203,8 @@ private class RemoteControlStreamerDelegateAdapter(
         return model.remoteControlStreamerUpdateChat(chat = chat, secrets = secrets)
     }
 
-    override fun remoteControlStreamerPatchChat(patch: RemoteControlJsonValue): Boolean {
-        return model.remoteControlStreamerPatchChat(patch = patch)
+    override fun remoteControlStreamerPatchChat(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model.remoteControlStreamerPatchChat(patch = patch, secrets = secrets)
     }
 
     override fun remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
@@ -2239,8 +2239,8 @@ private class RemoteControlStreamerDelegateAdapter(
         return model.remoteControlStreamerUpdateWidget(widget = widget, secrets = secrets)
     }
 
-    override fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean {
-        return model.remoteControlStreamerPatchWidget(id = id, patch = patch)
+    override fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model.remoteControlStreamerPatchWidget(id = id, patch = patch, secrets = secrets)
     }
 
     override fun remoteControlStreamerDeleteWidget(id: UUID): Boolean {

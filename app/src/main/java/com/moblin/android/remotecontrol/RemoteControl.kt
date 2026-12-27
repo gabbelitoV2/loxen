@@ -584,11 +584,12 @@ sealed class RemoteControlRequest {
         }
     }
 
-    data class PatchWidget(val id: UUID, val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+    data class PatchWidget(val id: UUID, val patch: RemoteControlJsonValue, val secrets: Boolean) : RemoteControlRequest() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("patchWidget") {
                 put("id", id.toString())
                 put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+                put("secrets", secrets)
             }
         }
     }
@@ -626,11 +627,12 @@ sealed class RemoteControlRequest {
         }
     }
 
-    data class PatchStream(val id: UUID, val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+    data class PatchStream(val id: UUID, val patch: RemoteControlJsonValue, val secrets: Boolean) : RemoteControlRequest() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("patchStream") {
                 put("id", id.toString())
                 put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+                put("secrets", secrets)
             }
         }
     }
@@ -656,10 +658,11 @@ sealed class RemoteControlRequest {
         }
     }
 
-    data class PatchChat(val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+    data class PatchChat(val patch: RemoteControlJsonValue, val secrets: Boolean) : RemoteControlRequest() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("patchChat") {
                 put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+                put("secrets", secrets)
             }
         }
     }
@@ -999,6 +1002,7 @@ sealed class RemoteControlRequest {
                         RemoteControlJsonValue.Serializer,
                         params.getValue("patch"),
                     ),
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
                 )
                 "deleteWidget" -> DeleteWidget(
                     id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
@@ -1021,6 +1025,7 @@ sealed class RemoteControlRequest {
                         RemoteControlJsonValue.Serializer,
                         params.getValue("patch"),
                     ),
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
                 )
                 "deleteStream" -> DeleteStream(
                     id = UUID.fromString(params.getValue("id").jsonPrimitive.content),
@@ -1037,6 +1042,7 @@ sealed class RemoteControlRequest {
                         RemoteControlJsonValue.Serializer,
                         params.getValue("patch"),
                     ),
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
                 )
                 "getMacros" -> GetMacros
                 "createMacro" -> CreateMacro(
@@ -1526,6 +1532,12 @@ sealed class RemoteControlEvent {
         }
     }
 
+    data class Live(val on: Boolean) : RemoteControlEvent() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("live") { put("on", on) }
+        }
+    }
+
     companion object {
         fun fromJson(data: String): RemoteControlEvent =
             fromJsonElement(remoteControlJson.parseToJsonElement(data))
@@ -1567,6 +1579,7 @@ sealed class RemoteControlEvent {
                 "mediaShare" -> MediaShare(
                     state = RemoteControlMediaShareState.fromJsonElement(params.getValue("state")),
                 )
+                "live" -> Live(on = params.getValue("on").jsonPrimitive.boolean)
                 else -> throw SerializationException("Unknown event ${entry.key}")
             }
         }

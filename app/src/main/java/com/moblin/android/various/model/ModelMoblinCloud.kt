@@ -87,6 +87,9 @@ import com.moblin.android.various.settings.SettingsMacrosMacro
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
+import android.location.Address
+import android.location.Geocoder
+import com.moblin.android.AppDelegate
 
 private const val TAG = "MoblinCloud"
 
@@ -175,6 +178,65 @@ class MoblinCloudPlaces {
 
 fun moblinCloudPlaceDay(date: Instant, timeZone: ZoneId): String {
     return DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(timeZone).format(date)
+}
+
+fun moblinCloudPlaceWithDay(place: RemoteControlPlace, day: String): RemoteControlPlace {
+    val date = place.date ?: return place
+    val firstDay = minOf(date, day)
+    val lastDay = maxOf(place.endDate ?: date, day)
+    return RemoteControlPlace(
+        id = place.id,
+        name = place.name,
+        latitude = place.latitude,
+        longitude = place.longitude,
+        date = firstDay,
+        endDate = if (lastDay > firstDay) lastDay else null,
+        `public` = place.`public`,
+    )
+}
+
+fun moblinCloudPlaceHoldsDay(place: RemoteControlPlace, day: String): Boolean {
+    val date = place.date ?: return false
+    return date <= day && (place.endDate ?: date) >= day
+}
+
+sealed class MoblinCloudCheckIn {
+    data class Create(val place: RemoteControlPlace, val countryCode: String?) : MoblinCloudCheckIn()
+    data class Extend(val place: RemoteControlPlace) : MoblinCloudCheckIn()
+    data class Stay(val place: RemoteControlPlace) : MoblinCloudCheckIn()
+}
+
+fun moblinCloudCheckInAtCurrentPlace(
+    current: RemoteControlPlace?,
+    location: Location,
+    day: String,
+): MoblinCloudCheckIn? {
+    if (current == null || !moblinCloudIsSamePlace(place = current, location = location)) {
+        return null
+    }
+    if (moblinCloudPlaceHoldsDay(place = current, day = day)) {
+        return MoblinCloudCheckIn.Stay(place = current)
+    }
+    return MoblinCloudCheckIn.Extend(place = moblinCloudPlaceWithDay(place = current, day = day))
+}
+
+fun moblinCloudPlaceName(placemark: Address?): String? {
+    return placemark?.locality ?: placemark?.adminArea ?: placemark?.countryName
+}
+
+fun moblinCloudIsSamePlace(place: RemoteControlPlace, location: Location): Boolean {
+    val placeLocation = Location("").apply {
+        latitude = place.latitude
+        longitude = place.longitude
+    }
+    return placeLocation.distanceTo(location).toDouble() < 25000.0
+}
+
+fun moblinCloudRoundPlaceLocation(location: Location): Location {
+    return Location("").apply {
+        latitude = Math.round(location.latitude * 100) / 100.0
+        longitude = Math.round(location.longitude * 100) / 100.0
+    }
 }
 
 data class MoblinCloudMediaShareMedia(
@@ -508,6 +570,10 @@ fun Model.moblinCloudSendIcon() {
     moblinCloud?.sendIcon(id = database.iconImage)
 }
 
+fun Model.moblinCloudSendLive() {
+    moblinCloud?.sendLive(on = isLive.value)
+}
+
 fun Model.moblinCloudPlaceToday(): String {
     return moblinCloudPlaceDay(date = Instant.now(), timeZone = ZoneId.systemDefault())
 }
@@ -572,17 +638,29 @@ fun Model.moblinCloudPlacesDisconnected() {
     moblinCloudPlaces.loaded.value = false
 }
 
-private fun Model.moblinCloudChangePlaces(request: RemoteControlStreamerRequest) {
-    moblinCloud?.performRequest(
+private fun Model.moblinCloudChangePlaces(
+    request: RemoteControlStreamerRequest,
+    onCompleted: ((Boolean) -> Unit)? = null,
+) {
+    val moblinCloud = moblinCloud
+    if (moblinCloud == null) {
+        onCompleted?.invoke(false)
+        return
+    }
+    moblinCloud.performRequest(
         data = request,
-        onSuccess = { _ -> moblinCloudReloadPlaces() },
+        onSuccess = { _ ->
+            moblinCloudReloadPlaces()
+            onCompleted?.invoke(true)
+        },
         onError = { message ->
             makeErrorToast(title = message ?: localized("Moblin Cloud did not answer"))
+            onCompleted?.invoke(false)
         },
     )
 }
 
-fun Model.moblinCloudUpdatePlace(place: RemoteControlPlace) {
+fun Model.moblinCloudUpdatePlace(place: RemoteControlPlace, onCompleted: ((Boolean) -> Unit)? = null) {
     moblinCloudChangePlaces(
         request = RemoteControlStreamerRequest.UpdatePlace(
             id = place.id,
@@ -593,6 +671,7 @@ fun Model.moblinCloudUpdatePlace(place: RemoteControlPlace) {
             endDate = place.endDate,
             `public` = place.`public`,
         ),
+        onCompleted = onCompleted,
     )
 }
 
@@ -611,12 +690,110 @@ fun Model.moblinCloudNewPlaceLocation(): Location? {
     return location
 }
 
-fun Model.moblinCloudCreatePlace(place: RemoteControlPlace, countryCode: String?) {
+fun Model.moblinCloudCheckInLocation(): Location? {
+    val location = moblinCloudNewPlaceLocation() ?: return null
+    val rounded = moblinCloudRoundPlaceLocation(location = location)
+    if (isLocationInPrivacyRegion(location = rounded)) {
+        return null
+    }
+    return rounded
+}
+
+suspend fun Model.moblinCloudPlanCheckIn(location: Location, current: RemoteControlPlace?): MoblinCloudCheckIn {
+    val today = moblinCloudPlaceToday()
+    moblinCloudCheckInAtCurrentPlace(current = current, location = location, day = today)?.let { return it }
+    val placemark = withContext(Dispatchers.IO) {
+        runCatching {
+            Geocoder(AppDelegate.context).getFromLocation(location.latitude, location.longitude, 1)?.firstOrNull()
+        }.getOrNull()
+    }
+    return MoblinCloudCheckIn.Create(
+        place = RemoteControlPlace(
+            id = "",
+            name = moblinCloudPlaceName(placemark = placemark) ?: localized("My place"),
+            latitude = location.latitude,
+            longitude = location.longitude,
+            date = today,
+            endDate = null,
+            `public` = true,
+        ),
+        countryCode = placemark?.countryCode,
+    )
+}
+
+fun Model.moblinCloudPerformCheckIn(plan: MoblinCloudCheckIn, onCompleted: ((Boolean) -> Unit)? = null) {
+    when (plan) {
+        is MoblinCloudCheckIn.Create -> {
+            moblinCloudCreatePlace(
+                place = plan.place,
+                countryCode = plan.countryCode,
+                onCompleted = { ok ->
+                    if (ok) {
+                        makeToast(title = localized("Added ${plan.place.name} to your map"))
+                    }
+                    onCompleted?.invoke(ok)
+                },
+            )
+        }
+        is MoblinCloudCheckIn.Extend -> {
+            moblinCloudUpdatePlace(
+                place = plan.place,
+                onCompleted = { ok ->
+                    if (ok) {
+                        makeToast(title = localized("Still in ${plan.place.name}"))
+                    }
+                    onCompleted?.invoke(ok)
+                },
+            )
+        }
+        is MoblinCloudCheckIn.Stay -> {
+            makeToast(title = localized("Still in ${plan.place.name}"))
+            onCompleted?.invoke(true)
+        }
+    }
+}
+
+fun Model.moblinCloudCheckIn() {
+    val moblinCloud = moblinCloud
+    if (moblinCloud == null || !moblinCloud.isConnected()) {
+        makeErrorToast(title = localized("Not connected to Moblin Cloud."))
+        return
+    }
+    val location = moblinCloudCheckInLocation()
+    if (location == null) {
+        makeErrorToast(
+            title = localized("Can't add a place where you are"),
+            subTitle = localized("Create it in the Place quick button instead."),
+        )
+        return
+    }
+    moblinCloud.performRequest(
+        data = RemoteControlStreamerRequest.GetPlaces(offset = 0),
+        onSuccess = { data ->
+            if (data is RemoteControlStreamerResponse.GetPlaces) {
+                mainScope.launch {
+                    val plan = moblinCloudPlanCheckIn(location = location, current = data.current)
+                    moblinCloudPerformCheckIn(plan = plan)
+                }
+            }
+        },
+        onError = { message ->
+            makeErrorToast(title = message ?: localized("Moblin Cloud did not answer"))
+        },
+    )
+}
+
+fun Model.moblinCloudCreatePlace(
+    place: RemoteControlPlace,
+    countryCode: String?,
+    onCompleted: ((Boolean) -> Unit)? = null,
+) {
     val location = Location("").apply {
         latitude = place.latitude
         longitude = place.longitude
     }
     if (isLocationInPrivacyRegion(location = location)) {
+        onCompleted?.invoke(false)
         return
     }
     moblinCloudChangePlaces(
@@ -629,6 +806,7 @@ fun Model.moblinCloudCreatePlace(place: RemoteControlPlace, countryCode: String?
             `public` = place.`public`,
             countryCode = countryCode,
         ),
+        onCompleted = onCompleted,
     )
 }
 
@@ -943,6 +1121,10 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         streamer?.sendMediaShare(state = state)
     }
 
+    open fun sendLive(on: Boolean) {
+        streamer?.sendLive(on = on)
+    }
+
     open fun performRequest(
         data: RemoteControlStreamerRequest,
         onSuccess: (RemoteControlStreamerResponse?) -> Unit,
@@ -1002,6 +1184,7 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         model?.moblinCloudSendWheelOfLuck()
         model?.moblinCloudSendIcon()
         model?.moblinCloudSendMediaShare()
+        model?.moblinCloudSendLive()
     }
 
     override fun remoteControlStreamerDisconnected() {
@@ -1309,8 +1492,8 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         return model?.remoteControlUpdateStream(stream = stream, secrets = secrets) ?: false
     }
 
-    override fun remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue): Boolean {
-        return model?.remoteControlPatchStream(id = id, patch = patch) ?: false
+    override fun remoteControlStreamerPatchStream(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model?.remoteControlPatchStream(id = id, patch = patch, secrets = secrets) ?: false
     }
 
     override fun remoteControlStreamerDeleteStream(id: UUID): Boolean {
@@ -1325,8 +1508,8 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         return model?.remoteControlUpdateChat(chat = chat, secrets = secrets) ?: false
     }
 
-    override fun remoteControlStreamerPatchChat(patch: RemoteControlJsonValue): Boolean {
-        return model?.remoteControlPatchChat(patch = patch) ?: false
+    override fun remoteControlStreamerPatchChat(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model?.remoteControlPatchChat(patch = patch, secrets = secrets) ?: false
     }
 
     override fun remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
@@ -1361,8 +1544,8 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         return model?.remoteControlUpdateWidget(widget = widget, secrets = secrets) ?: false
     }
 
-    override fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue): Boolean {
-        return model?.remoteControlPatchWidget(id = id, patch = patch) ?: false
+    override fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model?.remoteControlPatchWidget(id = id, patch = patch, secrets = secrets) ?: false
     }
 
     override fun remoteControlStreamerDeleteWidget(id: UUID): Boolean {
