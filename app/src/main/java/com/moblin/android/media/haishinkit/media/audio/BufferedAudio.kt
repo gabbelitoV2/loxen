@@ -26,7 +26,7 @@ class BufferedAudio(
     private var cameraId: UUID,
     private val name: String,
     val latency: Double,
-    private val manualOutput: Boolean,
+    private var manualOutput: Boolean,
     private val driftTracker: DriftTracker?
 ) {
     private var sampleRate: Double = 0.0
@@ -45,9 +45,6 @@ class BufferedAudio(
     private val stats = BufferedStats()
 
     init {
-        if (manualOutput) {
-            isOutputting = true
-        }
         driftTracker?.addMedia(DriftTrackerMedia.audio, latency)
     }
 
@@ -62,13 +59,62 @@ class BufferedAudio(
             isInitialized = true
             initialize(sampleBuffer)
         }
-        if (!isOutputting) {
-            isOutputting = true
-            startOutput()
+        startOutputIfNeeded()
+    }
+
+    fun setManualOutput(manualOutput: Boolean) {
+        if (manualOutput == this.manualOutput) {
+            return
         }
+        this.manualOutput = manualOutput
+        outputTimer.stop()
+        isOutputting = false
+        outputCounter = -1L
+        startPresentationTimeStamp = 0L
+        startOutputIfNeeded()
     }
 
     fun getSampleBuffer(outputPresentationTimeStamp: Double): MediaSample? {
+        val sampleBuffer = getBufferedSampleBuffer(outputPresentationTimeStamp)
+        if (sampleBuffer != null) {
+            return sampleBuffer
+        }
+        val latest = latestSampleBuffer ?: return null
+        latest.data.fill(0)
+        return latest
+    }
+
+    fun getNextSampleBuffer(presentationTimeStamp: Long): MediaSample? {
+        if (!isInitialized) {
+            return null
+        }
+        if (startPresentationTimeStamp == 0L ||
+            (presentationTimeStamp - makePresentationTimeStamp(outputCounter + 1)) / 1_000_000.0 > 1
+        ) {
+            startPresentationTimeStamp = presentationTimeStamp
+            outputCounter = -1L
+        }
+        while (makePresentationTimeStamp(outputCounter + 1) < presentationTimeStamp) {
+            outputCounter += 1
+            val outputPresentationTimeStamp = makePresentationTimeStamp(outputCounter)
+            val sampleBuffer = getBufferedSampleBuffer(outputPresentationTimeStamp / 1_000_000.0)
+                ?.replacePresentationTimeStamp(outputPresentationTimeStamp)
+            if (sampleBuffer != null) {
+                return sampleBuffer
+            }
+        }
+        return null
+    }
+
+    private fun startOutputIfNeeded() {
+        if (!isInitialized || manualOutput || isOutputting) {
+            return
+        }
+        isOutputting = true
+        startOutput()
+    }
+
+    private fun getBufferedSampleBuffer(outputPresentationTimeStamp: Double): MediaSample? {
         var sampleBuffer: MediaSample? = null
         var numberOfBuffersConsumed = 0
         val drift = driftTracker?.getDrift() ?: 0.0
@@ -110,14 +156,8 @@ class BufferedAudio(
         }
         if (sampleBuffer != null) {
             latestSampleBuffer = sampleBuffer
-        } else {
-            val latest = latestSampleBuffer
-            if (latest != null) {
-                latest.data.fill(0)
-                sampleBuffer = latest
-            }
         }
-        if (!isInitialBuffering && hasBufferBeenAppended && !manualOutput) {
+        if (!isInitialBuffering && hasBufferBeenAppended) {
             hasBufferBeenAppended = false
             val tracker = driftTracker
             val newestSampleBuffer = sampleBuffers.lastOrNull() ?: latestSampleBuffer
@@ -247,7 +287,7 @@ class BufferedAudio(
         outputTimer.stop()
     }
 
-    private fun makePresentationTimeStamp(): Long {
+    private fun makePresentationTimeStamp(outputCounter: Long): Long {
         val value = (frameLength * outputCounter.toDouble()).toLong()
         return (value * 1_000_000.0 / sampleRate).toLong() + startPresentationTimeStamp
     }
@@ -258,7 +298,7 @@ class BufferedAudio(
         if (startPresentationTimeStamp == 0L) {
             startPresentationTimeStamp = clockPresentationTimeStamp
         }
-        var presentationTimeStamp = makePresentationTimeStamp()
+        var presentationTimeStamp = makePresentationTimeStamp(outputCounter)
         val deltaFromCalculatedToClock = presentationTimeStamp - clockPresentationTimeStamp
         if (abs(deltaFromCalculatedToClock / 1_000_000.0) > deltaLimit) {
             if (deltaFromCalculatedToClock > 0L) {
@@ -278,7 +318,7 @@ class BufferedAudio(
                 )
                 outputCounter += 1
             }
-            presentationTimeStamp = makePresentationTimeStamp()
+            presentationTimeStamp = makePresentationTimeStamp(outputCounter)
         }
         val sampleBuffer = getSampleBuffer(presentationTimeStamp / 1_000_000.0)?.let {
             MediaSample(

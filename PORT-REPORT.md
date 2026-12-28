@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-27T19:25:02+00:00
+Generated 2026-12-28T00:43:37+00:00
 
 ## Summary
 
@@ -8,8 +8,8 @@ Generated 2026-12-27T19:25:02+00:00
 |---|---|---|---|---|---|
 | logic | 169 | 0 | 0 | 0 | 0 |
 | platform | 59 | 0 | 0 | 0 | 0 |
-| test | 107 | 0 | 3 | 0 | 0 |
-| media | 164 | 0 | 3 | 0 | 0 |
+| test | 110 | 0 | 0 | 0 | 0 |
+| media | 167 | 0 | 0 | 0 | 0 |
 | ui | 400 | 0 | 0 | 0 | 0 |
 | apple_only | 1 | 0 | 0 | 0 | 0 |
 | skip | 0 | 0 | 0 | 0 | 22 |
@@ -186,12 +186,12 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Media/HaishinKit/Extension/VTCompressionSession+Extension.swift | app/src/main/java/com/moblin/android/media/haishinkit/extension/VTCompressionSession+Extension.kt | deepseek-flash | 23.6 |
 | Moblin/Media/HaishinKit/Extension/VTDecompressionSession+Extension.swift | app/src/main/java/com/moblin/android/media/haishinkit/extension/VTDecompressionSession+Extension.kt | deepseek-flash | 4.6 |
 | Moblin/Media/HaishinKit/Flv/Flv.swift | app/src/main/java/com/moblin/android/media/haishinkit/flv/Flv.kt | deepseek-flash | 5.6 |
-| Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioMixer.kt | deepseek-flash | 0.2 |
+| Moblin/Media/HaishinKit/Media/Audio/AudioMixer.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioMixer.kt | deepseek-flash | 0.0 |
 | Moblin/Media/HaishinKit/Media/Audio/AudioMixerBufferedInput.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerBufferedInput.kt | deepseek-flash | 0.3 |
 | Moblin/Media/HaishinKit/Media/Audio/AudioMixerDsp.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerDsp.kt | deepseek-flash | 0.0 |
 | Moblin/Media/HaishinKit/Media/Audio/AudioMixerInput.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerInput.kt | deepseek-flash | 10.7 |
-| Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioUnit.kt | deepseek-flash | 0.4 |
-| Moblin/Media/HaishinKit/Media/Audio/BufferedAudio.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/BufferedAudio.kt | deepseek-flash | 74.3 |
+| Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/AudioUnit.kt | deepseek-flash | 0.1 |
+| Moblin/Media/HaishinKit/Media/Audio/BufferedAudio.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/audio/BufferedAudio.kt | deepseek-flash | 0.1 |
 | Moblin/Media/HaishinKit/Media/BufferedStats.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/BufferedStats.kt | deepseek-flash | 6.0 |
 | Moblin/Media/HaishinKit/Media/DriftTracker.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/DriftTracker.kt | deepseek-flash | 7.2 |
 | Moblin/Media/HaishinKit/Media/MacScreenCapture.swift | app/src/main/java/com/moblin/android/media/haishinkit/media/MacScreenCapture.kt | deepseek-flash | 0.4 |
@@ -917,10 +917,10 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | MoblinTests/Moblin/Media/HaishinKit/Codec/Audio/AudioEncoderSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/codec/audio/AudioEncoderSuite.kt | deepseek-flash | 33.6 |
 | MoblinTests/Moblin/Media/HaishinKit/Extension/VideoDimensionsSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/extension/VideoDimensionsSuite.kt | deepseek-flash | 11.1 |
 | MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerInputSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerInputSuite.kt | deepseek-flash | 8.0 |
-| MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerSuite.kt | deepseek-flash | 0.5 |
+| MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerSuite.kt | deepseek-flash | 64.5 |
 | MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerTestUtils.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/audio/AudioMixerTestUtils.kt | deepseek-flash | 82.8 |
 | MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioUnitSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/audio/AudioUnitSuite.kt | deepseek-flash | 10.2 |
-| MoblinTests/Moblin/Media/HaishinKit/Media/Audio/BufferedAudioSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/audio/BufferedAudioSuite.kt | deepseek-flash | 32.5 |
+| MoblinTests/Moblin/Media/HaishinKit/Media/Audio/BufferedAudioSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/audio/BufferedAudioSuite.kt | deepseek-flash | 11.9 |
 | MoblinTests/Moblin/Media/HaishinKit/Media/DriftTrackerSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/DriftTrackerSuite.kt | deepseek-flash | 21.4 |
 | MoblinTests/Moblin/Media/HaishinKit/Media/RecorderSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/RecorderSuite.kt | deepseek-flash | 78.6 |
 | MoblinTests/Moblin/Media/HaishinKit/Media/Video/BufferedVideoSuite.swift | app/src/test/java/com/moblin/android/media/haishinkit/media/video/BufferedVideoSuite.kt | deepseek-flash | 11.6 |
@@ -962,7 +962,7 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | MoblinTests/Moblin/RemoteControl/RemoteControlPatchSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlPatchSuite.kt | deepseek-flash | 12.6 |
 | MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidationSuite.kt | deepseek-flash | 22.6 |
 | MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidationSuite.kt | deepseek-flash | 0.4 |
-| MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt | deepseek-flash | 0.3 |
+| MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt | deepseek-flash | 27.8 |
 | MoblinTests/Moblin/StreamingPlatforms/Kick/KickChatSegmentsSuite.swift | app/src/test/java/com/moblin/android/streamingplatforms/kick/KickChatSegmentsSuite.kt | deepseek-flash | 5.5 |
 | MoblinTests/Moblin/StreamingPlatforms/Twitch/CheermotesSuite.swift | app/src/test/java/com/moblin/android/streamingplatforms/twitch/CheermotesSuite.kt | deepseek-flash | 17.3 |
 | MoblinTests/Moblin/StreamingPlatforms/Twitch/TwitchChatSegmentsSuite.swift | app/src/test/java/com/moblin/android/streamingplatforms/twitch/TwitchChatSegmentsSuite.kt | deepseek-flash | 10.3 |

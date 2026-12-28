@@ -539,6 +539,16 @@
       "old": "    return database.show.moblinCloud && database.moblinCloud.enabled && !isMac()",
       "new": "    return database.show.moblinCloud && database.moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud",
       "note": "See HLOXEN.54."
+    },
+    {
+      "id": "HLOXEN.60",
+      "file": "view/controlbar/quickbutton/QuickButtonLiveView.kt",
+      "scope": "fun ShortcutView",
+      "op": "replace",
+      "old": "        NavigationLink(",
+      "new": "        if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) NavigationLink(",
+      "occurrence": 2,
+      "note": "See HLOXEN.54. The Moblin Cloud shortcut in the stream panel. tools/prompts/shims/MCLOUD.md makes a new translation write the same lines."
     }
   ]
 }

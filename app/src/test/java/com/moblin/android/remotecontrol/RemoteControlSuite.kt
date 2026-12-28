@@ -31,6 +31,14 @@ import kotlin.test.assertTrue
 import com.moblin.android.various.model.moblinCloudPlaceDay
 import com.moblin.android.various.settings.SettingsWidgetBrowser
 import java.util.TimeZone
+import com.moblin.android.various.model.MoblinCloudCheckIn
+import com.moblin.android.various.model.moblinCloudPlaceWithDay
+import com.moblin.android.various.model.moblinCloudPlaceHoldsDay
+import com.moblin.android.various.model.moblinCloudCheckInAtCurrentPlace
+import com.moblin.android.various.model.moblinCloudIsSamePlace
+import com.moblin.android.various.model.moblinCloudRoundPlaceLocation
+import com.moblin.android.platform.mapkit.coordinate
+import android.location.Location
 
 private val streamId = "3F2B8C1E-5A4D-4E7F-9B6A-1C2D3E4F5A6B"
 
@@ -279,6 +287,163 @@ class RemoteControlSuite {
                 )
             )
         }
+    }
+
+    data class PlaceWithDayCase(
+        val date: String?,
+        val endDate: String? = null,
+        val day: String,
+        val newDate: String?,
+        val newEndDate: String? = null
+    ) {
+        override fun toString(): String = "${date ?: "-"} to ${endDate ?: "-"} with $day"
+    }
+
+    @Test
+    fun placeWithDayHoldsTheDay() {
+        val cases = listOf(
+            PlaceWithDayCase(date = "2025-06-04", day = "2025-06-04", newDate = "2025-06-04"),
+            PlaceWithDayCase(
+                date = "2025-06-04",
+                day = "2025-06-05",
+                newDate = "2025-06-04",
+                newEndDate = "2025-06-05"
+            ),
+            PlaceWithDayCase(
+                date = "2025-06-02",
+                endDate = "2025-06-04",
+                day = "2025-06-03",
+                newDate = "2025-06-02",
+                newEndDate = "2025-06-04"
+            ),
+            PlaceWithDayCase(
+                date = "2025-06-02",
+                endDate = "2025-06-04",
+                day = "2025-06-05",
+                newDate = "2025-06-02",
+                newEndDate = "2025-06-05"
+            ),
+            PlaceWithDayCase(
+                date = "2025-06-05",
+                day = "2025-06-04",
+                newDate = "2025-06-04",
+                newEndDate = "2025-06-05"
+            ),
+            PlaceWithDayCase(date = "2025-06-04", endDate = "2025-06-04", day = "2025-06-04", newDate = "2025-06-04"),
+            PlaceWithDayCase(date = null, day = "2025-06-04", newDate = null)
+        )
+        for (testCase in cases) {
+            val place = RemoteControlPlace("1", "Stockholm", 59.33, 18.07, testCase.date, testCase.endDate, true)
+            val changed = moblinCloudPlaceWithDay(place = place, day = testCase.day)
+            assertEquals(testCase.newDate, changed.date)
+            assertEquals(testCase.newEndDate, changed.endDate)
+        }
+    }
+
+    data class PlaceHoldsDayCase(
+        val date: String?,
+        val endDate: String? = null,
+        val holds: Boolean
+    ) {
+        override fun toString(): String = "${date ?: "-"} to ${endDate ?: "-"}"
+    }
+
+    @Test
+    fun placeHoldsTheDaysFromItsFirstToItsLast() {
+        val cases = listOf(
+            PlaceHoldsDayCase(date = "2025-06-04", holds = true),
+            PlaceHoldsDayCase(date = "2025-06-04", endDate = "2025-06-04", holds = true),
+            PlaceHoldsDayCase(date = "2025-06-02", endDate = "2025-06-05", holds = true),
+            PlaceHoldsDayCase(date = "2025-06-02", endDate = "2025-06-03", holds = false),
+            PlaceHoldsDayCase(date = "2025-06-03", holds = false),
+            PlaceHoldsDayCase(date = "2025-06-05", holds = false),
+            PlaceHoldsDayCase(date = null, holds = false)
+        )
+        for (testCase in cases) {
+            val place = RemoteControlPlace("1", "Stockholm", 59.33, 18.07, testCase.date, testCase.endDate, true)
+            assertEquals(testCase.holds, moblinCloudPlaceHoldsDay(place = place, day = "2025-06-04"))
+        }
+    }
+
+    data class CheckInCase(
+        val name: String,
+        val date: String? = "2025-06-04",
+        val latitude: Double = 59.33,
+        val kind: String = "stay",
+        val newEndDate: String? = null
+    ) {
+        override fun toString(): String = name
+    }
+
+    @Test
+    fun checkInAtTheCurrentPlaceStaysOrExtendsIt() {
+        val cases = listOf(
+            CheckInCase(name = "at the current place today"),
+            CheckInCase(
+                name = "at the current place that ended",
+                date = "2025-06-03",
+                kind = "extend",
+                newEndDate = "2025-06-04"
+            ),
+            CheckInCase(name = "far from the current place", latitude = 60.33, kind = "none")
+        )
+        for (testCase in cases) {
+            val current = RemoteControlPlace("1", "Stockholm", 59.33, 18.07, testCase.date, null, true)
+            val plan = moblinCloudCheckInAtCurrentPlace(
+                current = current,
+                location = Location("").apply { latitude = testCase.latitude; longitude = 18.07 },
+                day = "2025-06-04"
+            )
+            val extended = current.copy(endDate = testCase.newEndDate)
+            val expected: MoblinCloudCheckIn? = when (testCase.kind) {
+                "stay" -> MoblinCloudCheckIn.Stay(current)
+                "extend" -> MoblinCloudCheckIn.Extend(extended)
+                else -> null
+            }
+            assertEquals(expected, plan)
+        }
+    }
+
+    @Test
+    fun checkInWithoutACurrentPlaceIsNotAtIt() {
+        assertNull(moblinCloudCheckInAtCurrentPlace(
+            current = null,
+            location = Location("").apply { latitude = 59.33; longitude = 18.07 },
+            day = "2025-06-04"
+        ))
+    }
+
+    data class SamePlaceCase(val latitude: Double, val same: Boolean) {
+        override fun toString(): String = "$latitude"
+    }
+
+    @Test
+    fun placeIsTheSameWithin25Kilometers() {
+        val cases = listOf(
+            SamePlaceCase(latitude = 59.33, same = true),
+            SamePlaceCase(latitude = 59.53, same = true),
+            SamePlaceCase(latitude = 59.57, same = false)
+        )
+        for (testCase in cases) {
+            val place = RemoteControlPlace("1", "Stockholm", 59.33, 18.07, null, null, true)
+            assertEquals(
+                testCase.same,
+                moblinCloudIsSamePlace(
+                    place = place,
+                    location = Location("").apply { latitude = testCase.latitude; longitude = 18.07 }
+                )
+            )
+        }
+    }
+
+    @Test
+    fun placeLocationIsRoundedToAboutAKilometer() {
+        val rounded = moblinCloudRoundPlaceLocation(location = Location("").apply {
+            latitude = 59.32764
+            longitude = -18.07251
+        })
+        assertEquals(59.33, rounded.coordinate.latitude)
+        assertEquals(-18.07, rounded.coordinate.longitude)
     }
 
     @Test

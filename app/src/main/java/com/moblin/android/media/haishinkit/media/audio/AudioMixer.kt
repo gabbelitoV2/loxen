@@ -232,6 +232,10 @@ class AudioMixerSource(
     }
 }
 
+interface AudioMixerDelegate {
+    fun audioMixerGetBufferedSampleBuffer(cameraId: UUID, before: Long): MediaSample?
+}
+
 data class AudioMixerBlock(
     val presentationTimeStamp: Long,
     val buffer: MediaSample,
@@ -247,6 +251,9 @@ class AudioMixer(format: AudioMixerOutputFormat = AudioMixerOutputFormat()) {
         private set
     var latency: Long = minimumLatency
         private set
+    private var earliestDelay: Long = 0L
+    private var earliestBuiltinDelay: Long = 0L
+    private var numberOfBuiltinWaits: Int = 0
     private var buffer: MediaSample = makeBlockBuffer(sampleRate, format.numberOfChannels)
     private var outputs: MutableList<FloatArray> = makeOutputs(buffer)
     private var masterGain: Float = 1f
@@ -256,6 +263,7 @@ class AudioMixer(format: AudioMixerOutputFormat = AudioMixerOutputFormat()) {
     private var outputPeak: Float = 0f
     var isMonitoring: Boolean = false
         private set
+    var delegate: AudioMixerDelegate? = null
 
     fun update(settings: AudioMixerSettings) {
         setNumberOfChannels(settings.outputFormat.numberOfChannels)
@@ -277,28 +285,17 @@ class AudioMixer(format: AudioMixerOutputFormat = AudioMixerOutputFormat()) {
     }
 
     fun appendBuiltin(sampleBuffer: MediaSample, presentationTimeStamp: Long, delay: Double = 0.0) {
+        numberOfBuiltinWaits = 0
         val delayUs = (delay * 1_000_000.0).roundToLong()
         builtinInput?.append(sampleBuffer, presentationTimeStamp + delayUs, isMonitoring)
     }
 
-    fun appendBuffered(cameraId: UUID, sampleBuffer: MediaSample) {
-        val input = bufferedInputs[cameraId] ?: return
-        if (isBufferedInputUsed(cameraId)) {
-            input.append(sampleBuffer, isMonitoring)
-        } else {
-            input.hold(sampleBuffer, calcHoldDuration(cameraId))
-        }
-    }
-
-    fun measureLatency(cameraId: UUID?, now: () -> Long) {
-        val input = input(cameraId)
-        if (input == null || !input.isMeasuringLatency) {
+    fun measureLatency(now: () -> Long) {
+        val builtin = builtinInput
+        if (builtin == null || !builtin.isMeasuringLatency) {
             return
         }
-        if (cameraId != null && !isBufferedInputUsed(cameraId)) {
-            return
-        }
-        if (input.measureLatency(now())) {
+        if (builtin.measureLatency(now())) {
             updateLatency()
         }
     }
@@ -383,7 +380,11 @@ class AudioMixer(format: AudioMixerOutputFormat = AudioMixerOutputFormat()) {
         if (due - blockStart < minimumLag) {
             return false
         }
-        if (due - blockStart > sampleRate.toLong()) {
+        val isBuiltinWritten = this.isBuiltinWritten(blockStart)
+        if (!isBuiltinWritten && shouldWaitForBuiltin()) {
+            return false
+        }
+        if (due - blockStart > sampleRate.toLong() && !isBuiltinWritten) {
             Log.i(TAG, "audio-mixer: Skipping ${due - blockStart} frames")
             blockStart = due
             for (source in sources) {
@@ -402,6 +403,7 @@ class AudioMixer(format: AudioMixerOutputFormat = AudioMixerOutputFormat()) {
     }
 
     private fun render(blockStart: Long) {
+        appendBufferedSampleBuffers(blockStart)
         for (output in outputs) {
             output.fill(0f)
         }
@@ -431,6 +433,38 @@ class AudioMixer(format: AudioMixerOutputFormat = AudioMixerOutputFormat()) {
             updateInputs()
         }
         writeOutputsToBuffer()
+    }
+
+    private fun isBuiltinWritten(blockStart: Long): Boolean {
+        val builtin = builtinInput ?: return false
+        val lookahead = (audioMixerFramesPerBlock + audioMixerFadeFrames).toLong()
+        return builtin.writeIndex >= blockStart + lookahead - earliestBuiltinDelay
+    }
+
+    private fun shouldWaitForBuiltin(): Boolean {
+        if (builtinInput == null || numberOfBuiltinWaits >= 10) {
+            return false
+        }
+        numberOfBuiltinWaits += 1
+        return true
+    }
+
+    private fun appendBufferedSampleBuffers(blockStart: Long) {
+        val delegate = this.delegate ?: return
+        val lookahead = (audioMixerFramesPerBlock + audioMixerFadeFrames).toLong()
+        val converterDelay = audioMixerFadeFrames.toLong()
+        val end = (blockStart + lookahead + converterDelay - earliestDelay) * 1_000_000L / sampleRate.toInt().toLong()
+        for ((cameraId, input) in bufferedInputs) {
+            val isUsed = isBufferedInputUsed(cameraId)
+            while (true) {
+                val sampleBuffer = delegate.audioMixerGetBufferedSampleBuffer(cameraId = cameraId, before = end) ?: break
+                if (isUsed) {
+                    input.append(sampleBuffer, isMonitoring)
+                } else {
+                    input.hold(sampleBuffer, calcHoldDuration(cameraId))
+                }
+            }
+        }
     }
 
     private fun writeOutputsToBuffer() {
@@ -510,8 +544,9 @@ class AudioMixer(format: AudioMixerOutputFormat = AudioMixerOutputFormat()) {
     }
 
     private fun updateLatency() {
-        val requiredLatency = sources.mapNotNull { input(it.cameraId)?.requiredLatency }.maxOrNull() ?: 0L
-        latency = max(requiredLatency, minimumLatency) - min(sources.map { it.delay }.minOrNull() ?: 0L, 0L)
+        earliestDelay = min(sources.map { it.delay }.minOrNull() ?: 0L, 0L)
+        earliestBuiltinDelay = sources.filter { it.cameraId == null }.map { it.delay }.minOrNull() ?: 0L
+        latency = max(builtinInput?.requiredLatency ?: 0L, minimumLatency) - earliestDelay
     }
 
     private companion object {

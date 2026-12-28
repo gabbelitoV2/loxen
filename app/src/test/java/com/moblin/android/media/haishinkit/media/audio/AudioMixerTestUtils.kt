@@ -25,7 +25,7 @@ fun createNoise(channel: Int, frame: Int): Float {
     if (channel < 0) {
         return 0f
     }
-    return (((frame + 1) * 7919 + channel * 3331) % 52001 - 26000).toFloat() / 32768f
+    return (((frame + 1L) * 7919 + channel * 3331) % 52001 - 26000).toFloat() / 32768f
 }
 
 fun createNoise(channel: Int, frames: IntRange): List<Float> {

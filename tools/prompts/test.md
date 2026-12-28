@@ -14,4 +14,8 @@ This file is a Swift Testing suite. Translate it to a JUnit 4 test class with ko
 - A Swift sealed/associated-value enum that the Kotlin code encodes with hand-written toJsonElement()/fromJsonElement() is encoded the same way in the test, not with kotlinx encodeToJsonElement.
 - Test helpers from MoblinTests/TestUtils.swift live in com.moblin.android (TestUtils.kt); MessageQueue.get() times out after 10 s, so a missing callback fails the test instead of hanging the run.
 - `RgbColor` is `com.moblin.android.common.various.RgbColor`, never a class in `platform.swiftui`.
-
+- Call every function with the parameter names of its current Kotlin declaration, never with the Swift argument label: `func getNextSampleBuffer(before presentationTimeStamp: CMTime)` declared as `fun getNextSampleBuffer(presentationTimeStamp: Long)` -> `getNextSampleBuffer(presentationTimeStamp = x)`.
+- A Swift `@autoclosure` parameter is a lambda in Kotlin: `f(now: x)` -> `f(now = { x })`.
+- `zip(a, b).allSatisfy { $0 === $1 }` -> `a.zip(b).all { (x, y) -> x === y }`.
+- CLLocation -> android.location.Location: `CLLocation(latitude: a, longitude: b)` -> `Location("").apply { latitude = a; longitude = b }` and `l.coordinate.latitude` -> `l.latitude`. There is no CLLocation class in Kotlin.
+- Swift `Int` is 64-bit: a test data generator that multiplies a sample or frame index uses Long arithmetic (`(frame + 1L) * 7919`), so it does not overflow.

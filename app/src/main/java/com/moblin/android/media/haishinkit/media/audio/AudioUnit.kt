@@ -203,7 +203,7 @@ private class AudioMeasurement {
     }
 }
 
-class AudioUnit : BufferedAudioSampleBufferDelegate, AVCaptureAudioDataOutputSampleBufferDelegate {
+class AudioUnit : BufferedAudioSampleBufferDelegate, AVCaptureAudioDataOutputSampleBufferDelegate, AudioMixerDelegate {
     val encoder = AudioEncoder(lockQueue = processorPipelineDispatcher)
     var previewEncoder: AudioEncoder? = null
     private var input: AVCaptureDeviceInput? = null
@@ -491,6 +491,7 @@ class AudioUnit : BufferedAudioSampleBufferDelegate, AVCaptureAudioDataOutputSam
         if (settings == null) {
             mixer = null
             updateMixerTimer()
+            setBufferedAudiosManualOutput()
             return
         }
         val mixer: AudioMixer
@@ -502,10 +503,18 @@ class AudioUnit : BufferedAudioSampleBufferDelegate, AVCaptureAudioDataOutputSam
             mixer = AudioMixer(format = settings.outputFormat)
             mixer.setMasterGain(gain)
             mixer.setMasterMuted(muted)
+            mixer.delegate = this
             this.mixer = mixer
             updateMixerTimer()
+            setBufferedAudiosManualOutput()
         }
         mixer.update(settings)
+    }
+
+    private fun setBufferedAudiosManualOutput() {
+        for (bufferedAudio in bufferedAudios.values) {
+            bufferedAudio.setManualOutput(mixer != null)
+        }
     }
 
     private fun updateMixerTimer() {
@@ -523,10 +532,17 @@ class AudioUnit : BufferedAudioSampleBufferDelegate, AVCaptureAudioDataOutputSam
     private fun renderMixer() {
         val mixer = mixer ?: return
         val processor = processor ?: return
-        mixer.renderBlocks(currentPresentationTimeStamp()) { block ->
+        val now = currentPresentationTimeStamp()
+        mixer.renderBlocks(now) { block ->
             val presentationTimeStamp = block.presentationTimeStamp
             val sampleBuffer = block.buffer.replacePresentationTimeStamp(presentationTimeStamp).also { it.data = it.data.copyOf() }
             appendOutputSampleBuffer(processor, sampleBuffer, presentationTimeStamp)
+        }
+        for (cameraId in bufferedAudios.keys) {
+            if (mixer.bufferedInputs[cameraId] == null) {
+                while (audioMixerGetBufferedSampleBuffer(cameraId, now) != null) {
+                }
+            }
         }
         mixerRenderCount += 1
         if (mixer.isMonitoring && mixerRenderCount % 3 == 0) {
@@ -548,7 +564,7 @@ class AudioUnit : BufferedAudioSampleBufferDelegate, AVCaptureAudioDataOutputSam
             cameraId = cameraId,
             name = name,
             latency = latency,
-            manualOutput = false,
+            manualOutput = mixer != null,
             driftTracker = processor?.driftTracker(cameraId, name)
         )
         bufferedAudio.delegate = this
@@ -662,7 +678,7 @@ class AudioUnit : BufferedAudioSampleBufferDelegate, AVCaptureAudioDataOutputSam
         val mixer = mixer
         if (mixer != null) {
             mixer.appendBuiltin(didOutput, presentationTimeStamp, delay = builtinDelay)
-            mixer.measureLatency(cameraId = null, now = { currentPresentationTimeStamp() })
+            mixer.measureLatency(now = { currentPresentationTimeStamp() })
             return
         }
         updateBuiltinAudio(didOutput, presentationTimeStamp)
@@ -681,17 +697,19 @@ class AudioUnit : BufferedAudioSampleBufferDelegate, AVCaptureAudioDataOutputSam
         if (cameraId == talkbackCameraId) {
             appendTalkback(sampleBuffer)
         }
-        val mixer = mixer
-        if (mixer != null) {
-            mixer.appendBuffered(cameraId, sampleBuffer)
-            mixer.measureLatency(cameraId = cameraId, now = { currentPresentationTimeStamp() })
-            return
-        }
         val processor = processor
         if (selectedBufferedAudioId != cameraId || processor == null) {
             return
         }
         appendNewSampleBuffer(processor, sampleBuffer, sampleBuffer.presentationTimeUs)
+    }
+
+    override fun audioMixerGetBufferedSampleBuffer(cameraId: UUID, before: Long): MediaSample? {
+        val sampleBuffer = bufferedAudios[cameraId]?.getNextSampleBuffer(presentationTimeStamp = before) ?: return null
+        if (cameraId == talkbackCameraId) {
+            appendTalkback(sampleBuffer)
+        }
+        return sampleBuffer
     }
 }
 

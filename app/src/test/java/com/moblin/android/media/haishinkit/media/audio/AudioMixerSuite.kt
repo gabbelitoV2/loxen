@@ -8,6 +8,7 @@ import com.moblin.android.platform.avfoundation.*
 import java.util.UUID
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.sin
 import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -86,11 +87,13 @@ class AudioMixerSuite {
         val delays: Map<Int, Double>
     )
 
-    data class DelayedCase(
-        val testDescription: String,
-        val ahead: Long,
-        val lateTicks: IntRange
-    )
+    data class PullCase(
+        val delay: Double,
+        val lookahead: Long
+    ) {
+        val testDescription: String
+            get() = "$delay s"
+    }
 
     data class MonoCase(
         val left: Float,
@@ -132,6 +135,8 @@ class AudioMixerSuite {
         )
         for (testCase in cases) {
             val mixer = AudioMixer()
+            val bufferedAudios = BufferedAudios()
+            mixer.delegate = bufferedAudios
             val format = createFormat(testCase.commonFormat, testCase.numberOfChannels, testCase.interleaved)
             mixer.update(
                 settings = createMixerSettings(
@@ -141,7 +146,7 @@ class AudioMixerSuite {
             val output = Output()
             for (tick in 0 until 60) {
                 if (testCase.buffered) {
-                    mixer.appendBuffered(cameraId, createSampleBuffer(format, tick))
+                    bufferedAudios.append(cameraId, createSampleBuffer(format, tick))
                 } else {
                     mixer.appendBuiltin(createSampleBuffer(format, tick), createTime(tick))
                 }
@@ -162,6 +167,8 @@ class AudioMixerSuite {
     @Test
     fun sumsSources() {
         val mixer = AudioMixer()
+        val bufferedAudios = BufferedAudios()
+        mixer.delegate = bufferedAudios
         val builtinFormat = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 2, false)
         val bufferedFormat = createFormat(AudioFormat.ENCODING_PCM_16BIT, 2, true)
         mixer.update(
@@ -175,7 +182,7 @@ class AudioMixerSuite {
         val output = Output()
         for (tick in 0 until 40) {
             mixer.appendBuiltin(createSampleBuffer(builtinFormat, tick), createTime(tick))
-            mixer.appendBuffered(
+            bufferedAudios.append(
                 cameraId,
                 createSampleBuffer(bufferedFormat, tick) { channel, frame -> createNoise(channel + 2, frame) }
             )
@@ -211,14 +218,15 @@ class AudioMixerSuite {
                 )
             )
             mixer.setMasterGain(testCase.masterGain)
+            val bufferedAudios = BufferedAudios()
+            mixer.delegate = bufferedAudios
             val output = Output()
             for (tick in 0 until 40) {
                 mixer.appendBuiltin(
                     createSampleBuffer(format, tick) { _, _ -> testCase.value },
                     createTime(tick)
                 )
-                val bufferedSampleBuffer = createSampleBuffer(format, tick) { _, _ -> testCase.value }
-                mixer.appendBuffered(cameraId, bufferedSampleBuffer)
+                bufferedAudios.append(cameraId, createSampleBuffer(format, tick) { _, _ -> testCase.value })
                 while (true) {
                     val block = mixer.renderNextBlock(createTime(tick + 1)) ?: break
                     output.append(block)
@@ -675,6 +683,8 @@ class AudioMixerSuite {
                 )
             )
         )
+        val bufferedAudios = BufferedAudios()
+        mixer.delegate = bufferedAudios
         val output = Output()
         for (tick in 0 until 50) {
             if (tick == 20) {
@@ -688,7 +698,7 @@ class AudioMixerSuite {
                 createSampleBuffer(format, tick) { _, _ -> 0.25f },
                 createTime(tick)
             )
-            mixer.appendBuffered(
+            bufferedAudios.append(
                 cameraId,
                 createSampleBuffer(format, tick) { _, _ -> 0.5f }
             )
@@ -794,10 +804,15 @@ class AudioMixerSuite {
             }
         }
         val cut = 20 * 1024 - 2400
+        val end = 21 * 1024 - 3300
         val resync = 21 * 1024
         assertTrue(output.isContinuous)
         assertTrue(output.samples(0, 4096 until cut).all { it == 0.5f })
-        assertTrue(output.samples(0, cut until resync).all { it == 0f })
+        assertSamples(
+            createFallingFade().takeLast(end - cut).map { 0.5f * it },
+            output.samples(0, cut until end)
+        )
+        assertTrue(output.samples(0, end until resync).all { it == 0f })
         assertSamples(
             createRisingFade().map { 0.5f * it },
             output.samples(0, resync until (resync + 256))
@@ -807,69 +822,53 @@ class AudioMixerSuite {
 
     @Test
     fun stalledSourceFadesBackIn() {
-        for (lateInput in listOf(false, true)) {
-            val mixer = AudioMixer()
-            val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 1, false)
-            mixer.update(settings = createMixerSettings(listOf(createSettings())))
-            val output = Output()
-            for (tick in 0 until 50) {
-                if (tick < 20 || tick >= 30) {
-                    mixer.appendBuiltin(
-                        createSampleBuffer(format, tick) { _, _ -> 0.5f },
-                        createTime(tick)
-                    )
-                } else if (lateInput && tick == 29) {
-                    for (lateTick in 20 until 30) {
-                        mixer.appendBuiltin(
-                            createSampleBuffer(format, lateTick) { _, _ -> 0.5f },
-                            createTime(lateTick)
-                        )
-                    }
-                }
-                while (true) {
-                    val block = mixer.renderNextBlock(createTime(tick + 1)) ?: break
-                    output.append(block)
-                }
+        val mixer = AudioMixer()
+        val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 1, false)
+        mixer.update(settings = createMixerSettings(listOf(createSettings())))
+        val output = Output()
+        for (tick in 0 until 50) {
+            if (tick < 20 || tick >= 30) {
+                mixer.appendBuiltin(
+                    createSampleBuffer(format, tick) { _, _ -> 0.5f },
+                    createTime(tick)
+                )
             }
-            val samples = output.samples(0, 4096 until output.end)
-            assertTrue(output.isContinuous)
-            assertTrue(samples.contains(0f))
-            assertTrue(samples.takeLast(5 * 1024).all { it == 0.5f })
-            assertTrue(calcMaximumStep(samples) < 0.5f * PI.toFloat() / 512f + pcmStep)
+            while (true) {
+                val block = mixer.renderNextBlock(createTime(tick + 1)) ?: break
+                output.append(block)
+            }
         }
+        val samples = output.samples(0, 4096 until output.end)
+        assertTrue(output.isContinuous)
+        assertTrue(samples.contains(0f))
+        assertTrue(samples.takeLast(5 * 1024).all { it == 0.5f })
+        assertTrue(calcMaximumStep(samples) < 0.5f * PI.toFloat() / 512f + pcmStep)
     }
 
     @Test
     fun lateInputPlays() {
         for (lateFrames in listOf(1200L, 4800L)) {
-            for (buffered in listOf(false, true)) {
-                val mixer = AudioMixer()
-                val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 2, false)
-                val id: UUID? = if (buffered) cameraId else null
-                mixer.update(
-                    settings = createMixerSettings(listOf(createSettings(cameraId = id)))
+            val mixer = AudioMixer()
+            val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 2, false)
+            mixer.update(settings = createMixerSettings(listOf(createSettings())))
+            val output = Output()
+            for (tick in 0 until 50) {
+                val now = ticksToUs(startIndex + 1024L * (tick + 1) + lateFrames)
+                mixer.renderBlocks(now) { block -> output.append(block) }
+                mixer.appendBuiltin(
+                    createSampleBuffer(format, tick) { _, _ -> 0.5f },
+                    createTime(tick)
                 )
-                val output = Output()
-                for (tick in 0 until 50) {
-                    val now = ticksToUs(startIndex + 1024L * (tick + 1) + lateFrames)
-                    mixer.renderBlocks(now) { block -> output.append(block) }
-                    val sampleBuffer = createSampleBuffer(format, tick) { _, _ -> 0.5f }
-                    if (buffered) {
-                        mixer.appendBuffered(cameraId, sampleBuffer)
-                    } else {
-                        mixer.appendBuiltin(sampleBuffer, createTime(tick))
-                    }
-                    mixer.measureLatency(id) { now }
-                }
-                assertEquals(lateFrames + 1792L, mixer.latency)
-                assertTrue(output.isContinuous)
-                assertTrue(output.left.takeLast(5 * 1024).all { it == 0.5f })
+                mixer.measureLatency { now }
             }
+            assertEquals(lateFrames + 1792L, mixer.latency)
+            assertTrue(output.isContinuous)
+            assertTrue(output.left.takeLast(5 * 1024).all { it == 0.5f })
         }
     }
 
     @Test
-    fun inputPlaysAgainWhenItBecomesLate() {
+    fun inputPlaysWithoutMoreLatencyWhenItBecomesLate() {
         val mixer = AudioMixer()
         val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 2, false)
         mixer.update(settings = createMixerSettings(listOf(createSettings())))
@@ -882,16 +881,16 @@ class AudioMixerSuite {
                 createSampleBuffer(format, tick) { _, _ -> 0.5f },
                 createTime(tick)
             )
-            mixer.measureLatency(null) { now }
+            mixer.measureLatency { now }
             if (tick == 19) {
                 assertEquals(2400L, mixer.latency)
                 assertEquals(false, mixer.builtinInput?.isMeasuringLatency)
             }
         }
-        assertEquals(4800L + 1792L, mixer.latency)
+        assertEquals(2400L, mixer.latency)
         assertEquals(false, mixer.builtinInput?.isMeasuringLatency)
         assertTrue(output.isContinuous)
-        assertTrue(output.left.takeLast(5 * 1024).all { it == 0.5f })
+        assertTrue(output.samples(0, 4096 until output.end).all { it == 0.5f })
     }
 
     @Test
@@ -901,7 +900,7 @@ class AudioMixerSuite {
         mixer.update(settings = createMixerSettings(listOf(createSettings())))
         for (tick in 0 until 30) {
             mixer.appendBuiltin(createSampleBuffer(format, tick), createTime(tick))
-            mixer.measureLatency(null) { createTime(if (tick == 5) tick + 10 else tick + 1) }
+            mixer.measureLatency { createTime(if (tick == 5) tick + 10 else tick + 1) }
         }
         assertEquals(2400L, mixer.latency)
     }
@@ -913,7 +912,7 @@ class AudioMixerSuite {
         mixer.update(settings = createMixerSettings(listOf(createSettings())))
         for (tick in 0 until 30) {
             mixer.appendBuiltin(createSampleBuffer(format, tick), createTime(tick))
-            mixer.measureLatency(null) { createTime(tick + 40) }
+            mixer.measureLatency { createTime(tick + 40) }
         }
         assertEquals(2400L, mixer.latency)
     }
@@ -922,13 +921,15 @@ class AudioMixerSuite {
     fun skipsForwardWhenOneSecondBehind() {
         val mixer = AudioMixer()
         val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 1, false)
-        mixer.update(settings = createMixerSettings(listOf(createSettings())))
+        mixer.update(settings = createMixerSettings(listOf(createSettings(cameraId = cameraId))))
+        val bufferedAudios = BufferedAudios()
+        mixer.delegate = bufferedAudios
         val output = Output()
         val blocksPerTick = mutableListOf<Int>()
         for (tick in 0 until 100) {
-            mixer.appendBuiltin(
-                createSampleBuffer(format, tick) { channel, frame -> createSine(channel, frame) },
-                createTime(tick)
+            bufferedAudios.append(
+                cameraId,
+                createSampleBuffer(format, tick) { channel, frame -> createSine(channel, frame) }
             )
             if (tick in 20 until 90) {
                 continue
@@ -962,57 +963,114 @@ class AudioMixerSuite {
     }
 
     @Test
-    fun delayedInputIsKept() {
-        val cases = listOf(
-            DelayedCase(
-                testDescription = "across a late tick",
-                ahead = 0L,
-                lateTicks = 150 until 160
-            ),
-            DelayedCase(
-                testDescription = "written 4 s ahead",
-                ahead = 192_000L,
-                lateTicks = 0 until 0
-            )
-        )
-        for (testCase in cases) {
+    fun playsAllBuiltinAfterStall() {
+        for (stalledTicks in listOf(2, 9, 70, 200)) {
             val mixer = AudioMixer()
             val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 1, false)
-            mixer.update(
-                settings = createMixerSettings(
-                    listOf(
-                        createSettings(id = "delayed", cameraId = cameraId, delay = 2.0),
-                        createSettings(id = "early", delay = -0.5)
-                    )
-                )
-            )
+            mixer.update(settings = createMixerSettings(listOf(createSettings())))
             val output = Output()
-            for (tick in 0 until 320) {
-                val presentationTimeStamp = ticksToUs(startIndex + 1024L * tick + testCase.ahead)
-                val sampleBuffer = createSampleBuffer(
-                    format,
-                    1024 * tick,
-                    presentationTimeStamp
-                ) { _, _ -> 0.5f }
-                mixer.appendBuffered(cameraId, sampleBuffer)
-                mixer.appendBuiltin(
-                    createSampleBuffer(format, tick) { _, _ -> 0f },
-                    createTime(tick)
-                )
-                if (testCase.lateTicks.contains(tick)) {
+            val stallUpper = 20 + stalledTicks
+            val stall = 20 until stallUpper
+            for (tick in 0 until (stallUpper + 20)) {
+                if (tick == stallUpper) {
+                    mixer.renderBlocks(createTime(tick)) { block -> output.append(block) }
+                    for (stalledTick in stall) {
+                        mixer.appendBuiltin(
+                            createSampleBuffer(format, stalledTick),
+                            createTime(stalledTick)
+                        )
+                    }
+                }
+                if (stall.contains(tick)) {
                     continue
                 }
-                while (true) {
-                    val block = mixer.renderNextBlock(createTime(tick + 1)) ?: break
-                    output.append(block)
+                mixer.appendBuiltin(createSampleBuffer(format, tick), createTime(tick))
+                mixer.renderBlocks(createTime(tick + 1)) { block -> output.append(block) }
+            }
+            val frames = 256 until output.end
+            assertTrue(output.isContinuous)
+            assertTrue(output.end > (stallUpper + 16) * 1024)
+            assertSamples(createNoise(0, frames), output.samples(0, frames))
+        }
+    }
+
+    @Test
+    fun builtinWrittenLateIsPlayed() {
+        val mixer = AudioMixer()
+        val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 1, false)
+        mixer.update(settings = createMixerSettings(listOf(createSettings())))
+        val output = Output()
+        for (tick in 0 until 50) {
+            if (tick < 20 || tick >= 30) {
+                mixer.appendBuiltin(createSampleBuffer(format, tick), createTime(tick))
+            } else if (tick == 29) {
+                for (lateTick in 20 until 30) {
+                    mixer.appendBuiltin(
+                        createSampleBuffer(format, lateTick),
+                        createTime(lateTick)
+                    )
                 }
             }
-            val start = 96000 + testCase.ahead.toInt()
-            assertEquals(26400L, mixer.latency)
-            assertTrue(output.isContinuous)
-            assertTrue(output.samples(0, -26400 until start).all { it == 0f })
-            assertTrue(output.samples(0, (start + 256) until output.end).all { it == 0.5f })
+            mixer.renderBlocks(createTime(tick + 1)) { block -> output.append(block) }
         }
+        val frames = 256 until output.end
+        assertTrue(output.isContinuous)
+        assertSamples(createNoise(0, frames), output.samples(0, frames))
+    }
+
+    @Test
+    fun stopsWaitingForBuiltinAfterTenTicks() {
+        val mixer = AudioMixer()
+        val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 1, false)
+        mixer.update(settings = createMixerSettings(listOf(createSettings())))
+        val blocksPerTick = mutableListOf<Int>()
+        for (tick in 0 until 45) {
+            if (tick < 20) {
+                mixer.appendBuiltin(createSampleBuffer(format, tick), createTime(tick))
+            }
+            var blocks = 0
+            mixer.renderBlocks(createTime(tick + 1)) { _ -> blocks += 1 }
+            blocksPerTick.add(blocks)
+        }
+        assertEquals(
+            List(22) { 1 } + List(10) { 0 } + listOf(10) + List(12) { 1 },
+            blocksPerTick
+        )
+    }
+
+    @Test
+    fun delayedInputIsKeptAcrossLateTick() {
+        val mixer = AudioMixer()
+        val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 1, false)
+        mixer.update(
+            settings = createMixerSettings(
+                listOf(
+                    createSettings(id = "delayed", cameraId = cameraId, delay = 2.0),
+                    createSettings(id = "early", delay = -0.5)
+                )
+            )
+        )
+        val bufferedAudios = BufferedAudios()
+        mixer.delegate = bufferedAudios
+        val output = Output()
+        for (tick in 0 until 320) {
+            bufferedAudios.append(cameraId, createSampleBuffer(format, tick) { _, _ -> 0.5f })
+            mixer.appendBuiltin(
+                createSampleBuffer(format, tick) { _, _ -> 0f },
+                createTime(tick)
+            )
+            if (tick in 150 until 160) {
+                continue
+            }
+            while (true) {
+                val block = mixer.renderNextBlock(createTime(tick + 1)) ?: break
+                output.append(block)
+            }
+        }
+        assertEquals(26400L, mixer.latency)
+        assertTrue(output.isContinuous)
+        assertTrue(output.samples(0, -26400 until 96000).all { it == 0f })
+        assertTrue(output.samples(0, 96256 until output.end).all { it == 0.5f })
     }
 
     @Test
@@ -1146,11 +1204,15 @@ class AudioMixerSuite {
                     isMonitoring = true
                 )
             )
-            for (tick in 0 until 10) {
-                mixer.appendBuffered(
+            val bufferedAudios = BufferedAudios()
+            mixer.delegate = bufferedAudios
+            for (tick in 0 until 30) {
+                bufferedAudios.append(
                     cameraId,
                     createSampleBuffer(format, tick) { _, _ -> 0.5f }
                 )
+                while (mixer.renderNextBlock(createTime(tick + 1)) != null) {
+                }
             }
             val status = mixer.takeStatus()
             assertEquals(listOf("mic"), status.inputs.keys.sorted())
@@ -1223,6 +1285,8 @@ class AudioMixerSuite {
                     )
                 )
             )
+            val bufferedAudios = BufferedAudios()
+            mixer.delegate = bufferedAudios
             val output = Output()
             for (tick in 0 until 80) {
                 if (tick == 60) {
@@ -1241,7 +1305,7 @@ class AudioMixerSuite {
                         mixer.bufferedInputs[cameraId]?.heldSampleBuffers?.isEmpty() == true
                     )
                 }
-                mixer.appendBuffered(
+                bufferedAudios.append(
                     cameraId,
                     createSampleBuffer(format, tick) { _, _ -> 0.5f }
                 )
@@ -1270,6 +1334,8 @@ class AudioMixerSuite {
                     listOf(createSettings(cameraId = cameraId, delay = 0.5))
                 )
             )
+            val bufferedAudios = BufferedAudios()
+            mixer.delegate = bufferedAudios
             val output = Output()
             for (tick in 0 until 90) {
                 if (tick == 30) {
@@ -1291,7 +1357,7 @@ class AudioMixerSuite {
                         )
                     )
                 }
-                mixer.appendBuffered(
+                bufferedAudios.append(
                     cameraId,
                     createSampleBuffer(format, tick) { _, _ -> 0.5f }
                 )
@@ -1314,6 +1380,8 @@ class AudioMixerSuite {
         mixer.update(
             settings = createMixerSettings(listOf(createSettings(cameraId = cameraId)))
         )
+        val bufferedAudios = BufferedAudios()
+        mixer.delegate = bufferedAudios
         for (tick in 0 until 60) {
             if (tick == 20) {
                 assertEquals(1, mixer.bufferedInputs[cameraId]?.input?.numberOfChannels)
@@ -1323,7 +1391,7 @@ class AudioMixerSuite {
                     )
                 )
             }
-            mixer.appendBuffered(cameraId, createSampleBuffer(format, tick))
+            bufferedAudios.append(cameraId, createSampleBuffer(format, tick))
             while (mixer.renderNextBlock(createTime(tick + 1)) != null) {
             }
         }
@@ -1340,7 +1408,14 @@ class AudioMixerSuite {
                 listOf(createSettings(cameraId = cameraId, gain = 0f))
             )
         )
-        mixer.appendBuffered(cameraId, createSampleBuffer(format, 0))
+        val bufferedAudios = BufferedAudios()
+        mixer.delegate = bufferedAudios
+        for (tick in 0 until 3) {
+            bufferedAudios.append(cameraId, createSampleBuffer(format, tick))
+            while (mixer.renderNextBlock(createTime(tick + 1)) != null) {
+            }
+        }
+        assertEquals(2, mixer.bufferedInputs[cameraId]?.heldSampleBuffers?.size)
         assertTrue(mixer.takeStatus().inputs.isEmpty())
         mixer.update(
             settings = createMixerSettings(
@@ -1352,6 +1427,124 @@ class AudioMixerSuite {
             AudioMixerInputFormat(sampleRate = 48000.0, numberOfChannels = 2),
             mixer.takeStatus().inputs["mic"]?.format
         )
+    }
+
+    @Test
+    fun pullsBufferedInputPastEndOfBlockLookahead() {
+        val cases = listOf(
+            PullCase(delay = 0.0, lookahead = 1536L),
+            PullCase(delay = 0.5, lookahead = 1536L),
+            PullCase(delay = -0.2, lookahead = 11136L)
+        )
+        for (testCase in cases) {
+            val mixer = AudioMixer()
+            mixer.update(
+                settings = createMixerSettings(
+                    listOf(createSettings(cameraId = cameraId, delay = testCase.delay))
+                )
+            )
+            val bufferedAudios = BufferedAudios()
+            mixer.delegate = bufferedAudios
+            val output = Output()
+            for (tick in 0 until 20) {
+                while (true) {
+                    val block = mixer.renderNextBlock(createTime(tick + 1)) ?: break
+                    output.append(block)
+                }
+            }
+            assertEquals(
+                bufferedAudios.ends,
+                output.presentationTimeStamps.map { it + ticksToUs(testCase.lookahead) }
+            )
+        }
+    }
+
+    @Test
+    fun pullsBufferedInputWithoutGain() {
+        for (gain in listOf(0f, 1f)) {
+            val mixer = AudioMixer()
+            val format = createFormat(AudioFormat.ENCODING_PCM_16BIT, 1, true)
+            mixer.update(
+                settings = createMixerSettings(
+                    listOf(createSettings(cameraId = cameraId, gain = gain))
+                )
+            )
+            val bufferedAudios = BufferedAudios()
+            mixer.delegate = bufferedAudios
+            for (tick in 0 until 40) {
+                bufferedAudios.append(cameraId, createSampleBuffer(format, tick))
+                while (mixer.renderNextBlock(createTime(tick + 1)) != null) {
+                }
+            }
+            assertEquals(1, bufferedAudios.sampleBuffers[cameraId]?.size)
+        }
+    }
+
+    @Test
+    fun bufferedInputNeedsNoLatency() {
+        val mixer = AudioMixer()
+        val format = createFormat(AudioFormat.ENCODING_PCM_FLOAT, 1, false)
+        mixer.update(
+            settings = createMixerSettings(listOf(createSettings(cameraId = cameraId)))
+        )
+        val bufferedAudios = BufferedAudios()
+        mixer.delegate = bufferedAudios
+        val output = Output()
+        for (tick in 0 until 40) {
+            while (true) {
+                val block = mixer.renderNextBlock(createTime(tick + 1)) ?: break
+                output.append(block)
+            }
+            bufferedAudios.append(
+                cameraId,
+                createSampleBuffer(format, tick) { _, _ -> 0.5f }
+            )
+        }
+        assertEquals(2400L, mixer.latency)
+        assertTrue(output.isContinuous)
+        assertTrue(output.samples(0, 4096 until output.end).all { it == 0.5f })
+    }
+
+    @Test
+    fun playsBufferedAudioWithoutGaps() {
+        for (sampleRate in listOf(48000.0, 44100.0)) {
+            val mixer = AudioMixer()
+            val format = createFormat(
+                AudioFormat.ENCODING_PCM_16BIT,
+                1,
+                true,
+                sampleRate = sampleRate
+            )
+            mixer.update(
+                settings = createMixerSettings(listOf(createSettings(cameraId = cameraId)))
+            )
+            val bufferedAudio = BufferedAudioDelegate()
+            mixer.delegate = bufferedAudio
+            val output = Output()
+            for (tick in 0 until 400) {
+                val offsetUs = 1024L * tick * 1_000_000L / sampleRate.toLong()
+                val presentationTimeStamp = createTime(0) + offsetUs
+                val sampleBuffer = createSampleBuffer(
+                    format,
+                    1024 * tick,
+                    presentationTimeStamp
+                ) { _, frame ->
+                    (0.5 * sin(2.0 * PI * 1000.0 * frame / sampleRate)).toFloat()
+                }
+                bufferedAudio.bufferedAudio.appendSampleBuffer(sampleBuffer)
+                while (true) {
+                    val block = mixer.renderNextBlock(createTime(tick + 1)) ?: break
+                    output.append(block)
+                }
+            }
+            val samples = output.samples(0, 8192 until output.end)
+            val peaks = (0 until (samples.size - 127) step 128).map { start ->
+                samples.subList(start, start + 128).map { abs(it) }.maxOrNull() ?: 0f
+            }
+            assertTrue(output.isContinuous)
+            assertTrue(peaks.all { abs(it - 0.5f) < 0.01f })
+            assertTrue(calcMaximumStep(samples) < 1.01f * maximumSineStep)
+        }
     }
 
     @Test
@@ -1370,6 +1563,40 @@ class AudioMixerSuite {
         assertEquals(4, mixer.sources.size)
         assertNotNull(mixer.builtinInput)
         assertEquals(listOf(cameraId), mixer.bufferedInputs.keys.toList())
+    }
+}
+
+private class BufferedAudios : AudioMixerDelegate {
+    val sampleBuffers: MutableMap<UUID, MutableList<MediaSample>> = mutableMapOf()
+    val ends: MutableList<Long> = mutableListOf()
+
+    fun append(cameraId: UUID, sampleBuffer: MediaSample) {
+        sampleBuffers.getOrPut(cameraId) { mutableListOf() }.add(sampleBuffer)
+    }
+
+    override fun audioMixerGetBufferedSampleBuffer(cameraId: UUID, before: Long): MediaSample? {
+        if (ends.lastOrNull() != before) {
+            ends.add(before)
+        }
+        val sampleBuffer = sampleBuffers[cameraId]?.firstOrNull() ?: return null
+        if (sampleBuffer.presentationTimeUs >= before) {
+            return null
+        }
+        return sampleBuffers[cameraId]?.removeAt(0)
+    }
+}
+
+private class BufferedAudioDelegate : AudioMixerDelegate {
+    val bufferedAudio = BufferedAudio(
+        cameraId = cameraId,
+        name = "",
+        latency = 0.1,
+        manualOutput = true,
+        driftTracker = null
+    )
+
+    override fun audioMixerGetBufferedSampleBuffer(cameraId: UUID, before: Long): MediaSample? {
+        return bufferedAudio.getNextSampleBuffer(presentationTimeStamp = before)
     }
 }
 

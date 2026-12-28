@@ -6,3 +6,4 @@ Moblin Cloud is Moblin's own service, so Loxen hides it. Translate the Swift in 
 - `if moblinCloud.enabled` in `QuickButtonLiveView` -> `if (moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) {`.
 - The `guard` in `reloadMoblinCloud` -> `if (com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud || !settings.enabled || key.isEmpty()) {`, then the `url == null` check on its own.
 - `isShowingStatusMoblinCloud` -> `return database.show.moblinCloud && database.moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud`.
+- The `NavigationLink` to `MoblinCloudSettingsView` in `ShortcutView` of `QuickButtonLiveView` -> the line `if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) NavigationLink(` followed by the destination on one line, `destination = { MoblinCloudSettingsView(model = model, database = database, moblinCloud = database.moblinCloud) },`, and then the label.

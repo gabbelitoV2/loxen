@@ -5,7 +5,9 @@ import com.moblin.android.media.MediaSample
 import com.moblin.android.media.haishinkit.media.DriftTracker
 import java.util.UUID
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -165,6 +167,74 @@ class BufferedAudioSuite {
         timestamp = expectSequence(bufferedAudio, sampleBuffers, timestamp, 0 until 26)
         assertEquals(0, bufferedAudio.numberOfBuffers())
     }
+
+    @Test
+    fun nextSampleBufferBeforeFirstAppend() {
+        val bufferedAudio = createBufferedAudio()
+        assertNull(bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(48000)))
+    }
+
+    @Test
+    fun nextSampleBuffersAreContiguousFromFirstEnd() {
+        val bufferedAudio = createBufferedAudio()
+        val sampleBuffers = listOf(1.000, 1.021, 1.042).map { createSampleBuffer(it) }
+        appendSampleBuffers(bufferedAudio, sampleBuffers)
+        assertNull(bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(48000)))
+        val output = mutableListOf<MediaSample>()
+        while (true) {
+            val sampleBuffer = bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(50400)) ?: break
+            output.add(sampleBuffer)
+        }
+        assertEquals(
+            listOf(48000L, 49024L, 50048L).map { createTime(it) },
+            output.map { it.presentationTimeUs },
+        )
+        assertTrue(output.zip(sampleBuffers).all { (a, b) -> a.data === b.data })
+        assertEquals(0, bufferedAudio.numberOfBuffers())
+    }
+
+    @Test
+    fun nextSampleBufferSkipsTimeWithoutSampleBuffers() {
+        val bufferedAudio = createBufferedAudio()
+        appendSampleBuffers(bufferedAudio, listOf(1.000, 1.021).map { createSampleBuffer(it) })
+        assertNull(bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(48000)))
+        assertEquals(
+            createTime(48000),
+            bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(57600))?.presentationTimeUs,
+        )
+        assertEquals(
+            createTime(49024),
+            bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(57600))?.presentationTimeUs,
+        )
+        assertNull(bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(57600)))
+        bufferedAudio.appendSampleBuffer(createSampleBuffer(presentationTimeStamp = 1.300))
+        assertEquals(
+            createTime(58240),
+            bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(60000))?.presentationTimeUs,
+        )
+        assertNull(bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(60000)))
+    }
+
+    @Test
+    fun nextSampleBufferRestartsWhenOverOneSecondBehind() {
+        val bufferedAudio = createBufferedAudio()
+        appendSampleBuffers(bufferedAudio, listOf(1.000, 1.021, 1.042).map { createSampleBuffer(it) })
+        assertNull(bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(48000)))
+        assertEquals(
+            createTime(48000),
+            bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(48001))?.presentationTimeUs,
+        )
+        assertNull(bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(144_000)))
+        assertEquals(
+            createTime(144_000),
+            bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(144_001))?.presentationTimeUs,
+        )
+        assertNull(bufferedAudio.getNextSampleBuffer(presentationTimeStamp = createTime(144_001)))
+    }
+}
+
+private fun createTime(value: Long): Long {
+    return value * 1_000_000L / 48000L
 }
 
 private fun createBufferedAudio(driftTracker: DriftTracker = DriftTracker(name = "")): BufferedAudio {

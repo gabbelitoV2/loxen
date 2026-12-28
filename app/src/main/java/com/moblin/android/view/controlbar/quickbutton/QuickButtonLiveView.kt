@@ -156,14 +156,8 @@ private fun ShortcutView(
                 Label("Go live notification", systemImage = "dot.radiowaves.left.and.right")
             },
         )
-        NavigationLink(
-            destination = {
-                MoblinCloudSettingsView(
-                    model = model,
-                    database = database,
-                    moblinCloud = database.moblinCloud
-                )
-            },
+        if (!com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud) NavigationLink(
+            destination = { MoblinCloudSettingsView(model = model, database = database, moblinCloud = database.moblinCloud) },
             label = {
                 Label("Moblin Cloud", systemImage = "cloud")
             },
