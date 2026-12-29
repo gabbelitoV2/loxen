@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-28T00:00:00+00:00",
+  "generated": "2026-12-28T23:59:50+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -4209,6 +4209,27 @@
       "wave": 5
     },
     {
+      "path": "Moblin/Media/HaishinKit/Codec/Video/AdaptiveResolution.swift",
+      "lines": 48,
+      "sha256": "41487682a8efe04122d59babebdf485e5e88af8dd4d3168703e79eabbecb1732",
+      "imports": [
+        "CoreMedia"
+      ],
+      "tier": "media",
+      "declared_types": [
+        "AdaptiveResolution"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.media.haishinkit.codec.video",
+      "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/codec/video/AdaptiveResolution.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Codec/Video/VideoEncoderSettings.swift"
+      ],
+      "wave": 5
+    },
+    {
       "path": "Moblin/Media/HaishinKit/Extension/CMVideoFormatDescription+Extension.swift",
       "lines": 18,
       "sha256": "18ebcc686f13fe562124642f0b1ef3101b203725f28392ddf5373d2164394574",
@@ -6456,6 +6477,29 @@
       "wave": 5
     },
     {
+      "path": "MoblinTests/Moblin/Media/HaishinKit/Mpeg/NalUnitStreamSuite.swift",
+      "lines": 63,
+      "sha256": "8b8bd78b99bf89d8a6674e63c6ee31aedc6a43f2352025cd24e8fe2e426fa7dd",
+      "imports": [
+        "Foundation",
+        "Testing"
+      ],
+      "tier": "test",
+      "declared_types": [
+        "LengthPrefixedNalUnitStartCodesCase",
+        "NalUnitStreamSuite"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.media.haishinkit.mpeg",
+      "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/mpeg/NalUnitStreamSuite.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Mpeg/NalUnitStream.swift"
+      ],
+      "wave": 5
+    },
+    {
       "path": "MoblinTests/Moblin/Media/HaishinKit/Rist/RistSuite.swift",
       "lines": 23,
       "sha256": "fe31a209af86c5cd52fc24c30ec806c8bbfd774ccbb8e95053f0ae231b30d87f",
@@ -6625,6 +6669,27 @@
       "kotlin_path": "app/src/test/java/com/moblin/android/various/model/ModelWebBrowserSuite.kt",
       "deps": [
         "Moblin/Various/Model/ModelWebBrowser.swift"
+      ],
+      "wave": 5
+    },
+    {
+      "path": "MoblinTests/Moblin/Various/Model/RecorderRestartBackoffSuite.swift",
+      "lines": 62,
+      "sha256": "72b8b542040fc72764a0aac138b5815663e0cf03cea5d541f88a0179246107e6",
+      "imports": [
+        "Testing"
+      ],
+      "tier": "test",
+      "declared_types": [
+        "RecorderRestartBackoffSuite"
+      ],
+      "private_types": [],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.various.model",
+      "kotlin_path": "app/src/test/java/com/moblin/android/various/model/RecorderRestartBackoffSuite.kt",
+      "deps": [
+        "Moblin/Various/Model/ModelRecording.swift"
       ],
       "wave": 5
     },
@@ -7485,8 +7550,8 @@
     },
     {
       "path": "Moblin/Various/ChatTextToSpeech.swift",
-      "lines": 472,
-      "sha256": "4116a3d250debf5024fbac8508efc67e4ad7ca2490208e04d7ec691363460f95",
+      "lines": 466,
+      "sha256": "5569996d35eb4685be966ef3cbf4d71cf71b1f6651aca05d25f051dbcc949b27",
       "imports": [
         "AVFAudio",
         "Collections",
@@ -7822,6 +7887,32 @@
       "wave": 7
     },
     {
+      "path": "MoblinTests/Moblin/Media/HaishinKit/Codec/Video/AdaptiveResolutionSuite.swift",
+      "lines": 213,
+      "sha256": "bad36a71653f97b34318026d3cb9025285e4149e05959c6441b4858dad687c5f",
+      "imports": [
+        "AVFoundation",
+        "Testing"
+      ],
+      "tier": "test",
+      "declared_types": [
+        "Step",
+        "AdaptiveResolutionSuite"
+      ],
+      "private_types": [
+        "Step"
+      ],
+      "declared_functions": [],
+      "declared_globals": [],
+      "kotlin_package": "com.moblin.android.media.haishinkit.codec.video",
+      "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/codec/video/AdaptiveResolutionSuite.kt",
+      "deps": [
+        "Moblin/Media/HaishinKit/Codec/Video/AdaptiveResolution.swift",
+        "Moblin/Media/HaishinKit/Codec/Video/VideoEncoderSettings.swift"
+      ],
+      "wave": 7
+    },
+    {
       "path": "MoblinTests/Moblin/Media/HaishinKit/Media/Audio/AudioMixerInputSuite.swift",
       "lines": 261,
       "sha256": "deb522f97de6fa1a76f116ab4061007697b4665bf0efabfe10eeb6895d697184",
@@ -7944,8 +8035,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Mpeg/NalUnitStream.swift",
-      "lines": 119,
-      "sha256": "6b5df725f00952cc652f602a871ba161e898eb34735b8ef8c6aaddc8d00e081e",
+      "lines": 137,
+      "sha256": "99d93646131d335ebb67d2364fdacf9cdbf3252f9e7cbfdb464fb8a1f6f221b4",
       "imports": [
         "CoreMedia"
       ],
@@ -7959,6 +8050,7 @@
         "getNalUnits",
         "addNalUnitStartCodes",
         "removeNalUnitStartCodes",
+        "removeLengthPrefixedNalUnitStartCodes",
         "readH264NalUnits",
         "readH265NalUnits"
       ],
@@ -9571,8 +9663,8 @@
     },
     {
       "path": "Moblin/Various/Model/Chat/ChatProvider.swift",
-      "lines": 110,
-      "sha256": "7b1efc54e2e9580bd2cf78447186c96b9b1ec30b7f0c5a07ebff7a111aeb19ac",
+      "lines": 111,
+      "sha256": "605ed8d0edc44477b89a9b91ce56f7283a5766b5d13ed0bb7b6f1a4b4ce36202",
       "imports": [
         "Collections",
         "Foundation"
@@ -9859,8 +9951,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelTextToSpeech.swift",
-      "lines": 79,
-      "sha256": "db9cef4af10cf0ab9e4fb463610a3a37e5396ea95d3964a56a25f762f75c8937",
+      "lines": 80,
+      "sha256": "5b292f50be26de93fade1006a6ab0ca31e9ce42763a66244939cd47c528491f5",
       "imports": [],
       "tier": "logic",
       "declared_types": [],
@@ -11924,8 +12016,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift",
-      "lines": 249,
-      "sha256": "f3cb0fafe1da67547bb037037bfbe366554b80150253b091e88c34849eda71e5",
+      "lines": 224,
+      "sha256": "ce068afec6b631434d7f94252ccafc1f1e333b1d5250fc5307c0682605061595",
       "imports": [
         "AVFoundation",
         "VideoToolbox"
@@ -11943,6 +12035,7 @@
       "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/codec/video/VideoEncoder.kt",
       "deps": [
         "Common/Various/CommonUtils.swift",
+        "Moblin/Media/HaishinKit/Codec/Video/AdaptiveResolution.swift",
         "Moblin/Media/HaishinKit/Codec/Video/VideoEncoderSettings.swift",
         "Moblin/Media/HaishinKit/Util/Atomic.swift",
         "Moblin/Various/Settings/SettingsStream.swift"
@@ -12371,8 +12464,8 @@
     },
     {
       "path": "Moblin/VideoEffects/VTuber/VTuberVrmEffect.swift",
-      "lines": 276,
-      "sha256": "ef7a8a92425d76866db0e57c789e4842933da4f2452a5be2671307456bb5b76a",
+      "lines": 286,
+      "sha256": "9a1e42c963885c13eb5601d037818d250a9918b4b6315ff70f014ce332e4f096",
       "imports": [
         "CoreVideo",
         "Metal",
@@ -12515,8 +12608,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Various/Model/Chat/ChatProviderSuite.swift",
-      "lines": 168,
-      "sha256": "a90a6de9684263ee33d068f75a87b25e0d4b28bd0fdc1e9c55605af1c34a9539",
+      "lines": 170,
+      "sha256": "35c77b2f582e067c94ec42c546401f55685a819f600bfa20017538d694de2f17",
       "imports": [
         "Testing"
       ],
@@ -12781,8 +12874,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Recorder.swift",
-      "lines": 573,
-      "sha256": "62fe518a9d91bf4f8e289ea30070451cb4a9aae42d0b0f1db013ddc95faa1cc2",
+      "lines": 599,
+      "sha256": "aac5e051c53419b1d7803dcb2624c40f69a95f0bd31cfee2a15ee79ce3ac82a0",
       "imports": [
         "AVFoundation",
         "CoreAudio"
@@ -13324,8 +13417,8 @@
     },
     {
       "path": "Moblin/Various/Settings/SettingsChat.swift",
-      "lines": 1093,
-      "sha256": "58e3cebacfac1e285e092bc16240caf95cac2ed3d6e2446fd484901ec2d74883",
+      "lines": 1105,
+      "sha256": "386c87d8500c030b0df19ffea98c4f2c135eae8fcf51c8eae2a3ac0363a42349",
       "imports": [
         "Foundation",
         "SwiftUI"
@@ -14096,8 +14189,8 @@
     },
     {
       "path": "Moblin/Various/ChatPost.swift",
-      "lines": 347,
-      "sha256": "63085e381ce6275d6d25ac81ece34b18438634d565fc0df922e45c3411f9d9dc",
+      "lines": 348,
+      "sha256": "833f19fef5baa4ab42f23abf1ef34bf557ab7ba93ee189c6504523b55a8c4661",
       "imports": [
         "SwiftUI"
       ],
@@ -14131,8 +14224,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Media/HaishinKit/Media/RecorderSuite.swift",
-      "lines": 253,
-      "sha256": "1e9f7319fb4966714e72194f65ece79d6e554d363055f7a47ec0a9f2866aac16",
+      "lines": 255,
+      "sha256": "19558b908f6494021c834944efbf5fed11de02594097708f6fb50224c151f97c",
       "imports": [
         "AVFoundation",
         "Testing"
@@ -14296,8 +14389,8 @@
     },
     {
       "path": "Moblin/StreamingPlatforms/Twitch/TwitchChat.swift",
-      "lines": 779,
-      "sha256": "8b2ee51c21d946cc47e63feab2940d474b5b39e848b1d070f3371f3c19309f77",
+      "lines": 791,
+      "sha256": "c161375575c8ae2a0f07fcca33ced839c64dee31bd2f8db0ae710c03c1c14e96",
       "imports": [
         "Network",
         "SwiftUI"
@@ -14397,7 +14490,7 @@
     {
       "path": "MoblinTests/Moblin/Media/HaishinKit/Rtmp/RtmpTestUtils.swift",
       "lines": 188,
-      "sha256": "9c8c63acb0f4202729db0baca2c31c2f13960d497d92705f1c78e56b71e4e79a",
+      "sha256": "5612b04dbdd5dc79caf1239f0d533f59f9167e7c413a24f8695870452fde95b3",
       "imports": [
         "AVFoundation",
         "Testing"
@@ -14512,8 +14605,8 @@
     },
     {
       "path": "MoblinTests/Moblin/StreamingPlatforms/Twitch/TwitchChatSuite.swift",
-      "lines": 424,
-      "sha256": "0c109f4e9ec41f73f3c21e617a06e86ec4d8e93e4ea19f5f708764519f63cc71",
+      "lines": 425,
+      "sha256": "45fc817f93dd77b441c121f9f9660902057eb0ac8ff40343680f465e556ffdd4",
       "imports": [
         "AVFoundation",
         "Testing"
@@ -14580,8 +14673,8 @@
     },
     {
       "path": "MoblinTests/Moblin/Various/ChatPostTextSuite.swift",
-      "lines": 87,
-      "sha256": "3944124f88a18b8e8a38eae8d3bca14a3ef5c191b3844b99156b515fcb2c21b6",
+      "lines": 88,
+      "sha256": "94282d3293759a4d5256ee6c3a6076173d2d52b9f5c43bac99c8df6a3a3c1e70",
       "imports": [
         "Foundation",
         "Testing"
@@ -15023,8 +15116,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelChat.swift",
-      "lines": 514,
-      "sha256": "b3eaf911e4476272b24881ce32c07fce7cba2e481261da1bcfb838a22e3478a2",
+      "lines": 516,
+      "sha256": "a70ea9efeca36343b05710eca1776e259047c3a15899d8771ef9e62adaf46767",
       "imports": [
         "Collections",
         "Foundation",
@@ -15081,8 +15174,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlChat.swift",
-      "lines": 215,
-      "sha256": "eb71a77bac085a6b645ae6e09ac8458edee71e3ee78d5be214e37aa2a64e20ad",
+      "lines": 218,
+      "sha256": "05782050e909d8b9102448b6c44e6e016d49219ca920e18f7c8cdc1044ebe967",
       "imports": [
         "Foundation"
       ],
@@ -15435,8 +15528,8 @@
     },
     {
       "path": "Moblin/View/Settings/Chat/ChatSettingsLayoutView.swift",
-      "lines": 74,
-      "sha256": "8f4ca7bc2ecbc7c3fc4eac7c7fe309d7d821628b082ac1a249978ad826c76305",
+      "lines": 80,
+      "sha256": "aae490dd276324c48fad804dcb9fc3301bcc3d3bbf7ecdbd71ffea0fb3e5662f",
       "imports": [
         "SwiftUI"
       ],
@@ -17265,8 +17358,8 @@
     },
     {
       "path": "Moblin/Media/RtmpServer/RtmpServerChunkStream.swift",
-      "lines": 649,
-      "sha256": "121bdc857a1e32e6b719d4fb9609409ce5e3b0ffb2d5f98c2d14bca70ff7319e",
+      "lines": 655,
+      "sha256": "98a615c897e2d7b839351f4ef1d61810c04b60a8dc516ab2d5bea7af6f0425c2",
       "imports": [
         "AVFoundation",
         "Foundation",
@@ -17291,6 +17384,7 @@
         "Moblin/Media/HaishinKit/Mpeg/Avc/MpegTsVideoConfigAvc.swift",
         "Moblin/Media/HaishinKit/Mpeg/Hevc/MpegTsVideoConfigHevc.swift",
         "Moblin/Media/HaishinKit/Mpeg/MpegTsAudioConfig.swift",
+        "Moblin/Media/HaishinKit/Mpeg/NalUnitStream.swift",
         "Moblin/Media/HaishinKit/Rtmp/Amf/Amf.swift",
         "Moblin/Media/HaishinKit/Rtmp/RtmpChunk.swift",
         "Moblin/Media/HaishinKit/Rtmp/RtmpMessage.swift",
@@ -18034,15 +18128,16 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRecording.swift",
-      "lines": 132,
-      "sha256": "c752855f14bd575c22af22d5b17417fbdc20118752a2591e613401ebdc16ff48",
+      "lines": 171,
+      "sha256": "8d314fd9a740ea463d495d44f25c15ebc753295b57c0511dcbda41a32866fdda",
       "imports": [
         "AVFoundation",
         "Foundation"
       ],
       "tier": "media",
       "declared_types": [
-        "RecordingProvider"
+        "RecordingProvider",
+        "RecorderRestartBackoff"
       ],
       "private_types": [],
       "declared_functions": [],
@@ -18053,7 +18148,8 @@
         "Common/Various/CommonUtils.swift",
         "Moblin/RemoteControl/RemoteControl.swift",
         "Moblin/Various/Model/Model.swift",
-        "Moblin/Various/Settings/SettingsMacros.swift"
+        "Moblin/Various/Settings/SettingsMacros.swift",
+        "Moblin/Various/Storages/RecordingsStorage.swift"
       ],
       "wave": 27
     },
@@ -18110,8 +18206,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelSceneEditor.swift",
-      "lines": 445,
-      "sha256": "853c1518fad83bd3cfe9eefd09095856b3ba4f3d07f695b073871d3e7db72f62",
+      "lines": 460,
+      "sha256": "9900a0d12d8f8c18e715f823135293e653612351b7be767eb6ce292674941d09",
       "imports": [
         "Foundation",
         "ImageIO"
@@ -19345,8 +19441,8 @@
     },
     {
       "path": "Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift",
-      "lines": 228,
-      "sha256": "592c01ee1ce11af2f91645a1130454d1c65b4ee90217926993f42171f2da1e07",
+      "lines": 242,
+      "sha256": "a4a7e4433ba4c51ceaedf5a133a6df547c86a72ae04e11d1d60a38f3b86bec87",
       "imports": [
         "AVFAudio",
         "SwiftUI"
@@ -20615,8 +20711,8 @@
     },
     {
       "path": "Moblin/View/Stream/Overlay/StreamOverlayChatView.swift",
-      "lines": 457,
-      "sha256": "09f60f356fb7cd379085e6a374f79470dcd55934672fed9cb46ca6873104a155",
+      "lines": 472,
+      "sha256": "0cd6723b19eb0cb4ce0fffa68490bb796a9e5b953a5df63f76527fa317242c60",
       "imports": [
         "SwiftUI"
       ],
@@ -20629,6 +20725,7 @@
         "MessagesView",
         "ChatPausedView",
         "ChatLabelView",
+        "OutlineView",
         "Triangle",
         "SeparatorView",
         "StreamOverlayChatView"
@@ -20641,6 +20738,7 @@
         "MessagesView",
         "ChatPausedView",
         "ChatLabelView",
+        "OutlineView",
         "Triangle",
         "SeparatorView"
       ],
@@ -21317,8 +21415,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlAssistant.swift",
-      "lines": 930,
-      "sha256": "4a72536803dd2584fb581e63da62723afc4c268ee89984dade49889252dde6ce",
+      "lines": 932,
+      "sha256": "19e3b631258f494a3ee56e464e1bd52926162c3c741a934fb7e395bb48ab1fa5",
       "imports": [
         "Collections",
         "CryptoKit",
@@ -21390,8 +21488,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelTwitch.swift",
-      "lines": 1351,
-      "sha256": "570ee4b1a760ba7a30c5692e8d73e964c2db90c8e7bbdb60853768f5ab101841",
+      "lines": 1358,
+      "sha256": "5ffe8f609bb82e24b0e3991ea184c2fc72fc5701c3b72069e181e54f3b4bef7e",
       "imports": [
         "CoreImage",
         "Foundation",
@@ -22428,8 +22526,8 @@
     },
     {
       "path": "Moblin/Media/HaishinKit/Media/Processor.swift",
-      "lines": 496,
-      "sha256": "77d10b9abc92db25acbb0419c6a0e1aa6160da5aa5e85b1af5f7efa917efc35f",
+      "lines": 498,
+      "sha256": "e033a271e9be8625167b532060d64569727ade372aa5a8fbcfe6671d0f6e11ef",
       "imports": [
         "AVFoundation",
         "SwiftUI"
@@ -22474,7 +22572,7 @@
     {
       "path": "Moblin/Various/Media.swift",
       "lines": 1461,
-      "sha256": "6d8a6b1931d0d1fdf7a584a0ef7c43dd8fd96ba74f6992b8ddbe2be0283438c2",
+      "sha256": "d5879f91b1f03fba75c894af247c6a71e0b650b61c43e0029d0b3d1a4f2f25a7",
       "imports": [
         "AVFoundation",
         "Network",
@@ -23294,8 +23392,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControl.swift",
-      "lines": 1647,
-      "sha256": "b45b7c8bf7d4e757ee6d73cea095bc329cb9efa177bf17e974d687237cc5fd96",
+      "lines": 1648,
+      "sha256": "f1ec3c835c4bfe945feba7e4662ba034b7b1c549bf199cb43aa63a0ce73f1f08",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -23449,8 +23547,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelMacros.swift",
-      "lines": 484,
-      "sha256": "b9f7ce2792accf437f909018e95caf99e109a08d01b3d50389747d1d3fa50f50",
+      "lines": 488,
+      "sha256": "c114eedc3ea5d119af767856c551d7bff2611ff438e26b6c6064be55381d269b",
       "imports": [
         "AVFoundation",
         "Foundation"
@@ -23617,8 +23715,8 @@
     },
     {
       "path": "Moblin/RemoteControl/RemoteControlStreamer.swift",
-      "lines": 723,
-      "sha256": "3153ea7f7d1f31ca357cf072681eebfbd6dea5b79f13e56956c6609ba84eccb0",
+      "lines": 741,
+      "sha256": "a30963ee5d5307d11c65b362a2ca66d275d349de75fe0002c82532f1a46b3159",
       "imports": [
         "Foundation",
         "Network"
@@ -23654,8 +23752,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelStream.swift",
-      "lines": 1187,
-      "sha256": "062fa0f6f7fc7f218986c70e2ce6fd69c9a725653cda94d4411fe69692c07ab3",
+      "lines": 1191,
+      "sha256": "3332650273ffb41c3f7fb051122a9a4733e0d833efbf4e9baabd7a00e6a01da1",
       "imports": [
         "AVFoundation",
         "Foundation",
@@ -24433,8 +24531,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelMoblinCloud.swift",
-      "lines": 1363,
-      "sha256": "4a8982753a9de83cb37cad6cf8adcd8796c51563f5948a0e57a7c8415483bacb",
+      "lines": 1361,
+      "sha256": "0069729e2ccdf149da3ef7d42bfda007c14a5ee0e484b20397dc05de742b021f",
       "imports": [
         "Collections",
         "CoreLocation",
@@ -24503,8 +24601,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControl.swift",
-      "lines": 1863,
-      "sha256": "f1ff9375a3a00c0ee286c7332427705b356635a9da7cac83e2d14406bde543b0",
+      "lines": 1844,
+      "sha256": "f29491312ba58313df2bac5296262d11de96e4fd1d6bb5797192fadfaed383d9",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -24550,7 +24648,7 @@
     {
       "path": "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift",
       "lines": 801,
-      "sha256": "acbd205a81d2972497a0c09f245c52d692583dfb28e8480bb5bbd301d290da6e",
+      "sha256": "40fdf0d2e4c0c64af8c6544a565cea5892e1da915af699fc8ecf86c886c8c46c",
       "imports": [
         "Foundation"
       ],
@@ -24576,8 +24674,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelScene.swift",
-      "lines": 1963,
-      "sha256": "b4ff0cbe08a27ebbab25e50e59d2b8a92cb258ef7c48a93274c80d270155feb2",
+      "lines": 1959,
+      "sha256": "f4897ea9127467e46cccbbcbb2a6481fcd8edc7c0e2dbc5ea36ac27ebf4c9e07",
       "imports": [
         "AVFoundation",
         "CoreLocation",
@@ -24657,8 +24755,8 @@
     },
     {
       "path": "Moblin/Various/Settings/Settings.swift",
-      "lines": 2677,
-      "sha256": "25698fc9c3c1a3a15cd5f4575bde0d397ccd9549b99506b1ed29cdb777cc5715",
+      "lines": 2681,
+      "sha256": "3d79b586bb712ca890d7eb0e28aa2ecb2cd6f6fad67ffe87facb813d62042467",
       "imports": [
         "AVFoundation",
         "SwiftUI",
@@ -25936,8 +26034,8 @@
     },
     {
       "path": "Moblin/Various/Model/Model.swift",
-      "lines": 3594,
-      "sha256": "e51faf84b44f4ee9ca924e93a55ef6fd08be017d27e00759739a33e6607e6b5e",
+      "lines": 3595,
+      "sha256": "b9ca4a15638dabe90332dd46952dbb312eb536c89a133c177a28b69c69b4cc58",
       "imports": [
         "AVKit",
         "ActivityKit",
@@ -26194,8 +26292,8 @@
     },
     {
       "path": "Moblin/Various/Model/ModelRemoteControlScenes.swift",
-      "lines": 240,
-      "sha256": "59629a78e1eb504a6801d7fd31ac69178f9aaa0bc551446a49e64b92c683cf19",
+      "lines": 243,
+      "sha256": "9c416be35e0f9d5efbdf8c423167ade44f007cdf36a256c09439d61183c0d928",
       "imports": [
         "AVFoundation",
         "Foundation",
@@ -26819,21 +26917,17 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
-      "lines": 152,
-      "sha256": "f448ff7bdb1b316a6bb16a5016c841f618477e637684c3fdebfc9b8cb12923ba",
+      "lines": 83,
+      "sha256": "a2dc9dd5af11090fa6034523047b895255f18c2d8f340903fc4b98af45fb5d56",
       "imports": [
         "SwiftUI"
       ],
       "tier": "ui",
       "declared_types": [
-        "SelectWidgetView",
-        "SelectWidgetsView",
         "SceneWizardSettingsView",
         "SceneWizardSheetView"
       ],
       "private_types": [
-        "SelectWidgetView",
-        "SelectWidgetsView",
         "SceneWizardSettingsView"
       ],
       "declared_functions": [],
@@ -26841,17 +26935,14 @@
       "kotlin_package": "com.moblin.android.view.settings.scenes.scene",
       "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWizardSettingsView.kt",
       "deps": [
-        "Moblin/StreamingPlatforms/YouTube/YouTubeLiveChat.swift",
         "Moblin/Various/Model/Model.swift",
         "Moblin/Various/Model/ModelCamera.swift",
         "Moblin/Various/Model/ModelScene.swift",
         "Moblin/Various/Settings/Settings.swift",
         "Moblin/Various/Settings/SettingsScene.swift",
         "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardVideoSourceSettingsView.swift",
-        "Moblin/View/Settings/Streams/Stream/StreamWizardSettingsView.swift",
         "Moblin/View/Utils/ButtonView.swift",
         "Moblin/View/Utils/CloseToolbarView.swift",
-        "Moblin/View/Utils/IconAndTextView.swift",
         "Moblin/View/Utils/InlinePickerView.swift"
       ],
       "wave": 47
@@ -28024,8 +28115,8 @@
     },
     {
       "path": "Moblin/View/Settings/Scenes/ScenesSettingsView.swift",
-      "lines": 247,
-      "sha256": "cdbc96558454bb558a7f156630c806c7b7f447bdd5eed82017092cb9392ff2ec",
+      "lines": 254,
+      "sha256": "e4baf941cb7b6da012313cc8155566d049fa55b3f1160352f2b8b0694e3a7abc",
       "imports": [
         "SwiftUI"
       ],
@@ -28316,7 +28407,7 @@
     {
       "path": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
       "lines": 56,
-      "sha256": "fe31cc9a2e223217c309337fc7b1c1600071b384e71c9d5a6fc0b470bdb0f346",
+      "sha256": "de91ea8b7dfd1d433effeb28e8cdcf2e0e5c6a2833732aa9aa22540296bb78a0",
       "imports": [
         "SwiftUI"
       ],
@@ -28345,8 +28436,8 @@
     },
     {
       "path": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift",
-      "lines": 1324,
-      "sha256": "b3b302309198884099afc88847b0d1030fe17803918d4d212a0edda182dd81a5",
+      "lines": 1412,
+      "sha256": "d076d737fc4f87f16c47b0243e085e0efc62d7fd1f5f813e89bacc8747c63686",
       "imports": [
         "SwiftUI"
       ],
@@ -28368,6 +28459,7 @@
         "SceneEditorPopoverSectionTitleView",
         "SceneEditorPopoverCreateRowView",
         "SceneEditorPopoverListView",
+        "SceneEditorSwitchToSceneToggleView",
         "SceneEditorScenesButtonView",
         "SceneEditorUndoButtonView",
         "SceneEditorEnableSceneButtonView",
@@ -28395,6 +28487,7 @@
         "SceneEditorPopoverSectionTitleView",
         "SceneEditorPopoverCreateRowView",
         "SceneEditorPopoverListView",
+        "SceneEditorSwitchToSceneToggleView",
         "SceneEditorScenesButtonView",
         "SceneEditorUndoButtonView",
         "SceneEditorEnableSceneButtonView",
@@ -28424,6 +28517,7 @@
         "Moblin/View/Settings/Scenes/Widgets/Widget/WidgetWizardSettingsView.swift",
         "Moblin/View/Settings/SettingsView.swift",
         "Moblin/View/Stream/StreamView.swift",
+        "Moblin/View/Utils/DraggableItemPrefixView.swift",
         "Moblin/View/Utils/IconAndTextView.swift"
       ],
       "wave": 55

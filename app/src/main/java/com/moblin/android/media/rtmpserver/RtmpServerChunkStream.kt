@@ -18,6 +18,7 @@ import com.moblin.android.media.haishinkit.flv.FlvVideoCodec
 import com.moblin.android.media.haishinkit.flv.FlvVideoFourCC
 import com.moblin.android.media.haishinkit.flv.FlvVideoPacketType
 import com.moblin.android.media.haishinkit.mpeg.MpegTsAudioConfig
+import com.moblin.android.media.haishinkit.mpeg.removeLengthPrefixedNalUnitStartCodes
 import com.moblin.android.media.haishinkit.mpeg.avc.MpegTsVideoConfigAvc
 import com.moblin.android.media.haishinkit.mpeg.hevc.MpegTsVideoConfigHevc
 import com.moblin.android.media.haishinkit.rtmp.RtmpChunk
@@ -598,8 +599,9 @@ class RtmpServerChunkStream(
         val basePresentationTimeStamp = videoTimestamp + getBasePresentationTimeStamp(client)
         val presentationTimeStamp = basePresentationTimeStamp.toLong() + (compositionTime + client.latency)
         val decodeTimeStamp = basePresentationTimeStamp.toLong() + client.latency
+        val payload = removeLengthPrefixedNalUnitStartCodes(data = messageBody, offset = dataOffset)
         return MediaSample(
-            data = messageBody.copyOfRange(dataOffset, messageBody.size),
+            data = payload ?: messageBody.copyOfRange(dataOffset, messageBody.size),
             presentationTimeUs = presentationTimeStamp * 1000L,
             isKeyFrame = isKeyFrame,
             format = formatDescription,

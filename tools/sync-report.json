@@ -1,12 +1,373 @@
 {
-  "upstream": "079e7831716a6b70f8767e81888f9c5947bec123",
+  "upstream": "e153f600d7639176622571dcc11604c2cbc96a4f",
   "sync_error": null,
   "build": [],
   "pbswift": null,
-  "held_back": [],
-  "port_failures": [],
+  "held_back": [
+    {
+      "swift": "Moblin/Media/HaishinKit/Codec/Video/AdaptiveResolution.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/codec/video/AdaptiveResolution.kt",
+      "reason": "compile",
+      "ported_from": null,
+      "errors": [
+        "57: Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Size?'.",
+        "57: Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Size?'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/codec/video/VideoEncoder.kt",
+      "reason": "compile",
+      "ported_from": "b305b1de82289be7fca035b7880cf64a08e2f29f",
+      "errors": [
+        "115: Argument type mismatch: actual type is 'CMVideoDimensions', but 'Size' was expected.",
+        "116: Assignment type mismatch: actual type is 'CMVideoDimensions', but 'Size' was expected."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Media/HaishinKit/Media/Processor.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/Processor.kt",
+      "reason": "dependency",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Media/HaishinKit/Media/Recorder.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/media/haishinkit/media/Recorder.kt",
+      "reason": "dependency",
+      "ported_from": "1f0fe6374d291c65db556df9029a150d8d993694",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/RemoteControl/RemoteControlAssistant.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAssistant.kt",
+      "reason": "compile",
+      "ported_from": "079e7831716a6b70f8767e81888f9c5947bec123",
+      "errors": [
+        "1056: No parameter with name 'isFromOtherChannel' found."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/RemoteControl/RemoteControlStreamer.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamer.kt",
+      "reason": "dependency",
+      "ported_from": "079e7831716a6b70f8767e81888f9c5947bec123",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/StreamingPlatforms/Twitch/TwitchChat.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/streamingplatforms/twitch/TwitchChat.kt",
+      "reason": "dependency",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/ChatPost.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/ChatPost.kt",
+      "reason": "dependency",
+      "ported_from": "3ffa7e0cb117dd430efd0e275060aa631f52cb3b",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/ChatTextToSpeech.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/ChatTextToSpeech.kt",
+      "reason": "dependency",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/Chat/ChatProvider.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/chat/ChatProvider.kt",
+      "reason": "dependency",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelChat.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelChat.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "299: No parameter with name 'isFromOtherChannel' found."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelMacros.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMacros.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "312: Unresolved reference 'scenesChanged'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelRecording.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRecording.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "50: Unresolved reference 'recorderRestartBackoff'.",
+        "126: Unresolved reference 'recorderRestartBackoff'.",
+        "135: Unresolved reference 'recorderRestartTimer'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelRemoteControlChat.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlChat.kt",
+      "reason": "compile",
+      "ported_from": "079e7831716a6b70f8767e81888f9c5947bec123",
+      "errors": [
+        "122: Unresolved reference 'setFilterMentionsOnlyAtStart'.",
+        "122: Unresolved reference 'textToSpeechFilterMentionsOnlyAtStart'.",
+        "199: Unresolved reference 'textToSpeechSharedChat'.",
+        "199: Unresolved reference 'textToSpeechSharedChat'.",
+        "202: Unresolved reference 'textToSpeechFilterMentionsOnlyAtStart'.",
+        "202: Unresolved reference 'textToSpeechFilterMentionsOnlyAtStart'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelSceneEditor.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelSceneEditor.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "55: Unresolved reference 'sceneEditorSwitchToScene'.",
+        "81: Unresolved reference 'sceneEditorSwitchToScene'.",
+        "97: Unresolved reference 'scenesChanged'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelStream.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelStream.kt",
+      "reason": "compile",
+      "ported_from": "079e7831716a6b70f8767e81888f9c5947bec123",
+      "errors": [
+        "1336: Unresolved reference 'handleRecorderFailed'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelTextToSpeech.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelTextToSpeech.kt",
+      "reason": "compile",
+      "ported_from": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
+      "errors": [
+        "25: Unresolved reference 'textToSpeechSharedChat'.",
+        "25: Unresolved reference 'isFromOtherChannel'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelTwitch.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelTwitch.kt",
+      "reason": "dependency",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/Various/Settings/SettingsChat.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/settings/SettingsChat.kt",
+      "reason": "dependency",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/View/Settings/Chat/ChatSettingsLayoutView.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsLayoutView.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "39: 'val' cannot be reassigned.",
+        "39: Assignment type mismatch: actual type is 'Boolean', but 'MutableStateFlow<Boolean>' was expected.",
+        "41: 'val' cannot be reassigned.",
+        "41: Assignment type mismatch: actual type is 'Boolean', but 'MutableStateFlow<Boolean>' was expected."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/view/settings/chat/ChatTextToSpeechSettingsView.kt",
+      "reason": "compile",
+      "ported_from": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
+      "errors": [
+        "288: Unresolved reference 'textToSpeechSharedChat'.",
+        "290: Unresolved reference 'textToSpeechSharedChat'.",
+        "320: Unresolved reference 'textToSpeechFilterMentionsOnlyAtStart'.",
+        "322: Unresolved reference 'textToSpeechFilterMentionsOnlyAtStart'.",
+        "323: Unresolved reference 'setFilterMentionsOnlyAtStart'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "Moblin/View/Stream/Overlay/StreamOverlayChatView.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/view/stream/overlay/StreamOverlayChatView.kt",
+      "reason": "compile",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [
+        "369: Property delegate must have a 'getValue(Nothing?, KProperty0<ERROR CLASS: Cannot infer argument for type parameter T>)' method. None of the following functions is applicable:",
+        "369: Cannot infer type for this parameter. Specify it explicitly.",
+        "369: Unresolved reference 'showOutline'.",
+        "369: Cannot infer type for this parameter. Specify it explicitly."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/Media/HaishinKit/Codec/Video/AdaptiveResolutionSuite.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/media/haishinkit/codec/video/AdaptiveResolutionSuite.kt",
+      "reason": "compile",
+      "ported_from": null,
+      "errors": [
+        "30: Unresolved reference 'AdaptiveResolution'.",
+        "31: Unresolved reference 'AdaptiveResolution'.",
+        "162: Unresolved reference 'AdaptiveResolution'.",
+        "291: Unresolved reference 'update'."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/Media/HaishinKit/Media/RecorderSuite.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/media/haishinkit/media/RecorderSuite.kt",
+      "reason": "compile",
+      "ported_from": "ad7072c6ada394a432fcc121ca00bc08a85fa414",
+      "errors": [
+        "117: 'recorderFailed' overrides nothing."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/Media/HaishinKit/Rtmp/RtmpTestUtils.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/media/haishinkit/rtmp/RtmpTestUtils.kt",
+      "reason": "dependency",
+      "ported_from": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/StreamingPlatforms/Twitch/TwitchChatSuite.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/streamingplatforms/twitch/TwitchChatSuite.kt",
+      "reason": "dependency",
+      "ported_from": "c861d40e79a6198cbded1604ce80c3de3707b035",
+      "errors": [],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/Various/ChatPostTextSuite.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/various/ChatPostTextSuite.kt",
+      "reason": "compile",
+      "ported_from": "3ffa7e0cb117dd430efd0e275060aa631f52cb3b",
+      "errors": [
+        "36: No parameter with name 'isFromOtherChannel' found."
+      ],
+      "hooks": []
+    },
+    {
+      "swift": "MoblinTests/Moblin/Various/Model/RecorderRestartBackoffSuite.swift",
+      "kotlin": "app/src/test/java/com/moblin/android/various/model/RecorderRestartBackoffSuite.kt",
+      "reason": "compile",
+      "ported_from": null,
+      "errors": [
+        "47: Unresolved reference 'nextDelay'.",
+        "63: Unresolved reference 'nextDelay'.",
+        "72: Unresolved reference 'RecorderRestartBackoff'.",
+        "73: Unresolved reference 'RecorderRestartBackoff'.",
+        "78: Cannot infer type for this parameter. Specify it explicitly."
+      ],
+      "hooks": []
+    }
+  ],
+  "port_failures": [
+    {
+      "swift": "Moblin/RemoteControl/RemoteControl.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControl.kt",
+      "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 82c00a8b-e506-488f-84be-5c89dc0a70e1) (path: /anthropic/v1/messages, type: rate_limit_error)"
+    },
+    {
+      "swift": "Moblin/Various/Media.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/Media.kt",
+      "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 5fb7c06c-dc1c-49b0-9fcf-af368cb94e55) (path: /anthropic/v1/messages, type: rate_limit_error)"
+    },
+    {
+      "swift": "Moblin/Various/Model/Model.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/Model.kt",
+      "error": "402 Insufficient Balance (request_id: 46ea022f-6b12-4b9f-843f-f5fe5fb2c790) (path: /anthropic/v1/messages, type: billing_error)"
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelMoblinCloud.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelMoblinCloud.kt",
+      "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: d4570238-60e3-4023-b8e6-6437bdfb7718) (path: /anthropic/v1/messages, type: rate_limit_error)"
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelRemoteControl.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControl.kt",
+      "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: a3dcfe2b-a3bb-4320-b1cd-3b7bd6187025) (path: /anthropic/v1/messages, type: rate_limit_error)"
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelRemoteControlScenes.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt",
+      "error": "402 Insufficient Balance (request_id: 647cde9d-1ab9-447a-a907-75d69abad533) (path: /anthropic/v1/messages, type: billing_error)"
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlSettingsUpdate.kt",
+      "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: a66b30cf-b80b-4473-9c51-d0292a1b1fb6) (path: /anthropic/v1/messages, type: rate_limit_error)"
+    },
+    {
+      "swift": "Moblin/Various/Model/ModelScene.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/model/ModelScene.kt",
+      "error": "402 Insufficient Balance (request_id: 0f04bf6c-d792-40d8-9aec-ee6a0b267687) (path: /anthropic/v1/messages, type: billing_error)"
+    },
+    {
+      "swift": "Moblin/Various/Settings/Settings.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/various/settings/Settings.kt",
+      "error": "402 Insufficient Balance (request_id: 7824e4d4-5bc7-4589-b192-4646c984bd81) (path: /anthropic/v1/messages, type: billing_error)"
+    },
+    {
+      "swift": "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorView.kt",
+      "error": "402 Insufficient Balance (request_id: 70df0350-b463-4e0a-9169-d1bccf020022) (path: /anthropic/v1/messages, type: billing_error)"
+    },
+    {
+      "swift": "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWizardSettingsView.kt",
+      "error": "402 Insufficient Balance (request_id: f18539d1-a071-429d-94a2-08e9ccdaec84) (path: /anthropic/v1/messages, type: billing_error)"
+    },
+    {
+      "swift": "Moblin/View/Settings/Scenes/ScenesSettingsView.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/ScenesSettingsView.kt",
+      "error": "402 Insufficient Balance (request_id: b274d748-590c-4659-a7d5-d0d74c61a72a) (path: /anthropic/v1/messages, type: billing_error)"
+    },
+    {
+      "swift": "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSceneSettingsView.kt",
+      "error": "402 Insufficient Balance (request_id: 7a0343c8-5aa8-40cf-9a2e-3691824e3713) (path: /anthropic/v1/messages, type: billing_error)"
+    }
+  ],
   "hooks": [],
   "hand_ported": [],
-  "effects": [],
+  "effects": [
+    "check_effects_api.py: types: 1 findings",
+    "check_effects_api.py:   VRMInstance: no declaration under platform/** (Moblin/VideoEffects/VTuber/VTuberVrmEffect.swift)",
+    "check_effects_api.py: pins: 1 findings",
+    "check_effects_api.py:   vrmkit: pinned ec1ffe15d7da in the effects plan, upstream has 334c80491d78",
+    "check_effects_api.py: known gaps: 23 findings are listed in effects_known_gaps.json",
+    "check_effects_api.py: check_effects_api: 2 open findings, 23 known gaps"
+  ],
   "api35": []
 }

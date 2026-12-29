@@ -69,6 +69,19 @@ fun removeNalUnitStartCodes(data: ByteArray, nalUnits: List<NalUnitInfo>): ByteA
     }
 }
 
+fun removeLengthPrefixedNalUnitStartCodes(data: ByteArray, offset: Int): ByteArray? {
+    if (!(data.size > offset + 8 &&
+            data[offset + 4].toInt() == 0 &&
+            data[offset + 5].toInt() == 0 &&
+            (data[offset + 6].toInt() == 1 ||
+                (data[offset + 6].toInt() == 0 && data[offset + 7].toInt() == 1)))
+    ) {
+        return null
+    }
+    val payload = data.copyOfRange(offset + 4, data.size)
+    return removeNalUnitStartCodes(payload, getNalUnits(payload))
+}
+
 interface NalUnit
 
 fun readH264NalUnits(
