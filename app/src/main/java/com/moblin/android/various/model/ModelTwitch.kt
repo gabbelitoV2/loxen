@@ -902,6 +902,7 @@ private fun Model.appendTwitchChatAlertMessage(
     val userBadges = (chatter?.badges ?: emptyList()).mapNotNull {
         twitchChat?.getBadgeUrl("${it.set_id}/${it.id}")
     }
+    val isFromOtherChannel = sharedChat != null
     val chat = twitchChat
     if (sharedChat != null && chat != null) {
         chat.getSourceChannelIcon(sharedChat.broadcasterUserId) { sourceChannelIcon ->
@@ -911,7 +912,8 @@ private fun Model.appendTwitchChatAlertMessage(
                 userBadges = userBadges,
                 segments = segments,
                 highlight = highlight,
-                sourceChannelIcon = sourceChannelIcon
+                sourceChannelIcon = sourceChannelIcon,
+                isFromOtherChannel = isFromOtherChannel
             )
         }
     } else {
@@ -921,7 +923,8 @@ private fun Model.appendTwitchChatAlertMessage(
             userBadges = userBadges,
             segments = segments,
             highlight = highlight,
-            sourceChannelIcon = null
+            sourceChannelIcon = null,
+            isFromOtherChannel = isFromOtherChannel
         )
     }
 }
@@ -932,7 +935,8 @@ private fun Model.appendTwitchChatAlertMessage(
     userBadges: List<String>,
     segments: List<ChatPostSegment>,
     highlight: ChatHighlight,
-    sourceChannelIcon: String?
+    sourceChannelIcon: String?,
+    isFromOtherChannel: Boolean
 ) {
     appendChatMessage(
         platform = Platform.twitch,
@@ -952,7 +956,8 @@ private fun Model.appendTwitchChatAlertMessage(
         bits = null,
         highlight = highlight,
         live = true,
-        sourceChannelIcon = sourceChannelIcon
+        sourceChannelIcon = sourceChannelIcon,
+        isFromOtherChannel = isFromOtherChannel
     )
 }
 
@@ -1576,7 +1581,8 @@ fun Model.twitchChatAppendMessage(
     isModerator: Boolean,
     bits: String?,
     highlight: ChatHighlight?,
-    sourceChannelIcon: String?
+    sourceChannelIcon: String?,
+    isFromOtherChannel: Boolean
 ) {
     appendChatMessage(
         platform = Platform.twitch,
@@ -1596,7 +1602,8 @@ fun Model.twitchChatAppendMessage(
         bits = bits,
         highlight = highlight,
         live = true,
-        sourceChannelIcon = sourceChannelIcon
+        sourceChannelIcon = sourceChannelIcon,
+        isFromOtherChannel = isFromOtherChannel
     )
 }
 

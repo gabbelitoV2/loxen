@@ -51,6 +51,7 @@ class ChatProviderSuite {
             filter = null,
             platform = null,
             sourceChannelIcon = null,
+            isFromOtherChannel = false,
             state = ChatPostState(),
         )
     }
@@ -130,6 +131,7 @@ class ChatProviderSuite {
             filter = null,
             platform = null,
             sourceChannelIcon = null,
+            isFromOtherChannel = false,
             state = ChatPostState(),
         )
         post.state.deleted.value = senderPost.deleted

@@ -2136,23 +2136,22 @@
   },
   "Moblin/Various/Model/Chat/ChatProvider.swift": {
     "status": "ok",
-    "sha256": "7b1efc54e2e9580bd2cf78447186c96b9b1ec30b7f0c5a07ebff7a111aeb19ac",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "605ed8d0edc44477b89a9b91ce56f7283a5766b5d13ed0bb7b6f1a4b4ce36202",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/chat/ChatProvider.kt",
     "notes": [
-      "Made pausedPosts private to match Swift.",
-      "Added recentSenderNames(maximum) using posts.value reversed, skipping deleted posts and duplicate users.",
-      "posts is a MutableStateFlow<List<ChatPost>>, so reversed() and count come from posts.value."
+      "Added the new showOutline published property as a MutableStateFlow right after showLabel, matching the Swift declaration order.",
+      "All other lines are unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
     "tokens_in": 41945,
-    "tokens_out": 991,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:48:39+00:00",
+    "tokens_out": 1001,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:06+00:00",
     "reused": true
   },
   "Moblin/Various/Model/ModelMusic.swift": {
@@ -3213,23 +3212,23 @@
   },
   "Moblin/Various/Model/ModelTextToSpeech.swift": {
     "status": "ok",
-    "sha256": "db9cef4af10cf0ab9e4fb463610a3a37e5396ea95d3964a56a25f762f75c8937",
-    "moblin_commit": "5f7d6d88b697ac0fb5b371166e29a2844f98c429",
+    "sha256": "5b292f50be26de93fade1006a6ab0ca31e9ce42763a66244939cd47c528491f5",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelTextToSpeech.kt",
     "notes": [
-      "The Swift change merges two guard clauses into one; the conditions short-circuit identically, so the existing Kotlin early-return chain already behaves the same and was left byte-identical.",
-      "No declarations changed, so the whole file stays as previously translated.",
-      "Model.stream is read as stream.value in setTextToSpeechStreamerMentions, as required for the MutableStateFlow model."
+      "Added the shared-chat guard as a separate early return: !textToSpeechSharedChat && post.isFromOtherChannel.",
+      "Inserted at the same position as the Swift guard clause, after the post filter check and before the output-allowed check."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 37598,
-    "tokens_out": 1424,
-    "seconds": 7.3,
-    "ported_at": "2026-10-22T22:49:47+00:00"
+    "tokens_in": 37962,
+    "tokens_out": 846,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:06+00:00",
+    "reused": true
   },
   "Moblin/Various/Settings/SettingsGimbal.swift": {
     "status": "ok",
@@ -4036,28 +4035,22 @@
   },
   "MoblinTests/Moblin/Media/HaishinKit/Media/RecorderSuite.swift": {
     "status": "ok",
-    "sha256": "1e9f7319fb4966714e72194f65ece79d6e554d363055f7a47ec0a9f2866aac16",
-    "moblin_commit": "ad7072c6ada394a432fcc121ca00bc08a85fa414",
-    "mode": "full",
+    "sha256": "19558b908f6494021c834944efbf5fed11de02594097708f6fb50224c151f97c",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/media/RecorderSuite.kt",
     "notes": [
-      "RecorderTester's deinit that removed the temp file has no Kotlin equivalent; the tester registers its path in the file-private recorderSuiteTempFiles list and RecorderSuite.@After deletes every registered file.",
-      "DispatchSemaphore(value: 0) is java.util.concurrent.CountDownLatch(1); wait(timeout: .now() + 10) is await(10, TimeUnit.SECONDS).",
-      "CMTime is Long microseconds: videoFrameDuration is 1_000_000L / 30, CMTime(seconds:) becomes the file-private helper cmTime(seconds) and .seconds becomes / 1_000_000.0.",
-      "URL paths are plain String paths backed by java.io.File; FileManager.default.temporaryDirectory.appendingPathComponent is File(System.getProperty(\"java.io.tmpdir\"), name) and attributesOfItem/.size is File.length() after File.exists().",
-      "Thread.sleep(forTimeInterval:) stays Thread.sleep(ms) so record() remains blocking exactly like the Swift helper.",
-      "The AVAssetReaderTrackOutput settings use the shim keys AVLinearPCM*, kAudioFormatLinearPCM and MediaFormat.MIMETYPE_AUDIO_AAC for Int(kAudioFormatMPEG4AAC).",
-      "sampleBuffer.withAudioBufferList + mData assumingMemoryBound(to: Int16.self) is ByteBuffer.wrap(sampleBuffer.data).order(LITTLE_ENDIAN).asShortBuffer() with samples.put/get.",
-      "The async tests run through runMainTest { } and loadTrackDuration/loadToneTime/loadVideoFullRange are suspend functions."
+      "Added the new `recorderFailed` override to `RecorderTester` immediately after `recorderFinished`, matching the Swift diff; all other lines are unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 45696,
-    "tokens_out": 21376,
-    "seconds": 78.6,
-    "ported_at": "2026-09-29T09:10:56+00:00"
+    "tokens_in": 50327,
+    "tokens_out": 4014,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:12+00:00",
+    "reused": true
   },
   "Moblin/StreamingPlatforms/OpenStreamingPlatform/OpenStreamingPlatformChat.swift": {
     "status": "ok",
@@ -4080,27 +4073,24 @@
   },
   "MoblinTests/Moblin/StreamingPlatforms/Twitch/TwitchChatSuite.swift": {
     "status": "ok",
-    "sha256": "0c109f4e9ec41f73f3c21e617a06e86ec4d8e93e4ea19f5f708764519f63cc71",
+    "sha256": "45fc817f93dd77b441c121f9f9660902057eb0ac8ff40343680f465e556ffdd4",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/streamingplatforms/twitch/TwitchChatSuite.kt",
     "notes": [
-      "The Swift tuple (displayName, segments, isAction) inside Delegate is replaced by a private DelegateMessage data class so messages is a MutableList<DelegateMessage>.",
-      "@MainActor is dropped; TwitchChat delegate callbacks are assumed to be invoked synchronously inside webSocketClientReceiveMessage, so the test can assert right after the call.",
-      "Swift multi-line string literals with trailing-backslash line continuations are rewritten as Kotlin string concatenation so the IRC wire text stays byte-identical.",
-      "try? X becomes runCatching { X }.getOrNull(); try #require(x) becomes a direct x.first() access with kotlin.test assertions.",
-      "#expect(a == nil) uses assertNull, #expect(!x) uses assertFalse, #expect(a == b) uses assertEquals(expected = b, actual = a).",
-      "URL.absoluteString comparisons become plain String comparisons: ChatMessageEmote.url and ChatPostUrl.still are treated as String URLs in the Android port.",
-      "twitchEmoteIds builds the path with java.net.URI and splits/filters empty components to match Swift String.split(omittingEmptySubsequences: true) semantics.",
-      "TwitchChatCommand cases are assumed to be PascalCase (PrivateMessage, UserNotice, ClearMsg, ClearChat, Ping) and userBadges/sourceChannelIcon are assumed String-based."
+      "Only the delegate's twitchChatAppendMessage signature changed: added the trailing isFromOtherChannel: Boolean parameter, matching the Swift diff.",
+      "TwitchChatDelegate in TwitchChat.kt must expose the same isFromOtherChannel parameter for this override to compile; that interface change belongs to the TwitchChat.kt translation.",
+      "Everything else in the test class is unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 8119,
-    "tokens_out": 21622,
-    "seconds": 75.3,
-    "ported_at": "2026-09-22T12:54:10+00:00",
-    "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
+    "tokens_in": 46189,
+    "tokens_out": 5448,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:13+00:00",
+    "reused": true
   },
   "Moblin/Integrations/GoPro/Protobuf/response_generic.pb.swift": {
     "status": "ok",
@@ -5184,22 +5174,23 @@
   },
   "Moblin/Various/ChatTextToSpeech.swift": {
     "status": "ok",
-    "sha256": "4116a3d250debf5024fbac8508efc67e4ad7ca2490208e04d7ec691363460f95",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "5569996d35eb4685be966ef3cbf4d71cf71b1f6651aca05d25f051dbcc949b27",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/ChatTextToSpeech.kt",
     "notes": [
-      "Added prioritizedMessageQueue field, sayPrioritized(), clearing in reset(), and prioritized-first pop in findNextMessageToSay().",
-      "All previously existing Android-specific deviations (scope, deleteByUserId, dominantLanguage/languageProbability stubs) left byte-identical."
+      "Added filterMentionsOnlyAtStart field and setFilterMentionsOnlyAtStart setter (dispatched on the TTS queue).",
+      "setStreamerMentions now lowercases every mention.",
+      "isFilteredOutFilterMentions was rewritten around two helpers: hasMentionToFilter and isStreamerMentioned; the old isStreamerMention range check was removed."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 39673,
-    "tokens_out": 3744,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:48:33+00:00",
+    "tokens_in": 40213,
+    "tokens_out": 3891,
+    "seconds": 0.1,
+    "ported_at": "2026-12-29T00:18:50+00:00",
     "reused": true
   },
   "Moblin/Media/WiFiAware/WiFiAwareReceiver.swift": {
@@ -5566,42 +5557,45 @@
   },
   "Moblin/RemoteControl/RemoteControlStreamer.swift": {
     "status": "ok",
-    "sha256": "3153ea7f7d1f31ca357cf072681eebfbd6dea5b79f13e56956c6609ba84eccb0",
-    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "sha256": "a30963ee5d5307d11c65b362a2ca66d275d349de75fe0002c82532f1a46b3159",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamer.kt",
     "notes": [
-      "Added secrets parameter to delegate patch methods and their call sites.",
-      "Added sendLive(on) emitting RemoteControlEvent.Live.",
-      "PatchChat now sends result via sendResultResponse."
+      "sendStatus now takes non-null general/topLeft and only sends them when they changed since the last sent value.",
+      "Added lastSentGeneral and lastSentTopLeft fields next to requests.",
+      "StartStatus handling resets lastSentGeneral and lastSentTopLeft before notifying the delegate.",
+      "Delegate method remoteControlStreamerStartStatus now takes only interval."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 71989,
-    "tokens_out": 8666,
-    "seconds": 17.8,
-    "ported_at": "2026-12-27T19:14:36+00:00"
+    "tokens_in": 71650,
+    "tokens_out": 9034,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:29+00:00",
+    "reused": true
   },
   "Moblin/RemoteControl/RemoteControlAssistant.swift": {
     "status": "ok",
-    "sha256": "4a72536803dd2584fb581e63da62723afc4c268ee89984dade49889252dde6ce",
-    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "sha256": "19e3b631258f494a3ee56e464e1bd52926162c3c741a934fb7e395bb48ab1fa5",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAssistant.kt",
     "notes": [
-      "Only added the missing RemoteControlEvent.Live branch in handleEvent, matching the new Swift `.live` case.",
-      "Used `is RemoteControlEvent.Live -> {}` consistent with the surrounding sealed-class branches."
+      "Added the new isFromOtherChannel parameter to twitchChatAppendMessage and passed it to RemoteControlChatMessage.",
+      "All other code left byte-identical."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 78585,
-    "tokens_out": 10103,
-    "seconds": 19.4,
-    "ported_at": "2026-12-27T19:14:18+00:00"
+    "tokens_in": 78737,
+    "tokens_out": 10482,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:21+00:00",
+    "reused": true
   },
   "Moblin/RemoteControl/RemoteControlWeb.swift": {
     "status": "ok",
@@ -8517,23 +8511,25 @@
   },
   "Moblin/Media/HaishinKit/Codec/Video/VideoEncoder.swift": {
     "status": "ok",
-    "sha256": "f3cb0fafe1da67547bb037037bfbe366554b80150253b091e88c34849eda71e5",
-    "moblin_commit": "b305b1de82289be7fca035b7880cf64a08e2f29f",
+    "sha256": "ce068afec6b631434d7f94252ccafc1f1e333b1d5250fc5307c0682605061595",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/codec/video/VideoEncoder.kt",
     "notes": [
-      "startRunning now resets oldBitrateVideoSize to a zero Size, matching the new Swift line CMVideoDimensions(width: 0, height: 0).",
-      "CMVideoDimensions maps to android.util.Size in this port, so the reset is Size(0, 0), the same value used for the oldBitrateVideoSize field initialiser.",
-      "Everything else in the file is unchanged; the Android-specific launch/atomic/lockQueue handling and the Size-based adaptive resolution logic are preserved byte-identically."
+      "Adaptive resolution logic now delegates to the AdaptiveResolution collaborator; the removed getVideoSize/updateAdaptiveResolution helpers are gone.",
+      "encodeImageBuffer now calls adaptiveResolution.update(settings, presentationTimeStamp) directly.",
+      "startRunning resets the adaptiveResolution state alongside the existing state reset.",
+      "Removed the now-unused Size.convertTo extension import."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 52822,
-    "tokens_out": 2766,
-    "seconds": 8.7,
-    "ported_at": "2026-09-29T23:48:40+00:00"
+    "tokens_in": 53772,
+    "tokens_out": 2663,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:08+00:00",
+    "reused": true
   },
   "Moblin/Various/BondingStatisticsFormatter.swift": {
     "status": "ok",
@@ -10623,36 +10619,38 @@
   },
   "Moblin/Media/HaishinKit/Media/Recorder.swift": {
     "status": "ok",
-    "sha256": "62fe518a9d91bf4f8e289ea30070451cb4a9aae42d0b0f1db013ddc95faa1cc2",
-    "moblin_commit": "1f0fe6374d291c65db556df9029a150d8d993694",
+    "sha256": "aac5e051c53419b1d7803dcb2624c40f69a95f0bd31cfee2a15ee79ce3ac82a0",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/Recorder.kt",
     "notes": [
-      "appendAudioSilence now returns Boolean and appendAudioInternal aborts the append when silence insertion fails, then advances nextAudioPresentationTimeStamp.",
-      "All Android-specific fixes (Bookmark.openOutput, lease retention in appendVideo, audioConverter.release(), isSameAudioFormat checks, channel-index-mask layout) are untouched.",
-      "Silence buffer is zero-filled through MediaSample.data because AVAudioPCMBuffer.mutableAudioBufferList has no counterpart; the zeroed data is what gets appended."
+      "Added recorderFailed() to RecorderDelegate and call it where appends fail or file writes fail.",
+      "File handle is now closed lazily after the next separable segment when setUrl(null) is called, instead of immediately.",
+      "File writes go through a shared writeToFile helper that stops recording and reports recorderFailed() on IOException.",
+      "stopRunningInternal now blocks on a CountDownLatch until AVAssetWriter.finishWriting's completion has signalled, mirroring the Swift semaphore.",
+      "All Android hooks (Bookmark.openOutput, retainLease/releaseLease, audio format helpers, file-handle closing) are preserved."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 54784,
-    "tokens_out": 5668,
-    "seconds": 16.1,
-    "ported_at": "2026-10-26T23:25:05+00:00"
+    "tokens_in": 57676,
+    "tokens_out": 6952,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:09+00:00",
+    "reused": true
   },
   "Moblin/Various/ChatPost.swift": {
     "status": "ok",
-    "sha256": "63085e381ce6275d6d25ac81ece34b18438634d565fc0df922e45c3411f9d9dc",
-    "moblin_commit": "3ffa7e0cb117dd430efd0e275060aa631f52cb3b",
+    "sha256": "833f19fef5baa4ab42f23abf1ef34bf557ab7ba93ee189c6504523b55a8c4661",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/ChatPost.kt",
     "notes": [
-      "Renamed ChatPostUrl to ChatPostEmote and added the optional name property (defaulting to null, as Swift's optional var does).",
-      "ChatPostSegment.url and bigGifUrl now use ChatPostEmote.",
-      "text() gained the emoteNames parameter with default false; the emote-name branch appends a trailing space to the emote name and falls back to segment.text.",
-      "The file keeps the existing Kotlin adaptations (String URLs, RgbColor, take() for prefix, localized())."
+      "Added the new isFromOtherChannel Boolean constructor parameter to ChatPost after sourceChannelIcon, before state.",
+      "The copy(id) helper now also carries isFromOtherChannel through unchanged.",
+      "Everything else is unchanged from the existing Kotlin file."
     ],
     "unsupported": [],
     "apple_only": [
@@ -10660,10 +10658,11 @@
     ],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 49180,
-    "tokens_out": 4161,
-    "seconds": 13.0,
-    "ported_at": "2026-10-09T00:27:20+00:00"
+    "tokens_in": 49839,
+    "tokens_out": 3443,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:11+00:00",
+    "reused": true
   },
   "Moblin/Media/HaishinKit/Media/Audio/AudioUnit.swift": {
     "status": "ok",
@@ -10965,26 +10964,23 @@
   },
   "Moblin/Various/Settings/SettingsChat.swift": {
     "status": "ok",
-    "sha256": "58e3cebacfac1e285e092bc16240caf95cac2ed3d6e2446fd484901ec2d74883",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "386c87d8500c030b0df19ffea98c4f2c135eae8fcf51c8eae2a3ac0363a42349",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsChat.kt",
     "notes": [
-      "Added top-level private helper isSameUsername using equals(second, ignoreCase = true), false when first is null.",
-      "SettingsChatBotPermissions.all() lists the 23 command properties in declaration order (Mirror order).",
-      "SettingsChatBotAlias now encodes/decodes its id.",
-      "SettingsChatNickname.isMatching and SettingsChatNicknames.getNickname now compare usernames case-insensitively.",
-      "SettingsChat.defaultBigGifScale and defaultActivityFeedHeight are private companion constants.",
-      "Added SettingsChat.removeSecrets() and keepSecrets(from) mutating ttsMonster, elevenLabs and botCommandAi."
+      "Updated SettingsChatFilter defaults and decode defaults; messageStart words are now restored in the Kotlin constructor after decoding.",
+      "Added textToSpeechSharedChat and textToSpeechFilterMentionsOnlyAtStart to SettingsChat, with matching encode/decode keys.",
+      "Kept all existing hand-written Android Codable and platform hooks unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 62741,
-    "tokens_out": 11811,
-    "seconds": 0.1,
-    "ported_at": "2026-12-26T23:48:51+00:00",
+    "tokens_in": 63493,
+    "tokens_out": 11350,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:10+00:00",
     "reused": true
   },
   "Moblin/View/Settings/Streams/Stream/ObsRemoteControl/StreamObsRemoteControlSettingsView.swift": {
@@ -11393,24 +11389,23 @@
   },
   "Moblin/StreamingPlatforms/Twitch/TwitchChat.swift": {
     "status": "ok",
-    "sha256": "8b2ee51c21d946cc47e63feab2940d474b5b39e848b1d070f3371f3c19309f77",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "c161375575c8ae2a0f07fcca33ced839c64dee31bd2f8db0ae710c03c1c14e96",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/streamingplatforms/twitch/TwitchChat.kt",
     "notes": [
-      "Only the three visibility changes from the Swift diff are applied: Badges.tryFetch, Cheermotes.tryFetch and TwitchChat.createSegmentsNoTwitchEmotes are now private.",
-      "Everything else in the Kotlin file is unchanged, including inline createSegmentsNoTwitchEmotes call site inside createHighlight.",
-      "Swift @MainActor on Badges/Cheermotes/TwitchChat maps to plain classes as before; TwitchChatMessage stays a class with an init block.",
-      "URL values are kept as String in this port, so badge and emote URLs stay strings."
+      "Applied the diff: added roomId parsing to TwitchChatMessage and isFromOtherChannel() helper.",
+      "Added isFromOtherChannel parameter to TwitchChatDelegate.twitchChatAppendMessage and passed it when appending messages.",
+      "All other Kotlin code kept byte-identical to the previous translation."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 58896,
-    "tokens_out": 6726,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:48:53+00:00",
+    "tokens_in": 59181,
+    "tokens_out": 7039,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:12+00:00",
     "reused": true
   },
   "Moblin/MoblinApp.swift": {
@@ -11480,22 +11475,21 @@
   },
   "Moblin/Various/Model/ModelChat.swift": {
     "status": "ok",
-    "sha256": "b3eaf911e4476272b24881ce32c07fce7cba2e481261da1bcfb838a22e3478a2",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "a70ea9efeca36343b05710eca1776e259047c3a15899d8771ef9e62adaf46767",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelChat.kt",
     "notes": [
-      "Only change: Model.printChatMessage is now private, matching the Swift 'private func printChatMessage'.",
-      "All existing Android hooks and hand-written deviations kept byte-identical."
+      "Added the new isFromOtherChannel parameter (default false) to Model.appendChatMessage and forwarded it to the ChatPost constructor."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 66771,
-    "tokens_out": 4911,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:48:56+00:00",
+    "tokens_in": 67038,
+    "tokens_out": 4757,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:15+00:00",
     "reused": true
   },
   "Moblin/VideoEffects/ImageEffect.swift": {
@@ -11905,22 +11899,21 @@
   },
   "Moblin/View/Settings/Chat/ChatSettingsLayoutView.swift": {
     "status": "ok",
-    "sha256": "8f4ca7bc2ecbc7c3fc4eac7c7fe309d7d821628b082ac1a249978ad826c76305",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "aae490dd276324c48fad804dcb9fc3301bcc3d3bbf7ecdbd71ffea0fb3e5662f",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsLayoutView.kt",
     "notes": [
-      "sliderValuePercentageWidth is now file-private in Kotlin (private val), matching the Swift private let.",
-      "The 'New messages at top' and 'Mirrored' toggles are no longer gated on database.showAllSettings and are always rendered inside the Section."
+      "Added DisposableEffect(Unit) inside the Form content to run model.chat.showOutline = true on appear and reset to false on dispose, matching Swift's onAppear/onDisappear."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 42581,
-    "tokens_out": 1168,
-    "seconds": 0.4,
-    "ported_at": "2026-12-26T23:48:56+00:00",
+    "tokens_in": 42783,
+    "tokens_out": 1676,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:16+00:00",
     "reused": true
   },
   "Moblin/View/Settings/Debug/DebugLogSettingsView.swift": {
@@ -13465,47 +13458,44 @@
   },
   "Moblin/Various/Model/ModelRecording.swift": {
     "status": "ok",
-    "sha256": "c752855f14bd575c22af22d5b17417fbdc20118752a2591e613401ebdc16ff48",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "8d314fd9a740ea463d495d44f25c15ebc753295b57c0511dcbda41a32866fdda",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRecording.kt",
     "notes": [
-      "Added the audioSampleRate argument to media.startRecording, inserted after audioBitrate as in the Swift diff.",
-      "audioMixer flag and effectiveMixerSampleRate(codec:) are called as in Swift; stream is the selected MutableStateFlow so stream.value.audioCodec is used.",
-      "Everything else in the file is unchanged."
+      "RecorderRestartBackoff is a class (not a data class) because Swift's mutating nextDelay updates delay and restartTime in place, matching the Swift call site recorderRestartBackoff.nextDelay(now:).",
+      "The 60 second window is compared via now < restartTime.advanced(bySeconds = 60.0) and the next restart time via advanced(bySeconds = delay), using the ContinuousClock shim from com.moblin.android.platform.core.",
+      "restartRecorderAfterFailure is a file-private Kotlin extension function, mirroring Swift's private extension member.",
+      "Existing Android hooks (Bookmark.url, PublishedStateFlow, SettingsMacrosEvent constants) are unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 50564,
-    "tokens_out": 1615,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:49:05+00:00",
+    "tokens_in": 51701,
+    "tokens_out": 4097,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:17+00:00",
     "reused": true
   },
   "Moblin/Media/HaishinKit/Media/Processor.swift": {
     "status": "ok",
-    "sha256": "77d10b9abc92db25acbb0419c6a0e1aa6160da5aa5e85b1af5f7efa917efc35f",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "e033a271e9be8625167b532060d64569727ade372aa5a8fbcfe6671d0f6e11ef",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/media/Processor.kt",
     "notes": [
-      "Added ProcessorDelegate.streamAudioMixerStatus and streamVideoBufferedVideoSize.",
-      "setHasAudio and setAudioGain now call AudioUnit setters directly without the control queue, matching the updated Swift.",
-      "Added setAudioMixer with the same settings-equality guard and setMacScreenCaptureMics.",
-      "The macCatalyst-only updateMacScreenCaptures body and MacScreenCaptureDelegate extension are dropped per the macCatalyst exclusion rule.",
-      "VideoUnitAttachParams currently has no macScreenCaptures property, so the scene target list is reset to empty for Android instead of referencing it.",
-      "The Swift deinit only stopped macCatalyst screen captures; Kotlin has no destructor, so it is omitted."
+      "ProcessorDelegate now exposes streamRecorderFailed() instead of streamRecorderFinished().",
+      "recorderFinished() override is now an empty body; recorderFailed() forwards to delegate.streamRecorderFailed()."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 61986,
-    "tokens_out": 12523,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:49:31+00:00",
+    "tokens_in": 61494,
+    "tokens_out": 3714,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:23+00:00",
     "reused": true
   },
   "Moblin/Various/Model/ModelKick.swift": {
@@ -13810,22 +13800,22 @@
   },
   "Moblin/Various/Model/ModelTwitch.swift": {
     "status": "ok",
-    "sha256": "570ee4b1a760ba7a30c5692e8d73e964c2db90c8e7bbdb60853768f5ab101841",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "5ffe8f609bb82e24b0e3991ea184c2fc72fc5701c3b72069e181e54f3b4bef7e",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelTwitch.kt",
     "notes": [
-      "Three Twitch raid helpers are now private extension functions on Model, matching the Swift change.",
-      "No other code changed; all hand-written Android behaviour is preserved."
+      "Added isFromOtherChannel derived from sharedChat and threaded through the two appendTwitchChatAlertMessage overloads and twitchChatAppendMessage into appendChatMessage.",
+      "All other lines kept byte-identical to the existing Kotlin file."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 80103,
-    "tokens_out": 13773,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:49:23+00:00",
+    "tokens_in": 80756,
+    "tokens_out": 13704,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:22+00:00",
     "reused": true
   },
   "Moblin/View/Settings/BlackSharkCoolers/BlackSharkCoolerDevicesSettingsView.swift": {
@@ -14031,24 +14021,24 @@
   },
   "Moblin/View/Settings/Chat/ChatTextToSpeechSettingsView.swift": {
     "status": "ok",
-    "sha256": "592c01ee1ce11af2f91645a1130454d1c65b4ee90217926993f42171f2da1e07",
-    "moblin_commit": "773f24e11de0fafa2466bd8d59d554cbe0119a44",
+    "sha256": "a4a7e4433ba4c51ceaedf5a133a6df547c86a72ae04e11d1d60a38f3b86bec87",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatTextToSpeechSettingsView.kt",
     "notes": [
-      "Added ElevenLabsSettingsView mirroring the TtsMonsterSettingsView pattern (NavigationLink + Form + TextEditNavigationView with sensitive = true).",
-      "ChatTextToSpeechSettingsView now takes an elevenLabs: SettingsElevenLabs parameter, and a LaunchedEffect on elevenLabs.apiKey calls model.chatTextToSpeech.setElevenLabsApiKey, matching Swift's .onChange(of: elevenLabs.apiKey).",
-      "The Swift diff adds elevenLabsApiKey: to the VoicesView call, but the current Kotlin VoicesView declaration has no such parameter, so the argument is not passed yet; add it once VoicesView accepts elevenLabsApiKey.",
-      "ElevenLabsSettingsView receives the existing onNavigate parameter like TtsMonsterSettingsView, even though the Swift view does not declare one."
+      "Added the new 'Shared chat' Section after the subscribers-only Section, toggling chat.textToSpeechSharedChat.",
+      "Added the conditional 'Only at the start of the message' Toggle inside the 'Filter mentions' Section, calling model.chatTextToSpeech.setFilterMentionsOnlyAtStart.",
+      "All other lines kept byte-identical."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 50969,
-    "tokens_out": 3878,
-    "seconds": 13.8,
-    "ported_at": "2026-10-23T22:41:56+00:00"
+    "tokens_in": 61457,
+    "tokens_out": 3458,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:18+00:00",
+    "reused": true
   },
   "Moblin/View/Settings/Debug/DebugSettingsView.swift": {
     "status": "ok",
@@ -14728,22 +14718,23 @@
   },
   "Moblin/View/Stream/Overlay/StreamOverlayChatView.swift": {
     "status": "ok",
-    "sha256": "09f60f356fb7cd379085e6a374f79470dcd55934672fed9cb46ca6873104a155",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "0cd6723b19eb0cb4ce0fffa68490bb796a9e5b953a5df63f76527fa317242c60",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/stream/overlay/StreamOverlayChatView.kt",
     "notes": [
-      "PostView now passes style.highlightTitleStyle() to HighlightMessageView; highlightTitleStyle is a member of ChatLineStyle so no import was added.",
-      "The removed Swift .scrollIndicators(.hidden) has no counterpart in the Kotlin MessagesView (no scroll indicator modifier was emitted), so no Kotlin line was deleted."
+      "Added the private OutlineView composable, collecting chat.showOutline and drawing a white 2dp border.",
+      "Added the bottom-aligned OutlineView overlay sized to the chat width and height in StreamOverlayChatView.",
+      "Added the androidx.compose.foundation.border import for the outline border."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 62239,
-    "tokens_out": 5263,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:49:18+00:00",
+    "tokens_in": 62743,
+    "tokens_out": 6601,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:19+00:00",
     "reused": true
   },
   "Moblin/View/Settings/GameControllers/GameControllersSettingsView.swift": {
@@ -14851,32 +14842,37 @@
     "reused": true
   },
   "Moblin/Various/Media.swift": {
-    "status": "error",
-    "error": "429 Too many requests. Your current concurrency is 6, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 5fb7c06c-dc1c-49b0-9fcf-af368cb94e55) (path: /anthropic/v1/messages, type: rate_limit_error)",
+    "status": "ok",
     "sha256": "d5879f91b1f03fba75c894af247c6a71e0b650b61c43e0029d0b3d1a4f2f25a7",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/Media.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-29T00:01:05+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/Various/Model/ModelMacros.swift": {
     "status": "ok",
-    "sha256": "b9f7ce2792accf437f909018e95caf99e109a08d01b3d50389747d1d3fa50f50",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "c114eedc3ea5d119af767856c551d7bff2611ff438e26b6c6064be55381d269b",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMacros.kt",
     "notes": [
-      "The Swift diff only removes an iOS 17 availability guard in executeReaction; the Kotlin file never had it, so the file is unchanged.",
-      "All members are top-level extension functions on Model; no top-level types are declared."
+      "executeEnableDisableScenes now early-returns when no scene matches action.sceneIds, and calls scenesChanged() instead of bumping sceneSelector.trigger.",
+      "executeNotification now passes isFromOtherChannel = false to the ChatPost constructor.",
+      "All other lines are unchanged from the existing Kotlin file."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 53557,
-    "tokens_out": 4613,
-    "seconds": 9.7,
-    "ported_at": "2026-12-26T19:24:14+00:00"
+    "tokens_in": 53848,
+    "tokens_out": 4884,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:28+00:00",
+    "reused": true
   },
   "Moblin/Various/Model/ModelMediaPlayer.swift": {
     "status": "ok",
@@ -14921,13 +14917,16 @@
     "ported_at": "2026-12-26T19:23:37+00:00"
   },
   "Moblin/RemoteControl/RemoteControl.swift": {
-    "status": "error",
-    "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: 82c00a8b-e506-488f-84be-5c89dc0a70e1) (path: /anthropic/v1/messages, type: rate_limit_error)",
+    "status": "ok",
     "sha256": "f1ec3c835c4bfe945feba7e4662ba034b7b1c549bf199cb43aa63a0ce73f1f08",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControl.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-29T00:01:05+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/View/Settings/MediaPlayer/MediaPlayersSettingsView.swift": {
     "status": "ok",
@@ -14992,41 +14991,48 @@
     "reused": true
   },
   "Moblin/Various/Model/ModelRemoteControl.swift": {
-    "status": "error",
-    "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: a3dcfe2b-a3bb-4320-b1cd-3b7bd6187025) (path: /anthropic/v1/messages, type: rate_limit_error)",
+    "status": "ok",
     "sha256": "f29491312ba58313df2bac5296262d11de96e4fd1d6bb5797192fadfaed383d9",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControl.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-29T00:01:14+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/Various/Model/ModelStream.swift": {
     "status": "ok",
-    "sha256": "062fa0f6f7fc7f218986c70e2ce6fd69c9a725653cda94d4411fe69692c07ab3",
-    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "sha256": "3332650273ffb41c3f7fb051122a9a4733e0d833efbf4e9baabd7a00e6a01da1",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelStream.kt",
     "notes": [
-      "Applied only the two Swift diff changes: moblinCloudCheckIn() after setIsLive in startStream, and moblinCloudSendLive() at the start of setIsLive.",
-      "Everything else was kept byte-identical to the existing Kotlin translation."
+      "Replaced the empty mediaOnRecorderFinished override with mediaOnRecorderFailed, which dispatches handleRecorderFailed() on the main scope.",
+      "All other Kotlin lines are unchanged."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 91529,
-    "tokens_out": 12462,
-    "seconds": 26.0,
-    "ported_at": "2026-12-27T19:14:47+00:00"
+    "tokens_in": 91525,
+    "tokens_out": 11804,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:31+00:00",
+    "reused": true
   },
   "Moblin/Various/Model/ModelScene.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 0f04bf6c-d792-40d8-9aec-ee6a0b267687) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "f4897ea9127467e46cccbbcbb2a6481fcd8edc7c0e2dbc5ea36ac27ebf4c9e07",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelScene.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-29T00:01:17+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/View/ControlBar/StreamButton.swift": {
     "status": "ok",
@@ -15109,13 +15115,16 @@
     "ported_at": "2026-12-27T19:15:18+00:00"
   },
   "Moblin/Various/Settings/Settings.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 7824e4d4-5bc7-4589-b192-4646c984bd81) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "3d79b586bb712ca890d7eb0e28aa2ecb2cd6f6fad67ffe87facb813d62042467",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/Settings.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-29T00:01:20+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/View/Settings/Display/QuickButtons/QuickButtonsSettingsView.swift": {
     "status": "ok",
@@ -15363,13 +15372,16 @@
     "reused": true
   },
   "Moblin/Various/Model/Model.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 46ea022f-6b12-4b9f-843f-f5fe5fb2c790) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "b9ca4a15638dabe90332dd46952dbb312eb536c89a133c177a28b69c69b4cc58",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/Model.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-29T00:01:24+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift": {
     "status": "ok",
@@ -16155,13 +16167,16 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Settings/Scenes/ScenesSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: b274d748-590c-4659-a7d5-d0d74c61a72a) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "e4baf941cb7b6da012313cc8155566d049fa55b3f1160352f2b8b0694e3a7abc",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/ScenesSettingsView.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-29T00:01:23+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardPadelSettingsView.swift": {
     "status": "ok",
@@ -17181,28 +17196,22 @@
   },
   "MoblinTests/Moblin/Various/ChatPostTextSuite.swift": {
     "status": "ok",
-    "sha256": "3944124f88a18b8e8a38eae8d3bca14a3ef5c191b3844b99156b515fcb2c21b6",
-    "moblin_commit": "3ffa7e0cb117dd430efd0e275060aa631f52cb3b",
-    "mode": "full",
+    "sha256": "94282d3293759a4d5256ee6c3a6076173d2d52b9f5c43bac99c8df6a3a3c1e70",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/ChatPostTextSuite.kt",
     "notes": [
-      "ChatPostTextSuite is a plain JUnit 4 class; no main-looper work is needed because ChatPost construction and text() are pure.",
-      "The Kotlin ChatPost constructor has no default for userId, so the extra named argument userId = null is passed.",
-      "ChatPostEmote and ChatMessageEmote use String URLs instead of URL, so the Swift URL(string:)! values become string literals.",
-      "createTwitchSegments/createKickSegments take an AtomicInteger id in Kotlin, so Swift's inout id becomes a val id = AtomicInteger(0) passed by reference.",
-      "ChatMessageEmote lives in com.moblin.android.various (same package), so no import is needed for it.",
-      "makeEmotes and createTwitchSegments/createKickSegments are imported from com.moblin.android and com.moblin.android.streamingplatforms.twitch.",
-      "timestampTime: .now becomes Instant.now() since ChatPost stores a java.time.Instant.",
-      "RgbColor comes from com.moblin.android.common.various, not platform.swiftui."
+      "Added isFromOtherChannel = false to makePost's ChatPost constructor call, matching the new Swift argument."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 38764,
-    "tokens_out": 4128,
-    "seconds": 16.2,
-    "ported_at": "2026-10-09T00:27:37+00:00"
+    "tokens_in": 40530,
+    "tokens_out": 960,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:14+00:00",
+    "reused": true
   },
   "MoblinTests/Moblin/Various/Network/HttpServerSuite.swift": {
     "status": "ok",
@@ -17320,13 +17329,16 @@
     "ported_at": "2026-12-27T19:16:05+00:00"
   },
   "Moblin/Various/Model/ModelMoblinCloud.swift": {
-    "status": "error",
-    "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: d4570238-60e3-4023-b8e6-6437bdfb7718) (path: /anthropic/v1/messages, type: rate_limit_error)",
+    "status": "ok",
     "sha256": "0069729e2ccdf149da3ef7d42bfda007c14a5ee0e484b20397dc05de742b021f",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMoblinCloud.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-29T00:01:14+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsMoblinCloudSettingsView.swift": {
     "status": "ok",
@@ -17482,38 +17494,38 @@
   },
   "Moblin/Various/Model/ModelSceneEditor.swift": {
     "status": "ok",
-    "sha256": "853c1518fad83bd3cfe9eefd09095856b3ba4f3d07f695b073871d3e7db72f62",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "9900a0d12d8f8c18e715f823135293e653612351b7be767eb6ce292674941d09",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelSceneEditor.kt",
     "notes": [
-      "WidgetOutline gained scene, parentSceneWidgetId and front; a new SceneEditorUndo data class and an undo stack (MutableStateFlow<List<SceneEditorUndo>>) were added to SceneEditor.",
-      "sceneEditorResizeWidget now takes a rect and no longer calls updatingSizeString; sceneEditorResizeWidgetWidthAndHeight and sceneEditorCropWidget were added.",
-      "Outlines are now built from ResolvedScene.uniqueSceneWidgets() and use resolvedWidget.enabled and resolvedWidget.front; the old 'scene.widgets contains' filter is gone.",
-      "videoSourceSizes is MutableMap<UUID, CGSize>; assigning a null size removes the entry.",
-      "widgetOutlineSize now relies on WidgetShape.crop and WidgetShape.unsnappedSize from the videoeffects port, and casts vTuberEffects entries to VTuberLive2DEffect to read contentSize.",
-      "setSceneEditorWidgetOutlinesEnabled is private, matching the Swift change.",
-      "sceneEditorRemoveWidget now uses isSceneShownInSelectedScene(scene = scene) instead of comparing against the selected scene id.",
-      "sceneEditorDrawOrderTargetIndex skips widgets without an outline using the new hasSceneEditorOutline helper."
+      "Added sceneEditorResetScene and routed sceneEditorPresentationChanged through it.",
+      "Added sceneEditorIsSceneLive identity check against getSelectedScene().",
+      "sceneEditorSelectScene now switches to the scene only when database.sceneEditorSwitchToScene is true.",
+      "Added sceneEditorSwitchToSceneChanged to reapply selection.",
+      "sceneEditorToggleSceneEnabled now calls scenesChanged() instead of sceneEnabledChanged(scene = scene)."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 59916,
-    "tokens_out": 17564,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:49:07+00:00",
+    "tokens_in": 58530,
+    "tokens_out": 5045,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:17+00:00",
     "reused": true
   },
   "Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 70df0350-b463-4e0a-9169-d1bccf020022) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "d076d737fc4f87f16c47b0243e085e0efc62d7fd1f5f813e89bacc8747c63686",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorView.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-29T00:01:24+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "MoblinTests/Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometrySuite.swift": {
     "status": "ok",
@@ -17609,13 +17621,16 @@
     "reused": true
   },
   "Moblin/View/Settings/Scenes/Scene/SceneWizardSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: f18539d1-a071-429d-94a2-08e9ccdaec84) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "a2dc9dd5af11090fa6034523047b895255f18c2d8f340903fc4b98af45fb5d56",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/scene/SceneWizardSettingsView.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-29T00:01:19+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift": {
     "status": "ok",
@@ -17638,22 +17653,28 @@
     "ported_at": "2026-12-27T19:14:46+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlScenes.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 647cde9d-1ab9-447a-a907-75d69abad533) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "9c416be35e0f9d5efbdf8c423167ade44f007cdf36a256c09439d61183c0d928",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-29T00:01:19+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift": {
-    "status": "error",
-    "error": "429 Too many requests. Your current concurrency is 5, which exceeds your concurrency limit of 5 based on your remaining balance. Please top up your balance to restore your concurrency. (request_id: a66b30cf-b80b-4473-9c51-d0292a1b1fb6) (path: /anthropic/v1/messages, type: rate_limit_error)",
+    "status": "ok",
     "sha256": "40fdf0d2e4c0c64af8c6544a565cea5892e1da915af699fc8ecf86c886c8c46c",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlSettingsUpdate.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-29T00:01:15+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift": {
     "status": "ok",
@@ -18213,23 +18234,23 @@
   },
   "MoblinTests/Moblin/Media/HaishinKit/Rtmp/RtmpTestUtils.swift": {
     "status": "ok",
-    "sha256": "9c8c63acb0f4202729db0baca2c31c2f13960d497d92705f1c78e56b71e4e79a",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "sha256": "5612b04dbdd5dc79caf1239f0d533f59f9167e7c413a24f8695870452fde95b3",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/rtmp/RtmpTestUtils.kt",
     "notes": [
-      "Added the two new ProcessorDelegate overrides from the Swift diff: streamAudioMixerStatus and streamVideoBufferedVideoSize.",
-      "Imported AudioMixerStatus from com.moblin.android.media.haishinkit.media.audio and CGSize from com.moblin.android.platform.coregraphics.",
-      "All other lines are unchanged from the previous Kotlin translation."
+      "Applied the Swift rename: the ProcessorDelegate stub override `streamRecorderFinished()` became `streamRecorderFailed()`; Processor.kt's ProcessorDelegate must expose `streamRecorderFailed()` for this override to compile.",
+      "Messaging (MessageQueue), lock (ReentrantLock) and logging (Log.i with TAG) are unchanged from the previous port.",
+      "makeAacFormat/makeOpusFormat/makeAudioFormat return MediaFormat via makeAudioFormat as before; no lines in that area were touched by the diff."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 50049,
-    "tokens_out": 2160,
-    "seconds": 0.3,
-    "ported_at": "2026-12-26T23:48:54+00:00",
+    "tokens_in": 50424,
+    "tokens_out": 2371,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:13+00:00",
     "reused": true
   },
   "Moblin/View/Settings/Display/LocalOverlays/LocalOverlaysZoomAndSceneControlsSettingsView.swift": {
@@ -18437,21 +18458,23 @@
   },
   "Moblin/Various/Model/ModelRemoteControlChat.swift": {
     "status": "ok",
-    "sha256": "eb71a77bac085a6b645ae6e09ac8458edee71e3ee78d5be214e37aa2a64e20ad",
-    "moblin_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
+    "sha256": "05782050e909d8b9102448b6c44e6e016d49219ca920e18f7c8cdc1044ebe967",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlChat.kt",
     "notes": [
-      "Added the `secrets` parameter to `remoteControlPatchChat` and forward it to `remoteControlUpdateChat`."
+      "Added setFilterMentionsOnlyAtStart call after setFilterMentions.",
+      "Added textToSpeechSharedChat and textToSpeechFilterMentionsOnlyAtStart field copies in updateChatTextToSpeech."
     ],
     "unsupported": [],
     "model": "deepseek-flash",
     "backend": "api",
-    "tokens_in": 52751,
-    "tokens_out": 2863,
-    "seconds": 6.5,
-    "ported_at": "2026-12-27T19:13:57+00:00"
+    "tokens_in": 53000,
+    "tokens_out": 3021,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:16+00:00",
+    "reused": true
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift": {
     "status": "ok",
@@ -18480,13 +18503,16 @@
     "reused": true
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 7a0343c8-5aa8-40cf-9a2e-3691824e3713) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "de91ea8b7dfd1d433effeb28e8cdcf2e0e5c6a2833732aa9aa22540296bb78a0",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardSceneSettingsView.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-29T00:01:22+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "MoblinTests/Moblin/Media/HaishinKit/Codec/Audio/AudioEncoderSuite.swift": {
     "status": "ok",
@@ -20045,5 +20071,76 @@
     "tokens_out": 4442,
     "seconds": 13.4,
     "ported_at": "2026-12-29T00:00:15+00:00"
+  },
+  "MoblinTests/Moblin/Various/Model/RecorderRestartBackoffSuite.swift": {
+    "status": "ok",
+    "sha256": "72b8b542040fc72764a0aac138b5815663e0cf03cea5d541f88a0179246107e6",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
+    "mode": "full",
+    "tier": "test",
+    "kotlin_path": "app/src/test/java/com/moblin/android/various/model/RecorderRestartBackoffSuite.kt",
+    "notes": [
+      "Swift Testing parameterized cases are translated to plain loops inside JUnit 4 @Test methods.",
+      "The CustomTestStringConvertible conformance is dropped; testDescription is kept as a data class property.",
+      "ContinuousClock time advancement uses advanced(bySeconds:) because the backoff delays are Double seconds.",
+      "makeBackoff is kept as a private helper in the companion object.",
+      "Double equality is asserted with zero tolerance to match the exact Swift comparison."
+    ],
+    "unsupported": [],
+    "model": "deepseek-flash",
+    "backend": "api",
+    "tokens_in": 30079,
+    "tokens_out": 4866,
+    "seconds": 0.1,
+    "ported_at": "2026-12-29T00:18:50+00:00",
+    "reused": true
+  },
+  "Moblin/Media/HaishinKit/Codec/Video/AdaptiveResolution.swift": {
+    "status": "ok",
+    "sha256": "41487682a8efe04122d59babebdf485e5e88af8dd4d3168703e79eabbecb1732",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
+    "mode": "full",
+    "tier": "media",
+    "kotlin_path": "app/src/main/java/com/moblin/android/media/haishinkit/codec/video/AdaptiveResolution.kt",
+    "notes": [
+      "AdaptiveResolution is translated as a data class with mutable private fields to preserve the Swift struct's mutating update method.",
+      "CMTime presentation timestamps are Kotlin Long microseconds; .seconds is converted while preserving invalid -> NaN behaviour.",
+      "VideoEncoderSettings.videoSize is android.util.Size in Kotlin, so return values are converted to CMVideoDimensions.",
+      "The existing Size.convertTo(dimension) port is called and its result is adapted to CMVideoDimensions."
+    ],
+    "unsupported": [],
+    "model": "deepseek-flash",
+    "backend": "api",
+    "tokens_in": 32727,
+    "tokens_out": 14228,
+    "seconds": 0.1,
+    "ported_at": "2026-12-29T00:18:50+00:00",
+    "reused": true
+  },
+  "MoblinTests/Moblin/Media/HaishinKit/Codec/Video/AdaptiveResolutionSuite.swift": {
+    "status": "ok",
+    "sha256": "bad36a71653f97b34318026d3cb9025285e4149e05959c6441b4858dad687c5f",
+    "moblin_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
+    "mode": "full",
+    "tier": "test",
+    "kotlin_path": "app/src/test/java/com/moblin/android/media/haishinkit/codec/video/AdaptiveResolutionSuite.kt",
+    "notes": [
+      "@Test(arguments:) translated to a single @Test looping over a list of case objects constructed inside the test method body.",
+      "CMTime(seconds:) converted to integer microseconds with roundToLong(); .zero becomes 0L.",
+      "Swift UInt32 bitrate mapped to Int to match VideoEncoderSettings.bitrate.",
+      "CMVideoDimensions converted to android.util.Size when assigned to VideoEncoderSettings.videoSize.",
+      "CustomTestStringConvertible is replaced by a plain testDescription property; assertions use kotlin.test assertEquals with the expected value first.",
+      "ChangeCase and Step are private so the file-private Step type is not exposed in a public signature; the outer class can still use both.",
+      "AdaptiveResolution.update is called with settings and presentationTimeStamp (Long microseconds) as named arguments.",
+      "makeSettings and makeAdaptiveResolution remain private top-level helpers in the same file."
+    ],
+    "unsupported": [],
+    "model": "deepseek-flash",
+    "backend": "api",
+    "tokens_in": 35532,
+    "tokens_out": 17245,
+    "seconds": 0.0,
+    "ported_at": "2026-12-29T00:19:05+00:00",
+    "reused": true
   }
 }

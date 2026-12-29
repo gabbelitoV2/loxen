@@ -4,7 +4,6 @@ import android.media.MediaFormat
 import com.moblin.android.platform.log.Log
 import android.util.Size
 import com.moblin.android.media.MediaSample
-import com.moblin.android.media.haishinkit.extension.convertTo
 import com.moblin.android.media.haishinkit.extension.encodeFrame
 import com.moblin.android.media.haishinkit.extension.invalidate
 import com.moblin.android.media.haishinkit.extension.colorAttachments
@@ -77,6 +76,7 @@ class VideoEncoder(
     var outputColorAttachments: Map<String, String>? = null
     private var currentBitrate = 0
     private var oldBitrateVideoSize: Size = Size(0, 0)
+    private var adaptiveResolution = AdaptiveResolution()
 
     fun startRunning(formatDescription: MediaFormat? = null) {
         lockQueue.launch {
@@ -84,6 +84,7 @@ class VideoEncoder(
             invalidateSession = true
             currentBitrate = 0
             oldBitrateVideoSize = Size(0, 0)
+            adaptiveResolution = AdaptiveResolution()
             this@VideoEncoder.formatDescription = formatDescription
             numberOfFailedEncodings = 0
             Log.i(TAG, "video-encoder: Starting with codec ${settings.value.format}")
@@ -106,7 +107,10 @@ class VideoEncoder(
         }
         val settings = this.settings.value
         updateColorAttachments(imageBuffer)
-        val newBitrateVideoSize = updateAdaptiveResolution(settings)
+        val newBitrateVideoSize = adaptiveResolution.update(
+            settings = settings,
+            presentationTimeStamp = presentationTimeStamp,
+        )
         if (newBitrateVideoSize != oldBitrateVideoSize) {
             session = makeSession(settings, newBitrateVideoSize)
             oldBitrateVideoSize = newBitrateVideoSize
@@ -194,34 +198,6 @@ class VideoEncoder(
         if (status != null && status != noErr) {
             Log.i(TAG, "video-encoder: Failed to set bitrate options $status $properties")
         }
-    }
-
-    private fun getVideoSize(settings: VideoEncoderSettings): Size? {
-        return if (settings.bitrate < settings.adaptiveResolution160Threshold) {
-            settings.videoSize.convertTo(dimension = 160)
-        } else if (settings.bitrate < settings.adaptiveResolution360Threshold) {
-            settings.videoSize.convertTo(dimension = 360)
-        } else if (settings.bitrate < settings.adaptiveResolution480Threshold) {
-            settings.videoSize.convertTo(dimension = 480)
-        } else if (settings.bitrate < settings.adaptiveResolution720Threshold) {
-            settings.videoSize.convertTo(dimension = 720)
-        } else if (settings.bitrate < settings.adaptiveResolution1080Threshold) {
-            settings.videoSize.convertTo(dimension = 1080)
-        } else {
-            settings.videoSize
-        }
-    }
-
-    private fun updateAdaptiveResolution(settings: VideoEncoderSettings): Size {
-        val videoSize = if (settings.adaptiveResolution) {
-            getVideoSize(settings)
-        } else {
-            settings.videoSize
-        }
-        if (videoSize == null || videoSize.height > settings.videoSize.height) {
-            return settings.videoSize
-        }
-        return videoSize
     }
 
     private fun makeSession(settings: VideoEncoderSettings, videoSize: Size): VTCompressionSession? {

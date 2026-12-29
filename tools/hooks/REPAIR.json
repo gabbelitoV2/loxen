@@ -12,8 +12,8 @@
       "file": "various/model/ModelScene.kt",
       "scope": "fun Model.deleteScene",
       "op": "replace",
-      "old": "        sceneEditor.sceneId = null",
-      "new": "        sceneEditor.sceneId.value = null",
+      "old": "    if (sceneEditor.sceneId == scene.id) {",
+      "new": "    if (sceneEditor.sceneId.value == scene.id) {",
       "occurrence": 1
     },
     {

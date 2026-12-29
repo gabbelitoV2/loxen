@@ -1331,7 +1331,11 @@ fun Model.mediaOnRecorderDataSegment(segment: RecorderDataSegment) {
     }
 }
 
-fun Model.mediaOnRecorderFinished() {}
+fun Model.mediaOnRecorderFailed() {
+    mainScope.launch {
+        handleRecorderFailed()
+    }
+}
 
 fun Model.mediaOnPhotoTaken() {
     mainScope.launch {

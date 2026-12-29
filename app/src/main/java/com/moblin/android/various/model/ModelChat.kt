@@ -255,6 +255,7 @@ fun Model.appendChatMessage(
     highlight: ChatHighlight?,
     live: Boolean,
     sourceChannelIcon: String? = null,
+    isFromOtherChannel: Boolean = false,
 ) {
     val filter = evaluateFilters(user = user, segments = segments)
     if (platform != null && database.chat.botEnabled && live && filter?.chatBot != false &&
@@ -295,6 +296,7 @@ fun Model.appendChatMessage(
         filter = filter,
         platform = platform,
         sourceChannelIcon = sourceChannelIcon,
+        isFromOtherChannel = isFromOtherChannel,
         state = ChatPostState(),
     )
     chatPostId += 1

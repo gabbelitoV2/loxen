@@ -90,6 +90,9 @@ fun Model.remoteControlUpdateScene(scene: SettingsScene): Boolean {
         return false
     }
     val oldScene = database.scenes[index]
+    if (!scene.enabled && isLastEnabledScene(scene = oldScene)) {
+        return false
+    }
     val scenes = database.scenes.toMutableList()
     scenes[index] = scene
     val cameras = remoteControlCameras()
@@ -113,6 +116,9 @@ fun Model.remoteControlPatchScene(id: UUID, patch: RemoteControlJsonValue): Bool
 
 fun Model.remoteControlDeleteScene(id: UUID): Boolean {
     val scene = database.findScene(id) ?: return false
+    if (isLastEnabledScene(scene = scene)) {
+        return false
+    }
     deleteScene(scene = scene)
     return true
 }

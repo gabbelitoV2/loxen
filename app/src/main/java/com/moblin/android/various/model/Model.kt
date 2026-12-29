@@ -398,7 +398,6 @@ class Toast {
 }
 
 class SceneSelector {
-    val trigger = MutableStateFlow(0)
     val sceneIndex = MutableStateFlow(0)
     var selectedSceneId = UUID.randomUUID()
 }
@@ -656,6 +655,8 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var streamStartTime: Instant? = null
     var isRecorderRecording = false
     var currentRecording: Recording? = null
+    var recorderRestartBackoff = RecorderRestartBackoff()
+    val recorderRestartTimer = MainTimer()
     val recording = RecordingProvider()
     var streamUptime = StreamUptimeProvider()
     val audio = AudioProvider()
@@ -786,7 +787,6 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var isRemoteControlAssistantRequestingStatus = false
     var isRemoteControlAssistantRequestingStats = false
     var isRemoteControlWebRequestingPreview = false
-    var remoteControlAssistantRequestingStatusFilter: RemoteControlStartStatusFilter? = null
     var remoteControlAssistantRequestingStatsFilter = RemoteControlStartStatsFilter()
     var remoteControlAssistantPreviewUsers: MutableSet<RemoteControlAssistantPreviewUser> = mutableSetOf()
     var remoteControlAssistantStatusRequested: Boolean = false
@@ -1300,8 +1300,8 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             override fun mediaOnRecorderDataSegment(segment: RecorderDataSegment) {
                 this@Model.mediaOnRecorderDataSegment(segment)
             }
-            override fun mediaOnRecorderFinished() {
-                this@Model.mediaOnRecorderFinished()
+            override fun mediaOnRecorderFailed() {
+                this@Model.mediaOnRecorderFailed()
             }
             override fun mediaOnFps(fps: Int) {
                 this@Model.mediaOnFps(fps)
@@ -1384,8 +1384,8 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             override fun twitchChatMakeErrorToast(title: String, subTitle: String?) {
                 this@Model.twitchChatMakeErrorToast(title, subTitle)
             }
-            override fun twitchChatAppendMessage(messageId: String?, displayName: String, user: String, userId: String?, userColor: RgbColor?, userBadges: List<String>, segments: List<ChatPostSegment>, isAction: Boolean, isSubscriber: Boolean, isModerator: Boolean, bits: String?, highlight: ChatHighlight?, sourceChannelIcon: String?) {
-                this@Model.twitchChatAppendMessage(messageId, displayName, user, userId, userColor, userBadges, segments, isAction, isSubscriber, isModerator, bits, highlight, sourceChannelIcon)
+            override fun twitchChatAppendMessage(messageId: String?, displayName: String, user: String, userId: String?, userColor: RgbColor?, userBadges: List<String>, segments: List<ChatPostSegment>, isAction: Boolean, isSubscriber: Boolean, isModerator: Boolean, bits: String?, highlight: ChatHighlight?, sourceChannelIcon: String?, isFromOtherChannel: Boolean) {
+                this@Model.twitchChatAppendMessage(messageId, displayName, user, userId, userColor, userBadges, segments, isAction, isSubscriber, isModerator, bits, highlight, sourceChannelIcon, isFromOtherChannel)
             }
             override fun twitchChatDeleteMessage(messageId: String) {
                 this@Model.twitchChatDeleteMessage(messageId)
@@ -1458,6 +1458,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         chatTextToSpeech.setDetectLanguagePerMessage(value = chat.textToSpeechDetectLanguagePerMessage)
         chatTextToSpeech.setFilter(value = chat.textToSpeechFilter)
         chatTextToSpeech.setFilterMentions(value = chat.textToSpeechFilterMentions)
+        chatTextToSpeech.setFilterMentionsOnlyAtStart(value = chat.textToSpeechFilterMentionsOnlyAtStart)
         chatTextToSpeech.setPauseBetweenMessages(value = chat.textToSpeechPauseBetweenMessages)
         chatTextToSpeech.setTtsMonsterApiToken(apiToken = chat.ttsMonster.apiToken)
         chatTextToSpeech.setElevenLabsApiKey(apiKey = chat.elevenLabs.apiKey)

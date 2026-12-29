@@ -33,6 +33,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.net.URI
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import kotlin.math.ceil
 import kotlin.math.min
@@ -53,6 +54,8 @@ interface RecorderDelegate {
     fun recorderDataSegment(segment: RecorderDataSegment)
 
     fun recorderFinished()
+
+    fun recorderFailed()
 }
 
 private const val TAG = "Recorder"
@@ -106,6 +109,7 @@ class Recorder : AVAssetWriterDelegate {
     private var audioOutputSettings: Map<String, Any> = emptyMap()
     private var videoOutputSettings: Map<String, Any> = emptyMap()
     private var fileHandle: FileOutputStream? = null
+    private var closeFileAfterNextSegment = false
     private var initSegment: ByteArray? = null
     private var outputChannelsMap: Map<Int, Int> = mapOf(0 to 0, 1 to 1)
     private var writer: AVAssetWriter? = null
@@ -167,17 +171,13 @@ class Recorder : AVAssetWriterDelegate {
                 runCatching { file.writeBytes(ByteArray(0)) }
                 runCatching { fileHandle?.close() }
                 fileHandle = com.moblin.android.platform.Bookmark.openOutput(url, file)
+                closeFileAfterNextSegment = false
                 val initSegment = initSegment
                 if (initSegment != null) {
-                    try {
-                        fileHandle?.write(initSegment)
-                    } catch (error: IOException) {
-                        Log.i(TAG, "recorder: Failed to write init segment: $error")
-                    }
+                    writeToFile(initSegment)
                 }
             } else {
-                runCatching { fileHandle?.close() }
-                fileHandle = null
+                closeFileAfterNextSegment = true
             }
         }
     }
@@ -288,6 +288,7 @@ class Recorder : AVAssetWriterDelegate {
                     "(status: ${writer.status})",
             )
             stopRunningInternal()
+            delegate?.recorderFailed()
             false
         }
     }
@@ -313,6 +314,7 @@ class Recorder : AVAssetWriterDelegate {
                     "(status: ${writer.status})",
             )
             stopRunningInternal()
+            delegate?.recorderFailed()
         }
     }
 
@@ -506,9 +508,12 @@ class Recorder : AVAssetWriterDelegate {
             return
         }
         if (hasAudioAndVideoBeenAppended()) {
+            val finished = CountDownLatch(1)
             writer.finishWriting {
                 delegate?.recorderFinished()
+                finished.countDown()
             }
+            finished.await()
         } else {
             writer.cancelWriting()
         }
@@ -532,12 +537,27 @@ class Recorder : AVAssetWriterDelegate {
         fileWriterQueue.launch {
             runCatching { fileHandle?.close() }
             fileHandle = null
+            closeFileAfterNextSegment = false
             initSegment = null
         }
     }
 
     private fun isReadyForStartWriting(writer: AVAssetWriter): Boolean {
         return writer.inputs.size == 2
+    }
+
+    private fun writeToFile(data: ByteArray) {
+        try {
+            fileHandle?.write(data)
+        } catch (error: Exception) {
+            Log.i(TAG, "recorder: File write failed with ${error.localizedMessage ?: error.toString()}")
+            runCatching { fileHandle?.close() }
+            fileHandle = null
+            queue.launch {
+                stopRunningInternal()
+                delegate?.recorderFailed()
+            }
+        }
     }
 
     override fun assetWriter(
@@ -547,13 +567,14 @@ class Recorder : AVAssetWriterDelegate {
         segmentReport: AVAssetSegmentReport?,
     ) {
         fileWriterQueue.launch {
-            try {
-                fileHandle?.write(didOutputSegmentData)
-            } catch (error: IOException) {
-                Log.i(TAG, "recorder: Failed to write segment: $error")
-            }
+            writeToFile(didOutputSegmentData)
             if (segmentType == AVAssetSegmentType.initialization) {
                 initSegment = didOutputSegmentData
+            }
+            if (closeFileAfterNextSegment && segmentType == AVAssetSegmentType.separable) {
+                runCatching { fileHandle?.close() }
+                fileHandle = null
+                closeFileAfterNextSegment = false
             }
             if (replay) {
                 when (segmentType) {

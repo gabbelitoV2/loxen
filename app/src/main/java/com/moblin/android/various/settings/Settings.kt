@@ -1761,6 +1761,7 @@ class Database(
     sceneSwitchTransition: SettingsSceneSwitchTransition =
         SettingsSceneSwitchTransition.blur,
     forceSceneSwitchTransition: Boolean = false,
+    sceneEditorSwitchToScene: Boolean = true,
     alwaysAttachCameraPreview: Boolean = false,
     alwaysAttachPhotoShoot: Boolean = false,
     photoShootFlash: Boolean = false,
@@ -1829,6 +1830,7 @@ class Database(
     var pixellateStrength: Float by Published(pixellateStrength)
     var sceneSwitchTransition: SettingsSceneSwitchTransition by Published(sceneSwitchTransition)
     var forceSceneSwitchTransition: Boolean by Published(forceSceneSwitchTransition)
+    var sceneEditorSwitchToScene: Boolean by Published(sceneEditorSwitchToScene)
     var alwaysAttachCameraPreview: Boolean by Published(alwaysAttachCameraPreview)
     var alwaysAttachPhotoShoot: Boolean by Published(alwaysAttachPhotoShoot)
     var photoShootFlash: Boolean by Published(photoShootFlash)
@@ -1914,6 +1916,7 @@ class Database(
         encode("moblink", moblink, SettingsMoblink.serializer())
         encode("sceneSwitchTransition", sceneSwitchTransition)
         encode("forceSceneSwitchTransition", forceSceneSwitchTransition)
+        encode("sceneEditorSwitchToScene", sceneEditorSwitchToScene)
         encode("alwaysAttachCameraPreview", alwaysAttachCameraPreview)
         encode("alwaysAttachPhotoShoot", alwaysAttachPhotoShoot)
         encode("photoShootFlash", photoShootFlash)
@@ -2094,6 +2097,7 @@ class Database(
                 SettingsSceneSwitchTransition.blur,
             )
             database.forceSceneSwitchTransition = container.decode("forceSceneSwitchTransition", false)
+            database.sceneEditorSwitchToScene = container.decode("sceneEditorSwitchToScene", true)
             database.alwaysAttachCameraPreview = container.decode("alwaysAttachCameraPreview", false)
             database.alwaysAttachPhotoShoot = container.decode("alwaysAttachPhotoShoot", false)
             database.photoShootFlash = container.decode("photoShootFlash", false)

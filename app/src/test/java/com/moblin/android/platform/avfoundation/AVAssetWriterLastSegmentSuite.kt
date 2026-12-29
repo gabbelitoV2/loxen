@@ -51,6 +51,8 @@ class AVAssetWriterLastSegmentSuite : RecorderDelegate {
         finished.countDown()
     }
 
+    override fun recorderFailed() {}
+
     @Test
     fun theSegmentAfterTheLastFullSegmentIsInTheFile() = runMainTest {
         val recorder = Recorder()

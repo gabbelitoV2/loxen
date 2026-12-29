@@ -17,6 +17,7 @@ class ChatProvider {
     val interactiveChat = MutableStateFlow(false)
     val triggerScrollToBottom = MutableStateFlow(false)
     val showLabel = MutableStateFlow(false)
+    val showOutline = MutableStateFlow(false)
     private val hideLabelTimer = MainTimer()
 
     fun showLabelForAWhile() {

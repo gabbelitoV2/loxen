@@ -33,6 +33,7 @@ class ChatPostTextSuite {
             filter = null,
             platform = null,
             sourceChannelIcon = null,
+            isFromOtherChannel = false,
             state = ChatPostState(),
         )
     }

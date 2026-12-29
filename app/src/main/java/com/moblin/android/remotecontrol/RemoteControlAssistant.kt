@@ -1032,7 +1032,8 @@ class RemoteControlAssistant(
         isModerator: Boolean,
         bits: String?,
         highlight: ChatHighlight?,
-        sourceChannelIcon: String?
+        sourceChannelIcon: String?,
+        isFromOtherChannel: Boolean
     ) {
         val timestamp = formatDate(Instant.now())
         val message = RemoteControlChatMessage(
@@ -1051,7 +1052,8 @@ class RemoteControlAssistant(
             isSubscriber = isSubscriber,
             isOwner = false,
             bits = bits,
-            highlight = highlight?.toRemoteControl()
+            highlight = highlight?.toRemoteControl(),
+            isFromOtherChannel = isFromOtherChannel
         )
         chatMessageHistory.addLast(message)
         if (chatMessageHistory.size > 100) {

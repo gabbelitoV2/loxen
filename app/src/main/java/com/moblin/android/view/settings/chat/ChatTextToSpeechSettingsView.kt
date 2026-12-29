@@ -278,6 +278,19 @@ fun ChatTextToSpeechSettingsView(
                 },
             )
         }
+        Section(
+            footer = localized(
+                "Also say messages from other channels in a shared chat session.",
+            ),
+        ) {
+            Toggle(
+                localized("Shared chat"),
+                isOn = chat.textToSpeechSharedChat,
+                onChange = { value ->
+                    chat.textToSpeechSharedChat = value
+                },
+            )
+        }
         Section(footer = localized("Do not say messages that are likely spam or bot commands.")) {
             Toggle(
                 localized("Filter"),
@@ -301,6 +314,16 @@ fun ChatTextToSpeechSettingsView(
                     model.chatTextToSpeech.setFilterMentions(value)
                 },
             )
+            if (chat.textToSpeechFilterMentions) {
+                Toggle(
+                    localized("Only at the start of the message"),
+                    isOn = chat.textToSpeechFilterMentionsOnlyAtStart,
+                    onChange = { value ->
+                        chat.textToSpeechFilterMentionsOnlyAtStart = value
+                        model.chatTextToSpeech.setFilterMentionsOnlyAtStart(value)
+                    },
+                )
+            }
         }
         Section(
             footer = localized(

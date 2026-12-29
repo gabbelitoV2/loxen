@@ -56,7 +56,8 @@ import java.util.UUID
 import com.moblin.android.various.model.deleteScene
 import com.moblin.android.various.model.remoteSceneSettingsUpdated
 import com.moblin.android.various.model.resetSelectedScene
-import com.moblin.android.various.model.sceneEnabledChanged
+import com.moblin.android.various.model.isLastEnabledScene
+import com.moblin.android.various.model.scenesChanged
 import com.moblin.android.various.model.setGraphicsImplementation
 
 @Composable
@@ -80,7 +81,9 @@ private fun SceneItemView(
         menu = {
             if (isMac()) {
                 ContextMenuDuplicateButtonView { duplicate() }
-                ContextMenuDeleteButtonView { delete() }
+                if (!model.isLastEnabledScene(scene = scene)) {
+                    ContextMenuDeleteButtonView { delete() }
+                }
             }
         },
     ) {
@@ -88,7 +91,9 @@ private fun SceneItemView(
             edge = HorizontalEdge.trailing,
             allowsFullSwipe = false,
             actions = {
-                SwipeLeftToDeleteButtonView { delete() }
+                if (!model.isLastEnabledScene(scene = scene)) {
+                    SwipeLeftToDeleteButtonView { delete() }
+                }
                 SwipeLeftToDuplicateButtonView { duplicate() }
             },
         ) {
@@ -96,13 +101,15 @@ private fun SceneItemView(
                 destination = {
                     SceneSettingsView(database = model.database, scene = scene)
                 },
+                enabled = !model.isLastEnabledScene(scene = scene),
                 label = {
                     Toggle(
                         isOn = scene.enabled,
                         onChange = { value ->
                             scene.enabled = value
-                            model.sceneEnabledChanged(scene = scene)
+                            model.scenesChanged()
                         },
+                        enabled = !model.isLastEnabledScene(scene = scene),
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -137,6 +144,7 @@ private fun ScenesListView(
             id = { it.id },
             onMove = { froms, to ->
                 database.scenes.move(fromOffsets = froms, toOffset = to)
+                model.scenesChanged()
             },
         ) { scene ->
             SceneItemView(
@@ -332,8 +340,8 @@ fun ScenesSettingsView(
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
     Form(title = "Scenes") {
-        ScenesListView(model = model, database = database, onNavigate = onNavigate)
         OpenSceneEditorButtonView(model = model)
+        ScenesListView(model = model, database = database, onNavigate = onNavigate)
         WidgetsSettingsView(database = database)
         SceneSwitching(
             model = model,

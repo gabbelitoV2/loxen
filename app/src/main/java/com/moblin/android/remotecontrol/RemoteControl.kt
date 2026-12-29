@@ -2039,7 +2039,8 @@ data class RemoteControlChatMessage(
     val isSubscriber: Boolean,
     val isOwner: Boolean,
     val bits: String? = null,
-    var highlight: RemoteControlChatHighlight? = null,
+    val highlight: RemoteControlChatHighlight? = null,
+    val isFromOtherChannel: Boolean? = null,
 )
 
 @Serializable(with = RemoteControlMusicCommandSerializer::class)

@@ -114,6 +114,8 @@ private class RecorderTester(
         finished.countDown()
     }
 
+    override fun recorderFailed() {}
+
     private fun appendSampleBuffers(recorder: Recorder, audioDelay: (Double) -> Double) {
         var audioTime = 0.0
         var videoTime = 0.0

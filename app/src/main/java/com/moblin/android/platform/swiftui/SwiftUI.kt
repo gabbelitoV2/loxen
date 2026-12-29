@@ -2439,6 +2439,45 @@ inline fun <T> ForEach(
 }
 
 @Composable
+fun <T> ReorderableList(
+    items: List<T>,
+    id: (T) -> Any?,
+    onMove: (IndexSet, Int) -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (T) -> Unit,
+) {
+    val scrollState = rememberScrollState()
+    val coordinator = remember { ListCoordinator() }
+    coordinator.scrollState = scrollState
+    val state = rememberForEachState()
+    Box(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .onGloballyPositioned { coordinator.formCoordinates = it }
+                .verticalScroll(scrollState),
+        ) {
+            for (item in state.arrange(items, id, null, onMove)) {
+                val itemKey = id(item)
+                key(itemKey) {
+                    CompositionLocalProvider(LocalListCoordinator provides coordinator) {
+                        ListRow(forEach = state, key = itemKey) {
+                            val info = remember { FormRowInfo() }
+                            Box(modifier = Modifier.layoutId(info).fillMaxWidth()) {
+                                content(item)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Box(modifier = Modifier.matchParentSize()) {
+            ReorderGhostOverlay(coordinator)
+        }
+    }
+}
+
+@Composable
 fun SwipeActions(
     edge: HorizontalEdge = HorizontalEdge.trailing,
     allowsFullSwipe: Boolean = true,

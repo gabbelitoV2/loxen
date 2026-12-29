@@ -54,6 +54,7 @@ class ChatPrinterMessageSuite {
             filter = null,
             platform = Platform.twitch,
             sourceChannelIcon = null,
+            isFromOtherChannel = false,
             state = ChatPostState(),
         )
     }

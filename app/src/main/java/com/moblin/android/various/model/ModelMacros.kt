@@ -303,10 +303,13 @@ private fun Model.executeScene(action: SettingsMacrosAction): Boolean {
 }
 
 private fun Model.executeEnableDisableScenes(action: SettingsMacrosAction): Boolean {
+    if (!database.scenes.any { action.sceneIds.contains(it.id) }) {
+        return true
+    }
     for (scene in database.scenes) {
         scene.enabled = action.sceneIds.contains(scene.id)
     }
-    sceneSelector.trigger.value += 1
+    scenesChanged()
     return true
 }
 
@@ -357,6 +360,7 @@ private fun Model.executeNotification(currentMacro: SettingsMacrosMacro,
                         filter = null,
                         platform = null,
                         sourceChannelIcon = null,
+                        isFromOtherChannel = false,
                         state = ChatPostState())
     chatPostId += 1
     chatActivityFeed.appendMessage(post = post)

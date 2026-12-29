@@ -67,7 +67,7 @@ class RtmpModelMock : RtmpStreamDelegate, ProcessorDelegate {
 
     override fun streamRecorderDataSegment(segment: RecorderDataSegment) {}
 
-    override fun streamRecorderFinished() {}
+    override fun streamRecorderFailed() {}
 
     override fun streamAudio(sampleBuffer: MediaSample) {}
 

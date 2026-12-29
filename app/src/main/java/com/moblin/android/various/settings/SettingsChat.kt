@@ -38,12 +38,12 @@ class SettingsChatFilter {
     var user: String by Published("")
     var messageStartWords: MutableList<String> = mutableListOf()
     var messageStart: String by Published(messageStartWords.joinToString(" "))
-    var showInChat: Boolean by Published(false)
+    var showInChat: Boolean by Published(true)
     var showInActivityFeed: Boolean by Published(false)
-    var textToSpeech: Boolean by Published(false)
-    var chatBot: Boolean by Published(false)
-    var poll: Boolean by Published(false)
-    var print: Boolean by Published(false)
+    var textToSpeech: Boolean by Published(true)
+    var chatBot: Boolean by Published(true)
+    var poll: Boolean by Published(true)
+    var print: Boolean by Published(true)
 
     fun isMatching(user: String?, segments: List<ChatPostSegment>): Boolean {
         if (!enabled) {
@@ -120,12 +120,12 @@ class SettingsChatFilter {
             filter.user = container.decode("value", "")
             filter.messageStartWords = container.decode("messageWords", emptyList<String>()).toMutableList()
             filter.messageStart = filter.messageStartWords.joinToString(" ")
-            filter.showInChat = container.decode("showOnScreen", false)
+            filter.showInChat = container.decode("showOnScreen", true)
             filter.showInActivityFeed = container.decode("showInActivityFeed", false)
-            filter.textToSpeech = container.decode("textToSpeech", false)
-            filter.chatBot = container.decode("chatBot", false)
-            filter.poll = container.decode("poll", false)
-            filter.print = container.decode("print", false)
+            filter.textToSpeech = container.decode("textToSpeech", true)
+            filter.chatBot = container.decode("chatBot", true)
+            filter.poll = container.decode("poll", true)
+            filter.print = container.decode("print", true)
             return filter
         }
     }
@@ -991,8 +991,13 @@ class SettingsChat {
                 chat.textToSpeechLanguageVoices[languageCode] = settingsVoice
             }
             chat.textToSpeechSubscribersOnly = container.decode("textToSpeechSubscribersOnly", false)
+            chat.textToSpeechSharedChat = container.decode("textToSpeechSharedChat", true)
             chat.textToSpeechFilter = container.decode("textToSpeechFilter", true)
             chat.textToSpeechFilterMentions = container.decode("textToSpeechFilterMentions", true)
+            chat.textToSpeechFilterMentionsOnlyAtStart = container.decode(
+                "textToSpeechFilterMentionsOnlyAtStart",
+                false,
+            )
             chat.textToSpeechBluetoothSpeakerOnly = container.decode(
                 "textToSpeechBluetoothSpeakerOnly",
                 false,
@@ -1096,8 +1101,10 @@ class SettingsChat {
     var textToSpeechSayVolume: Float by Published(0.6f)
     var textToSpeechLanguageVoices: MutableMap<String, SettingsVoice> by PublishedMap()
     var textToSpeechSubscribersOnly: Boolean by Published(false)
+    var textToSpeechSharedChat: Boolean by Published(true)
     var textToSpeechFilter: Boolean by Published(true)
     var textToSpeechFilterMentions: Boolean by Published(true)
+    var textToSpeechFilterMentionsOnlyAtStart: Boolean by Published(false)
     var textToSpeechBluetoothSpeakerOnly: Boolean by Published(false)
     var ttsMonster: SettingsTtsMonster by Published(SettingsTtsMonster())
     var elevenLabs: SettingsElevenLabs by Published(SettingsElevenLabs())
@@ -1161,8 +1168,10 @@ class SettingsChat {
         encode("textToSpeechSayVolume", textToSpeechSayVolume)
         encode("textToSpeechLanguageVoices", textToSpeechLanguageVoices)
         encode("textToSpeechSubscribersOnly", textToSpeechSubscribersOnly)
+        encode("textToSpeechSharedChat", textToSpeechSharedChat)
         encode("textToSpeechFilter", textToSpeechFilter)
         encode("textToSpeechFilterMentions", textToSpeechFilterMentions)
+        encode("textToSpeechFilterMentionsOnlyAtStart", textToSpeechFilterMentionsOnlyAtStart)
         encode("textToSpeechBluetoothSpeakerOnly", textToSpeechBluetoothSpeakerOnly)
         encode("ttsMonster", ttsMonster)
         encode("elevenLabs", elevenLabs)

@@ -51,8 +51,12 @@ class SceneEditor {
     var videoSourceSizes: MutableMap<UUID, CGSize> = mutableMapOf()
 }
 
+fun Model.sceneEditorResetScene() {
+    sceneEditor.sceneId.value = if (database.sceneEditorSwitchToScene) null else getSelectedScene()?.id
+}
+
 fun Model.sceneEditorPresentationChanged() {
-    sceneEditor.sceneId.value = null
+    sceneEditorResetScene()
     sceneEditor.undos.value = emptyList()
     media.setShowCameraPreview(updateShowCameraPreview())
     setSceneEditorWidgetOutlinesEnabled(presentingSceneEditor.value)
@@ -67,12 +71,14 @@ fun Model.sceneEditorScene(): SettingsScene? {
     return getSelectedScene()
 }
 
+fun Model.sceneEditorIsSceneLive(scene: SettingsScene): Boolean = scene === getSelectedScene()
+
 fun Model.sceneEditorSelectScene(id: UUID) {
     val scene = database.findScene(id = id) ?: return
     if (scene !== sceneEditorScene()) {
         sceneEditor.undos.value = emptyList()
     }
-    if (scene.enabled) {
+    if (scene.enabled && database.sceneEditorSwitchToScene) {
         sceneEditor.sceneId.value = null
         selectScene(id = id)
     } else {
@@ -81,9 +87,14 @@ fun Model.sceneEditorSelectScene(id: UUID) {
     updateWidgetOutlines()
 }
 
+fun Model.sceneEditorSwitchToSceneChanged() {
+    val scene = sceneEditorScene() ?: return
+    sceneEditorSelectScene(id = scene.id)
+}
+
 fun Model.sceneEditorToggleSceneEnabled(scene: SettingsScene) {
     scene.enabled = !scene.enabled
-    sceneEnabledChanged(scene = scene)
+    scenesChanged()
     sceneEditorSelectScene(id = scene.id)
 }
 

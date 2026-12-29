@@ -99,6 +99,7 @@ class ChatHighlightSuite {
             filter = null,
             platform = Platform.kick,
             sourceChannelIcon = "https://icon",
+            isFromOtherChannel = false,
             state = ChatPostState(),
         )
         val copy = post.copy(id = 7)

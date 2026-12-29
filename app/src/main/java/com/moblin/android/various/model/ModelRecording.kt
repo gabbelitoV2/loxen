@@ -13,6 +13,8 @@ import java.io.File
 import java.time.Instant
 import com.moblin.android.platform.swiftui.PublishedStateFlow as MutableStateFlow
 import com.moblin.android.common.various.uptimeFormatter
+import com.moblin.android.common.various.formatShortDuration
+import com.moblin.android.platform.core.ContinuousClock
 
 class RecordingProvider {
     private val _length = MutableStateFlow(noValue)
@@ -24,11 +26,28 @@ class RecordingProvider {
         }
 }
 
+class RecorderRestartBackoff {
+    private var delay = 1.0
+    private var restartTime: ContinuousClock.Instant? = null
+
+    fun nextDelay(now: ContinuousClock.Instant): Double {
+        val restartTime = restartTime
+        if (restartTime != null && now < restartTime.advanced(bySeconds = 60.0)) {
+            delay = minOf(2 * delay, 60.0)
+        } else {
+            delay = 1.0
+        }
+        this.restartTime = now.advanced(bySeconds = delay)
+        return delay
+    }
+}
+
 fun Model.startRecording() {
     if (isChatPhone()) {
         return
     }
     setIsRecording(value = true)
+    recorderRestartBackoff = RecorderRestartBackoff()
     if (!resumeRecording()) {
         if (stream.value.recording.isDefaultRecordingPath()) {
             makeErrorToast(title = localized("Failed to start recording"))
@@ -100,6 +119,29 @@ fun Model.stopRecorderIfNeeded(forceStop: Boolean = false) {
     if (forceStop || (!isRecording.value && !stream.value.replay.enabled)) {
         media.stopRecording()
         isRecorderRecording = false
+    }
+}
+
+fun Model.handleRecorderFailed() {
+    val delay = recorderRestartBackoff.nextDelay(now = ContinuousClock.now).toInt()
+    if (isRecording.value) {
+        makeErrorToast(
+            title = localized("Recording failed"),
+            subTitle = localized("Restarting in ${formatShortDuration(seconds = delay)}")
+        )
+        suspendRecording()
+    }
+    stopRecorderIfNeeded(forceStop = true)
+    recorderRestartTimer.startSingleShot(timeout = delay.toDouble()) {
+        restartRecorderAfterFailure()
+    }
+}
+
+private fun Model.restartRecorderAfterFailure() {
+    if (isRecording.value && currentRecording == null && !resumeRecording()) {
+        handleRecorderFailed()
+    } else {
+        startRecorderIfNeeded()
     }
 }
 

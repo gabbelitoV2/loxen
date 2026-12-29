@@ -67,7 +67,7 @@ interface RemoteControlStreamerDelegate {
     fun remoteControlStreamerSetRemoteSceneData(data: RemoteControlRemoteSceneData)
     fun remoteControlStreamerInstantReplay()
     fun remoteControlStreamerSaveReplay()
-    fun remoteControlStreamerStartStatus(interval: Int, filter: RemoteControlStartStatusFilter)
+    fun remoteControlStreamerStartStatus(interval: Int)
     fun remoteControlStreamerStopStatus()
     fun remoteControlStreamerGetScoreboardSports(): List<String>
     fun remoteControlStreamerSetScoreboardSport(sportId: String)
@@ -162,6 +162,8 @@ class RemoteControlStreamer(
     private val mainScope = CoroutineScope(Dispatchers.Main)
     private var nextId: Int = 0
     private var requests: MutableMap<Int, RemoteControlStreamerRequestResponse> = mutableMapOf()
+    private var lastSentGeneral: RemoteControlStatusGeneral? = null
+    private var lastSentTopLeft: RemoteControlStatusTopLeft? = null
 
     init {
         encryption = RemoteControlEncryption(password)
@@ -314,13 +316,23 @@ class RemoteControlStreamer(
     }
 
     fun sendStatus(
-        general: RemoteControlStatusGeneral?,
-        topLeft: RemoteControlStatusTopLeft?,
-        topRight: RemoteControlStatusTopRight?,
+        general: RemoteControlStatusGeneral,
+        topLeft: RemoteControlStatusTopLeft,
+        topRight: RemoteControlStatusTopRight,
     ) {
+        var changedGeneral: RemoteControlStatusGeneral? = null
+        var changedTopLeft: RemoteControlStatusTopLeft? = null
+        if (general != lastSentGeneral) {
+            lastSentGeneral = general
+            changedGeneral = general
+        }
+        if (topLeft != lastSentTopLeft) {
+            lastSentTopLeft = topLeft
+            changedTopLeft = topLeft
+        }
         send(
             RemoteControlMessageToAssistant.Event(
-                RemoteControlEvent.Status(general, topLeft, topRight),
+                RemoteControlEvent.Status(changedGeneral, changedTopLeft, topRight),
             ),
         )
     }
@@ -600,7 +612,9 @@ class RemoteControlStreamer(
                 sendEmptyOkResponse(id)
             }
             is RemoteControlRequest.StartStatus -> {
-                delegate.remoteControlStreamerStartStatus(data.interval, data.filter)
+                lastSentGeneral = null
+                lastSentTopLeft = null
+                delegate.remoteControlStreamerStartStatus(data.interval)
                 sendEmptyOkResponse(id)
             }
             is RemoteControlRequest.StopStatus -> {

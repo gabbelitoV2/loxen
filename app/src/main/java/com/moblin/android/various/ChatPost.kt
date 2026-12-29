@@ -315,6 +315,7 @@ class ChatPost(
     val filter: SettingsChatFilter?,
     val platform: Platform?,
     val sourceChannelIcon: String?,
+    val isFromOtherChannel: Boolean,
     val state: ChatPostState,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -345,6 +346,7 @@ class ChatPost(
             filter = filter,
             platform = platform,
             sourceChannelIcon = sourceChannelIcon,
+            isFromOtherChannel = isFromOtherChannel,
             state = state,
         )
     }

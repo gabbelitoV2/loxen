@@ -1,6 +1,7 @@
 package com.moblin.android.view.stream.overlay
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -363,6 +364,18 @@ private fun ChatLabelView(chat: ChatProvider, message: String, alignment: Alignm
     }
 }
 
+@Composable
+private fun OutlineView(chat: ChatProvider) {
+    val showOutline by chat.showOutline.collectAsState()
+    if (showOutline) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .border(width = 2.dp, color = Color.White),
+        )
+    }
+}
+
 private class Triangle : Shape {
     override fun createOutline(
         size: Size,
@@ -641,6 +654,14 @@ fun StreamOverlayChatView(
                         }
                     }
                 }
+            }
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .width(width.dp)
+                    .height(height.dp),
+            ) {
+                OutlineView(chat = chat)
             }
             if (isInteractive()) {
                 Box(modifier = Modifier.matchParentSize()) {

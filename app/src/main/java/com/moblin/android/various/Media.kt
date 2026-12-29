@@ -116,7 +116,7 @@ interface MediaDelegate {
     fun mediaOnEncoderResolutionChanged(resolution: Size)
     fun mediaOnRecorderInitSegment(data: ByteArray)
     fun mediaOnRecorderDataSegment(segment: RecorderDataSegment)
-    fun mediaOnRecorderFinished()
+    fun mediaOnRecorderFailed()
     fun mediaOnNoTorch()
     fun mediaOnPhotoTaken()
     fun mediaOnFps(fps: Int)
@@ -1222,8 +1222,8 @@ class Media(val delegate: MediaDelegate) : ProcessorDelegate, SrtlaDelegate, Ada
         delegate.mediaOnRecorderDataSegment(segment = segment)
     }
 
-    override fun streamRecorderFinished() {
-        delegate.mediaOnRecorderFinished()
+    override fun streamRecorderFailed() {
+        delegate.mediaOnRecorderFailed()
     }
 
     override fun streamNoTorch() {

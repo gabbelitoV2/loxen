@@ -29,7 +29,7 @@ private val swiftTopLevelKeys = listOf(
     "watch", "audio", "macros", "webBrowser", "deepLinkCreator", "srtlaServer", "mediaPlayers", "screenCaptures",
     "portrait", "autoRotateToPortrait", "djiDevices", "alertsMediaGallery", "catPrinters", "verboseStatuses", "scoreboardPlayers",
     "keyboard", "tesla", "srtlaRelay", "pixellateStrength", "moblink", "sceneSwitchTransition",
-    "forceSceneSwitchTransition", "alwaysAttachCameraPreview", "alwaysAttachPhotoShoot", "photoShootFlash",
+    "forceSceneSwitchTransition", "sceneEditorSwitchToScene", "alwaysAttachCameraPreview", "alwaysAttachPhotoShoot", "photoShootFlash",
     "photoShootInterval", "cameraControlsEnabled",
     "externalDisplayContent", "cyclingPowerDevices", "cyclingPowerDevicesMigrated", "heartRateDevices",
     "phoneCoolerDevices", "remoteSceneId", "goPro", "replay", "portraitVideoOffsetFromTop",

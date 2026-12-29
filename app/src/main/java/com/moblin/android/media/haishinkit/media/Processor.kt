@@ -45,7 +45,7 @@ interface ProcessorDelegate {
     fun streamVideoEncoderResolution(resolution: Size)
     fun streamRecorderInitSegment(data: ByteArray)
     fun streamRecorderDataSegment(segment: RecorderDataSegment)
-    fun streamRecorderFinished()
+    fun streamRecorderFailed()
     fun streamAudio(sampleBuffer: MediaSample)
     fun streamNoTorch()
     fun streamPhotoTaken()
@@ -472,6 +472,9 @@ class Processor(val delegate: ProcessorDelegate, colorRange: SettingsStreamColor
     }
 
     override fun recorderFinished() {
-        delegate.streamRecorderFinished()
+    }
+
+    override fun recorderFailed() {
+        delegate.streamRecorderFailed()
     }
 }

@@ -21,7 +21,7 @@ import com.moblin.android.view.utils.CloseToolbar
 import com.moblin.android.view.utils.TextButtonView
 import java.util.UUID
 import com.moblin.android.LocalModel
-import com.moblin.android.various.model.sceneEnabledChanged
+import com.moblin.android.various.model.scenesChanged
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
 
@@ -38,7 +38,7 @@ fun WidgetWizardSceneSettingsView(
 
     fun sceneCreated(newScene: SettingsScene) {
         newScene.enabled = false
-        model.sceneEnabledChanged(scene = newScene)
+        model.scenesChanged()
         scene.sceneId = newScene.id
     }
 

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -75,6 +76,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.moblin.android.view.utils.IconAndTextView
+import com.moblin.android.view.utils.DraggableItemPrefixView
+import com.moblin.android.platform.swiftui.ReorderableList
+import com.moblin.android.platform.swiftui.Toggle
+import com.moblin.android.platform.swiftui.move
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.Orientation
 import com.moblin.android.various.model.SceneEditor
@@ -98,6 +103,10 @@ import com.moblin.android.various.model.addableWidgets
 import com.moblin.android.various.model.appendWidgetToScene
 import com.moblin.android.various.model.deleteScene
 import com.moblin.android.various.model.deleteWidget
+import com.moblin.android.various.model.isLastEnabledScene
+import com.moblin.android.various.model.sceneEditorIsSceneLive
+import com.moblin.android.various.model.sceneEditorSwitchToSceneChanged
+import com.moblin.android.various.model.scenesChanged
 import com.moblin.android.various.model.sceneEditorCanMoveWidgetInDrawOrder
 import com.moblin.android.various.model.sceneEditorCropWidget
 import com.moblin.android.various.model.sceneEditorLayoutChangeEnded
@@ -1000,18 +1009,37 @@ private fun SceneEditorPopoverRowView(
     image: String,
     text: String,
     checked: Boolean = false,
+    draggable: Boolean = false,
+    onDelete: (() -> Unit)? = null,
     action: () -> Unit,
 ) {
-    Box(modifier = Modifier.padding(11.dp)) {
-        Button(action = { action() }) {
-            Row(
-                modifier = Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                IconAndTextView(image = image, text = text)
-                Spacer(modifier = Modifier.weight(1f))
-                if (checked) {
-                    SystemImage(name = "checkmark", fontSize = 17.sp, tint = formPalette().accent)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(0.dp),
+    ) {
+        Box(modifier = Modifier.weight(1f).padding(11.dp)) {
+            Button(action = { action() }) {
+                Row(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (draggable) {
+                        DraggableItemPrefixView(modifier = Modifier.padding(end = 8.dp))
+                    }
+                    IconAndTextView(image = image, text = text)
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (checked) {
+                        SystemImage(name = "checkmark", fontSize = 17.sp, tint = formPalette().accent)
+                    }
+                }
+            }
+        }
+        if (onDelete != null) {
+            CompositionLocalProvider(LocalTint provides formPalette().red) {
+                Button(action = onDelete, role = ButtonRole.destructive) {
+                    Box(modifier = Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                        SystemImage(name = "trash", fontSize = 17.sp)
+                    }
                 }
             }
         }
@@ -1090,6 +1118,14 @@ private fun SceneEditorPopoverListView(
 }
 
 @Composable
+private fun SceneEditorSwitchToSceneToggleView(model: Model = LocalModel.current, database: Database) {
+    Toggle(title = "Switch to scene", isOn = database.sceneEditorSwitchToScene) { value ->
+        database.sceneEditorSwitchToScene = value
+        model.sceneEditorSwitchToSceneChanged()
+    }
+}
+
+@Composable
 private fun SceneEditorScenesButtonView(
     model: Model = LocalModel.current,
     database: Database,
@@ -1102,33 +1138,48 @@ private fun SceneEditorScenesButtonView(
         presentingScenes = true
     }
     Sheet(isPresented = presentingScenes, onDismissRequest = { presentingScenes = false }) {
-        SceneEditorPopoverListView(
-            title = localized("Switch to scene"),
-            footer = {
-                SceneEditorPopoverCreateRowView(text = localized("Create scene")) {
-                    presentingScenes = false
-                    model.createSceneWizard.reset()
-                    presentingCreateWizard = true
-                }
-            },
+        Column(
+            modifier = Modifier
+                .widthIn(min = 220.dp)
+                .padding(bottom = 5.dp),
+            verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
-            database.scenes.forEach { itemScene ->
-                key(itemScene.id) {
-                    CompositionLocalProvider(LocalTint provides formPalette().label) {
-                        SceneEditorPopoverRowView(
-                            image = if (itemScene.enabled) "photo.on.rectangle" else "eye.slash",
-                            text = itemScene.name,
-                            checked = itemScene === scene,
-                        ) {
-                            val widgetId = model.sceneEditor.outlines.value
-                                .firstOrNull { it.id == selection.sceneWidgetId }?.widget?.id
-                            model.sceneEditorSelectScene(id = itemScene.id)
-                            selection.sceneWidgetId = model.sceneEditor.outlines.value
-                                .firstOrNull { it.widget.id == widgetId && it.front }?.id
-                            presentingScenes = false
-                        }
+            SceneEditorPopoverTitleView(text = localized("Scene"))
+            Box(modifier = Modifier.padding(horizontal = 5.dp)) {
+                SceneEditorSwitchToSceneToggleView(model = model, database = database)
+            }
+            ReorderableList(
+                items = database.scenes,
+                id = { it.id },
+                onMove = { froms, to ->
+                    database.scenes.move(fromOffsets = froms, toOffset = to)
+                    model.scenesChanged()
+                },
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .heightIn(max = 430.dp)
+                    .padding(horizontal = 5.dp),
+            ) { itemScene ->
+                CompositionLocalProvider(LocalTint provides formPalette().label) {
+                    SceneEditorPopoverRowView(
+                        image = if (itemScene.enabled) "photo.on.rectangle" else "eye.slash",
+                        text = itemScene.name,
+                        checked = itemScene === scene,
+                        draggable = true,
+                    ) {
+                        val widgetId = model.sceneEditor.outlines.value
+                            .firstOrNull { it.id == selection.sceneWidgetId }?.widget?.id
+                        model.sceneEditorSelectScene(id = itemScene.id)
+                        selection.sceneWidgetId = model.sceneEditor.outlines.value
+                            .firstOrNull { it.widget.id == widgetId && it.front }?.id
+                        presentingScenes = false
                     }
                 }
+            }
+            SceneEditorPopoverCreateRowView(text = localized("Create scene")) {
+                presentingScenes = false
+                model.createSceneWizard.reset()
+                presentingCreateWizard = true
             }
         }
     }
@@ -1157,7 +1208,10 @@ private fun SceneEditorUndoButtonView(model: Model = LocalModel.current, sceneEd
 @Composable
 private fun SceneEditorEnableSceneButtonView(model: Model = LocalModel.current, scene: SettingsScene) {
     val enabled = scene.enabled
-    SceneEditorButtonView(image = if (enabled) "eye" else "eye.slash") {
+    SceneEditorButtonView(
+        image = if (enabled) "eye" else "eye.slash",
+        disabled = model.isLastEnabledScene(scene = scene),
+    ) {
         model.sceneEditorToggleSceneEnabled(scene = scene)
     }
 }
@@ -1170,7 +1224,11 @@ private fun SceneEditorDeleteSceneButtonView(
 ) {
     var presentingDeleteSceneConfirmation by remember { mutableStateOf(false) }
     CompositionLocalProvider(LocalTint provides formPalette().red) {
-        SceneEditorButtonView(image = "trash", role = ButtonRole.destructive) {
+        SceneEditorButtonView(
+            image = "trash",
+            role = ButtonRole.destructive,
+            disabled = model.isLastEnabledScene(scene = scene),
+        ) {
             presentingDeleteSceneConfirmation = true
         }
     }
@@ -1274,6 +1332,8 @@ private fun SceneEditorAddWidgetButtonView(
     var presentingAddWidget by remember { mutableStateOf(false) }
     var presentingCreateWizard by remember { mutableStateOf(false) }
     var createWidgetWhenAddWidgetDismissed by remember { mutableStateOf(false) }
+    var presentingDeleteWidgetConfirmation by remember { mutableStateOf(false) }
+    var widgetToDelete by remember { mutableStateOf<SettingsWidget?>(null) }
 
     fun selectCreatedWidget() {
         val widgetId = model.createWidgetWizard.widget.id
@@ -1308,13 +1368,33 @@ private fun SceneEditorAddWidgetButtonView(
             widgets.forEach { widget ->
                 key(widget.id) {
                     CompositionLocalProvider(LocalTint provides formPalette().label) {
-                        SceneEditorPopoverRowView(image = widget.image(), text = widget.name) {
+                        SceneEditorPopoverRowView(
+                            image = widget.image(),
+                            text = widget.name,
+                            onDelete = {
+                                widgetToDelete = widget
+                                presentingDeleteWidgetConfirmation = true
+                            },
+                        ) {
                             model.appendWidgetToScene(scene = scene, widget = widget)
                             model.sceneSettingsPanelSceneId.value += 1
                             selection.sceneWidgetId = scene.widgets.lastOrNull()?.id
                             presentingAddWidget = false
                         }
                     }
+                }
+            }
+        }
+        ConfirmationDialog(
+            title = widgetToDelete?.name ?: "",
+            isPresented = presentingDeleteWidgetConfirmation,
+            onDismissRequest = { presentingDeleteWidgetConfirmation = false },
+            titleVisibility = Visibility.visible,
+        ) {
+            val widget = widgetToDelete
+            if (widget != null) {
+                Button(title = "Delete widget", role = ButtonRole.destructive) {
+                    model.deleteWidget(widget = widget)
                 }
             }
         }
@@ -1530,11 +1610,11 @@ private fun videoArea(
             val preview = remember { StreamPreviewView(model = model) }
             preview.sceneEditor = true
             preview.body()
-            if (scene != null && !scene.enabled) {
+            if (scene != null && !model.sceneEditorIsSceneLive(scene = scene)) {
                 Box(modifier = Modifier.fillMaxSize().background(Color.Black))
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
                     Text(
-                        text = localized("Disabled scene"),
+                        text = if (scene.enabled) localized("Scene not live") else localized("Disabled scene"),
                         color = Color.White,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(4.dp),
@@ -1604,12 +1684,14 @@ fun SceneEditorView(
     val isFrontCameraSelected by streamOverlay.isFrontCameraSelected.collectAsState()
     val allOutlines by sceneEditor.outlines.collectAsState()
     val isPortrait by orientation.isPortrait.collectAsState()
+    val editorSceneId by sceneEditor.sceneId.collectAsState()
+    val sceneIndex by sceneSelector.sceneIndex.collectAsState()
 
     fun mirror(scene: SettingsScene?): Boolean {
         if (database.mirrorFrontCamera != SettingsMirrorFrontCamera.screenOnly) {
             return false
         }
-        if (scene != null && !scene.enabled) {
+        if (scene != null && !model.sceneEditorIsSceneLive(scene = scene)) {
             return scene.videoSource.cameraPosition == SettingsSceneCameraPosition.front
         }
         return isFrontCameraSelected
@@ -1618,7 +1700,7 @@ fun SceneEditorView(
     fun selectedOutline(): WidgetOutline? =
         allOutlines.firstOrNull { it.id == selectedSceneWidgetId }
 
-    val scene = model.sceneEditorScene()
+    val scene = key(editorSceneId, sceneIndex) { model.sceneEditorScene() }
     val selected = selectedOutline()
 
     LaunchedEffect(Unit) {

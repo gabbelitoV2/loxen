@@ -1023,8 +1023,9 @@ class StreamCodableSuite {
             timestampColor timestampColorEnabled height width activityFeed activityFeedHeight maximumAge
             maximumAgeEnabled meInUsernameColor enabled usernamesToIgnore textToSpeechEnabled
             textToSpeechDefaultLanguage textToSpeechDetectLanguagePerMessage textToSpeechSayUsername textToSpeechSayEmotes textToSpeechRate
-            textToSpeechSayVolume textToSpeechLanguageVoices textToSpeechSubscribersOnly textToSpeechFilter
-            textToSpeechFilterMentions textToSpeechBluetoothSpeakerOnly ttsMonster elevenLabs mirrored botEnabled
+            textToSpeechSayVolume textToSpeechLanguageVoices textToSpeechSubscribersOnly textToSpeechSharedChat
+            textToSpeechFilter textToSpeechFilterMentions textToSpeechFilterMentionsOnlyAtStart
+            textToSpeechBluetoothSpeakerOnly ttsMonster elevenLabs mirrored botEnabled
             botCommandPermissions botSendLowBatteryWarning botCommandAi botCommandSnapshot badges showFirstTimeChatterMessage
             showNewFollowerMessage bottomPoints newMessagesAtTop textToSpeechPauseBetweenMessages showDeletedMessages
             aliases customCommands predefinedMessages predefinedMessagesFilter nicknames displayStyle background
@@ -1504,8 +1505,10 @@ class StreamCodableSuite {
                 "sv": {"type": "ttsMonster", "apple": {"voice": "a"}, "ttsMonster": {"name": "N", "voiceId": "V"}, "elevenLabs": {"name": "", "voiceId": ""}}
               },
               "textToSpeechSubscribersOnly": true,
+              "textToSpeechSharedChat": false,
               "textToSpeechFilter": false,
               "textToSpeechFilterMentions": false,
+              "textToSpeechFilterMentionsOnlyAtStart": true,
               "textToSpeechBluetoothSpeakerOnly": true,
               "ttsMonster": {"apiToken": "token"},
               "elevenLabs": {"apiKey": "key"},

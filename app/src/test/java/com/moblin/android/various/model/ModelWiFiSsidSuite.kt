@@ -42,7 +42,7 @@ class ModelWiFiSsidSuite {
         method.invoke(model)
     }
 
-    private fun remoteControlSsid(): String? = model.createRemoteControlStatus(filter = null).first?.wiFiSsid
+    private fun remoteControlSsid(): String? = model.remoteControlGetStatus().first.wiFiSsid
 
     @Test
     fun fetchCurrentWiFiSsidCompletesOnTheMainThreadAfterReturning() {

@@ -22,6 +22,9 @@ fun Model.isTextToSpeechEnabledForMessage(post: ChatPost): Boolean {
     if (post.filter?.textToSpeech == false) {
         return false
     }
+    if (!database.chat.textToSpeechSharedChat && post.isFromOtherChannel) {
+        return false
+    }
     if (!isTextToSpeechOutputAllowed()) {
         return false
     }

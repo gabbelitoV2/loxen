@@ -637,7 +637,7 @@ fun Model.remoteControlApplySceneUpdate(scene: SettingsScene, new: SettingsScene
 private fun Model.applySceneEnabledUpdate(scene: SettingsScene, new: SettingsScene, creating: Boolean) {
     val changes = ChangeTracker()
     if (changes.apply({ scene.enabled }, { scene.enabled = it }, new.enabled) && !creating) {
-        sceneEnabledChanged(scene = scene)
+        scenesChanged()
     }
 }
 

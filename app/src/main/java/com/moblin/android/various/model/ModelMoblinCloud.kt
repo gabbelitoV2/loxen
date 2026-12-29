@@ -24,7 +24,6 @@ import com.moblin.android.remotecontrol.RemoteControlScoreboardMatchConfig
 import com.moblin.android.remotecontrol.RemoteControlSettings
 import com.moblin.android.remotecontrol.RemoteControlSettingsSrt
 import com.moblin.android.remotecontrol.RemoteControlStartStatsFilter
-import com.moblin.android.remotecontrol.RemoteControlStartStatusFilter
 import com.moblin.android.remotecontrol.RemoteControlStatusGeneral
 import com.moblin.android.remotecontrol.RemoteControlStatusTopLeft
 import com.moblin.android.remotecontrol.RemoteControlStatusTopRight
@@ -1089,7 +1088,6 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         delegate = this,
     )
     private var requestingStatus = false
-    private var statusFilter: RemoteControlStartStatusFilter? = null
     private var requestingPreview = false
 
     open fun start() {
@@ -1163,13 +1161,12 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         if (!requestingStatus || streamer == null || !streamer.isConnected() || model == null) {
             return
         }
-        val (general, topLeft, topRight) = model.createRemoteControlStatus(filter = statusFilter)
+        val (general, topLeft, topRight) = model.remoteControlGetStatus()
         streamer.sendStatus(general = general, topLeft = topLeft, topRight = topRight)
     }
 
-    private fun setRequestingStatus(on: Boolean, filter: RemoteControlStartStatusFilter? = null) {
+    private fun setRequestingStatus(on: Boolean) {
         requestingStatus = on
-        statusFilter = filter
     }
 
     private fun setRequestingPreview(on: Boolean) {
@@ -1342,8 +1339,8 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         model?.saveReplay()
     }
 
-    override fun remoteControlStreamerStartStatus(interval: Int, filter: RemoteControlStartStatusFilter) {
-        setRequestingStatus(on = true, filter = filter)
+    override fun remoteControlStreamerStartStatus(interval: Int) {
+        setRequestingStatus(on = true)
         val model = model
         if (model != null) {
             streamer?.stateChanged(state = model.createRemoteControlStateChanged())

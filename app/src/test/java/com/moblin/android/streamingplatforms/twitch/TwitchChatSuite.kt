@@ -51,6 +51,7 @@ private class TwitchChatTestDelegate : TwitchChatDelegate {
         bits: String?,
         highlight: ChatHighlight?,
         sourceChannelIcon: String?,
+        isFromOtherChannel: Boolean,
     ) {
         messages.add(DelegateMessage(displayName, segments, isAction))
     }

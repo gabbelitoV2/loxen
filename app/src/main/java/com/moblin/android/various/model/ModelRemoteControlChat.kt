@@ -119,6 +119,7 @@ fun Model.remoteControlUpdateChat(chat: SettingsChat, secrets: Boolean): Boolean
     chatTextToSpeech.setDetectLanguagePerMessage(current.textToSpeechDetectLanguagePerMessage)
     chatTextToSpeech.setFilter(current.textToSpeechFilter)
     chatTextToSpeech.setFilterMentions(current.textToSpeechFilterMentions)
+    chatTextToSpeech.setFilterMentionsOnlyAtStart(current.textToSpeechFilterMentionsOnlyAtStart)
     chatTextToSpeech.setPauseBetweenMessages(current.textToSpeechPauseBetweenMessages)
     if (effects.bluetoothSpeakerOnly.changed) {
         stopTextToSpeechIfOutputNotAllowed()
@@ -195,8 +196,10 @@ private fun Model.updateChatTextToSpeech(
     chat.textToSpeechSayUsername = new.textToSpeechSayUsername
     chat.textToSpeechSayEmotes = new.textToSpeechSayEmotes
     chat.textToSpeechSubscribersOnly = new.textToSpeechSubscribersOnly
+    chat.textToSpeechSharedChat = new.textToSpeechSharedChat
     chat.textToSpeechFilter = new.textToSpeechFilter
     chat.textToSpeechFilterMentions = new.textToSpeechFilterMentions
+    chat.textToSpeechFilterMentionsOnlyAtStart = new.textToSpeechFilterMentionsOnlyAtStart
     effects.bluetoothSpeakerOnly.apply(
         { chat.textToSpeechBluetoothSpeakerOnly },
         { chat.textToSpeechBluetoothSpeakerOnly = it },

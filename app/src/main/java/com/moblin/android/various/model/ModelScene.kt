@@ -88,12 +88,10 @@ class CreateWidgetWizard {
 
 class CreateSceneWizard {
     val name = MutableStateFlow("")
-    val widgetIds = MutableStateFlow<Set<UUID>>(emptySet())
     var scene: SettingsScene = SettingsScene(name = "")
 
     fun reset() {
         name.value = ""
-        widgetIds.value = emptySet()
         scene = SettingsScene(name = "")
     }
 }
@@ -422,27 +420,19 @@ fun Model.createScene(): SettingsScene {
         createSceneWizard.name.value
     }
     database.scenes.add(scene)
-    for (widget in database.widgets) {
-        if (createSceneWizard.widgetIds.value.contains(widget.id)) {
-            appendWidgetToScene(scene = scene, widget = widget)
-        }
-    }
     return scene
 }
 
 fun Model.deleteScene(scene: SettingsScene) {
-    val deletedSelectedScene = getSelectedScene() === scene
     database.scenes.removeAll { it === scene }
     for (widget in database.widgets) {
         if (widget.scene.sceneId == scene.id) {
             widget.scene.sceneId = null
         }
     }
-    if (sceneEditor.sceneId == scene.id) {
-        sceneEditor.sceneId.value = null
-    }
-    if (deletedSelectedScene) {
-        resetSelectedScene()
+    scenesChanged()
+    if (sceneEditor.sceneId.value == scene.id) {
+        sceneEditorResetScene()
     }
     updateWidgetOutlines()
 }
@@ -636,11 +626,16 @@ fun Model.appendWidgetToScene(scene: SettingsScene, widget: SettingsWidget) {
     sceneUpdated(attachCamera = attachCamera)
 }
 
-fun Model.sceneEnabledChanged(scene: SettingsScene) {
-    if (getSelectedScene() === scene) {
-        resetSelectedScene()
+fun Model.isLastEnabledScene(scene: SettingsScene): Boolean {
+    return scene.enabled && enabledScenes.size == 1
+}
+
+fun Model.scenesChanged() {
+    val index = findEnabledSceneIndex(id = sceneSelector.selectedSceneId)
+    if (index != null) {
+        sceneSelector.sceneIndex.value = index
     } else {
-        sceneSelector.sceneIndex.value += 0
+        resetSelectedScene()
     }
 }
 

@@ -79,6 +79,7 @@ class ChatTextToSpeech {
     private var sayLatestUserThatSaidSomethingAgain: Long = System.nanoTime()
     private var filterEnabled: Boolean = true
     private var filterMentionsEnabled: Boolean = true
+    private var filterMentionsOnlyAtStart: Boolean = false
     private var streamerMentions: List<String> = emptyList()
     private var running: Boolean = true
     private var paused: Boolean = false
@@ -202,9 +203,15 @@ class ChatTextToSpeech {
         }
     }
 
+    fun setFilterMentionsOnlyAtStart(value: Boolean) {
+        scope.launch {
+            filterMentionsOnlyAtStart = value
+        }
+    }
+
     fun setStreamerMentions(streamerMentions: List<String>) {
         scope.launch {
-            this@ChatTextToSpeech.streamerMentions = streamerMentions
+            this@ChatTextToSpeech.streamerMentions = streamerMentions.map { it.lowercase() }
         }
     }
 
@@ -324,41 +331,33 @@ class ChatTextToSpeech {
     }
 
     private fun isFilteredOutFilterMentions(message: String): Boolean {
+        if (!hasMentionToFilter(message = message)) {
+            return false
+        }
+        return !isStreamerMentioned(message = message)
+    }
+
+    private fun hasMentionToFilter(message: String): Boolean {
         if (!filterMentionsEnabled) {
             return false
         }
-        if (message.startsWith("@") || message.contains(" @")) {
-            for (streamerMention in streamerMentions) {
-                val index = message.indexOf(streamerMention)
-                if (index >= 0) {
-                    if (isStreamerMention(
-                            message = message,
-                            mentionLowerBound = index,
-                            mentionUpperBound = index + streamerMention.length
-                        )
-                    ) {
-                        return false
-                    }
-                }
-            }
+        if (message.startsWith("@")) {
             return true
         }
-        return false
+        if (filterMentionsOnlyAtStart) {
+            return false
+        }
+        return message.contains(" @")
     }
 
-    private fun isStreamerMention(message: String, mentionLowerBound: Int, mentionUpperBound: Int): Boolean {
-        if (mentionUpperBound >= message.length) {
-            return false
-        }
-        if (mentionLowerBound > 0) {
-            if (message[mentionLowerBound - 1] != ' ') {
-                return false
+    private fun isStreamerMentioned(message: String): Boolean {
+        val words = message.lowercase().split(" ")
+        for (streamerMention in streamerMentions) {
+            if (words.contains(streamerMention)) {
+                return true
             }
         }
-        if (message[mentionUpperBound] != ' ') {
-            return false
-        }
-        return true
+        return false
     }
 
     private fun getSays(language: String): String {

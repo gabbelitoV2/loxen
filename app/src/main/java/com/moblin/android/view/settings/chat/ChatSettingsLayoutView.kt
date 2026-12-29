@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -34,6 +35,12 @@ fun ChatSettingsLayoutView(
 ) {
     NavigationLink(title = "Layout") {
         Form(title = "Layout") {
+            DisposableEffect(Unit) {
+                model.chat.showOutline.value = true
+                onDispose {
+                    model.chat.showOutline.value = false
+                }
+            }
             Section {
                 if (database.appMode != SettingsAppMode.chatPhone) {
                     Row(

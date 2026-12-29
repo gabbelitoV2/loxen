@@ -46,7 +46,6 @@ import com.moblin.android.remotecontrol.RemoteControlSettingsSrtConnectionPriori
 import com.moblin.android.remotecontrol.RemoteControlSettingsStream
 import com.moblin.android.remotecontrol.RemoteControlSettingsZoomPresets
 import com.moblin.android.remotecontrol.RemoteControlStartStatsFilter
-import com.moblin.android.remotecontrol.RemoteControlStartStatusFilter
 import com.moblin.android.remotecontrol.RemoteControlState
 import com.moblin.android.remotecontrol.RemoteControlStateAutoSceneSwitcher
 import com.moblin.android.remotecontrol.RemoteControlStats
@@ -502,24 +501,6 @@ private fun Model.isRemoteControlRelayConfigured(): Boolean {
     return relay.enabled && relay.baseUrl.isNotEmpty() && isRemoteControlAssistantConfigured()
 }
 
-fun Model.createRemoteControlStatus(
-    filter: RemoteControlStartStatusFilter?
-): Triple<RemoteControlStatusGeneral?, RemoteControlStatusTopLeft?, RemoteControlStatusTopRight?> {
-    var general: RemoteControlStatusGeneral? = null
-    var topLeft: RemoteControlStatusTopLeft? = null
-    var topRight: RemoteControlStatusTopRight? = null
-    if (filter != null) {
-        if (filter.topRight) {
-            topRight = createRemoteControlStatusTopRight()
-        }
-    } else {
-        general = createRemoteControlStatusGeneral()
-        topLeft = createRemoteControlStatusTopLeft()
-        topRight = createRemoteControlStatusTopRight()
-    }
-    return Triple(general, topLeft, topRight)
-}
-
 fun Model.isRemoteControlStreamerGeographyStatsFilterEnabled(): Boolean {
     return isRemoteControlAssistantRequestingStats &&
         remoteControlAssistantRequestingStatsFilter.geography == true
@@ -652,8 +633,7 @@ fun Model.sendPeriodicRemoteControlStreamerStatus() {
     if (!isRemoteControlStreamerConnected() || !isRemoteControlAssistantRequestingStatus) {
         return
     }
-    val (general, topLeft, topRight) =
-        createRemoteControlStatus(filter = remoteControlAssistantRequestingStatusFilter)
+    val (general, topLeft, topRight) = remoteControlGetStatus()
     remoteControlStreamer?.sendStatus(general = general, topLeft = topLeft, topRight = topRight)
 }
 
@@ -886,8 +866,11 @@ fun Model.remoteControlStreamerWrongPassword() {
 }
 
 fun Model.remoteControlGetStatus(): Triple<RemoteControlStatusGeneral, RemoteControlStatusTopLeft, RemoteControlStatusTopRight> {
-    val (general, topLeft, topRight) = createRemoteControlStatus(filter = null)
-    return Triple(general!!, topLeft!!, topRight!!)
+    return Triple(
+        createRemoteControlStatusGeneral(),
+        createRemoteControlStatusTopLeft(),
+        createRemoteControlStatusTopRight()
+    )
 }
 
 fun Model.remoteControlStreamerGetStatus(): Triple<RemoteControlStatusGeneral, RemoteControlStatusTopLeft, RemoteControlStatusTopRight> {
@@ -1139,7 +1122,8 @@ fun Model.remoteControlStreamerChatMessages(history: Boolean, messages: List<Rem
             isOwner = message.isOwner,
             bits = message.bits,
             highlight = message.highlight?.let { ChatHighlight(remoteControl = it) },
-            live = live
+            live = live,
+            isFromOtherChannel = message.isFromOtherChannel ?: false
         )
         remoteControlStreamerLatestReceivedChatMessageId = message.id
     }
@@ -1300,14 +1284,12 @@ fun Model.clearRemoteSceneSettingsAndData() {
     remoteSceneData.location = null
 }
 
-fun Model.remoteControlStreamerStartStatus(interval: Int, filter: RemoteControlStartStatusFilter) {
+fun Model.remoteControlStreamerStartStatus(interval: Int) {
     isRemoteControlAssistantRequestingStatus = true
-    remoteControlAssistantRequestingStatusFilter = filter
 }
 
 fun Model.remoteControlStreamerStopStatus() {
     isRemoteControlAssistantRequestingStatus = false
-    remoteControlAssistantRequestingStatusFilter = null
 }
 
 fun Model.remoteControlStreamerStartStats(filter: RemoteControlStartStatsFilter?) {
@@ -2071,8 +2053,8 @@ private class RemoteControlStreamerDelegateAdapter(
         model.remoteControlStreamerSaveReplay()
     }
 
-    override fun remoteControlStreamerStartStatus(interval: Int, filter: RemoteControlStartStatusFilter) {
-        model.remoteControlStreamerStartStatus(interval = interval, filter = filter)
+    override fun remoteControlStreamerStartStatus(interval: Int) {
+        model.remoteControlStreamerStartStatus(interval = interval)
     }
 
     override fun remoteControlStreamerStopStatus() {

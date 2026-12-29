@@ -283,6 +283,7 @@ class TwitchChatMessage(string: String) {
     var replyText: String? = null
     var targetMessageId: String? = null
     var targetUserId: String? = null
+    var roomId: String? = null
     var sourceRoomId: String? = null
 
     init {
@@ -317,6 +318,7 @@ class TwitchChatMessage(string: String) {
                     "reply-parent-msg-body" -> replyText = value
                     "target-msg-id" -> targetMessageId = value
                     "target-user-id" -> targetUserId = value
+                    "room-id" -> roomId = value
                     "source-room-id" -> sourceRoomId = value
                     else -> Unit
                 }
@@ -342,6 +344,15 @@ class TwitchChatMessage(string: String) {
 
     val isGigantifiedEmote: Boolean
         get() = messageId == "gigantified-emote-message"
+
+    fun isFromOtherChannel(): Boolean {
+        val roomId = roomId
+        val sourceRoomId = sourceRoomId
+        if (roomId == null || roomId.isEmpty() || sourceRoomId == null || sourceRoomId.isEmpty()) {
+            return false
+        }
+        return roomId != sourceRoomId
+    }
 }
 
 private class Badges {
@@ -487,6 +498,7 @@ interface TwitchChatDelegate {
         bits: String?,
         highlight: ChatHighlight?,
         sourceChannelIcon: String?,
+        isFromOtherChannel: Boolean,
     )
 
     fun twitchChatDeleteMessage(messageId: String)
@@ -684,6 +696,7 @@ class TwitchChat(private val delegate: TwitchChatDelegate?) : WebSocketClientDel
             bits = message.bits,
             highlight = highlight,
             sourceChannelIcon = sourceChannelIcon,
+            isFromOtherChannel = message.isFromOtherChannel(),
         )
     }
 
