@@ -244,7 +244,7 @@ fun StreamOverlayView(
                         chat = model.chat,
                         chatActivityFeed = model.chatActivityFeed,
                         orientation = orientation,
-                        quickButtons = model.database.quickButtonsGeneral,
+                        quickButtons = model.database.display.quickButtons,
                         show = model.show,
                         fullSize = false
                     )
@@ -265,7 +265,8 @@ fun StreamOverlayView(
             Box(modifier = Modifier.padding(end = 16.dp)) {
                 RightOverlayBottomView(
                     database = model.database,
-                    show = model.database.show,
+                    display = model.database.display,
+                    show = model.database.display.show,
                     streamOverlay = model.streamOverlay,
                     zoom = model.zoom,
                     width = width

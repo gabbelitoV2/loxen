@@ -2,7 +2,6 @@ package com.moblin.android.remotecontrol
 
 import com.moblin.android.platform.log.Log
 import com.moblin.android.common.various.RgbColor
-import com.moblin.android.common.various.digitalClockFormatter
 import com.moblin.android.common.various.formatDate
 import com.moblin.android.streamingplatforms.Platform
 import com.moblin.android.streamingplatforms.twitch.TwitchChat
@@ -30,12 +29,8 @@ import com.moblin.android.streamingplatforms.twitch.TwitchEventSubNotificationCh
 import com.moblin.android.various.ChatHighlight
 import com.moblin.android.various.ChatPostSegment
 import com.moblin.android.various.MainTimer
-import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsHttpHeader
-import com.moblin.android.various.settings.SettingsScene
 import com.moblin.android.various.settings.SettingsStreamChat
-import com.moblin.android.various.settings.SettingsWidget
-import com.moblin.android.various.settings.SettingsWidgetScoreboardPlayer
 import com.moblin.android.various.utils.randomString
 import java.io.BufferedInputStream
 import java.io.InputStream
@@ -46,7 +41,6 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.security.MessageDigest
 import java.time.Instant
-import java.time.ZonedDateTime
 import java.util.ArrayDeque
 import java.util.Base64
 import kotlinx.coroutines.CoroutineScope
@@ -216,10 +210,6 @@ class RemoteControlAssistant(
         performRequestNoResponseData(RemoteControlRequest.SetStealthMode(on = on), onSuccess)
     }
 
-    fun setTorch(on: Boolean, onSuccess: () -> Unit) {
-        performRequestNoResponseData(RemoteControlRequest.SetTorch(on = on), onSuccess)
-    }
-
     fun setScene(id: java.util.UUID, onSuccess: () -> Unit) {
         performRequestNoResponseData(RemoteControlRequest.SetScene(id = id), onSuccess)
     }
@@ -260,166 +250,6 @@ class RemoteControlAssistant(
         performRequestNoResponseData(RemoteControlRequest.SetRemoteSceneData(data = data), onSuccess)
     }
 
-    fun importSettings(data: ByteArray, onSuccess: () -> Unit, onError: (String) -> Unit) {
-        performRequest(
-            data = RemoteControlRequest.ImportSettings(data = data),
-            onSuccess = { _ -> onSuccess() },
-            onError = { error -> onError(error) }
-        )
-    }
-
-    fun getScenes(onSuccess: (List<SettingsScene>) -> Unit) {
-        performRequest(
-            data = RemoteControlRequest.GetScenes,
-            onSuccess = { response ->
-                when (response) {
-                    is RemoteControlResponse.GetScenes -> onSuccess(response.scenes)
-                    else -> {}
-                }
-            },
-            onError = { error ->
-                Log.i(assistantLogTag, "remote-control-assistant: Get scenes failed with $error")
-            }
-        )
-    }
-
-    fun getWidgets(onSuccess: (List<SettingsWidget>) -> Unit) {
-        performRequest(
-            data = RemoteControlRequest.GetWidgets(secrets = true),
-            onSuccess = { response ->
-                when (response) {
-                    is RemoteControlResponse.GetWidgets -> onSuccess(response.widgets)
-                    else -> {}
-                }
-            },
-            onError = { error ->
-                Log.i(assistantLogTag, "remote-control-assistant: Get widgets failed with $error")
-            }
-        )
-    }
-
-    fun createScene(
-        scene: SettingsScene,
-        onSuccess: () -> Unit,
-        onError: (String) -> Unit
-    ) {
-        performRequestNoResponseData(
-            data = RemoteControlRequest.CreateScene(scene = scene),
-            onSuccess = onSuccess,
-            onError = onError
-        )
-    }
-
-    fun updateScene(
-        scene: SettingsScene,
-        onSuccess: () -> Unit,
-        onError: (String) -> Unit
-    ) {
-        performRequestNoResponseData(
-            data = RemoteControlRequest.UpdateScene(scene = scene),
-            onSuccess = onSuccess,
-            onError = onError
-        )
-    }
-
-    fun deleteScene(id: java.util.UUID, onSuccess: () -> Unit, onError: (String) -> Unit) {
-        performRequestNoResponseData(
-            data = RemoteControlRequest.DeleteScene(id = id),
-            onSuccess = onSuccess,
-            onError = onError
-        )
-    }
-
-    fun createWidget(
-        widget: SettingsWidget,
-        sceneIds: List<java.util.UUID>,
-        onSuccess: () -> Unit,
-        onError: (String) -> Unit
-    ) {
-        performRequestNoResponseData(
-            data = RemoteControlRequest.CreateWidget(widget = widget, sceneIds = sceneIds, secrets = true),
-            onSuccess = onSuccess,
-            onError = onError
-        )
-    }
-
-    fun updateWidget(
-        widget: SettingsWidget,
-        onSuccess: () -> Unit,
-        onError: (String) -> Unit
-    ) {
-        performRequestNoResponseData(
-            data = RemoteControlRequest.UpdateWidget(widget = widget, secrets = true),
-            onSuccess = onSuccess,
-            onError = onError
-        )
-    }
-
-    fun deleteWidget(id: java.util.UUID, onSuccess: () -> Unit, onError: (String) -> Unit) {
-        performRequestNoResponseData(
-            data = RemoteControlRequest.DeleteWidget(id = id),
-            onSuccess = onSuccess,
-            onError = onError
-        )
-    }
-
-    fun getAlertsMediaGallery(onSuccess: (SettingsAlertsMediaGallery) -> Unit) {
-        performRequest(
-            data = RemoteControlRequest.GetAlertsMediaGallery,
-            onSuccess = { response ->
-                when (response) {
-                    is RemoteControlResponse.GetAlertsMediaGallery -> onSuccess(response.gallery)
-                    else -> {}
-                }
-            },
-            onError = { error ->
-                Log.i(assistantLogTag, "remote-control-assistant: Get alerts media gallery failed with $error")
-            }
-        )
-    }
-
-    fun getVideoSources(onSuccess: (List<RemoteControlVideoSource>) -> Unit) {
-        performRequest(
-            data = RemoteControlRequest.GetVideoSources,
-            onSuccess = { response ->
-                when (response) {
-                    is RemoteControlResponse.GetVideoSources -> onSuccess(response.videoSources)
-                    else -> {}
-                }
-            },
-            onError = { error ->
-                Log.i(assistantLogTag, "remote-control-assistant: Get video sources failed with $error")
-            }
-        )
-    }
-
-    fun getEditorOptions(onSuccess: (RemoteControlEditorOptions) -> Unit) {
-        performRequest(
-            data = RemoteControlRequest.GetEditorOptions,
-            onSuccess = { response ->
-                when (response) {
-                    is RemoteControlResponse.GetEditorOptions -> onSuccess(response.options)
-                    else -> {}
-                }
-            },
-            onError = { error ->
-                Log.i(assistantLogTag, "remote-control-assistant: Get editor options failed with $error")
-            }
-        )
-    }
-
-    fun setScoreboardPlayers(
-        players: List<SettingsWidgetScoreboardPlayer>,
-        onSuccess: () -> Unit,
-        onError: (String) -> Unit
-    ) {
-        performRequestNoResponseData(
-            data = RemoteControlRequest.SetScoreboardPlayers(players = players),
-            onSuccess = onSuccess,
-            onError = onError
-        )
-    }
-
     fun reloadBrowserWidgets(onSuccess: () -> Unit) {
         performRequestNoResponseData(RemoteControlRequest.ReloadBrowserWidgets, onSuccess)
     }
@@ -453,14 +283,6 @@ class RemoteControlAssistant(
 
     fun stopStatus() {
         performRequestNoResponseData(RemoteControlRequest.StopStatus, {})
-    }
-
-    fun startStats(filter: RemoteControlStartStatsFilter? = null) {
-        performRequestNoResponseData(RemoteControlRequest.StartStats(filter = filter), {})
-    }
-
-    fun stopStats() {
-        performRequestNoResponseData(RemoteControlRequest.StopStats, {})
     }
 
     fun whipPerform(
@@ -920,14 +742,6 @@ class RemoteControlAssistant(
 
     private fun performRequestNoResponseData(data: RemoteControlRequest, onSuccess: () -> Unit) {
         performRequest(data = data, onSuccess = { _ -> onSuccess() }, onError = { _ -> })
-    }
-
-    private fun performRequestNoResponseData(
-        data: RemoteControlRequest,
-        onSuccess: () -> Unit,
-        onError: (String) -> Unit
-    ) {
-        performRequest(data = data, onSuccess = { _ -> onSuccess() }, onError = { error -> onError(error) })
     }
 
     private fun getNextId(): Int {

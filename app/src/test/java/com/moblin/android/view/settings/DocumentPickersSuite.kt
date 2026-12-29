@@ -201,7 +201,7 @@ class DocumentPickersSuite {
 
     @Test
     fun cubeLutIsWrittenToImagesUnderItsId() {
-        val color = model.database.color
+        val color = model.database.camera.color
         val before = color.diskLutsCube.size
         show { CameraSettingsLutsView(model = model, color = color) }
         results.result = PickerDocuments.add("Film.cube", "LUT_3D_SIZE 2")

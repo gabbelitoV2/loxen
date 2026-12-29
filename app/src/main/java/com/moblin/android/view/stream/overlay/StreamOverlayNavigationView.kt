@@ -1,5 +1,6 @@
 package com.moblin.android.view.stream.overlay
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -62,7 +63,6 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.Navigation
 import com.moblin.android.various.model.NavigationTransportType
 import com.moblin.android.various.model.getLatestKnownLocation
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsNavigation
 import com.moblin.android.various.utils.CLLocationCoordinate2D
 import com.moblin.android.various.utils.MKCoordinateRegion
@@ -405,8 +405,8 @@ private fun MapView(model: Model = LocalModel.current, navigationSettings: Setti
     }
 }
 
-private fun offset(database: Database, isSmall: Boolean, metrics: CGSize): Double {
-    val offset: Double = if (database.bigButtons) {
+private fun offset(display: SettingsDisplay, isSmall: Boolean, metrics: CGSize): Double {
+    val offset: Double = if (display.zoomAndSceneBigButtons) {
         -(2 * segmentHeightBig + 10)
     } else {
         -(2 * segmentHeight + 10)
@@ -419,11 +419,11 @@ private fun offset(database: Database, isSmall: Boolean, metrics: CGSize): Doubl
 }
 
 @Composable
-fun StreamOverlayNavigationView(model: Model = LocalModel.current, database: Database, navigation: Navigation) {
+fun StreamOverlayNavigationView(model: Model = LocalModel.current, display: SettingsDisplay, navigation: Navigation) {
     val isSmall by navigation.isSmall.collectAsState()
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val metrics = CGSize(maxWidth.value.toDouble(), maxHeight.value.toDouble())
-        val yOffset = offset(database = database, isSmall = isSmall, metrics = metrics)
+        val yOffset = offset(display = display, isSmall = isSmall, metrics = metrics)
         Box(modifier = Modifier.offset(y = yOffset.dp)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,

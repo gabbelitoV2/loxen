@@ -52,7 +52,7 @@ fun Model.setZoomPreset(id: UUID) {
             AVCaptureDevice.Position.FRONT.ordinal -> setFrontZoomPreset(id)
             else -> {}
         }
-        if (setCameraZoomX(preset.x, database.zoom.speed) != null) {
+        if (setCameraZoomX(preset.x, database.camera.zoom.speed) != null) {
             setZoomXWhenInRange(preset.x)
             when (getSelectedScene()?.videoSource?.cameraPosition) { SettingsSceneCameraPosition.backTripleLowEnergy -> attachBackTripleLowEnergyCamera(force = false); SettingsSceneCameraPosition.backDualLowEnergy -> attachBackDualLowEnergyCamera(force = false); SettingsSceneCameraPosition.backWideDualLowEnergy -> attachBackWideDualLowEnergyCamera(force = false); else -> {} }
         }
@@ -194,35 +194,35 @@ private fun Model.setFrontZoomPreset(presetId: UUID) {
 
 private fun Model.findZoomPreset(id: UUID): SettingsZoomPreset? {
     return when (cameraPosition) {
-        AVCaptureDevice.Position.BACK.ordinal -> database.zoom.back.firstOrNull { it.id == id }
-        AVCaptureDevice.Position.FRONT.ordinal -> database.zoom.front.firstOrNull { it.id == id }
+        AVCaptureDevice.Position.BACK.ordinal -> database.camera.zoom.back.firstOrNull { it.id == id }
+        AVCaptureDevice.Position.FRONT.ordinal -> database.camera.zoom.front.firstOrNull { it.id == id }
         else -> null
     }
 }
 
 fun Model.backZoomPresetSettingsUpdated() {
-    if (!database.zoom.back.any { it.id == zoom.backPresetId.value }) {
+    if (!database.camera.zoom.back.any { it.id == zoom.backPresetId.value }) {
         setBackZoomPreset(noBackZoomPresetId)
     }
     updateBackZoomPresets()
 }
 
 fun Model.frontZoomPresetSettingUpdated() {
-    if (!database.zoom.front.any { it.id == zoom.frontPresetId.value }) {
+    if (!database.camera.zoom.front.any { it.id == zoom.frontPresetId.value }) {
         setFrontZoomPreset(noFrontZoomPresetId)
     }
     updateFrontZoomPresets()
 }
 
 fun Model.updateFrontZoomPresets() {
-    zoom.frontZoomPresets.value = database.zoom.front.filter { showPreset(it) }
+    zoom.frontZoomPresets.value = database.camera.zoom.front.filter { showPreset(it) }
     if (cameraPosition == AVCaptureDevice.Position.FRONT.ordinal) {
         activeZoomPresetsMayHaveChanged()
     }
 }
 
 fun Model.updateBackZoomPresets() {
-    zoom.backZoomPresets.value = database.zoom.back.filter { showPreset(it) }
+    zoom.backZoomPresets.value = database.camera.zoom.back.filter { showPreset(it) }
     if (cameraPosition == AVCaptureDevice.Position.BACK.ordinal) {
         activeZoomPresetsMayHaveChanged()
     }
@@ -271,25 +271,25 @@ fun Model.lowEnergyCameraUpdateBackZoom(force: Boolean) {
 }
 
 private fun Model.updateBackZoomPresetId() {
-    val preset = database.zoom.back.firstOrNull { it.x == zoom.backX }
+    val preset = database.camera.zoom.back.firstOrNull { it.x == zoom.backX }
     setBackZoomPreset(preset?.id ?: noBackZoomPresetId)
 }
 
 private fun Model.updateFrontZoomPresetId() {
-    val preset = database.zoom.front.firstOrNull { it.x == zoom.frontX }
+    val preset = database.camera.zoom.front.firstOrNull { it.x == zoom.frontX }
     setFrontZoomPreset(preset?.id ?: noFrontZoomPresetId)
 }
 
 fun Model.updateBackZoomSwitchTo() {
-    if (database.zoom.switchToBack.enabled) {
-        zoom.backX = database.zoom.switchToBack.x
+    if (database.camera.zoom.switchToBack.enabled) {
+        zoom.backX = database.camera.zoom.switchToBack.x
         updateBackZoomPresetId()
     }
 }
 
 fun Model.updateFrontZoomSwitchTo() {
-    if (database.zoom.switchToFront.enabled) {
-        zoom.frontX = database.zoom.switchToFront.x
+    if (database.camera.zoom.switchToFront.enabled) {
+        zoom.frontX = database.camera.zoom.switchToFront.x
         updateFrontZoomPresetId()
     }
 }
@@ -318,7 +318,7 @@ fun Model.getMinMaxZoomX(position: AVCaptureDevice.Position): Pair<Float, Float>
 }
 
 fun Model.isShowingStatusZoom(): Boolean {
-    return database.show.zoom && zoom.hasZoom.value && !isChatPhone()
+    return database.display.show.zoom && zoom.hasZoom.value && !isChatPhone()
 }
 
 private fun Model.showPreset(preset: SettingsZoomPreset): Boolean {

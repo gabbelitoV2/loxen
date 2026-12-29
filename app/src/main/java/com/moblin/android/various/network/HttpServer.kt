@@ -112,7 +112,6 @@ class HttpServerRequest internal constructor(
     val path: String,
     val query: Map<String, String>,
     val version: String,
-    val headers: List<SettingsHttpHeader>,
     val body: ByteArray,
 ) {
     internal fun getContentType(): String {
@@ -246,7 +245,6 @@ internal class HttpServerConnection(
             path = result.path,
             query = result.query,
             version = result.version,
-            headers = result.headers,
             body = result.data,
         )
         this.request = request

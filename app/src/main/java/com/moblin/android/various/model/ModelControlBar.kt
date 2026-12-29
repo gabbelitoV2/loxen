@@ -34,7 +34,7 @@ fun Model.saveControlBarBackgroundImage(data: ByteArray): Bitmap? {
     val original = BitmapFactory.decodeByteArray(data, 0, data.size) ?: return null
     val image = downscaleControlBarBackgroundImage(original) ?: original
     writeControlBarBackgroundImage(image)
-    val quickButtons = database.quickButtonsGeneral
+    val quickButtons = database.display.quickButtons
     quickButtons.backgroundImageCropX = 0.0
     quickButtons.backgroundImageCropY = 0.0
     quickButtons.backgroundImageCropWidth = 1.0
@@ -72,7 +72,7 @@ fun Model.loadControlBarBackgroundImage() {
 }
 
 fun Model.updateControlBarBackgroundImageOpacity() {
-    controlBar.backgroundImageOpacity.value = database.quickButtonsGeneral.backgroundImageOpacity.value
+    controlBar.backgroundImageOpacity.value = database.display.quickButtons.backgroundImageOpacity.value
 }
 
 fun Model.updateControlBarBackgroundImage(image: Bitmap?) {
@@ -80,7 +80,7 @@ fun Model.updateControlBarBackgroundImage(image: Bitmap?) {
         controlBar.backgroundImage.value = null
         return
     }
-    val quickButtons = database.quickButtonsGeneral
+    val quickButtons = database.display.quickButtons
     val x = image.width * quickButtons.backgroundImageCropX
     val y = image.height * quickButtons.backgroundImageCropY
     val width = image.width * quickButtons.backgroundImageCropWidth
@@ -141,7 +141,7 @@ fun Model.stopFilteringQuickButtons(showButton: SettingsQuickButton) {
     stopFilteringQuickButtons()
     quickButtonsPages.page = showButton.page.value
     quickButtonsPages.activePage.value = showButton.page.value
-    if (database.quickButtonsGeneral.enableScroll.value) {
+    if (database.display.quickButtons.enableScroll.value) {
         quickButtons.scrollToButtonId.value = showButton.id
     }
 }

@@ -72,7 +72,7 @@ private fun PriorityItemView(
         if (priority.relayId != null) {
             return priority.name
         }
-        val name = model.database.networkInterfaceNames
+        val name = model.database.display.networkInterfaceNames
             .firstOrNull { it.interfaceName == priority.name }
             ?.name
         return if (name != null && name.isNotEmpty()) {

@@ -436,7 +436,9 @@ class VideoCaptureSession(colorRange: SettingsStreamColorRange) :
             settings.flashMode = AVCaptureDevice.TorchMode.on
         }
         Unit
-        settings.isShutterSoundSuppressionEnabled = true
+        if (photoOutput.isShutterSoundSuppressionSupported) {
+            settings.isShutterSoundSuppressionEnabled = true
+        }
         photoOutput.capturePhoto(settings = settings, delegate = this)
     }
 

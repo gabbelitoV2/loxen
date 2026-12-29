@@ -500,7 +500,7 @@ fun Model.colorSpaceUpdated() {
 }
 
 fun Model.lutEnabledUpdated() {
-    if (database.color.lutEnabled && database.color.space.isAppleLog()) {
+    if (database.camera.color.lutEnabled && database.camera.color.space.isAppleLog()) {
         media.registerEffect(lutEffect)
     } else {
         media.unregisterEffect(lutEffect)
@@ -508,7 +508,7 @@ fun Model.lutEnabledUpdated() {
 }
 
 fun Model.lutUpdated() {
-    val lut = getLogLutById(id = database.color.lut)
+    val lut = getLogLutById(id = database.camera.color.lut)
     if (lut == null) {
         media.unregisterEffect(lutEffect)
         return
@@ -521,17 +521,17 @@ fun Model.lutUpdated() {
 fun Model.addLutCube(url: String) {
     val lut = SettingsColorLut(type = SettingsColorLutType.diskCube, name = "My LUT")
     imageStorage.write(id = lut.id, url = File(url))
-    database.color.diskLutsCube = database.color.diskLutsCube + lut
+    database.camera.color.diskLutsCube = database.camera.color.diskLutsCube + lut
     resetSelectedScene()
 }
 
 fun Model.removeLutCube(offsets: List<Int>) {
     for (offset in offsets) {
-        val lut = database.color.diskLutsCube[offset]
+        val lut = database.camera.color.diskLutsCube[offset]
         imageStorage.remove(id = lut.id)
     }
     val offsetsToRemove = offsets.toSet()
-    database.color.diskLutsCube = database.color.diskLutsCube.filterIndexed { index, _ ->
+    database.camera.color.diskLutsCube = database.camera.color.diskLutsCube.filterIndexed { index, _ ->
         index !in offsetsToRemove
     }
     resetSelectedScene()
@@ -540,17 +540,17 @@ fun Model.removeLutCube(offsets: List<Int>) {
 fun Model.addLutPng(data: ByteArray) {
     val lut = SettingsColorLut(type = SettingsColorLutType.disk, name = "My LUT")
     imageStorage.write(id = lut.id, data = data)
-    database.color.diskLutsPng = database.color.diskLutsPng + lut
+    database.camera.color.diskLutsPng = database.camera.color.diskLutsPng + lut
     resetSelectedScene()
 }
 
 fun Model.removeLutPng(offsets: List<Int>) {
     for (offset in offsets) {
-        val lut = database.color.diskLutsPng[offset]
+        val lut = database.camera.color.diskLutsPng[offset]
         imageStorage.remove(id = lut.id)
     }
     val offsetsToRemove = offsets.toSet()
-    database.color.diskLutsPng = database.color.diskLutsPng.filterIndexed { index, _ ->
+    database.camera.color.diskLutsPng = database.camera.color.diskLutsPng.filterIndexed { index, _ ->
         index !in offsetsToRemove
     }
     resetSelectedScene()
@@ -561,12 +561,12 @@ fun Model.setLutName(lut: SettingsColorLut, name: String) {
 }
 
 fun Model.getLogLutById(id: UUID?): SettingsColorLut? {
-    return database.color.allLuts().firstOrNull { it.id == id }
+    return database.camera.color.allLuts().firstOrNull { it.id == id }
 }
 
 fun Model.updateLutsButtonState() {
     var isOn = showingPanel.value == ShowingPanel.luts
-    if (database.color.allLuts().any { it.enabled }) {
+    if (database.camera.color.allLuts().any { it.enabled }) {
         isOn = true
     }
     setQuickButton(type = SettingsQuickButtonType.luts, isOn = isOn)
@@ -581,7 +581,7 @@ fun Model.updateShowCameraPreview(): Boolean {
 }
 
 fun Model.toggleCameraPreview() {
-    if (database.alwaysAttachCameraPreview) {
+    if (database.camera.alwaysAttachCameraPreview) {
         media.setShowCameraPreview(updateShowCameraPreview())
     } else {
         attachCamera()

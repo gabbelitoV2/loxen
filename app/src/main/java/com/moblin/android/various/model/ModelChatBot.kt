@@ -985,7 +985,7 @@ private fun Model.handleChatBotMessageZoom(command: ChatBotCommand) {
                     )
                 }
             } else {
-                setZoomX(x = x, rate = database.zoom.speed)
+                setZoomX(x = x, rate = database.camera.zoom.speed)
             }
         }
     )

@@ -1,5 +1,6 @@
 package com.moblin.android.view.settings.display.quickbuttons
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.BasicText
@@ -25,7 +26,6 @@ import com.moblin.android.platform.swiftui.formBodyStyle
 import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.ShowingPanel
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsQuickButton
 import com.moblin.android.various.settings.SettingsQuickButtons
 import com.moblin.android.view.controlbar.controlBarPages
@@ -76,7 +76,7 @@ private fun ButtonSettingsView(model: Model = LocalModel.current, button: Settin
             QuickButtonsButtonSettingsView(
                 model = model,
                 orientation = orientation,
-                quickButtonsSettings = model.database.quickButtonsGeneral,
+                quickButtonsSettings = model.database.display.quickButtons,
                 button = button,
                 showAll = false,
             )
@@ -115,8 +115,8 @@ private data class ButtonsPage(
 )
 
 @Composable
-private fun ButtonsSettingsView(model: Model = LocalModel.current, database: Database) {
-    val quickButtons = database.quickButtons
+private fun ButtonsSettingsView(model: Model = LocalModel.current, display: SettingsDisplay) {
+    val quickButtons = display.buttons
     var filter by remember { mutableStateOf("") }
     fun pages(): List<ButtonsPage> {
         return (1..controlBarPages).mapNotNull { page ->
@@ -178,13 +178,13 @@ fun QuickButtonsSettingsView(
 ) {
     Form(title = "Quick buttons") {
         AppearanceSettingsView(
-            quickButtons = model.database.quickButtonsGeneral,
+            quickButtons = model.database.display.quickButtons,
         )
         FeatureVideosSectionView(videos = listOf(FeatureVideo.findQuickButtons))
         if (showAll) {
             ButtonsSettingsView(
                 model = model,
-                database = model.database,
+                display = model.database.display,
             )
         }
     }

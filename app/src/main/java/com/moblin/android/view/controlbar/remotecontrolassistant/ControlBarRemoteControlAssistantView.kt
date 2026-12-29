@@ -191,7 +191,7 @@ private fun RemoteControlSrtConnectionPriorityView(
     var prioState by remember { mutableFloatStateOf(prio) }
 
     fun makeName(): String {
-        val name = model.database.networkInterfaceNames
+        val name = model.database.display.networkInterfaceNames
             .firstOrNull { iface -> iface.interfaceName == priority.name }
             ?.name
         return if (name != null && name.isNotEmpty()) {

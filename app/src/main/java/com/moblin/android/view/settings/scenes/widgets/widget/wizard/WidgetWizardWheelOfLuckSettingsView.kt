@@ -5,7 +5,6 @@ import com.moblin.android.LocalModel
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.various.model.CreateWidgetWizard
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetWheelOfLuck
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
@@ -15,7 +14,6 @@ import com.moblin.android.view.utils.CloseToolbarButtonView
 @Composable
 fun WidgetWizardWheelOfLuckSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
     wheelOfLuck: SettingsWidgetWheelOfLuck,
     createWidgetWizard: CreateWidgetWizard,
     presentingCreateWizard: Boolean,

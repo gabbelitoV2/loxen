@@ -15,7 +15,6 @@ import com.moblin.android.LocalModel
 import com.moblin.android.platform.swiftui.*
 import com.moblin.android.various.model.CreateWidgetWizard
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidget
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
@@ -25,7 +24,6 @@ import com.moblin.android.view.utils.CloseToolbar
 @Composable
 fun WidgetWizardImageSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
     widget: SettingsWidget,
     createWidgetWizard: CreateWidgetWizard,
     presentingCreateWizard: Boolean,

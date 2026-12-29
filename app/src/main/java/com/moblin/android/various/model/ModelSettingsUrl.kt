@@ -139,23 +139,23 @@ private fun Model.handleSettingsUrlsDefaultQuickButtons(settings: MoblinSettings
     val quickButtons = settings.quickButtons ?: return
     val twoColumns = quickButtons.twoColumns
     if (twoColumns != null) {
-        database.quickButtonsGeneral.twoColumns.value = twoColumns
+        database.display.quickButtons.twoColumns.value = twoColumns
     }
     val showName = quickButtons.showName
     if (showName != null) {
-        database.quickButtonsGeneral.showName.value = showName
+        database.display.quickButtons.showName.value = showName
     }
     val enableScroll = quickButtons.enableScroll
     if (enableScroll != null) {
-        database.quickButtonsGeneral.enableScroll.value = enableScroll
+        database.display.quickButtons.enableScroll.value = enableScroll
     }
     if (quickButtons.disableAllButtons == true) {
-        for (databaseQuickButton in database.quickButtons) {
+        for (databaseQuickButton in database.display.buttons) {
             databaseQuickButton.enabled.value = false
         }
     }
     for (quickButton in quickButtons.buttons ?: emptyList()) {
-        val databaseQuickButton = database.quickButtons.firstOrNull { quickButton.type == it.type }
+        val databaseQuickButton = database.display.buttons.firstOrNull { quickButton.type == it.type }
         if (databaseQuickButton != null) {
             val enabled = quickButton.enabled
             if (enabled != null) {

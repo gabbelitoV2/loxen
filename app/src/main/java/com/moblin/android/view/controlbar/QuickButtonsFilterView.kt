@@ -166,7 +166,7 @@ private fun QuickButtonsFilterOverlayView(model: Model = LocalModel.current, qui
             QuickButtonsFilterView(
                 model = model,
                 quickButtonsFilter = quickButtonsFilter,
-                quickButtonsSettings = model.database.quickButtonsGeneral,
+                quickButtonsSettings = model.database.display.quickButtons,
                 orientation = model.orientation,
             )
         }

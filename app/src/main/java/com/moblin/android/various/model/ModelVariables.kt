@@ -80,7 +80,7 @@ fun Model.formatPlainText(formatString: String): String {
 }
 
 private fun Model.getSystemMonitor(): String {
-    return if (database.show.systemMonitor) {
+    return if (database.display.show.systemMonitor) {
         systemMonitor.format()
     } else {
         "-% - MB"

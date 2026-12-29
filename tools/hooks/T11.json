@@ -538,10 +538,10 @@
       "file": "various/model/ModelScene.kt",
       "scope": "fun Model.registerGlobalVideoEffects",
       "op": "replace",
-      "old": "        fixedHorizonEffect.start(portrait = database.portrait)",
+      "old": "        fixedHorizonEffect.start(portrait = database.display.portrait)",
       "new": "        fixedHorizonEffect.start(portrait = stream.value.portrait)",
       "occurrence": 1,
-      "note": "ME1: Swift ModelScene.swift:618 passes stream.portrait (the stream's orientation), not the UI's database.portrait."
+      "note": "ME1: Swift ModelScene.swift:618 passes stream.portrait (the stream's orientation), not the UI's database.display.portrait."
     },
     {
       "id": "R11.6a",

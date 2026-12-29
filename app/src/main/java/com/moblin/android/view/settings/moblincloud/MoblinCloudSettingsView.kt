@@ -4,6 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
+import com.moblin.android.various.model.moblinCloudLogout
+import com.moblin.android.various.model.moblinCloudLogin
+import com.moblin.android.various.MoblinCloudAuthPlatform
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -19,7 +23,6 @@ import com.moblin.android.localized
 import com.moblin.android.platform.swiftui.AssetImage
 import com.moblin.android.platform.swiftui.Button
 import com.moblin.android.platform.swiftui.Form
-import com.moblin.android.platform.swiftui.Label
 import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.Toggle
@@ -55,6 +58,23 @@ fun MediaShareModeWarningView(browser: SettingsWidgetBrowser) {
 }
 
 @Composable
+private fun LoginButtonView(logo: String, title: String, action: () -> Unit) {
+    Button(action = action) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AssetImage(
+                name = logo,
+                modifier = Modifier.width(30.dp).height(25.dp),
+                contentScale = ContentScale.Fit
+            )
+            Text(localized(title))
+        }
+    }
+}
+
+@Composable
 fun MoblinCloudSettingsView(model: Model = LocalModel.current, database: Database, moblinCloud: SettingsMoblinCloud) {
     Form(title = localized("Moblin Cloud")) {
         Section {
@@ -84,135 +104,129 @@ fun MoblinCloudSettingsView(model: Model = LocalModel.current, database: Databas
                 }
             }
         }
-        if (moblinCloud.key.isEmpty()) {
-            Section(header = localized("Get started")) {
-                Label(
-                    title = localized("Sign in at cloud.moblin.app and set up your page."),
-                    systemImage = "1.circle.fill"
-                )
-                Label(
-                    title = localized(
-                        "Scan the QR code in the dashboard's Moblin section, or paste your Moblin Cloud key below."
-                    ),
-                    systemImage = "2.circle.fill"
-                )
-                Label(
-                    title = localized(
-                        "Pick the alerts widget that shows messages and the wheel of luck widget that viewers spin."
-                    ),
-                    systemImage = "3.circle.fill"
-                )
+        Section(
+            footer = if (moblinCloud.key.isEmpty()) {
+                localized("Login with the account you use at [cloud.moblin.app](https://cloud.moblin.app).")
+            } else {
+                null
+            }
+        ) {
+            if (moblinCloud.key.isEmpty()) {
+                LoginButtonView(logo = "TwitchLogo", title = "Login with Twitch") {
+                    model.moblinCloudLogin(platform = MoblinCloudAuthPlatform.twitch)
+                }
+                LoginButtonView(logo = "KickLogo", title = "Login with Kick") {
+                    model.moblinCloudLogin(platform = MoblinCloudAuthPlatform.kick)
+                }
+            } else {
+                TextButtonView(title = "Logout") {
+                    model.moblinCloudLogout()
+                }
             }
         }
-        Section(footer = localized("Keep the Moblin Cloud key to yourself.")) {
-            Toggle(
-                "Enabled",
-                isOn = moblinCloud.enabled,
-                onChange = { enabled ->
-                    moblinCloud.enabled = enabled
-                    model.reloadMoblinCloud()
+        if (moblinCloud.key.isNotEmpty()) {
+            Section {
+                Toggle(
+                    "Enabled",
+                    isOn = moblinCloud.enabled,
+                    onChange = { enabled ->
+                        moblinCloud.enabled = enabled
+                        model.reloadMoblinCloud()
+                    }
+                )
+            }
+            if (moblinCloud.enabled) {
+                Section(
+                    header = localized("Travels"),
+                    footer = localized(
+                        "Puts the place you are at on your public map when you go live, unless your " +
+                            "current place is within 25 km. Needs location, and never adds a place in a " +
+                            "privacy region."
+                    )
+                ) {
+                    QuickButtonLivePlaceView(model = model, places = model.moblinCloudPlaces)
+                    Toggle(
+                        "Add a place when going live",
+                        isOn = moblinCloud.addPlaceWhenGoingLive,
+                        onChange = { addPlaceWhenGoingLive ->
+                            moblinCloud.addPlaceWhenGoingLive = addPlaceWhenGoingLive
+                        }
+                    )
+                    if (moblinCloud.addPlaceWhenGoingLive) {
+                        MoblinCloudPlaceLocationView(
+                            model = model,
+                            location = database.location,
+                            text = "⚠️ Enable Location to add a place when going live."
+                        )
+                    }
                 }
-            )
-            TextEditNavigationView(
-                title = localized("Moblin Cloud key"),
-                value = moblinCloud.key,
-                onSubmit = {
-                    moblinCloud.key = it
-                    model.reloadMoblinCloud()
-                },
-                sensitive = true
-            )
-        }
-        if (moblinCloud.enabled) {
+            }
+            val alertsWidgets = database.widgets.filter { it.type == SettingsWidgetType.alerts }
+            val alertsOptions: List<UUID?> = listOf<UUID?>(null) + alertsWidgets.map { it.id }
+            val wheelOfLuckWidgets = database.widgets.filter { it.type == SettingsWidgetType.wheelOfLuck }
+            val wheelOfLuckOptions: List<UUID?> = listOf<UUID?>(null) + wheelOfLuckWidgets.map { it.id }
+            val mediaWidgets = database.widgets.filter { it.type == SettingsWidgetType.browser }
+            val mediaOptions: List<UUID?> = listOf<UUID?>(null) + mediaWidgets.map { it.id }
             Section(
+                header = localized("Widgets"),
                 footer = localized(
-                    "Puts the place you are at on your public map when you go live, unless your " +
-                        "current place is within 25 km. Needs location, and never adds a place in a " +
-                        "privacy region."
+                    "Viewers can only spin the wheel or request videos while a widget is picked. " +
+                        "Create widgets in Settings → Scenes and add them to your scenes."
                 )
             ) {
-                QuickButtonLivePlaceView(model = model, places = model.moblinCloudPlaces)
-                Toggle(
-                    "Add a place when going live",
-                    isOn = moblinCloud.addPlaceWhenGoingLive,
-                    onChange = { addPlaceWhenGoingLive ->
-                        moblinCloud.addPlaceWhenGoingLive = addPlaceWhenGoingLive
+                Picker(
+                    title = "Message",
+                    selection = moblinCloud.alertsWidgetId,
+                    options = alertsOptions,
+                    text = { id ->
+                        if (id == null) {
+                            localized("-- None --")
+                        } else {
+                            database.widgets.firstOrNull { it.id == id }?.name ?: ""
+                        }
+                    },
+                    onChange = { id ->
+                        moblinCloud.alertsWidgetId = id
                     }
                 )
-                if (moblinCloud.addPlaceWhenGoingLive) {
-                    MoblinCloudPlaceLocationView(
-                        model = model,
-                        location = database.location,
-                        text = "⚠️ Enable Location to add a place when going live."
-                    )
-                }
-            }
-        }
-        val alertsWidgets = database.widgets.filter { it.type == SettingsWidgetType.alerts }
-        val alertsOptions: List<UUID?> = listOf<UUID?>(null) + alertsWidgets.map { it.id }
-        val wheelOfLuckWidgets = database.widgets.filter { it.type == SettingsWidgetType.wheelOfLuck }
-        val wheelOfLuckOptions: List<UUID?> = listOf<UUID?>(null) + wheelOfLuckWidgets.map { it.id }
-        val mediaWidgets = database.widgets.filter { it.type == SettingsWidgetType.browser }
-        val mediaOptions: List<UUID?> = listOf<UUID?>(null) + mediaWidgets.map { it.id }
-        Section(
-            header = localized("Widgets"),
-            footer = localized(
-                "Viewers can only spin the wheel or request videos while a widget is picked. " +
-                    "Create widgets in Settings → Scenes and add them to your scenes."
-            )
-        ) {
-            Picker(
-                title = "Message",
-                selection = moblinCloud.alertsWidgetId,
-                options = alertsOptions,
-                text = { id ->
-                    if (id == null) {
-                        localized("-- None --")
-                    } else {
-                        database.widgets.firstOrNull { it.id == id }?.name ?: ""
+                Picker(
+                    title = "Wheel of luck",
+                    selection = moblinCloud.wheelOfLuckWidgetId,
+                    options = wheelOfLuckOptions,
+                    text = { id ->
+                        if (id == null) {
+                            localized("-- None --")
+                        } else {
+                            database.widgets.firstOrNull { it.id == id }?.name ?: ""
+                        }
+                    },
+                    onChange = { id ->
+                        moblinCloud.wheelOfLuckWidgetId = id
+                        model.moblinCloudSendWheelOfLuck()
                     }
-                },
-                onChange = { id ->
-                    moblinCloud.alertsWidgetId = id
-                }
-            )
-            Picker(
-                title = "Wheel of luck",
-                selection = moblinCloud.wheelOfLuckWidgetId,
-                options = wheelOfLuckOptions,
-                text = { id ->
-                    if (id == null) {
-                        localized("-- None --")
-                    } else {
-                        database.widgets.firstOrNull { it.id == id }?.name ?: ""
+                )
+                Picker(
+                    title = "Media share",
+                    selection = moblinCloud.mediaWidgetId,
+                    options = mediaOptions,
+                    text = { id ->
+                        if (id == null) {
+                            localized("-- None --")
+                        } else {
+                            database.widgets.firstOrNull { it.id == id }?.name ?: ""
+                        }
+                    },
+                    onChange = { id ->
+                        moblinCloud.mediaWidgetId = id
+                        model.moblinCloudMediaShareWidgetUpdated()
                     }
-                },
-                onChange = { id ->
-                    moblinCloud.wheelOfLuckWidgetId = id
-                    model.moblinCloudSendWheelOfLuck()
-                }
-            )
-            Picker(
-                title = "Media share",
-                selection = moblinCloud.mediaWidgetId,
-                options = mediaOptions,
-                text = { id ->
-                    if (id == null) {
-                        localized("-- None --")
-                    } else {
-                        database.widgets.firstOrNull { it.id == id }?.name ?: ""
+                )
+                val mediaWidgetId = moblinCloud.mediaWidgetId
+                if (mediaWidgetId != null) {
+                    val widget = database.findWidget(id = mediaWidgetId)
+                    if (widget != null) {
+                        MediaShareModeWarningView(browser = widget.browser)
                     }
-                },
-                onChange = { id ->
-                    moblinCloud.mediaWidgetId = id
-                    model.moblinCloudMediaShareWidgetUpdated()
-                }
-            )
-            val mediaWidgetId = moblinCloud.mediaWidgetId
-            if (mediaWidgetId != null) {
-                val widget = database.findWidget(id = mediaWidgetId)
-                if (widget != null) {
-                    MediaShareModeWarningView(browser = widget.browser)
                 }
             }
         }

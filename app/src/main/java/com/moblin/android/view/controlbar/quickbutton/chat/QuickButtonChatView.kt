@@ -82,7 +82,6 @@ import com.moblin.android.view.utils.IconAndTextLocalizedView
 import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
 import com.moblin.android.view.utils.TextButtonView
 import com.moblin.android.view.utils.TextEditNavigationView
-import java.util.UUID
 import com.moblin.android.various.model.endOfQuickButtonChatAlertsReachedWhenPaused
 import com.moblin.android.various.model.endOfQuickButtonChatReachedWhenPaused
 import com.moblin.android.various.model.pauseQuickButtonChat
@@ -528,8 +527,6 @@ fun PredefinedMessagesView(
     filter: SettingsChatPredefinedMessagesFilter,
     presentingPredefinedMessages: Boolean,
     onPresentingPredefinedMessagesChange: (Boolean) -> Unit,
-    messageToSend: UUID?,
-    onMessageToSendChange: (UUID?) -> Unit,
 ) {
     var blueTag by binding({ filter.blueTag }) { filter.blueTag = it }
     var greenTag by binding({ filter.greenTag }) { filter.greenTag = it }

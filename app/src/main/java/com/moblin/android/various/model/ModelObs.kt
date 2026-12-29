@@ -571,7 +571,7 @@ fun Model.updateObsAudioVolume() {
 }
 
 fun Model.isShowingStatusObs(): Boolean {
-    return database.show.obsStatus && isObsRemoteControlConfigured()
+    return database.display.show.obsStatus && isObsRemoteControlConfigured()
 }
 
 private fun Model.statusObsText(): String {

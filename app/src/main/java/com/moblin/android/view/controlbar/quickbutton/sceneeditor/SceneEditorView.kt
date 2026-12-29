@@ -1,5 +1,6 @@
 package com.moblin.android.view.controlbar.quickbutton.sceneeditor
 
+import com.moblin.android.various.settings.SettingsCamera
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -1673,6 +1674,7 @@ private fun settingsPanel(
 fun SceneEditorView(
     model: Model = LocalModel.current,
     database: Database,
+    camera: SettingsCamera,
     sceneSelector: SceneSelector,
     streamOverlay: StreamOverlay,
     sceneEditor: SceneEditor,
@@ -1688,7 +1690,7 @@ fun SceneEditorView(
     val sceneIndex by sceneSelector.sceneIndex.collectAsState()
 
     fun mirror(scene: SettingsScene?): Boolean {
-        if (database.mirrorFrontCamera != SettingsMirrorFrontCamera.screenOnly) {
+        if (camera.mirrorFrontCamera != SettingsMirrorFrontCamera.screenOnly) {
             return false
         }
         if (scene != null && !model.sceneEditorIsSceneLive(scene = scene)) {

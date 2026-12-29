@@ -2,18 +2,18 @@ package com.moblin.android.streamingplatforms.kick
 
 import android.annotation.SuppressLint
 import android.net.Uri
+import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,6 +21,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -35,8 +36,20 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 private const val kickDomain = "kick.com"
-private const val loginUrl = "https://kick.com/login"
+private const val loginUrl = "https://kick.com/?auth=sign-in"
 private const val sessionTokenCookieName = "session_token"
+
+private val cookieBannerScrollScript = """
+    if (location.hostname === 'kick.com' || location.hostname.endsWith('.kick.com')) {
+        for (const type of ['touchmove', 'wheel']) {
+            window.addEventListener(type, event => {
+                if (event.target.closest?.('#onetrust-consent-sdk')) {
+                    event.stopPropagation();
+                }
+            }, true);
+        }
+    }
+""".trimIndent()
 
 @Composable
 fun KickLoginView(
@@ -44,6 +57,8 @@ fun KickLoginView(
     onPresentingChange: (Boolean) -> Unit,
     onAccessToken: (String) -> Unit,
 ) {
+    val currentPresenting by rememberUpdatedState(presenting)
+    val currentOnAccessToken by rememberUpdatedState(onAccessToken)
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
             modifier = Modifier
@@ -55,19 +70,16 @@ fun KickLoginView(
                 Text(text = "Close")
             }
         }
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState()),
-        ) {
-            KickWebView(
-                onAccessToken = {
-                    onAccessToken(it)
-                    onPresentingChange(false)
-                },
-                modifier = Modifier.height(1200.dp),
-            )
-        }
+        KickWebView(
+            onAccessToken = onAccessToken@{
+                if (!currentPresenting) {
+                    return@onAccessToken
+                }
+                currentOnAccessToken(it)
+                onPresentingChange(false)
+            },
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
@@ -86,91 +98,64 @@ fun KickWebView(onAccessToken: (String) -> Unit, modifier: Modifier = Modifier) 
         modifier = modifier,
         factory = { context ->
             WebView(context).apply {
+                layoutParams = ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                )
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
                 settings.mediaPlaybackRequiresUserGesture = true
                 CookieManager.getInstance().removeAllCookies(null)
-                webViewClient = coordinator
+                if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                    WebViewCompat.addDocumentStartJavaScript(
+                        this,
+                        cookieBannerScrollScript,
+                        setOf("https://$kickDomain", "https://*.$kickDomain"),
+                    )
+                }
+                webViewClient = WebViewClient()
                 loadUrl(loginUrl)
-                coordinator.periodicallyCheckForAccessTokenCookie(this)
+                coordinator.startCookiePolling(this)
             }.also { webView = it }
-        },
-        update = { view ->
-            view.webViewClient = coordinator
         },
     )
 }
 
-class KickWebViewCoordinator(
-    private val onAccessToken: (String) -> Unit,
-) : WebViewClient() {
-    private var loginButtonClicked = false
+class KickWebViewCoordinator(onAccessToken: (String) -> Unit) {
+    private var onAccessToken: ((String) -> Unit)? = onAccessToken
     private val scope = CoroutineScope(Dispatchers.Main)
     private var timerJob: Job? = null
 
     fun stop() {
+        onAccessToken = null
         timerJob?.cancel()
         timerJob = null
     }
 
-    override fun onPageFinished(view: WebView, url: String?) {
-        if (!loginButtonClicked) {
-            detectAndClickLoginButton(view)
-        }
-    }
-
-    fun periodicallyCheckForAccessTokenCookie(webView: WebView) {
+    fun startCookiePolling(webView: WebView) {
         if (timerJob?.isActive == true) {
             return
         }
         timerJob = scope.launch {
             while (isActive) {
                 delay(1000)
-                val accessToken = findSessionTokenCookie()
-                if (accessToken != null) {
-                    onAccessToken(Uri.decode(accessToken))
-                    return@launch
-                }
+                handleCookies()
             }
         }
     }
 
-    private fun detectAndClickLoginButton(webView: WebView) {
-        val detectAndClickLoginButtonScript = """
-            (async function() {
-                try {
-                    for (var attempt = 0; attempt < 50; attempt++) {
-                        await new Promise(resolve => setTimeout(resolve, 200));
-                        if (document.querySelector('input[name="emailOrUsername"]')) {
-                            return true;
-                        }
-                        var loginButton = document.querySelector('[data-testid="login"]');
-                        if (loginButton) {
-                            loginButton.click();
-                        }
-                    }
-                    return false;
-                } catch (error) {
-                    return false;
-                }
-            })();
-        """.trimIndent()
-        webView.evaluateJavascript(detectAndClickLoginButtonScript) { result ->
-            if (result == "true") {
-                loginButtonClicked = true
-            }
+    private fun handleCookies() {
+        val onAccessToken = onAccessToken ?: return
+        val value = CookieManager.getInstance().getCookie("https://$kickDomain")
+            ?.split(";")
+            ?.map { it.trim() }
+            ?.firstOrNull { it.startsWith("$sessionTokenCookieName=") }
+            ?.substringAfter('=')
+        if (value.isNullOrEmpty()) {
+            return
         }
-    }
-
-    private fun findSessionTokenCookie(): String? {
-        val cookies = CookieManager.getInstance().getCookie(loginUrl) ?: return null
-        for (cookie in cookies.split(";")) {
-            val trimmedCookie = cookie.trim()
-            if (trimmedCookie.startsWith("$sessionTokenCookieName=")) {
-                return trimmedCookie.substringAfter('=')
-            }
-        }
-        return null
+        stop()
+        onAccessToken(Uri.decode(value))
     }
 }
 

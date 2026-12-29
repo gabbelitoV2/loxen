@@ -1,16 +1,16 @@
 package com.moblin.android.view.settings.display.localoverlays
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.runtime.Composable
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.Label
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.Toggle
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsShow
 import com.moblin.android.various.utils.isMac
 
 @Composable
-fun LocalOverlaysStatusSettingsView(database: Database, show: SettingsShow) {
+fun LocalOverlaysStatusSettingsView(display: SettingsDisplay, show: SettingsShow) {
     Form(title = "Status") {
         Section(header = "Top left") {
             Toggle(isOn = show.stream, onChange = { show.stream = it }) {
@@ -42,7 +42,7 @@ fun LocalOverlaysStatusSettingsView(database: Database, show: SettingsShow) {
             Toggle(isOn = show.audioLevel, onChange = { show.audioLevel = it }) {
                 Label("Audio level", systemImage = "waveform")
             }
-            Toggle(isOn = database.bigAudioLevelMeter, onChange = { database.bigAudioLevelMeter = it }) {
+            Toggle(isOn = display.bigAudioLevelMeter, onChange = { display.bigAudioLevelMeter = it }) {
                 Label("Big audio level meter", systemImage = "waveform")
             }
             Toggle(isOn = show.systemMonitor, onChange = { show.systemMonitor = it }) {

@@ -1,5 +1,6 @@
 package com.moblin.android.view.stream.overlay.right
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -72,7 +73,6 @@ import com.moblin.android.various.model.stopObservingExposure
 import com.moblin.android.various.model.stopObservingFocus
 import com.moblin.android.various.model.stopObservingIso
 import com.moblin.android.various.model.stopObservingWhiteBalance
-import com.moblin.android.various.settings.Database
 import com.moblin.android.platform.avfoundation.AVCaptureDevice
 import com.moblin.android.various.utils.factorToIso
 import com.moblin.android.various.utils.formatExposure
@@ -441,7 +441,7 @@ fun FocusView(model: Model = LocalModel.current, camera: CameraState) {
 @Composable
 private fun ButtonsView(
     model: Model = LocalModel.current,
-    database: Database,
+    display: SettingsDisplay,
     camera: CameraState,
     show: CameraShow,
     modifier: Modifier = Modifier,
@@ -481,7 +481,7 @@ private fun ButtonsView(
     }
 
     fun height(): Dp {
-        return if (database.bigButtons) {
+        return if (display.zoomAndSceneBigButtons) {
             segmentHeightBig.dp
         } else {
             segmentHeight.dp
@@ -576,7 +576,7 @@ fun StreamOverlayRightCameraSettingsControlView(
         }
         ButtonsView(
             model = model,
-            database = model.database,
+            display = model.database.display,
             camera = camera,
             show = show,
             modifier = Modifier.padding(bottom = 5.dp),

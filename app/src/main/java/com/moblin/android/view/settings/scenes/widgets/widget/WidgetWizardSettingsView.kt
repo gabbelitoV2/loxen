@@ -230,7 +230,6 @@ fun WidgetWizardSettingsView(
                             )
                             SettingsWidgetType.image -> WidgetWizardImageSettingsView(
                                 model = model,
-                                database = database,
                                 widget = createWidgetWizard.widget,
                                 createWidgetWizard = createWidgetWizard,
                                 presentingCreateWizard = presentingCreateWizard,
@@ -246,7 +245,6 @@ fun WidgetWizardSettingsView(
                             )
                             SettingsWidgetType.vTuber -> WidgetWizardVTuberSettingsView(
                                 model = model,
-                                database = database,
                                 vTuber = createWidgetWizard.widget.vTuber,
                                 videoSources = model.videoSources,
                                 createWidgetWizard = createWidgetWizard,
@@ -255,7 +253,6 @@ fun WidgetWizardSettingsView(
                             )
                             SettingsWidgetType.pngTuber -> WidgetWizardPngTuberSettingsView(
                                 model = model,
-                                database = database,
                                 pngTuber = createWidgetWizard.widget.pngTuber,
                                 videoSources = model.videoSources,
                                 createWidgetWizard = createWidgetWizard,
@@ -264,7 +261,6 @@ fun WidgetWizardSettingsView(
                             )
                             SettingsWidgetType.wheelOfLuck -> WidgetWizardWheelOfLuckSettingsView(
                                 model = model,
-                                database = database,
                                 wheelOfLuck = createWidgetWizard.widget.wheelOfLuck,
                                 createWidgetWizard = createWidgetWizard,
                                 presentingCreateWizard = presentingCreateWizard,
@@ -272,7 +268,6 @@ fun WidgetWizardSettingsView(
                             )
                             SettingsWidgetType.bingoCard -> WidgetWizardBingoCardSettingsView(
                                 model = model,
-                                database = database,
                                 bingoCard = createWidgetWizard.widget.bingoCard,
                                 createWidgetWizard = createWidgetWizard,
                                 presentingCreateWizard = presentingCreateWizard,
@@ -280,7 +275,6 @@ fun WidgetWizardSettingsView(
                             )
                             SettingsWidgetType.scoreboard -> WidgetWizardScoreboardSettingsView(
                                 model = model,
-                                database = database,
                                 scoreboard = createWidgetWizard.widget.scoreboard,
                                 createWidgetWizard = createWidgetWizard,
                                 presentingCreateWizard = presentingCreateWizard,

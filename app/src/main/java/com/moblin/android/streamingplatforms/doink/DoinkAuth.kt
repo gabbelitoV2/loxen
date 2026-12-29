@@ -12,7 +12,6 @@ import kotlinx.serialization.Serializable
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.util.Base64
 import java.util.UUID
 
 private const val authorizeUrl = "https://doink.tv/oauth/authorize"
@@ -25,12 +24,6 @@ private const val doinkAuthServer = "doink.tv"
 
 @Serializable
 private data class DoinkAuthToken(val access_token: String)
-
-private fun base64Url(data: ByteArray): String =
-    Base64.getEncoder().encodeToString(data)
-        .replace("+", "-")
-        .replace("/", "_")
-        .replace("=", "")
 
 private fun percentEncodedQuery(items: List<Pair<String, String>>): String =
     items.joinToString("&") { (name, value) ->

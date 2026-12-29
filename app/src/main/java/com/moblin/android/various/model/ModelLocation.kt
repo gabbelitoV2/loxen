@@ -148,7 +148,7 @@ fun Model.updateAverageSpeed(now: Long) {
 }
 
 fun Model.isShowingStatusLocation(): Boolean {
-    return database.show.location && isLocationEnabled()
+    return database.display.show.location && isLocationEnabled()
 }
 
 private fun Model.resetDistance() {

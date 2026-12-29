@@ -1,5 +1,6 @@
 package com.moblin.android.view.webbrowser
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -237,8 +238,8 @@ private fun mapSide(maximum: Dp): Dp {
 }
 
 @Composable
-private fun offset(database: Database): Dp {
-    return if (database.bigButtons) {
+private fun offset(display: SettingsDisplay): Dp {
+    return if (display.zoomAndSceneBigButtons) {
         (-(2 * segmentHeightBig + 10)).dp
     } else {
         (-(2 * segmentHeight + 10)).dp
@@ -248,13 +249,13 @@ private fun offset(database: Database): Dp {
 @Composable
 private fun WebBrowserSmallView(
     model: Model = LocalModel.current,
-    database: Database,
+    display: SettingsDisplay,
     webBrowserState: WebBrowserState,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val sideWidth = mapSide(maxWidth)
         val sideHeight = mapSide(maxHeight)
-        Box(modifier = Modifier.offset(y = offset(database))) {
+        Box(modifier = Modifier.offset(y = offset(display))) {
             Column(modifier = Modifier.fillMaxSize()) {
                 Spacer(modifier = Modifier.weight(1f))
                 Row(modifier = Modifier.fillMaxWidth()) {
@@ -388,7 +389,7 @@ fun WebBrowserView(
     if (isSmall) {
         WebBrowserSmallView(
             model = model,
-            database = database,
+            display = database.display,
             webBrowserState = webBrowserState,
         )
     } else {

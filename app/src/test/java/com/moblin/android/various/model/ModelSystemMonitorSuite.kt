@@ -94,7 +94,7 @@ class ModelSystemMonitorSuite {
 
     @Test
     fun systemMonitorShowsAppAndDeviceCpuInStatusTextAndRemoteControlLikeIos() {
-        model.database.show.systemMonitor = true
+        model.database.display.show.systemMonitor = true
         assertTrue(model.isShowingStatusCpu())
         measureTwoSeconds()
         assertEquals(75, model.systemMonitor.appCpu.value)
@@ -108,7 +108,7 @@ class ModelSystemMonitorSuite {
 
     @Test
     fun deviceCpuIsTheAppCpuWhenProcStatIsClosed() {
-        model.database.show.systemMonitor = true
+        model.database.display.show.systemMonitor = true
         writeProcess(userMilliseconds = 3_000, systemMilliseconds = 1_000)
         handle1sTimer()
         ShadowSystemClock.advanceBy(Duration.ofSeconds(1))
@@ -121,7 +121,7 @@ class ModelSystemMonitorSuite {
 
     @Test
     fun hiddenSystemMonitorIsNeitherMeasuredNorShown() {
-        model.database.show.systemMonitor = false
+        model.database.display.show.systemMonitor = false
         assertFalse(model.isShowingStatusCpu())
         measureTwoSeconds()
         assertEquals(0, model.systemMonitor.appCpu.value)

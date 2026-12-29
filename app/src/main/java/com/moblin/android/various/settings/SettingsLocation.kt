@@ -280,6 +280,16 @@ class SettingsLocation {
 
     val distanceFilterFlow: StateFlow<SettingsLocationDistanceFilter> = _distanceFilter.asStateFlow()
 
+    fun copy(privacyRegions: Boolean): SettingsLocation? {
+        val copy = runCatching {
+            codableJson.decodeFromString(serializer(), codableJson.encodeToString(serializer(), this))
+        }.getOrNull() ?: return null
+        if (!privacyRegions) {
+            copy.privacyRegions = emptyList()
+        }
+        return copy
+    }
+
     fun encode(): JsonObject = encodeContainer {
         encode("enabled", enabled)
         encode("privacyRegions", privacyRegions, ListSerializer(SettingsPrivacyRegion.serializer()))

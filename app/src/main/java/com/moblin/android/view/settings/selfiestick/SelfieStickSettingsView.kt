@@ -1,5 +1,6 @@
 package com.moblin.android.view.settings.selfiestick
 
+import com.moblin.android.various.settings.SettingsCamera
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -10,15 +11,14 @@ import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsControllerFunction
 import com.moblin.android.various.settings.SettingsSelfieStick
 import com.moblin.android.view.settings.gamecontrollers.ControllerButtonView
 import com.moblin.android.view.utils.TradingCardView
 
 @Composable
-fun SelfieStickDoesNotWorkView(database: Database, selfieStick: SettingsSelfieStick) {
-    val cameraControlsEnabled = database.cameraControlsEnabled
+fun SelfieStickDoesNotWorkView(camera: SettingsCamera, selfieStick: SettingsSelfieStick) {
+    val cameraControlsEnabled = camera.controlsEnabled
     val enabled by selfieStick.enabled.collectAsState()
     if (cameraControlsEnabled && enabled) {
         Text("⚠️ Selfie stick button does not work with Camera controls enabled.")
@@ -58,7 +58,7 @@ fun SelfieStickSettingsView(model: Model = LocalModel.current, selfieStick: Sett
                 functionData = functionData,
                 onFunctionDataChange = { selfieStick.functionData.value = it },
             )
-            SelfieStickDoesNotWorkView(database = model.database, selfieStick = selfieStick)
+            SelfieStickDoesNotWorkView(camera = model.database.camera, selfieStick = selfieStick)
         }
     }
 }

@@ -40,7 +40,7 @@ class SettingsDebug {
 
     val cameraSwitchRemoveBlackish = MutableStateFlow(0.3f)
 
-    val bluetoothOutputOnly = MutableStateFlow(true)
+    var bluetoothOutputOnlyToBeRemoved: Boolean = true
 
     var maximumLogLines: Int = 500
 
@@ -100,7 +100,6 @@ class SettingsDebug {
         encode("debugLoggingMigrated", debugLoggingMigrated)
         encode("srtOverlay", debugOverlay)
         encode("cameraSwitchRemoveBlackish", cameraSwitchRemoveBlackish)
-        encode("bluetoothOutputOnly", bluetoothOutputOnly)
         encode("maximumLogLines", maximumLogLines)
         encode("nativeLowLightBoost", nativeLowLightBoost)
         encode("blurSceneSwitch", blurSceneSwitch)
@@ -146,7 +145,7 @@ class SettingsDebug {
             }
             debug.debugOverlay.value = container.decode("srtOverlay", false)
             debug.cameraSwitchRemoveBlackish.value = container.decode("cameraSwitchRemoveBlackish", 0.3f)
-            debug.bluetoothOutputOnly.value = container.decode("bluetoothOutputOnly", true)
+            debug.bluetoothOutputOnlyToBeRemoved = container.decode("bluetoothOutputOnly", true)
             debug.maximumLogLines = container.decode("maximumLogLines", 500)
             debug.nativeLowLightBoost.value = container.decode("nativeLowLightBoost", false)
             debug.blurSceneSwitch = container.decode("blurSceneSwitch", true)

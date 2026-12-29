@@ -436,7 +436,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         displayImage,
         searchKeywords("Screen", "User interface", "Layout") + listOf("ui"),
     ) {
-        DisplaySettingsView(database = database)
+        DisplaySettingsView(display = database.display)
     }
     builder.add(
         localized("Quick buttons"),
@@ -452,7 +452,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         displayImage,
         searchKeywords("Go live", "Button", "Color"),
     ) {
-        StreamButtonsSettingsView(database = database)
+        StreamButtonsSettingsView(display = database.display)
     }
     builder.add(
         localized("Status"),
@@ -460,7 +460,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         displayImage,
         searchKeywords("Local overlays", "Overlay", "Info", "Big audio level meter"),
     ) {
-        LocalOverlaysStatusSettingsView(database = database, show = database.show)
+        LocalOverlaysStatusSettingsView(display = database.display, show = database.display.show)
     }
     builder.add(
         localized("Zoom and scene controls"),
@@ -476,7 +476,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
             "One row",
         ),
     ) {
-        LocalOverlaysZoomAndSceneControlsSettingsView(database = database, show = database.show)
+        LocalOverlaysZoomAndSceneControlsSettingsView(display = database.display, show = database.display.show)
     }
     builder.add(
         localized("Vibrate"),
@@ -484,7 +484,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         displayImage,
         searchKeywords("Haptics"),
     ) {
-        DisplaySettingsView(database = database)
+        DisplaySettingsView(display = database.display)
     }
     if (!isMac()) {
         builder.add(
@@ -493,7 +493,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
             displayImage,
             searchKeywords("Rotation", "Orientation", "Portrait", "Landscape"),
         ) {
-            DisplaySettingsView(database = database)
+            DisplaySettingsView(display = database.display)
         }
     }
     builder.add(
@@ -502,7 +502,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         displayImage,
         searchKeywords("Cellular", "Ethernet", "Bonding") + listOf("wifi"),
     ) {
-        LocalOverlaysNetworkInterfaceNamesSettingsView(model = model, database = database)
+        LocalOverlaysNetworkInterfaceNamesSettingsView(model = model, display = database.display)
     }
     builder.add(
         localized("Low bitrate warning"),
@@ -510,7 +510,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         displayImage,
         searchKeywords("Recording confirmations"),
     ) {
-        DisplaySettingsView(database = database)
+        DisplaySettingsView(display = database.display)
     }
     val cameraImage = "camera"
     builder.add(
@@ -519,7 +519,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         cameraImage,
         searchKeywords("Video", "Lens", "Color space"),
     ) {
-        CameraSettingsView(database = database, stream = stream, color = database.color)
+        CameraSettingsView(database = database, stream = stream, color = database.camera.color)
     }
     builder.add(
         localized("Video stabilization"),
@@ -527,7 +527,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         cameraImage,
         searchKeywords("Mirror"),
     ) {
-        CameraSettingsView(database = database, stream = stream, color = database.color)
+        CameraSettingsView(database = database, stream = stream, color = database.camera.color)
     }
     builder.add(
         localized("Zoom"),
@@ -535,7 +535,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         cameraImage,
         searchKeywords("Zoom", "Presets", "Lens"),
     ) {
-        ZoomSettingsView(zoom = database.zoom)
+        ZoomSettingsView(zoom = database.camera.zoom)
     }
     builder.add(
         localized("Tap screen to focus"),
@@ -550,7 +550,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
             "Buttons",
         ),
     ) {
-        CameraSettingsView(database = database, stream = stream, color = database.color)
+        CameraSettingsView(database = database, stream = stream, color = database.camera.color)
     }
     builder.add(
         localized("LUTs"),
@@ -558,7 +558,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
         cameraImage,
         searchKeywords("Color", "Grading", "Filter") + listOf("lut", "cube"),
     ) {
-        CameraSettingsLutsView(color = database.color)
+        CameraSettingsLutsView(color = database.camera.color)
     }
     if (model.supportsAppleLog || model.supportsAppleLog2) {
         builder.add(
@@ -567,7 +567,7 @@ fun settingsSearchItems(model: Model, database: Database): List<SettingsSearchIt
             cameraImage,
             searchKeywords("Color space") + listOf("apple log", "hdr"),
         ) {
-            CameraSettingsAppleLogLutView(model = model, color = database.color)
+            CameraSettingsAppleLogLutView(model = model, color = database.camera.color)
         }
     }
     val audioImage = "waveform"

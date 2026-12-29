@@ -79,7 +79,7 @@ private fun EffectView(
                             )
                             SettingsVideoEffectType.lut -> LutEffectView(
                                 model = model,
-                                color = model.database.color,
+                                color = model.database.camera.color,
                                 widget = widget,
                                 effect = effect,
                                 lut = effect.lut,

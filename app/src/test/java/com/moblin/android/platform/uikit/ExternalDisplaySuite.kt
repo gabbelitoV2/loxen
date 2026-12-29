@@ -69,7 +69,7 @@ class ExternalDisplaySuite {
     }
 
     private fun setContent(content: SettingsExternalDisplayContent) {
-        model.database.externalDisplayContent = content
+        model.database.display.externalDisplayContent = content
         val update = Model::class.java.getDeclaredMethod("updateExternalMonitorWindow")
         update.isAccessible = true
         update.invoke(model)

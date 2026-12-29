@@ -159,7 +159,7 @@ class RootCodableSuite {
     fun debugKeysAndMigrations() {
         val keys = listOf(
             "logLevel", "logFilter", "debugLogging", "debugLoggingMigrated", "srtOverlay",
-            "cameraSwitchRemoveBlackish", "bluetoothOutputOnly", "maximumLogLines",
+            "cameraSwitchRemoveBlackish", "maximumLogLines",
             "nativeLowLightBoost", "blurSceneSwitch", "twitchRewards", "tesla", "dnsLookupStrategy", "dataRateLimitFactor",
             "bitrateDropFix", "relaxedBitrate", "externalDisplayChat", "videoSourceWidgetTrackFace", "replay",
             "recordSegmentLength", "builtinAudioAndVideoDelay", "builtinAudioAndVideoDelay70msMigrated",
@@ -236,7 +236,7 @@ class RootCodableSuite {
         assertTrue(debug.debugLoggingMigrated)
         assertTrue(debug.debugOverlay.value)
         assertEquals(0.5f, debug.cameraSwitchRemoveBlackish.value)
-        assertFalse(debug.bluetoothOutputOnly.value)
+        assertFalse(debug.bluetoothOutputOnlyToBeRemoved)
         assertEquals(1000, debug.maximumLogLines)
         assertTrue(debug.nativeLowLightBoost.value)
         assertEquals("VIN", debug.tesla.vin)
@@ -365,14 +365,27 @@ class RootCodableSuite {
     fun audio() {
         assertEquals(
             "{\"audioOutputToInputChannelsMap\":{\"channel1\":0,\"channel2\":1},\"gainDb\":0.0,\"preferStereoMic\":false," +
+                "\"bluetoothOutputOnly\":true,\"bluetoothOutputOnlyMigrated\":true," +
                 "\"mixerSampleRate\":48000,\"mixerChannels\":\"Mono\"}",
             encodeToString(SettingsAudio.serializer(), SettingsAudio()),
         )
-        assertDefaults(
+        assertKeys(
             SettingsAudio.serializer(),
             SettingsAudio(),
-            listOf("audioOutputToInputChannelsMap", "gainDb", "preferStereoMic", "mixerSampleRate", "mixerChannels"),
+            listOf(
+                "audioOutputToInputChannelsMap",
+                "gainDb",
+                "preferStereoMic",
+                "bluetoothOutputOnly",
+                "bluetoothOutputOnlyMigrated",
+                "mixerSampleRate",
+                "mixerChannels",
+            ),
         )
+        assertRoundTrip(SettingsAudio.serializer(), SettingsAudio())
+        val notMigrated = SettingsAudio()
+        notMigrated.bluetoothOutputOnlyMigrated = false
+        assertEmptyDecodesTo(SettingsAudio.serializer(), notMigrated)
         val audio = decodeFromString(
             SettingsAudio.serializer(),
             """{"audioOutputToInputChannelsMap":{"channel1":2,"channel2":3},"gainDb":-6.5,"preferStereoMic":true}""",
@@ -1043,18 +1056,18 @@ class RootCodableSuite {
     @Test
     fun publishedPropertiesAreObservable() {
         val database = Database()
-        assertPublished({ database.show.chat }) { database.show.chat = false }
-        assertPublished({ database.tapToFocus }) { database.tapToFocus = true }
+        assertPublished({ database.display.show.chat }) { database.display.show.chat = false }
+        assertPublished({ database.camera.tapToFocus }) { database.camera.tapToFocus = true }
         assertPublished({ database.appMode }) { database.appMode = SettingsAppMode.chatPhone }
         assertPublished({ database.savedWifiNetworks }) {
             database.savedWifiNetworks = database.savedWifiNetworks + SettingsWiFi(ssid = "Home")
         }
-        assertPublished({ database.zoom.speed }) { database.zoom.speed = 2.0f }
-        assertPublished({ database.zoom.switchToBack.enabled }) { database.zoom.switchToBack.enabled = true }
-        assertPublished({ database.color.diskLutsCube }) {
-            database.color.diskLutsCube = listOf(SettingsColorLut(type = SettingsColorLutType.diskCube))
+        assertPublished({ database.camera.zoom.speed }) { database.camera.zoom.speed = 2.0f }
+        assertPublished({ database.camera.zoom.switchToBack.enabled }) { database.camera.zoom.switchToBack.enabled = true }
+        assertPublished({ database.camera.color.diskLutsCube }) {
+            database.camera.color.diskLutsCube = listOf(SettingsColorLut(type = SettingsColorLutType.diskCube))
         }
-        assertPublished({ database.color.diskLutsCube[0].name }) { database.color.diskLutsCube[0].name = "LUT" }
+        assertPublished({ database.camera.color.diskLutsCube[0].name }) { database.camera.color.diskLutsCube[0].name = "LUT" }
         assertPublished({ database.face.privacyMode }) { database.face.privacyMode = SettingsFacePrivacyMode.icon }
         assertPublished({ database.beauty.settings }) { database.beauty.settings = SettingsBeautySettings.shape }
         assertPublished({ database.replay.speed }) { database.replay.speed = SettingsReplaySpeed.oneHalf }
@@ -1076,11 +1089,11 @@ class RootCodableSuite {
         assertPublished({ database.blackSharkCoolerDevices.devices }) {
             database.blackSharkCoolerDevices.devices = listOf(cooler)
         }
-        assertPublished({ database.zoom.back.size }) {
-            database.zoom.back.add(SettingsZoomPreset(name = "3x", x = 3.0f))
+        assertPublished({ database.camera.zoom.back.size }) {
+            database.camera.zoom.back.add(SettingsZoomPreset(name = "3x", x = 3.0f))
         }
-        assertEquals("3x", database.zoom.back.last().name)
-        assertPublished({ database.zoom.back[0].x }) { database.zoom.back[0].x = 4.0f }
+        assertEquals("3x", database.camera.zoom.back.last().name)
+        assertPublished({ database.camera.zoom.back[0].x }) { database.camera.zoom.back[0].x = 4.0f }
         assertPublished({ database.bitratePresets.toList() }) {
             database.bitratePresets.add(SettingsBitratePreset(bitrate = 1_000_000))
         }
@@ -1095,14 +1108,14 @@ class RootCodableSuite {
         assertPublished({ database.workoutDevices.devices.size }) { database.workoutDevices.devices.removeAt(0) }
         assertTrue(database.workoutDevices.devices.isEmpty())
         val source = mutableListOf(SettingsZoomPreset(name = "1x"))
-        database.zoom.front = source
+        database.camera.zoom.front = source
         source.clear()
-        assertEquals(1, database.zoom.front.size)
+        assertEquals(1, database.camera.zoom.front.size)
         val decoded = decodeFromString(Database.serializer(), encodeToString(Database.serializer(), database))
-        assertEquals(database.zoom.back.map { it.name }, decoded.zoom.back.map { it.name })
+        assertEquals(database.camera.zoom.back.map { it.name }, decoded.camera.zoom.back.map { it.name })
         assertEquals(database.bitratePresets.map { it.bitrate }, decoded.bitratePresets.map { it.bitrate })
-        assertTrue(decoded.tapToFocus)
+        assertTrue(decoded.camera.tapToFocus)
         assertEquals(SettingsAppMode.chatPhone, decoded.appMode)
-        assertPublished({ decoded.zoom.back.size }) { decoded.zoom.back.removeAt(0) }
+        assertPublished({ decoded.camera.zoom.back.size }) { decoded.camera.zoom.back.removeAt(0) }
     }
 }

@@ -387,13 +387,13 @@ private fun swapButtons(
     secondButton: SettingsQuickButton?,
 ) {
     val database = model.database
-    val firstIndex = database.quickButtons.indexOfFirst { it.id == firstButton?.id }
-    val secondIndex = database.quickButtons.indexOfFirst { it.id == secondButton?.id }
+    val firstIndex = database.display.buttons.indexOfFirst { it.id == firstButton?.id }
+    val secondIndex = database.display.buttons.indexOfFirst { it.id == secondButton?.id }
     if (firstIndex == -1 || secondIndex == -1) {
         return
     }
-    val temporary = database.quickButtons[firstIndex]
-    database.quickButtons[firstIndex] = database.quickButtons[secondIndex]
-    database.quickButtons[secondIndex] = temporary
+    val temporary = database.display.buttons[firstIndex]
+    database.display.buttons[firstIndex] = database.display.buttons[secondIndex]
+    database.display.buttons[secondIndex] = temporary
     model.updateQuickButtonPairs()
 }

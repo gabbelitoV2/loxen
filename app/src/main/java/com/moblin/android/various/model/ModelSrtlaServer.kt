@@ -48,21 +48,8 @@ fun Model.getSrtlaStream(id: UUID): SettingsSrtlaServerStream? {
     return database.srtlaServer.streams.firstOrNull { it.id == id }
 }
 
-fun Model.getSrtlaStream(
-    streamId: String? = null,
-    idString: String? = null,
-): SettingsSrtlaServerStream? {
-    if (streamId != null) {
-        database.srtlaServer.streams.firstOrNull { it.streamId == streamId }?.let {
-            return it
-        }
-    }
-    if (idString != null) {
-        database.srtlaServer.streams.firstOrNull { it.id.toString() == idString }?.let {
-            return it
-        }
-    }
-    return null
+fun Model.getSrtlaStream(idString: String): SettingsSrtlaServerStream? {
+    return database.srtlaServer.streams.firstOrNull { it.id.toString() == idString }
 }
 
 fun Model.isSrtlaStreamConnected(streamId: String): Boolean {

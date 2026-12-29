@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.location.Location
 import android.media.MediaMetadataRetriever
-import android.os.PowerManager
 import com.moblin.android.platform.log.Log
 import com.moblin.android.localized
 import com.moblin.android.common.various.RgbColor
@@ -22,7 +21,6 @@ import com.moblin.android.remotecontrol.RemoteControlGolfScoreboard
 import com.moblin.android.remotecontrol.RemoteControlJsonValue
 import com.moblin.android.remotecontrol.RemoteControlMacro
 import com.moblin.android.remotecontrol.RemoteControlMusicCommand
-import com.moblin.android.remotecontrol.RemoteControlMusicFoundSong
 import com.moblin.android.remotecontrol.RemoteControlMusicSong
 import com.moblin.android.remotecontrol.RemoteControlMusicStatus
 import com.moblin.android.remotecontrol.RemoteControlReaction
@@ -69,6 +67,10 @@ import com.moblin.android.remotecontrol.remoteControlStartStatsFilterAllEnabled
 import com.moblin.android.various.ChatHighlight
 import com.moblin.android.various.Variables
 import com.moblin.android.various.makeChatPostTextSegments
+import com.moblin.android.various.settings.SettingsLocation
+import com.moblin.android.various.settings.SettingsDisplay
+import com.moblin.android.various.settings.SettingsCamera
+import com.moblin.android.various.settings.SettingsAudio
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsChat
 import com.moblin.android.various.settings.SettingsGimbalMotion
@@ -87,8 +89,6 @@ import com.moblin.android.view.settings.streams.stream.srt.clampConnectionPriori
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -160,7 +160,7 @@ enum class RemoteControlAssistantPreviewUser {
 }
 
 fun Model.isShowingStatusRemoteControl(): Boolean {
-    return database.show.remoteControl && isAnyRemoteControlConfigured()
+    return database.display.show.remoteControl && isAnyRemoteControlConfigured()
 }
 
 private fun Model.isAnyRemoteControlConfigured(): Boolean {
@@ -470,14 +470,6 @@ fun Model.remoteControlAssistantStopStatus() {
     remoteControlAssistant?.stopStatus()
 }
 
-private fun Model.remoteControlAssistantStartStats(filter: RemoteControlStartStatsFilter? = null) {
-    remoteControlAssistant?.startStats(filter = filter)
-}
-
-private fun Model.remoteControlAssistantStopStats() {
-    remoteControlAssistant?.stopStats()
-}
-
 fun Model.reloadRemoteControlRelay() {
     remoteControlRelay?.stop()
     remoteControlRelay = null
@@ -623,7 +615,7 @@ private fun Model.createRemoteControlStatusTopRight(): RemoteControlStatusTopRig
     if (statusTopRight.djiDevicesStatus.value.isNotEmpty()) {
         topRight.djiDevices = RemoteControlStatusItem(message = statusTopRight.djiDevicesStatus.value)
     }
-    if (database.show.systemMonitor) {
+    if (database.display.show.systemMonitor) {
         topRight.systemMonitor = RemoteControlStatusItem(message = systemMonitor.format())
     }
     return topRight
@@ -823,8 +815,8 @@ fun Model.remoteControlGetSettings(): RemoteControlSettings {
         moblinCloud = tips,
         tips = tips,
         zoomPresets = RemoteControlSettingsZoomPresets(
-            front = makeRemoteControlZoomPresets(presets = database.zoom.front),
-            back = makeRemoteControlZoomPresets(presets = database.zoom.back)
+            front = makeRemoteControlZoomPresets(presets = database.camera.zoom.front),
+            back = makeRemoteControlZoomPresets(presets = database.camera.zoom.back)
         )
     )
 }
@@ -1010,7 +1002,7 @@ fun Model.remoteControlStreamerSetDebugLogging(on: Boolean) {
 
 fun Model.remoteControlSetZoom(x: Float) {
     remoteControlSentState.zoom = null
-    setZoomX(x = x, rate = database.zoom.speed)
+    setZoomX(x = x, rate = database.camera.zoom.speed)
 }
 
 fun Model.remoteControlStreamerSetZoom(x: Float) {
@@ -1511,6 +1503,58 @@ fun Model.remoteControlStreamerSetMacrosOrder(ids: List<UUID>): Boolean {
 
 fun Model.remoteControlStreamerPatchMacro(id: UUID, patch: RemoteControlJsonValue): Boolean {
     return remoteControlPatchMacro(id = id, patch = patch)
+}
+
+fun Model.remoteControlStreamerGetAudio(): SettingsAudio? {
+    return remoteControlGetAudio()
+}
+
+fun Model.remoteControlStreamerUpdateAudio(audio: SettingsAudio): Boolean {
+    return remoteControlUpdateAudio(audio = audio)
+}
+
+fun Model.remoteControlStreamerPatchAudio(patch: RemoteControlJsonValue): Boolean {
+    return remoteControlPatchAudio(patch = patch)
+}
+
+fun Model.remoteControlStreamerGetDisplay(): SettingsDisplay? {
+    return remoteControlGetDisplay()
+}
+
+fun Model.remoteControlStreamerUpdateDisplay(display: SettingsDisplay): Boolean {
+    return remoteControlUpdateDisplay(display = display)
+}
+
+fun Model.remoteControlStreamerPatchDisplay(patch: RemoteControlJsonValue): Boolean {
+    return remoteControlPatchDisplay(patch = patch)
+}
+
+fun Model.remoteControlStreamerGetCamera(): SettingsCamera? {
+    return remoteControlGetCamera()
+}
+
+fun Model.remoteControlStreamerUpdateCamera(camera: SettingsCamera): Boolean {
+    return remoteControlUpdateCamera(camera = camera)
+}
+
+fun Model.remoteControlStreamerPatchCamera(patch: RemoteControlJsonValue): Boolean {
+    return remoteControlPatchCamera(patch = patch)
+}
+
+fun Model.remoteControlStreamerGetLocation(secrets: Boolean): SettingsLocation? {
+    return remoteControlGetLocation(secrets = secrets)
+}
+
+fun Model.remoteControlStreamerUpdateLocation(location: SettingsLocation, secrets: Boolean): Boolean {
+    return remoteControlUpdateLocation(location = location, secrets = secrets)
+}
+
+fun Model.remoteControlStreamerPatchLocation(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+    return remoteControlPatchLocation(patch = patch, secrets = secrets)
+}
+
+fun Model.remoteControlStreamerResetLocationData(split: Boolean) {
+    remoteControlResetLocationData(split = split)
 }
 
 fun Model.remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {
@@ -2211,6 +2255,58 @@ private class RemoteControlStreamerDelegateAdapter(
 
     override fun remoteControlStreamerPatchMacro(id: UUID, patch: RemoteControlJsonValue): Boolean {
         return model.remoteControlStreamerPatchMacro(id = id, patch = patch)
+    }
+
+    override fun remoteControlStreamerGetAudio(): SettingsAudio? {
+        return model.remoteControlStreamerGetAudio()
+    }
+
+    override fun remoteControlStreamerUpdateAudio(audio: SettingsAudio): Boolean {
+        return model.remoteControlStreamerUpdateAudio(audio = audio)
+    }
+
+    override fun remoteControlStreamerPatchAudio(patch: RemoteControlJsonValue): Boolean {
+        return model.remoteControlStreamerPatchAudio(patch = patch)
+    }
+
+    override fun remoteControlStreamerGetDisplay(): SettingsDisplay? {
+        return model.remoteControlStreamerGetDisplay()
+    }
+
+    override fun remoteControlStreamerUpdateDisplay(display: SettingsDisplay): Boolean {
+        return model.remoteControlStreamerUpdateDisplay(display = display)
+    }
+
+    override fun remoteControlStreamerPatchDisplay(patch: RemoteControlJsonValue): Boolean {
+        return model.remoteControlStreamerPatchDisplay(patch = patch)
+    }
+
+    override fun remoteControlStreamerGetCamera(): SettingsCamera? {
+        return model.remoteControlStreamerGetCamera()
+    }
+
+    override fun remoteControlStreamerUpdateCamera(camera: SettingsCamera): Boolean {
+        return model.remoteControlStreamerUpdateCamera(camera = camera)
+    }
+
+    override fun remoteControlStreamerPatchCamera(patch: RemoteControlJsonValue): Boolean {
+        return model.remoteControlStreamerPatchCamera(patch = patch)
+    }
+
+    override fun remoteControlStreamerGetLocation(secrets: Boolean): SettingsLocation? {
+        return model.remoteControlStreamerGetLocation(secrets = secrets)
+    }
+
+    override fun remoteControlStreamerUpdateLocation(location: SettingsLocation, secrets: Boolean): Boolean {
+        return model.remoteControlStreamerUpdateLocation(location = location, secrets = secrets)
+    }
+
+    override fun remoteControlStreamerPatchLocation(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model.remoteControlStreamerPatchLocation(patch = patch, secrets = secrets)
+    }
+
+    override fun remoteControlStreamerResetLocationData(split: Boolean) {
+        model.remoteControlStreamerResetLocationData(split = split)
     }
 
     override fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {

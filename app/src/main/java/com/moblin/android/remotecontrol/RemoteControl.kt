@@ -13,6 +13,10 @@ import com.moblin.android.various.ChatPostSegment
 import com.moblin.android.various.Variables
 import com.moblin.android.various.managers.GForce
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
+import com.moblin.android.various.settings.SettingsAudio
+import com.moblin.android.various.settings.SettingsCamera
+import com.moblin.android.various.settings.SettingsDisplay
+import com.moblin.android.various.settings.SettingsLocation
 import com.moblin.android.various.settings.SettingsAlignment
 import com.moblin.android.various.settings.SettingsChat
 import com.moblin.android.various.settings.SettingsFont
@@ -712,6 +716,102 @@ sealed class RemoteControlRequest {
         }
     }
 
+    data object GetAudio : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getAudio") {}
+        }
+    }
+
+    data class UpdateAudio(val audio: SettingsAudio) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("updateAudio") {
+                put("audio", remoteControlJson.encodeToJsonElement(audio))
+            }
+        }
+    }
+
+    data class PatchAudio(val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchAudio") {
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+            }
+        }
+    }
+
+    data object GetDisplay : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getDisplay") {}
+        }
+    }
+
+    data class UpdateDisplay(val display: SettingsDisplay) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("updateDisplay") {
+                put("display", remoteControlJson.encodeToJsonElement(display))
+            }
+        }
+    }
+
+    data class PatchDisplay(val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchDisplay") {
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+            }
+        }
+    }
+
+    data object GetCamera : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getCamera") {}
+        }
+    }
+
+    data class UpdateCamera(val camera: SettingsCamera) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("updateCamera") {
+                put("camera", remoteControlJson.encodeToJsonElement(camera))
+            }
+        }
+    }
+
+    data class PatchCamera(val patch: RemoteControlJsonValue) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchCamera") {
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+            }
+        }
+    }
+
+    data class GetLocation(val secrets: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getLocation") { put("secrets", secrets) }
+        }
+    }
+
+    data class UpdateLocation(val location: SettingsLocation, val secrets: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("updateLocation") {
+                put("location", remoteControlJson.encodeToJsonElement(location))
+                put("secrets", secrets)
+            }
+        }
+    }
+
+    data class PatchLocation(val patch: RemoteControlJsonValue, val secrets: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchLocation") {
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+                put("secrets", secrets)
+            }
+        }
+    }
+
+    data class ResetLocationData(val split: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("resetLocationData") { put("split", split) }
+        }
+    }
+
     data object GetAlertsMediaGallery : RemoteControlRequest() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("getAlertsMediaGallery") {}
@@ -1067,6 +1167,53 @@ sealed class RemoteControlRequest {
                         params.getValue("patch"),
                     ),
                 )
+                "getAudio" -> GetAudio
+                "updateAudio" -> UpdateAudio(
+                    audio = remoteControlJson.decodeFromJsonElement(params.getValue("audio")),
+                )
+                "patchAudio" -> PatchAudio(
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
+                )
+                "getDisplay" -> GetDisplay
+                "updateDisplay" -> UpdateDisplay(
+                    display = remoteControlJson.decodeFromJsonElement(params.getValue("display")),
+                )
+                "patchDisplay" -> PatchDisplay(
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
+                )
+                "getCamera" -> GetCamera
+                "updateCamera" -> UpdateCamera(
+                    camera = remoteControlJson.decodeFromJsonElement(params.getValue("camera")),
+                )
+                "patchCamera" -> PatchCamera(
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
+                )
+                "getLocation" -> GetLocation(
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
+                "updateLocation" -> UpdateLocation(
+                    location = remoteControlJson.decodeFromJsonElement(params.getValue("location")),
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
+                "patchLocation" -> PatchLocation(
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
+                "resetLocationData" -> ResetLocationData(
+                    split = params.getValue("split").jsonPrimitive.boolean,
+                )
                 "getAlertsMediaGallery" -> GetAlertsMediaGallery
                 "getVideoSources" -> GetVideoSources
                 "getEditorOptions" -> GetEditorOptions
@@ -1338,6 +1485,30 @@ sealed class RemoteControlResponse {
         }
     }
 
+    data class GetAudio(val audio: SettingsAudio) : RemoteControlResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getAudio") { put("audio", remoteControlJson.encodeToJsonElement(audio)) }
+        }
+    }
+
+    data class GetDisplay(val display: SettingsDisplay) : RemoteControlResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getDisplay") { put("display", remoteControlJson.encodeToJsonElement(display)) }
+        }
+    }
+
+    data class GetCamera(val camera: SettingsCamera) : RemoteControlResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getCamera") { put("camera", remoteControlJson.encodeToJsonElement(camera)) }
+        }
+    }
+
+    data class GetLocation(val location: SettingsLocation) : RemoteControlResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getLocation") { put("location", remoteControlJson.encodeToJsonElement(location)) }
+        }
+    }
+
     data class GetAlertsMediaGallery(val gallery: SettingsAlertsMediaGallery) : RemoteControlResponse() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("getAlertsMediaGallery") {
@@ -1433,6 +1604,18 @@ sealed class RemoteControlResponse {
                 )
                 "getMacros" -> GetMacros(
                     macros = remoteControlJson.decodeFromJsonElement(params.getValue("macros")),
+                )
+                "getAudio" -> GetAudio(
+                    audio = remoteControlJson.decodeFromJsonElement(params.getValue("audio")),
+                )
+                "getDisplay" -> GetDisplay(
+                    display = remoteControlJson.decodeFromJsonElement(params.getValue("display")),
+                )
+                "getCamera" -> GetCamera(
+                    camera = remoteControlJson.decodeFromJsonElement(params.getValue("camera")),
+                )
+                "getLocation" -> GetLocation(
+                    location = remoteControlJson.decodeFromJsonElement(params.getValue("location")),
                 )
                 "getAlertsMediaGallery" -> GetAlertsMediaGallery(
                     gallery = remoteControlJson.decodeFromJsonElement(params.getValue("gallery")),

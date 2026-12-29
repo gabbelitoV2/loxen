@@ -36,7 +36,7 @@ class InterfaceOrientationSuite {
         activity = controller.get()
         InterfaceOrientation.install(activity)
         model.stream.value.portrait = false
-        model.database.portrait = false
+        model.database.display.portrait = false
     }
 
     @After
@@ -155,7 +155,7 @@ class InterfaceOrientationSuite {
     fun startsWithTheWindowShape() {
         model.updateIsPortrait()
         assertFalse(model.orientation.isPortrait.value)
-        model.database.portrait = true
+        model.database.display.portrait = true
         model.updateIsPortrait()
         assertFalse(model.orientation.isPortrait.value)
     }

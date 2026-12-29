@@ -43,6 +43,12 @@ fun randomBytes(length: Int): ByteArray = ByteArray(length) { Random.nextInt(0, 
 
 fun randomString(): String = Base64.getEncoder().encodeToString(randomBytes(64))
 
+fun base64Url(data: ByteArray): String =
+    Base64.getEncoder().encodeToString(data)
+        .replace("+", "-")
+        .replace("/", "_")
+        .replace("=", "")
+
 fun startBlockingThread(name: String, block: () -> Unit) {
     val thread = Thread(block, name)
     thread.priority = Thread.MAX_PRIORITY

@@ -1712,31 +1712,21 @@ class Database(
     streams: MutableList<SettingsStream> = mutableListOf(),
     scenes: MutableList<SettingsScene> = mutableListOf(),
     widgets: MutableList<SettingsWidget> = mutableListOf(),
-    var show: SettingsShow = SettingsShow(),
-    var zoom: SettingsZoom = SettingsZoom(),
-    tapToFocus: Boolean = false,
     bitratePresets: MutableList<SettingsBitratePreset> = mutableListOf(),
     var iconImage: String = plainIcon.image(),
-    var videoStabilizationMode: SettingsVideoStabilizationMode =
-        SettingsVideoStabilizationMode.off,
     var chat: SettingsChat = SettingsChat(),
+    var display: SettingsDisplay = SettingsDisplay(),
+    var displayMigrated: Boolean = true,
+    var camera: SettingsCamera = SettingsCamera(),
+    var cameraMigrated: Boolean = true,
     var mic: SettingsMic = getDefaultMic(),
     var mics: SettingsMics = SettingsMics(),
     var debug: SettingsDebug = SettingsDebug(),
-    var quickButtonsGeneral: SettingsQuickButtons = SettingsQuickButtons(),
-    quickButtons: MutableList<SettingsQuickButton> = mutableListOf(),
     var rtmpServer: SettingsRtmpServer = SettingsRtmpServer(),
-    networkInterfaceNames: MutableList<SettingsNetworkInterfaceName> = mutableListOf(),
-    lowBitrateWarning: Boolean = true,
-    vibrate: Boolean = false,
     gameControllers: MutableList<SettingsGameController> =
         mutableListOf(SettingsGameController()),
     var remoteControl: SettingsRemoteControl = SettingsRemoteControl(),
     var moblinCloud: SettingsMoblinCloud = SettingsMoblinCloud(),
-    startStopRecordingConfirmations: Boolean = true,
-    var color: SettingsColor = SettingsColor(),
-    mirrorFrontCamera: SettingsMirrorFrontCamera = SettingsMirrorFrontCamera.streamAndScreen,
-    var streamButtonColor: RgbColor = defaultStreamButtonColor,
     var location: SettingsLocation = SettingsLocation(),
     var watch: JsonObject = JsonObject(emptyMap()),
     var audio: SettingsAudio = SettingsAudio(),
@@ -1746,8 +1736,6 @@ class Database(
     var srtlaServer: SettingsSrtlaServer = SettingsSrtlaServer(),
     var mediaPlayers: SettingsMediaPlayers = SettingsMediaPlayers(),
     var screenCaptures: SettingsScreenCaptures = SettingsScreenCaptures(),
-    portrait: Boolean = false,
-    autoRotateToPortrait: Boolean = false,
     var djiDevices: SettingsDjiDevices = SettingsDjiDevices(),
     var alertsMediaGallery: SettingsAlertsMediaGallery = SettingsAlertsMediaGallery(),
     var catPrinters: SettingsCatPrinters = SettingsCatPrinters(),
@@ -1762,13 +1750,8 @@ class Database(
         SettingsSceneSwitchTransition.blur,
     forceSceneSwitchTransition: Boolean = false,
     sceneEditorSwitchToScene: Boolean = true,
-    alwaysAttachCameraPreview: Boolean = false,
-    alwaysAttachPhotoShoot: Boolean = false,
     photoShootFlash: Boolean = false,
     photoShootInterval: Int = 1,
-    cameraControlsEnabled: Boolean = false,
-    externalDisplayContent: SettingsExternalDisplayContent =
-        SettingsExternalDisplayContent.stream,
     private var cyclingPowerDevices: SettingsCyclingPowerDevices = SettingsCyclingPowerDevices(),
     internal var cyclingPowerDevicesMigrated: Boolean = false,
     var workoutDevices: SettingsWorkoutDevices = SettingsWorkoutDevices(),
@@ -1778,16 +1761,10 @@ class Database(
     savedWifiNetworks: List<SettingsWiFi> = emptyList(),
     var goPro: SettingsGoPro = SettingsGoPro(),
     var replay: SettingsReplay = SettingsReplay(),
-    var portraitVideoOffsetFromTop: Double = 0.0,
     var autoSceneSwitchers: SettingsAutoSceneSwitchers = SettingsAutoSceneSwitchers(),
-    fixedHorizon: Boolean = false,
     whirlpoolAngle: Float = (PI / 2).toFloat(),
     pinchScale: Float = 0.5f,
     var selfieStick: SettingsSelfieStick = SettingsSelfieStick(),
-    bigButtons: Boolean = false,
-    zoomAndSceneButtonsLayout: SettingsZoomAndSceneButtonsLayout =
-        SettingsZoomAndSceneButtonsLayout.stacked,
-    bigAudioLevelMeter: Boolean = false,
     var ristServer: SettingsRistServer = SettingsRistServer(),
     var disconnectProtection: SettingsDisconnectProtection = SettingsDisconnectProtection(),
     var rtspClient: SettingsRtspClient = SettingsRtspClient(),
@@ -1810,40 +1787,49 @@ class Database(
     appMode: SettingsAppMode = SettingsAppMode.streaming,
     var httpProxy: SettingsHttpProxy = SettingsHttpProxy(),
 ) {
+    private var showToBeRemoved: SettingsShow = SettingsShow()
+    private var zoomToBeRemoved: SettingsZoom = SettingsZoom()
+    private var tapToFocusToBeRemoved: Boolean = false
+    private var videoStabilizationModeToBeRemoved: SettingsVideoStabilizationMode =
+        SettingsVideoStabilizationMode.off
+    private var quickButtonsGeneralToBeRemoved: SettingsQuickButtons = SettingsQuickButtons()
+    private var quickButtonsToBeRemoved: MutableList<SettingsQuickButton> = mutableListOf()
+    private var networkInterfaceNamesToBeRemoved: MutableList<SettingsNetworkInterfaceName> = mutableListOf()
+    private var lowBitrateWarningToBeRemoved: Boolean = true
+    private var vibrateToBeRemoved: Boolean = false
+    private var startStopRecordingConfirmationsToBeRemoved: Boolean = true
+    private var colorToBeRemoved: SettingsColor = SettingsColor()
+    private var mirrorFrontCameraToBeRemoved: SettingsMirrorFrontCamera = SettingsMirrorFrontCamera.streamAndScreen
+    private var streamButtonColorToBeRemoved: RgbColor = defaultStreamButtonColor
+    private var portraitToBeRemoved: Boolean = false
+    private var autoRotateToPortraitToBeRemoved: Boolean = false
+    private var alwaysAttachCameraPreviewToBeRemoved: Boolean = false
+    private var alwaysAttachPhotoShootToBeRemoved: Boolean = false
+    private var cameraControlsEnabledToBeRemoved: Boolean = false
+    private var externalDisplayContentToBeRemoved: SettingsExternalDisplayContent =
+        SettingsExternalDisplayContent.stream
+    private var portraitVideoOffsetFromTopToBeRemoved: Double = 0.0
+    private var fixedHorizonToBeRemoved: Boolean = false
+    private var bigButtonsToBeRemoved: Boolean = false
+    private var zoomAndSceneButtonsLayoutToBeRemoved: SettingsZoomAndSceneButtonsLayout =
+        SettingsZoomAndSceneButtonsLayout.stacked
+    private var bigAudioLevelMeterToBeRemoved: Boolean = false
     var streams: MutableList<SettingsStream> by PublishedList(streams)
     var scenes: MutableList<SettingsScene> by PublishedList(scenes)
     var widgets: MutableList<SettingsWidget> by PublishedList(widgets)
-    var tapToFocus: Boolean by Published(tapToFocus)
     var bitratePresets: MutableList<SettingsBitratePreset> by PublishedList(bitratePresets)
-    var quickButtons: MutableList<SettingsQuickButton> by PublishedList(quickButtons)
-    var networkInterfaceNames: MutableList<SettingsNetworkInterfaceName> by PublishedList(networkInterfaceNames)
-    var lowBitrateWarning: Boolean by Published(lowBitrateWarning)
-    var vibrate: Boolean by Published(vibrate)
     var gameControllers: MutableList<SettingsGameController> by PublishedList(gameControllers)
-    var startStopRecordingConfirmations: Boolean by Published(startStopRecordingConfirmations)
-    var mirrorFrontCamera: SettingsMirrorFrontCamera by Published(mirrorFrontCamera)
-    var streamButtonColorColor: Color by Published(defaultStreamButtonColor.color())
-    var portrait: Boolean by Published(portrait)
-    var autoRotateToPortrait: Boolean by Published(autoRotateToPortrait)
     var verboseStatuses: Boolean by Published(verboseStatuses)
     var scoreboardPlayers: MutableList<SettingsWidgetScoreboardPlayer> by PublishedList(scoreboardPlayers)
     var pixellateStrength: Float by Published(pixellateStrength)
     var sceneSwitchTransition: SettingsSceneSwitchTransition by Published(sceneSwitchTransition)
     var forceSceneSwitchTransition: Boolean by Published(forceSceneSwitchTransition)
     var sceneEditorSwitchToScene: Boolean by Published(sceneEditorSwitchToScene)
-    var alwaysAttachCameraPreview: Boolean by Published(alwaysAttachCameraPreview)
-    var alwaysAttachPhotoShoot: Boolean by Published(alwaysAttachPhotoShoot)
     var photoShootFlash: Boolean by Published(photoShootFlash)
     var photoShootInterval: Int by Published(photoShootInterval)
-    var cameraControlsEnabled: Boolean by Published(cameraControlsEnabled)
-    var externalDisplayContent: SettingsExternalDisplayContent by Published(externalDisplayContent)
     var savedWifiNetworks: List<SettingsWiFi> by Published(savedWifiNetworks)
-    var fixedHorizon: Boolean by Published(fixedHorizon)
     var whirlpoolAngle: Float by Published(whirlpoolAngle)
     var pinchScale: Float by Published(pinchScale)
-    var bigButtons: Boolean by Published(bigButtons)
-    var zoomAndSceneButtonsLayout: SettingsZoomAndSceneButtonsLayout by Published(zoomAndSceneButtonsLayout)
-    var bigAudioLevelMeter: Boolean by Published(bigAudioLevelMeter)
     var graphicsImplementation: SettingsGraphicsImplementation by Published(graphicsImplementation)
     var graphicsHighQualityDownsampling: Boolean by Published(graphicsHighQualityDownsampling)
     var ingestsSoftwareVideoDecoding: Boolean by Published(ingestsSoftwareVideoDecoding)
@@ -1866,33 +1852,20 @@ class Database(
         encode("streams", streams, ListSerializer(SettingsStream.serializer()))
         encode("scenes", scenes, ListSerializer(SettingsScene.serializer()))
         encode("widgets", widgets, ListSerializer(SettingsWidget.serializer()))
-        encode("show", show, SettingsShow.serializer())
-        encode("zoom", zoom, SettingsZoom.serializer())
-        encode("tapToFocus", tapToFocus)
         encode("bitratePresets", bitratePresets, ListSerializer(SettingsBitratePreset.serializer()))
         encode("iconImage", iconImage)
-        encode("videoStabilizationMode", videoStabilizationMode)
         encode("chat", chat, SettingsChat.serializer())
+        encode("display", display, SettingsDisplay.serializer())
+        encode("displayMigrated", displayMigrated)
+        encode("camera", camera, SettingsCamera.serializer())
+        encode("cameraMigrated", cameraMigrated)
         encode("mic", mic)
         encode("mics", mics, SettingsMics.serializer())
         encode("debug", debug, SettingsDebug.serializer())
-        encode("quickButtons", quickButtonsGeneral, SettingsQuickButtons.serializer())
-        encode("globalButtons", quickButtons, ListSerializer(SettingsQuickButton.serializer()))
         encode("rtmpServer", rtmpServer, SettingsRtmpServer.serializer())
-        encode(
-            "networkInterfaceNames",
-            networkInterfaceNames,
-            ListSerializer(SettingsNetworkInterfaceName.serializer()),
-        )
-        encode("lowBitrateWarning", lowBitrateWarning)
-        encode("vibrate", vibrate)
         encode("gameControllers", gameControllers, ListSerializer(SettingsGameController.serializer()))
         encode("remoteControl", remoteControl, SettingsRemoteControl.serializer())
         encode("moblinCloud", moblinCloud, SettingsMoblinCloud.serializer())
-        encode("startStopRecordingConfirmations", startStopRecordingConfirmations)
-        encode("color", color, SettingsColor.serializer())
-        encode("mirrorFrontCamera", mirrorFrontCamera)
-        encode("streamButtonColor", streamButtonColor)
         encode("location", location, SettingsLocation.serializer())
         encode("watch", normalizeWatchSettings(watch))
         encode("audio", audio, SettingsAudio.serializer())
@@ -1902,8 +1875,6 @@ class Database(
         encode("srtlaServer", srtlaServer, SettingsSrtlaServer.serializer())
         encode("mediaPlayers", mediaPlayers, SettingsMediaPlayers.serializer())
         encode("screenCaptures", screenCaptures, SettingsScreenCaptures.serializer())
-        encode("portrait", portrait)
-        encode("autoRotateToPortrait", autoRotateToPortrait)
         encode("djiDevices", djiDevices, SettingsDjiDevices.serializer())
         encode("alertsMediaGallery", alertsMediaGallery, SettingsAlertsMediaGallery.serializer())
         encode("catPrinters", catPrinters, SettingsCatPrinters.serializer())
@@ -1917,12 +1888,8 @@ class Database(
         encode("sceneSwitchTransition", sceneSwitchTransition)
         encode("forceSceneSwitchTransition", forceSceneSwitchTransition)
         encode("sceneEditorSwitchToScene", sceneEditorSwitchToScene)
-        encode("alwaysAttachCameraPreview", alwaysAttachCameraPreview)
-        encode("alwaysAttachPhotoShoot", alwaysAttachPhotoShoot)
         encode("photoShootFlash", photoShootFlash)
         encode("photoShootInterval", photoShootInterval)
-        encode("cameraControlsEnabled", cameraControlsEnabled)
-        encode("externalDisplayContent", externalDisplayContent)
         encode("cyclingPowerDevices", cyclingPowerDevices, SettingsCyclingPowerDevices.serializer())
         encode("cyclingPowerDevicesMigrated", cyclingPowerDevicesMigrated)
         encode("heartRateDevices", workoutDevices, SettingsWorkoutDevices.serializer())
@@ -1930,15 +1897,10 @@ class Database(
         encode("remoteSceneId", remoteSceneId)
         encode("goPro", goPro, SettingsGoPro.serializer())
         encode("replay", replay, SettingsReplay.serializer())
-        encode("portraitVideoOffsetFromTop", portraitVideoOffsetFromTop)
         encode("autoSceneSwitchers", autoSceneSwitchers, SettingsAutoSceneSwitchers.serializer())
-        encode("fixedHorizon", fixedHorizon)
         encode("whirlpoolAngle", whirlpoolAngle)
         encode("pinchScale", pinchScale)
         encode("selfieStick", selfieStick, SettingsSelfieStick.serializer())
-        encode("bigButtons", bigButtons)
-        encode("zoomAndSceneButtonsLayout", zoomAndSceneButtonsLayout)
-        encode("bigAudioLevelMeter", bigAudioLevelMeter)
         encode("ristServer", ristServer, SettingsRistServer.serializer())
         encode("disconnectProtection", disconnectProtection, SettingsDisconnectProtection.serializer())
         encode("rtspClient", rtspClient, SettingsRtspClient.serializer())
@@ -1980,41 +1942,45 @@ class Database(
             for (scene in database.scenes) {
                 scene.widgets.removeAll { removedWidgetIds.contains(it.widgetId) }
             }
-            database.show = container.decode("show", SettingsShow.serializer(), SettingsShow())
-            database.zoom = container.decode("zoom", SettingsZoom.serializer(), SettingsZoom())
-            database.tapToFocus = container.decode("tapToFocus", false)
+            database.showToBeRemoved = container.decode("show", SettingsShow.serializer(), SettingsShow())
+            database.zoomToBeRemoved = container.decode("zoom", SettingsZoom.serializer(), SettingsZoom())
+            database.tapToFocusToBeRemoved = container.decode("tapToFocus", false)
             database.bitratePresets = container.decode(
                 "bitratePresets",
                 ListSerializer(SettingsBitratePreset.serializer()),
                 emptyList(),
             ).toMutableList()
             database.iconImage = container.decode("iconImage", plainIcon.image())
-            database.videoStabilizationMode = container.decode(
+            database.videoStabilizationModeToBeRemoved = container.decode(
                 "videoStabilizationMode",
                 SettingsVideoStabilizationMode.off,
             )
             database.chat = container.decode("chat", SettingsChat.serializer(), SettingsChat())
+            database.display = container.decode("display", SettingsDisplay.serializer(), SettingsDisplay())
+            database.displayMigrated = container.decode("displayMigrated", false)
+            database.camera = container.decode("camera", SettingsCamera.serializer(), SettingsCamera())
+            database.cameraMigrated = container.decode("cameraMigrated", false)
             database.mic = container.decode("mic", getDefaultMic())
             database.mics = container.decode("mics", SettingsMics.serializer(), SettingsMics())
             database.debug = container.decode("debug", SettingsDebug.serializer(), SettingsDebug())
-            database.quickButtonsGeneral = container.decode(
+            database.quickButtonsGeneralToBeRemoved = container.decode(
                 "quickButtons",
                 SettingsQuickButtons.serializer(),
                 SettingsQuickButtons(),
             )
-            database.quickButtons = container.decode(
+            database.quickButtonsToBeRemoved = container.decode(
                 "globalButtons",
                 ListSerializer(SettingsQuickButton.serializer()),
                 emptyList(),
             ).toMutableList()
             database.rtmpServer = container.decode("rtmpServer", SettingsRtmpServer.serializer(), SettingsRtmpServer())
-            database.networkInterfaceNames = container.decode(
+            database.networkInterfaceNamesToBeRemoved = container.decode(
                 "networkInterfaceNames",
                 ListSerializer(SettingsNetworkInterfaceName.serializer()),
                 emptyList(),
             ).toMutableList()
-            database.lowBitrateWarning = container.decode("lowBitrateWarning", true)
-            database.vibrate = container.decode("vibrate", false)
+            database.lowBitrateWarningToBeRemoved = container.decode("lowBitrateWarning", true)
+            database.vibrateToBeRemoved = container.decode("vibrate", false)
             database.gameControllers = container.decode(
                 "gameControllers",
                 ListSerializer(SettingsGameController.serializer()),
@@ -2030,10 +1996,10 @@ class Database(
                 SettingsMoblinCloud.serializer(),
                 SettingsMoblinCloud(),
             )
-            database.startStopRecordingConfirmations = container.decode("startStopRecordingConfirmations", true)
-            database.color = container.decode("color", SettingsColor.serializer(), SettingsColor())
+            database.startStopRecordingConfirmationsToBeRemoved = container.decode("startStopRecordingConfirmations", true)
+            database.colorToBeRemoved = container.decode("color", SettingsColor.serializer(), SettingsColor())
             val mirrorFrontCameraOnStream = container.decode("mirrorFrontCameraOnStream", true)
-            database.mirrorFrontCamera = container.decode(
+            database.mirrorFrontCameraToBeRemoved = container.decode(
                 "mirrorFrontCamera",
                 if (mirrorFrontCameraOnStream) {
                     SettingsMirrorFrontCamera.streamAndScreen
@@ -2041,8 +2007,7 @@ class Database(
                     SettingsMirrorFrontCamera.screenOnly
                 },
             )
-            database.streamButtonColor = container.decode("streamButtonColor", defaultStreamButtonColor)
-            database.streamButtonColorColor = database.streamButtonColor.color()
+            database.streamButtonColorToBeRemoved = container.decode("streamButtonColor", defaultStreamButtonColor)
             database.location = container.decode("location", SettingsLocation.serializer(), SettingsLocation())
             database.watch = normalizeWatchSettings(container.decode("watch", JsonObject(emptyMap())))
             database.audio = container.decode("audio", SettingsAudio.serializer(), SettingsAudio())
@@ -2068,8 +2033,8 @@ class Database(
                 SettingsScreenCaptures.serializer(),
                 SettingsScreenCaptures(),
             )
-            database.portrait = container.decode("portrait", false)
-            database.autoRotateToPortrait = container.decode("autoRotateToPortrait", false)
+            database.portraitToBeRemoved = container.decode("portrait", false)
+            database.autoRotateToPortraitToBeRemoved = container.decode("autoRotateToPortrait", false)
             database.djiDevices = container.decode("djiDevices", SettingsDjiDevices.serializer(), SettingsDjiDevices())
             database.alertsMediaGallery = container.decode(
                 "alertsMediaGallery",
@@ -2098,12 +2063,12 @@ class Database(
             )
             database.forceSceneSwitchTransition = container.decode("forceSceneSwitchTransition", false)
             database.sceneEditorSwitchToScene = container.decode("sceneEditorSwitchToScene", true)
-            database.alwaysAttachCameraPreview = container.decode("alwaysAttachCameraPreview", false)
-            database.alwaysAttachPhotoShoot = container.decode("alwaysAttachPhotoShoot", false)
+            database.alwaysAttachCameraPreviewToBeRemoved = container.decode("alwaysAttachCameraPreview", false)
+            database.alwaysAttachPhotoShootToBeRemoved = container.decode("alwaysAttachPhotoShoot", false)
             database.photoShootFlash = container.decode("photoShootFlash", false)
             database.photoShootInterval = container.decode("photoShootInterval", 1)
-            database.cameraControlsEnabled = container.decode("cameraControlsEnabled", false)
-            database.externalDisplayContent = container.decode(
+            database.cameraControlsEnabledToBeRemoved = container.decode("cameraControlsEnabled", false)
+            database.externalDisplayContentToBeRemoved = container.decode(
                 "externalDisplayContent",
                 SettingsExternalDisplayContent.stream,
             )
@@ -2144,13 +2109,13 @@ class Database(
             database.remoteSceneId = container.decodeIfPresent<UUID>("remoteSceneId")
             database.goPro = container.decode("goPro", SettingsGoPro.serializer(), SettingsGoPro())
             database.replay = container.decode("replay", SettingsReplay.serializer(), SettingsReplay())
-            database.portraitVideoOffsetFromTop = container.decode("portraitVideoOffsetFromTop", 0.0)
+            database.portraitVideoOffsetFromTopToBeRemoved = container.decode("portraitVideoOffsetFromTop", 0.0)
             database.autoSceneSwitchers = container.decode(
                 "autoSceneSwitchers",
                 SettingsAutoSceneSwitchers.serializer(),
                 SettingsAutoSceneSwitchers(),
             )
-            database.fixedHorizon = container.decode("fixedHorizon", false)
+            database.fixedHorizonToBeRemoved = container.decode("fixedHorizon", false)
             database.whirlpoolAngle = container.decode("whirlpoolAngle", (PI / 2).toFloat())
             database.pinchScale = container.decode("pinchScale", 0.5f)
             database.selfieStick = container.decode(
@@ -2158,8 +2123,8 @@ class Database(
                 SettingsSelfieStick.serializer(),
                 SettingsSelfieStick(),
             )
-            database.bigButtons = container.decode("bigButtons", false)
-            database.zoomAndSceneButtonsLayout = container.decode(
+            database.bigButtonsToBeRemoved = container.decode("bigButtons", false)
+            database.zoomAndSceneButtonsLayoutToBeRemoved = container.decode(
                 "zoomAndSceneButtonsLayout",
                 if (container.decode("verticalButtons", false)) {
                     SettingsZoomAndSceneButtonsLayout.vertical
@@ -2167,7 +2132,7 @@ class Database(
                     SettingsZoomAndSceneButtonsLayout.stacked
                 },
             )
-            database.bigAudioLevelMeter = container.decode("bigAudioLevelMeter", false)
+            database.bigAudioLevelMeterToBeRemoved = container.decode("bigAudioLevelMeter", false)
             database.ristServer = container.decode("ristServer", SettingsRistServer.serializer(), SettingsRistServer())
             database.disconnectProtection = container.decode(
                 "disconnectProtection",
@@ -2221,15 +2186,18 @@ class Database(
             database.migrateChatWidgetSizesToLayouts()
             database.migratePomodoroTimerWidthsToLayouts()
             database.migrateWheelOfLuckSizesToLayouts()
+            database.migrateDebugAudioSettingsToAudio()
+            database.migrateDisplaySettingsToDisplay()
+            database.migrateCameraSettingsToCamera()
             return database
         }
 
         fun fromString(settings: String): Database {
             val database = codableJson.decodeFromString(Serializer, settings)
-            if (database.zoom.back.isEmpty()) {
+            if (database.camera.zoom.back.isEmpty()) {
                 addDefaultBackZoomPresets(database)
             }
-            if (database.zoom.front.isEmpty()) {
+            if (database.camera.zoom.front.isEmpty()) {
                 addDefaultFrontZoomPresets(database)
             }
             if (database.bitratePresets.isEmpty()) {
@@ -2249,6 +2217,52 @@ class Database(
 
     fun findWidget(id: UUID): SettingsWidget? {
         return widgets.firstOrNull { it.id == id }
+    }
+
+    fun migrateDebugAudioSettingsToAudio() {
+        if (!audio.bluetoothOutputOnlyMigrated) {
+            audio._bluetoothOutputOnly.value = debug.bluetoothOutputOnlyToBeRemoved
+            audio.bluetoothOutputOnlyMigrated = true
+        }
+    }
+
+    fun migrateCameraSettingsToCamera() {
+        if (cameraMigrated) {
+            return
+        }
+        camera.zoom = zoomToBeRemoved
+        camera.tapToFocus = tapToFocusToBeRemoved
+        camera.videoStabilizationMode = videoStabilizationModeToBeRemoved
+        camera.color = colorToBeRemoved
+        camera.mirrorFrontCamera = mirrorFrontCameraToBeRemoved
+        camera.alwaysAttachCameraPreview = alwaysAttachCameraPreviewToBeRemoved
+        camera.alwaysAttachPhotoShoot = alwaysAttachPhotoShootToBeRemoved
+        camera.controlsEnabled = cameraControlsEnabledToBeRemoved
+        camera.fixedHorizon = fixedHorizonToBeRemoved
+        cameraMigrated = true
+    }
+
+    fun migrateDisplaySettingsToDisplay() {
+        if (displayMigrated) {
+            return
+        }
+        display.quickButtons = quickButtonsGeneralToBeRemoved
+        display.buttons = quickButtonsToBeRemoved
+        display.streamButtonColor = streamButtonColorToBeRemoved
+        display.streamButtonColorColor = streamButtonColorToBeRemoved.color()
+        display.show = showToBeRemoved
+        display.bigAudioLevelMeter = bigAudioLevelMeterToBeRemoved
+        display.zoomAndSceneButtonsLayout = zoomAndSceneButtonsLayoutToBeRemoved
+        display.zoomAndSceneBigButtons = bigButtonsToBeRemoved
+        display.externalDisplayContent = externalDisplayContentToBeRemoved
+        display.networkInterfaceNames = networkInterfaceNamesToBeRemoved
+        display.lowBitrateWarning = lowBitrateWarningToBeRemoved
+        display.startStopRecordingConfirmations = startStopRecordingConfirmationsToBeRemoved
+        display.vibrate = vibrateToBeRemoved
+        display.autoRotateToPortrait = autoRotateToPortraitToBeRemoved
+        display.portrait = portraitToBeRemoved
+        display.portraitVideoOffsetFromTop = portraitVideoOffsetFromTopToBeRemoved
+        displayMigrated = true
     }
 
     private fun migrationCanvasSize(): CGSize {
@@ -2412,7 +2426,7 @@ private fun addDefaultScenes(database: Database) {
 }
 
 private fun addDefaultZoomPresets(database: Database) {
-    database.zoom = SettingsZoom()
+    database.camera.zoom = SettingsZoom()
     addDefaultBackZoomPresets(database)
     addDefaultFrontZoomPresets(database)
 }
@@ -2445,10 +2459,10 @@ private fun addDefaultBackZoomPresets(database: Database) {
             xs.add(x)
         }
         xs.add(2 * xs.last())
-        database.zoom.back = mutableListOf()
+        database.camera.zoom.back = mutableListOf()
         for (x in xs) {
             val nameX = if (x < 1) formatOneDecimal(x) else x.toInt().toString()
-            database.zoom.back.add(
+            database.camera.zoom.back.add(
                 SettingsZoomPreset(
                     id = UUID.randomUUID(),
                     name = "${nameX}x",
@@ -2457,7 +2471,7 @@ private fun addDefaultBackZoomPresets(database: Database) {
             )
         }
     } else {
-        database.zoom.back = mutableListOf(
+        database.camera.zoom.back = mutableListOf(
             SettingsZoomPreset(id = UUID.randomUUID(), name = "0.5x", x = 0.5f),
             SettingsZoomPreset(id = UUID.randomUUID(), name = "1x", x = 1.0f),
             SettingsZoomPreset(id = UUID.randomUUID(), name = "2x", x = 2.0f),
@@ -2468,7 +2482,7 @@ private fun addDefaultBackZoomPresets(database: Database) {
 }
 
 private fun addDefaultFrontZoomPresets(database: Database) {
-    database.zoom.front = mutableListOf(
+    database.camera.zoom.front = mutableListOf(
         SettingsZoomPreset(id = UUID.randomUUID(), name = "0.5x", x = 0.5f),
         SettingsZoomPreset(id = UUID.randomUUID(), name = "1x", x = 1.0f),
         SettingsZoomPreset(id = UUID.randomUUID(), name = "2x", x = 2.0f),
@@ -2493,13 +2507,13 @@ private fun addDefaultBitratePresets(database: Database) {
 }
 
 private fun updateQuickButton(database: Database, button: SettingsQuickButton) {
-    val existingButton = database.quickButtons.firstOrNull { it.type == button.type }
+    val existingButton = database.display.buttons.firstOrNull { it.type == button.type }
     if (existingButton != null) {
         existingButton.name = button.name
         existingButton.imageOn = button.imageOn
         existingButton.imageOff = button.imageOff
     } else {
-        database.quickButtons.add(button)
+        database.display.buttons.add(button)
     }
 }
 
@@ -2961,7 +2975,7 @@ private fun addMissingQuickButtons(database: Database) {
     addMissingQuickButtonsPageOne(database)
     addMissingQuickButtonsPageTwo(database)
     addMissingQuickButtonsPageThree(database)
-    database.quickButtons = database.quickButtons.filter { button ->
+    database.display.buttons = database.display.buttons.filter { button ->
         if (button.type == SettingsQuickButtonType.unknown) {
             return@filter false
         }
@@ -2977,7 +2991,7 @@ private fun addMissingQuickButtons(database: Database) {
 
 private fun addMissingDeepLinkQuickButtons(database: Database) {
     val quickButtons = database.deepLinkCreator.quickButtons
-    for (quickButton in database.quickButtons) {
+    for (quickButton in database.display.buttons) {
         val button = DeepLinkCreatorQuickButton()
         val buttonExists = quickButtons.buttons.any { quickButton.type == it.type }
         if (!buttonExists) {
@@ -2994,14 +3008,14 @@ private fun addMissingDeepLinkQuickButtons(database: Database) {
 private fun addMissingBundledLuts(database: Database) {
     val bundledLuts = mutableListOf<SettingsColorLut>()
     for (lut in allBundledLuts) {
-        val existingLut = database.color.bundledLuts.firstOrNull { it.name == lut.name }
+        val existingLut = database.camera.color.bundledLuts.firstOrNull { it.name == lut.name }
         if (existingLut != null) {
             bundledLuts.add(existingLut)
         } else {
             bundledLuts.add(lut)
         }
     }
-    database.color.bundledLuts = bundledLuts
+    database.camera.color.bundledLuts = bundledLuts
 }
 
 private fun addMissingGoPro(database: Database) {
@@ -3304,9 +3318,9 @@ class Settings {
 
     private fun migrateFromOlderVersions() {
         updateBundledAlertsMediaGallery(realDatabase)
-        val newButtons = realDatabase.quickButtons
-        if (realDatabase.quickButtons.size != newButtons.size) {
-            realDatabase.quickButtons = newButtons
+        val newButtons = realDatabase.display.buttons
+        if (realDatabase.display.buttons.size != newButtons.size) {
+            realDatabase.display.buttons = newButtons
             store()
         }
     }

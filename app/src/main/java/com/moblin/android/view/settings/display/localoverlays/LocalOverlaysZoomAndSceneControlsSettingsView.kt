@@ -1,19 +1,19 @@
 package com.moblin.android.view.settings.display.localoverlays
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.runtime.Composable
 import com.moblin.android.platform.swiftui.Form
 import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.Toggle
 import com.moblin.android.platform.swiftui.binding
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsShow
 import com.moblin.android.various.settings.SettingsZoomAndSceneButtonsLayout
 import com.moblin.android.view.utils.FeatureVideosSectionView
 import com.moblin.android.various.FeatureVideo
 
 @Composable
-fun LocalOverlaysZoomAndSceneControlsSettingsView(database: Database, show: SettingsShow) {
+fun LocalOverlaysZoomAndSceneControlsSettingsView(display: SettingsDisplay, show: SettingsShow) {
     Form(title = "Zoom and scene controls") {
         Section(
             header = "General",
@@ -21,15 +21,15 @@ fun LocalOverlaysZoomAndSceneControlsSettingsView(database: Database, show: Sett
         ) {
             Picker(
                 title = "Layout",
-                selection = database.zoomAndSceneButtonsLayout,
+                selection = display.zoomAndSceneButtonsLayout,
                 options = SettingsZoomAndSceneButtonsLayout.entries,
                 text = { it.toString() },
             ) {
-                database.zoomAndSceneButtonsLayout = it
+                display.zoomAndSceneButtonsLayout = it
             }
             Toggle(
                 title = "Big buttons",
-                isOn = binding({ database.bigButtons }, { database.bigButtons = it }),
+                isOn = binding({ display.zoomAndSceneBigButtons }, { display.zoomAndSceneBigButtons = it }),
             )
         }
         Section(header = "Zoom") {

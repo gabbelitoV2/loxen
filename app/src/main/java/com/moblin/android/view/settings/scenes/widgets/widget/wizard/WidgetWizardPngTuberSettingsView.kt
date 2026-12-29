@@ -8,7 +8,6 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.VideoSources
 import com.moblin.android.various.model.cameraIdToSettingsCameraId
 import com.moblin.android.various.model.getCameraId
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetPngTuber
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
@@ -19,7 +18,6 @@ import com.moblin.android.view.utils.InlinePickerItem
 @Composable
 fun WidgetWizardPngTuberSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
     pngTuber: SettingsWidgetPngTuber,
     videoSources: VideoSources,
     createWidgetWizard: CreateWidgetWizard,

@@ -2,6 +2,7 @@ package com.moblin.android.view.controlbar
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -15,6 +16,8 @@ import com.moblin.android.common.various.controlBarButtonSize
 import com.moblin.android.platform.SystemImage
 import com.moblin.android.platform.swiftui.formPalette
 import com.moblin.android.various.model.Model
+
+fun Modifier.boardGrid(): Modifier = padding(10.dp)
 
 fun controlBarScrollTargetBehavior(model: Model, containerWidth: Double, targetPosition: Double): Double {
     val spacing = 8.0

@@ -1,5 +1,6 @@
 package com.moblin.android.view.settings.display
 
+import com.moblin.android.various.settings.SettingsDisplay
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -49,7 +50,6 @@ import com.moblin.android.various.model.readControlBarBackgroundImage
 import com.moblin.android.various.model.saveControlBarBackgroundImage
 import com.moblin.android.various.model.updateControlBarBackgroundImage
 import com.moblin.android.various.model.updateControlBarBackgroundImageOpacity
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsExternalDisplayContent
 import com.moblin.android.various.settings.SettingsQuickButtons
 import com.moblin.android.various.utils.isMac
@@ -217,10 +217,10 @@ private fun BackgroundImageSettingsView(
 @Composable
 private fun ExternalDisplayContentView(
     model: Model = LocalModel.current,
-    database: Database,
+    display: SettingsDisplay,
 ) {
-    val externalDisplayContent = binding({ database.externalDisplayContent }) {
-        database.externalDisplayContent = it
+    val externalDisplayContent = binding({ display.externalDisplayContent }) {
+        display.externalDisplayContent = it
         model.setExternalDisplayContent()
     }
     Picker(
@@ -235,23 +235,23 @@ private fun ExternalDisplayContentView(
 @Composable
 fun DisplaySettingsView(
     model: Model = LocalModel.current,
-    database: Database,
+    display: SettingsDisplay,
     onNavigate: (String) -> Unit = LocalOnNavigate.current,
 ) {
-    val lowBitrateWarning = binding({ database.lowBitrateWarning }) { database.lowBitrateWarning = it }
-    val startStopRecordingConfirmations = binding({ database.startStopRecordingConfirmations }) {
-        database.startStopRecordingConfirmations = it
+    val lowBitrateWarning = binding({ display.lowBitrateWarning }) { display.lowBitrateWarning = it }
+    val startStopRecordingConfirmations = binding({ display.startStopRecordingConfirmations }) {
+        display.startStopRecordingConfirmations = it
     }
-    val vibrate = binding({ database.vibrate }) {
-        database.vibrate = it
+    val vibrate = binding({ display.vibrate }) {
+        display.vibrate = it
         model.setAllowHapticsAndSystemSoundsDuringRecording()
     }
-    val autoRotateToPortrait = binding({ database.autoRotateToPortrait }) {
-        database.autoRotateToPortrait = it
+    val autoRotateToPortrait = binding({ display.autoRotateToPortrait }) {
+        display.autoRotateToPortrait = it
         model.updateAutoRotateToPortrait()
     }
-    val portrait = binding({ database.portrait }) {
-        model.setDisplayPortrait(portrait = !database.portrait)
+    val portrait = binding({ display.portrait }) {
+        model.setDisplayPortrait(portrait = !display.portrait)
     }
     val portraitVideoOffsetFromTop by model.portraitVideoOffsetFromTop.collectAsState()
     val stream by model.stream.collectAsState()
@@ -261,10 +261,10 @@ fun DisplaySettingsView(
                 QuickButtonsSettingsView(model = model, showAll = true)
             }
             NavigationLink("Stream button") {
-                StreamButtonsSettingsView(database = database)
+                StreamButtonsSettingsView(display = display)
             }
             NavigationLink("Background") {
-                BackgroundImageSettingsView(model = model, quickButtons = model.database.quickButtonsGeneral)
+                BackgroundImageSettingsView(model = model, quickButtons = model.database.display.quickButtons)
             }
         }
         Section(
@@ -272,16 +272,16 @@ fun DisplaySettingsView(
             footer = "Local overlays do not appear on stream.",
         ) {
             NavigationLink("Status") {
-                LocalOverlaysStatusSettingsView(database = database, show = database.show)
+                LocalOverlaysStatusSettingsView(display = display, show = display.show)
             }
             NavigationLink("Zoom and scene controls") {
-                LocalOverlaysZoomAndSceneControlsSettingsView(database = database, show = database.show)
+                LocalOverlaysZoomAndSceneControlsSettingsView(display = display, show = display.show)
             }
         }
         Section(header = "General") {
-            ExternalDisplayContentView(model = model, database = database)
+            ExternalDisplayContentView(model = model, display = display)
             NavigationLink("Network interface names") {
-                LocalOverlaysNetworkInterfaceNamesSettingsView(model = model, database = database)
+                LocalOverlaysNetworkInterfaceNamesSettingsView(model = model, display = display)
             }
             Toggle("Low bitrate warning", isOn = lowBitrateWarning)
             Toggle("Recording confirmations", isOn = startStopRecordingConfirmations)
@@ -328,7 +328,7 @@ fun DisplaySettingsView(
                         value = portraitVideoOffsetFromTop.toFloat(),
                         onValueChange = {
                             model.portraitVideoOffsetFromTop.value = it.toDouble()
-                            database.portraitVideoOffsetFromTop = it.toDouble()
+                            display.portraitVideoOffsetFromTop = it.toDouble()
                         },
                         valueRange = 0f..1f,
                         modifier = Modifier.weight(1f),

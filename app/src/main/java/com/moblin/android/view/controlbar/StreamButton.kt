@@ -1,5 +1,6 @@
 package com.moblin.android.view.controlbar
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -41,7 +42,6 @@ import com.moblin.android.various.model.resetWizard
 import com.moblin.android.various.model.sendGoLiveNotification
 import com.moblin.android.various.model.startStream
 import com.moblin.android.various.model.stopStream
-import com.moblin.android.various.settings.Database
 import com.moblin.android.view.settings.streams.stream.StreamWizardSettingsView
 import kotlinx.coroutines.delay
 
@@ -80,7 +80,7 @@ private fun MinimumScaleText(
 }
 
 @Composable
-private fun StreamButtonText(database: Database, text: String) {
+private fun StreamButtonText(display: SettingsDisplay, text: String) {
     MinimumScaleText(
         text = text,
         fontSize = 17.sp,
@@ -89,7 +89,7 @@ private fun StreamButtonText(database: Database, text: String) {
         color = Color.White,
         textAlign = TextAlign.Center,
         modifier = Modifier
-            .background(database.streamButtonColorColor, RoundedCornerShape(10.dp))
+            .background(display.streamButtonColorColor, RoundedCornerShape(10.dp))
             .padding(5.dp)
             .widthIn(min = 60.dp),
     )
@@ -129,7 +129,7 @@ private fun EndButtonView(
                 },
             ),
     ) {
-        StreamButtonText(database = database, text = localized("End"))
+        StreamButtonText(display = database.display, text = localized("End"))
     }
 
     ConfirmationDialog(
@@ -197,7 +197,7 @@ private fun GoLiveButtonView(
             },
         ),
     ) {
-        StreamButtonText(database = database, text = localized("Go Live"))
+        StreamButtonText(display = database.display, text = localized("Go Live"))
     }
 
     ConfirmationDialog(
@@ -246,7 +246,7 @@ private fun SetupButtonView(model: Model = LocalModel.current, createStreamWizar
             )
         },
     ) {
-        StreamButtonText(database = database, text = localized("Setup"))
+        StreamButtonText(display = database.display, text = localized("Setup"))
     }
 
     Sheet(

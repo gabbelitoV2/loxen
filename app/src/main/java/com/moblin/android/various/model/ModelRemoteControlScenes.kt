@@ -208,7 +208,7 @@ fun Model.remoteControlGetEditorOptions(): RemoteControlEditorOptions {
         fonts = UIFont.familyNames.sorted().map {
             RemoteControlFontFamily(family = it, styles = UIFont.fontNames(forFamilyName = it))
         },
-        luts = database.color.allLuts().map { RemoteControlNamedItem(id = it.id, name = it.name) },
+        luts = database.camera.color.allLuts().map { RemoteControlNamedItem(id = it.id, name = it.name) },
         scoreboardPlayers = database.scoreboardPlayers,
         webRemote = RemoteControlWebRemote(
             enabled = web.enabled,

@@ -601,6 +601,7 @@ class ControlsCodableSuite {
              "enabled":false,"backgroundColor":{"red":10,"green":20,"blue":30},"page":3}
         """.trimIndent()
         val button = fromJson(SettingsQuickButton.serializer(), json)
+        assertEquals(UUID.fromString(ID_1), button.id)
         assertEquals(SettingsQuickButtonType.torch, button.type)
         assertEquals("", button.imageOn)
         assertEquals("", button.imageOff)
@@ -611,7 +612,7 @@ class ControlsCodableSuite {
         assertEquals(3, button.page.value)
         val encoded = codableJson.parseToJsonElement(toJson(SettingsQuickButton.serializer(), button)) as JsonObject
         assertEquals(
-            listOf("type", "enabled", "backgroundColor", "page"),
+            listOf("id", "type", "enabled", "backgroundColor", "page"),
             encoded.keys.toList(),
         )
         val quickButtons = fromJson(

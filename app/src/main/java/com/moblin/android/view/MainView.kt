@@ -369,7 +369,7 @@ private fun MenuView(model: Model = LocalModel.current) {
             modelMic = model.mic
         )
         ShowingPanel.streamSwitcher -> QuickButtonStreamSwitcherView(database = model.database)
-        ShowingPanel.luts -> QuickButtonLutsView(model = model, color = model.database.color)
+        ShowingPanel.luts -> QuickButtonLutsView(model = model, color = model.database.camera.color)
         ShowingPanel.obs -> QuickButtonObsView(
             stream = stream,
             obsQuickButton = model.obsQuickButton
@@ -406,13 +406,13 @@ private fun MenuView(model: Model = LocalModel.current) {
                 QuickButtonsButtonSettingsView(
                     model = model,
                     orientation = model.orientation,
-                    quickButtonsSettings = model.database.quickButtonsGeneral,
+                    quickButtonsSettings = model.database.display.quickButtons,
                     button = button,
                     showAll = true
                 )
             }
         }
-        ShowingPanel.streamingButtonSettings -> StreamButtonsSettingsView(database = model.database)
+        ShowingPanel.streamingButtonSettings -> StreamButtonsSettingsView(display = model.database.display)
         ShowingPanel.live -> QuickButtonLiveView(
             model = model,
             database = model.database,
@@ -687,7 +687,7 @@ private fun StreamOverlayTapGridView(model: Model = LocalModel.current, camera: 
     val showingGrid by model.showingGrid.collectAsState()
     val showingCameraLevel by model.showingCameraLevel.collectAsState()
     val focusPoint = manualFocusPoint
-    if (model.database.tapToFocus && focusPoint != null) {
+    if (model.database.camera.tapToFocus && focusPoint != null) {
         tapToFocusIndicator(size = size, focusPoint = Offset(focusPoint.x, focusPoint.y))
     }
     if (showingGrid) {
@@ -916,15 +916,12 @@ fun MainView(
         isPresented = presentingPredefinedMessages,
         onDismissRequest = { model.presentingPredefinedMessages.value = false }
     ) {
-        var messageToSend by remember { mutableStateOf<UUID?>(null) }
         PredefinedMessagesView(
             model = model,
             chat = model.database.chat,
             filter = model.database.chat.predefinedMessagesFilter,
             presentingPredefinedMessages = presentingPredefinedMessages,
-            onPresentingPredefinedMessagesChange = { model.presentingPredefinedMessages.value = it },
-            messageToSend = messageToSend,
-            onMessageToSendChange = { messageToSend = it }
+            onPresentingPredefinedMessagesChange = { model.presentingPredefinedMessages.value = it }
         )
     }
     FullScreenCover(
@@ -937,6 +934,7 @@ fun MainView(
         SceneEditorView(
             model = model,
             database = model.database,
+            camera = model.database.camera,
             sceneSelector = model.sceneSelector,
             streamOverlay = model.streamOverlay,
             sceneEditor = model.sceneEditor,
@@ -972,7 +970,7 @@ fun MainView(
 }
 
 private fun handleTapToFocus(model: Model, size: Size, location: Offset) {
-    if (!model.database.tapToFocus) {
+    if (!model.database.camera.tapToFocus) {
         return
     }
     val x = (location.x / size.width).coerceIn(0f, 1f)
@@ -981,7 +979,7 @@ private fun handleTapToFocus(model: Model, size: Size, location: Offset) {
 }
 
 private fun handleLeaveTapToFocus(model: Model) {
-    if (!model.database.tapToFocus) {
+    if (!model.database.camera.tapToFocus) {
         return
     }
     model.setAutoFocus()
@@ -1165,7 +1163,7 @@ private fun streamArea(
         if (showNavigation) {
             StreamOverlayNavigationView(
                 model = model,
-                database = model.database,
+                display = model.database.display,
                 navigation = model.navigation()
             )
         }

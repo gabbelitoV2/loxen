@@ -79,7 +79,7 @@ fun AudioSettingsView(
 ) {
     val inputGain by mic.inputGain.collectAsState()
     val gainDb by audio.gainDb.collectAsState()
-    val bluetoothOutputOnly by debug.bluetoothOutputOnly.collectAsState()
+    val bluetoothOutputOnly by audio.bluetoothOutputOnly.collectAsState()
     val preferStereoMic by audio.preferStereoMic.collectAsState()
     val audioMixer by debug.audioMixer.collectAsState()
     val mixerChannels by audio.mixerChannels.collectAsState()
@@ -216,7 +216,7 @@ fun AudioSettingsView(
         }
         Section(footer = "Makes most Bluetooth speakers work better.") {
             Toggle("Bluetooth output only", isOn = bluetoothOutputOnly) {
-                debug.bluetoothOutputOnly.value = it
+                audio._bluetoothOutputOnly.value = it
                 model.reloadAudioSession()
             }
         }

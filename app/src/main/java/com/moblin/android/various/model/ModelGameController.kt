@@ -234,7 +234,7 @@ fun Model.isGameControllerConnected(): Boolean {
 
 private fun Model.handleGameControllerButtonZoom(pressed: Boolean, x: Float) {
     if (pressed) {
-        setZoomX(x = x, rate = database.zoom.speed)
+        setZoomX(x = x, rate = database.camera.zoom.speed)
     } else {
         stopCameraZoom()?.let { x ->
             setZoomXWhenInRange(x = x)
@@ -334,5 +334,5 @@ fun Model.handleGameControllerDidDisconnect(notification: com.moblin.android.pla
 }
 
 fun Model.isShowingStatusGameController(): Boolean {
-    return database.show.gameController && isGameControllerConnected()
+    return database.display.show.gameController && isGameControllerConnected()
 }

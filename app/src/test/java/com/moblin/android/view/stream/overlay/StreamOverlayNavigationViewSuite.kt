@@ -110,7 +110,7 @@ class StreamOverlayNavigationViewSuite {
         rule.setContent {
             CompositionLocalProvider(LocalModel provides model) {
                 Box(modifier = Modifier.size(width = 800.dp, height = 400.dp).testTag("overlay")) {
-                    StreamOverlayNavigationView(model = model, database = model.database, navigation = navigation)
+                    StreamOverlayNavigationView(model = model, display = model.database.display, navigation = navigation)
                 }
             }
         }

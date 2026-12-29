@@ -285,7 +285,7 @@ private fun Model.getWidgetVideoEffect(widget: SettingsWidget, effect: SettingsV
 }
 
 fun Model.isFixedHorizonEnabled(scene: SettingsScene): Boolean {
-    return database.fixedHorizon && scene.videoSource.cameraPosition.isBuiltin()
+    return database.camera.fixedHorizon && scene.videoSource.cameraPosition.isBuiltin()
 }
 
 fun Model.resetSelectedScene(changeScene: Boolean = true, attachCamera: Boolean = true) {
@@ -301,7 +301,7 @@ fun Model.resetSelectedScene(changeScene: Boolean = true, attachCamera: Boolean 
         mirror = isFrontCameraMirroredOnScreenOnly(),
     )
     lutEffects.clear()
-    for (lut in database.color.allLuts()) {
+    for (lut in database.camera.color.allLuts()) {
         val lutEffect = LutEffect()
         lutEffect.setLut(lut = lut.clone(), imageStorage = imageStorage) { title, subTitle ->
             makeErrorToast(title = title, subTitle = subTitle)
@@ -1510,7 +1510,7 @@ private fun Model.playPomodoroSound(soundId: UUID) {
 }
 
 private fun Model.isQuickButtonOn(type: SettingsQuickButtonType): Boolean {
-    return database.quickButtons.firstOrNull { it.type == type }?.isOn?.value ?: false
+    return database.display.buttons.firstOrNull { it.type == type }?.isOn?.value ?: false
 }
 
 private fun Model.isFaceEnabled(): Boolean {
@@ -1542,10 +1542,10 @@ private fun Model.sceneUpdatedOff() {
 private fun Model.sceneUpdatedOn(scene: SettingsScene, resolver: SceneResolver, attachCamera: Boolean) {
     val resolvedScene = resolver.resolve(scene, includeRemote = true)
     val effects = mutableListOf<VideoEffect>()
-    if (database.color.lutEnabled && database.color.space.isAppleLog()) {
+    if (database.camera.color.lutEnabled && database.camera.color.space.isAppleLog()) {
         effects.add(lutEffect)
     }
-    for (lut in database.color.allLuts()) {
+    for (lut in database.camera.color.allLuts()) {
         if (!lut.enabled) {
             continue
         }

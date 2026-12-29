@@ -536,8 +536,8 @@
       "file": "various/model/ModelMoblinCloud.kt",
       "scope": "fun Model.isShowingStatusMoblinCloud",
       "op": "replace",
-      "old": "    return database.show.moblinCloud && database.moblinCloud.enabled && !isMac()",
-      "new": "    return database.show.moblinCloud && database.moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud",
+      "old": "    return database.display.show.moblinCloud && database.moblinCloud.enabled && !isMac()",
+      "new": "    return database.display.show.moblinCloud && database.moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud",
       "note": "See HLOXEN.54."
     },
     {

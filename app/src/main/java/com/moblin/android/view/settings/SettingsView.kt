@@ -283,13 +283,13 @@ private fun SettingsContentView(
             Label("Chat", systemImage = "message")
         }
         NavigationLink(destination = {
-            DisplaySettingsView(model = model, database = database)
+            DisplaySettingsView(model = model, display = database.display)
         }) {
             Label("Display", systemImage = "rectangle.inset.topright.fill")
         }
         NavigationLink(destination = {
             val stream by model.stream.collectAsState()
-            CameraSettingsView(model = model, database = database, stream = stream, color = database.color)
+            CameraSettingsView(model = model, database = database, stream = stream, color = database.camera.color)
         }) {
             Label("Camera", systemImage = "camera")
         }

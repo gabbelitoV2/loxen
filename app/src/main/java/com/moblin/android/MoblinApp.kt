@@ -55,7 +55,7 @@ fun MoblinApp() {
             createStreamWizard = model.createStreamWizard,
             toast = toast,
             orientation = orientation,
-            quickButtons = database.quickButtonsGeneral,
+            quickButtons = database.display.quickButtons,
             model = model
         )
     }

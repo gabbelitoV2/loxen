@@ -385,7 +385,7 @@ fun LeftOverlayView(model: Model = LocalModel.current, database: Database) {
             if (verboseStatuses) {
                 StatusesView(
                     model = model,
-                    show = database.show,
+                    show = database.display.show,
                     status = model.statusTopLeft,
                     mic = model.mic,
                     textPlacement = StreamOverlayIconAndTextPlacement.AfterIcon,
@@ -397,7 +397,7 @@ fun LeftOverlayView(model: Model = LocalModel.current, database: Database) {
                 ) {
                     StatusesView(
                         model = model,
-                        show = database.show,
+                        show = database.display.show,
                         status = model.statusTopLeft,
                         mic = model.mic,
                         textPlacement = StreamOverlayIconAndTextPlacement.Hide,

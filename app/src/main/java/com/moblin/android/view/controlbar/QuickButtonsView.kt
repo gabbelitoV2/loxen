@@ -222,7 +222,7 @@ private fun InstantReplayView(
     } else {
         QuickButtonImage(
             model = model,
-            quickButtonsSettings = model.database.quickButtonsGeneral,
+            quickButtonsSettings = model.database.display.quickButtons,
             button = button,
             buttonSize = size,
         ) {
@@ -489,7 +489,7 @@ fun QuickButtonsInnerView(
     }
 
     fun portraitAction() {
-        model.setDisplayPortrait(portrait = !model.database.portrait)
+        model.setDisplayPortrait(portrait = !model.database.display.portrait)
         model.attachCamera()
     }
 
@@ -660,7 +660,7 @@ fun QuickButtonsInnerView(
                     }
                     SettingsQuickButtonType.record -> {
                         QuickButtonImage(model, quickButtonsSettings, button, size) {
-                            if (model.database.startStopRecordingConfirmations) {
+                            if (model.database.display.startStopRecordingConfirmations) {
                                 presentingRecordConfirm = true
                             } else {
                                 recordAction()

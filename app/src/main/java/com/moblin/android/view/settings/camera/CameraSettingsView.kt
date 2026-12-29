@@ -1,5 +1,6 @@
 package com.moblin.android.view.settings.camera
 
+import com.moblin.android.various.settings.SettingsCamera
 import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -276,7 +277,7 @@ fun CameraSettingsAppleLogLutView(
 @Composable
 private fun CameraPreviewSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
+    camera: SettingsCamera,
 ) {
     Section(
         footer = "The Camera preview quick button shows and hides the camera preview instantly, " +
@@ -284,9 +285,9 @@ private fun CameraPreviewSettingsView(
     ) {
         Toggle(
             title = "Instant camera preview",
-            isOn = database.alwaysAttachCameraPreview,
+            isOn = camera.alwaysAttachCameraPreview,
         ) { value ->
-            database.alwaysAttachCameraPreview = value
+            camera.alwaysAttachCameraPreview = value
             model.attachCamera()
         }
     }
@@ -295,7 +296,7 @@ private fun CameraPreviewSettingsView(
 @Composable
 private fun PhotoShootSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
+    camera: SettingsCamera,
 ) {
     Section(
         footer = "The Photo shoot quick button starts and stops the photo shoot instantly, " +
@@ -303,9 +304,9 @@ private fun PhotoShootSettingsView(
     ) {
         Toggle(
             title = "Instant photo shoot",
-            isOn = database.alwaysAttachPhotoShoot,
+            isOn = camera.alwaysAttachPhotoShoot,
         ) { value ->
-            database.alwaysAttachPhotoShoot = value
+            camera.alwaysAttachPhotoShoot = value
             model.attachCamera()
         }
     }
@@ -348,29 +349,29 @@ fun CameraSettingsView(
         Section {
             NavigationLink(
                 destination = {
-                    ZoomSettingsView(zoom = database.zoom)
+                    ZoomSettingsView(zoom = database.camera.zoom)
                 },
             ) {
                 Text("Zoom")
             }
-            VideoStabilizationSettingsView(model = model, mode = database.videoStabilizationMode)
-            FixedHorizonView(model = model, database = database)
-            MirrorFrontCameraView(model = model, database = database)
-            SelfieStickDoesNotWorkView(database = database, selfieStick = database.selfieStick)
+            VideoStabilizationSettingsView(model = model, camera = database.camera)
+            FixedHorizonView(model = model, camera = database.camera)
+            MirrorFrontCameraView(model = model, camera = database.camera)
+            SelfieStickDoesNotWorkView(camera = database.camera, selfieStick = database.selfieStick)
         }
         Section(
             footer = "⚠️ Does not work well when interactive chat is enabled.",
         ) {
-            TapScreenToFocusSettingsView(model = model, database = database)
+            TapScreenToFocusSettingsView(model = model, camera = database.camera)
         }
         Section(
             footer = "⚠️ Hijacks volume buttons. You can only change volume in Control " +
                 "Center when enabled.",
         ) {
-            CameraControlsView(model = model, database = database)
+            CameraControlsView(model = model, camera = database.camera)
         }
-        CameraPreviewSettingsView(model = model, database = database)
-        PhotoShootSettingsView(model = model, database = database)
+        CameraPreviewSettingsView(model = model, camera = database.camera)
+        PhotoShootSettingsView(model = model, camera = database.camera)
         Section(
             footer = if (model.supportsAppleLog || model.supportsAppleLog2) {
                 "The Apple Log LUT is only applied when the Apple Log color space " +

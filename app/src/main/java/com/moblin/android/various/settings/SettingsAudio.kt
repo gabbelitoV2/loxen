@@ -348,6 +348,9 @@ class SettingsAudio {
     val gainDb: StateFlow<Float> get() = _gainDb
     internal val _preferStereoMic = MutableStateFlow(false)
     val preferStereoMic: StateFlow<Boolean> get() = _preferStereoMic
+    internal val _bluetoothOutputOnly = MutableStateFlow(true)
+    val bluetoothOutputOnly: StateFlow<Boolean> get() = _bluetoothOutputOnly
+    var bluetoothOutputOnlyMigrated: Boolean = true
     internal val _mixerSampleRate = MutableStateFlow(SettingsAudioMixerSampleRate.hz48000)
     val mixerSampleRate: StateFlow<SettingsAudioMixerSampleRate> get() = _mixerSampleRate
     internal val _mixerChannels = MutableStateFlow(SettingsAudioMixerChannels.mono)
@@ -369,6 +372,8 @@ class SettingsAudio {
         )
         encode("gainDb", gainDb.value)
         encode("preferStereoMic", preferStereoMic.value)
+        encode("bluetoothOutputOnly", bluetoothOutputOnly.value)
+        encode("bluetoothOutputOnlyMigrated", bluetoothOutputOnlyMigrated)
         encode("mixerSampleRate", mixerSampleRate.value)
         encode("mixerChannels", mixerChannels.value)
     }
@@ -383,6 +388,8 @@ class SettingsAudio {
             )
             audio._gainDb.value = container.decode("gainDb", 0.0f)
             audio._preferStereoMic.value = container.decode("preferStereoMic", false)
+            audio.bluetoothOutputOnlyMigrated = container.decode("bluetoothOutputOnlyMigrated", false)
+            audio._bluetoothOutputOnly.value = container.decode("bluetoothOutputOnly", true)
             audio._mixerSampleRate.value = container.decode("mixerSampleRate", SettingsAudioMixerSampleRate.hz48000)
             audio._mixerChannels.value = container.decode("mixerChannels", SettingsAudioMixerChannels.mono)
             return audio

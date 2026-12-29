@@ -22,22 +22,18 @@ private const val databaseSampleId = "E621E1F8-C36C-495A-93FC-0C247A3E6E5F"
 private const val databaseOtherId = "0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D"
 
 private val swiftTopLevelKeys = listOf(
-    "streams", "scenes", "widgets", "show", "zoom", "tapToFocus", "bitratePresets", "iconImage",
-    "videoStabilizationMode", "chat", "mic", "mics", "debug", "quickButtons", "globalButtons", "rtmpServer",
-    "networkInterfaceNames", "lowBitrateWarning", "vibrate", "gameControllers", "remoteControl",
-    "moblinCloud", "startStopRecordingConfirmations", "color", "mirrorFrontCamera", "streamButtonColor", "location",
-    "watch", "audio", "macros", "webBrowser", "deepLinkCreator", "srtlaServer", "mediaPlayers", "screenCaptures",
-    "portrait", "autoRotateToPortrait", "djiDevices", "alertsMediaGallery", "catPrinters", "verboseStatuses", "scoreboardPlayers",
+    "streams", "scenes", "widgets", "bitratePresets", "iconImage", "chat", "display", "displayMigrated", "camera",
+    "cameraMigrated", "mic", "mics", "debug", "rtmpServer", "gameControllers", "remoteControl", "moblinCloud",
+    "location", "watch", "audio", "macros", "webBrowser", "deepLinkCreator", "srtlaServer", "mediaPlayers",
+    "screenCaptures", "djiDevices", "alertsMediaGallery", "catPrinters", "verboseStatuses", "scoreboardPlayers",
     "keyboard", "tesla", "srtlaRelay", "pixellateStrength", "moblink", "sceneSwitchTransition",
-    "forceSceneSwitchTransition", "sceneEditorSwitchToScene", "alwaysAttachCameraPreview", "alwaysAttachPhotoShoot", "photoShootFlash",
-    "photoShootInterval", "cameraControlsEnabled",
-    "externalDisplayContent", "cyclingPowerDevices", "cyclingPowerDevicesMigrated", "heartRateDevices",
-    "phoneCoolerDevices", "remoteSceneId", "goPro", "replay", "portraitVideoOffsetFromTop",
-    "autoSceneSwitchers", "fixedHorizon", "whirlpoolAngle", "pinchScale", "selfieStick", "bigButtons",
-    "zoomAndSceneButtonsLayout", "bigAudioLevelMeter", "ristServer", "disconnectProtection", "rtspClient", "srtClient",
-    "whipServer", "whepClient", "mobcamClient", "navigation", "wiFiAware", "face", "beauty", "talkBack", "gimbal",
-    "savedWifiNetworks", "streamDecks", "graphicsImplementation",
-    "graphicsHighQualityDownsampling", "ingestsSoftwareVideoDecoding", "torchLevel", "appMode", "httpProxy",
+    "forceSceneSwitchTransition", "sceneEditorSwitchToScene", "photoShootFlash", "photoShootInterval",
+    "cyclingPowerDevices", "cyclingPowerDevicesMigrated", "heartRateDevices", "phoneCoolerDevices",
+    "remoteSceneId", "goPro", "replay", "autoSceneSwitchers", "whirlpoolAngle", "pinchScale", "selfieStick",
+    "ristServer", "disconnectProtection", "rtspClient", "srtClient", "whipServer", "whepClient", "mobcamClient",
+    "navigation", "wiFiAware", "face", "beauty", "talkBack", "gimbal", "savedWifiNetworks", "streamDecks",
+    "graphicsImplementation", "graphicsHighQualityDownsampling", "ingestsSoftwareVideoDecoding", "torchLevel",
+    "appMode", "httpProxy",
 )
 
 private fun parseObject(json: String): JsonObject = codableJson.parseToJsonElement(json).jsonObject
@@ -99,7 +95,7 @@ private fun JsonObject.withoutEmptyDecodeDifferences(): JsonObject {
 }
 
 private fun JsonObject.withoutSwiftDecodeChanges(): JsonObject {
-    var result = this.without(listOf("goPro")).without(listOf("globalButtons"))
+    var result = this.without(listOf("goPro")).without(listOf("display", "buttons"))
     for (path in swiftDecodeMigrationFlags) {
         result = result.without(path)
     }
@@ -131,7 +127,10 @@ class DatabaseCodableSuite {
         val before = parseObject(encoded)
         val after = parseObject(first)
         assertEquals(before.withoutSwiftDecodeChanges(), after.withoutSwiftDecodeChanges())
-        assertEquals(withoutIsOn(before["globalButtons"]), withoutIsOn(after["globalButtons"]))
+        assertEquals(
+            withoutIsOn(before.valueAt(listOf("display", "buttons"))),
+            withoutIsOn(after.valueAt(listOf("display", "buttons"))),
+        )
         for (path in swiftDecodeMigrationFlags) {
             assertEquals(JsonPrimitive(true), after.valueAt(path), path.joinToString("."))
         }
@@ -158,12 +157,12 @@ class DatabaseCodableSuite {
             settings.database.bitratePresets.map { it.id },
             loaded.database.bitratePresets.map { it.id },
         )
-        loaded.database.tapToFocus = true
+        loaded.database.camera.tapToFocus = true
         loaded.database.talkback.micId.value = "talkback mic"
         loaded.store()
         val reloaded = Settings()
         reloaded.load()
-        assertTrue(reloaded.database.tapToFocus)
+        assertTrue(reloaded.database.camera.tapToFocus)
         assertEquals("talkback mic", reloaded.database.talkback.micId.value)
         assertEquals(loaded.database.toJsonString(), reloaded.database.toJsonString())
     }
@@ -212,10 +211,10 @@ class DatabaseCodableSuite {
         assertEquals(SettingsReplaySpeed.oneHalf, database.replay.speed)
         assertEquals("https://moblin.org", database.webBrowser.home)
         assertEquals("https://a.com", database.webBrowser.bookmarks.single().url)
-        assertNull(database.streamButtonColor.opacity)
-        assertEquals(5.0f, database.zoom.speed)
-        assertEquals(1.0, database.zoom.backgroundColor.opacity)
-        assertEquals(0.0, database.portraitVideoOffsetFromTop)
+        assertNull(database.display.streamButtonColor.opacity)
+        assertEquals(5.0f, database.camera.zoom.speed)
+        assertEquals(1.0, database.camera.zoom.backgroundColor.opacity)
+        assertEquals(0.0, database.display.portraitVideoOffsetFromTop)
         assertEquals(1.0f, database.torchLevel)
         assertEquals(0.07, database.debug.builtinAudioAndVideoDelay.value)
         assertEquals(2.0, database.debug.cameraManSpeed.value)
@@ -289,14 +288,14 @@ class DatabaseCodableSuite {
              "wiFiAware":{"enabled":true,"role":{"receiver":{}}}}
             """,
         )
-        assertTrue(database.tapToFocus)
+        assertTrue(database.camera.tapToFocus)
         assertEquals(3_000_000, database.bitratePresets.single().bitrate)
-        assertEquals(SettingsVideoStabilizationMode.cinematic, database.videoStabilizationMode)
+        assertEquals(SettingsVideoStabilizationMode.cinematic, database.camera.videoStabilizationMode)
         assertEquals(SettingsMic.top, database.mic)
-        assertEquals("en0", database.networkInterfaceNames.single().interfaceName)
-        assertEquals(1, database.streamButtonColor.red)
+        assertEquals("en0", database.display.networkInterfaceNames.single().interfaceName)
+        assertEquals(1, database.display.streamButtonColor.red)
         assertEquals(UUID.fromString(databaseSampleId), database.remoteSceneId)
-        assertEquals(SettingsExternalDisplayContent.cleanStream, database.externalDisplayContent)
+        assertEquals(SettingsExternalDisplayContent.cleanStream, database.display.externalDisplayContent)
         assertEquals(1.0f, database.whirlpoolAngle)
         assertTrue(database.talkback.enabled.value)
         assertEquals("m", database.talkback.micId.value)
@@ -322,15 +321,15 @@ class DatabaseCodableSuite {
              "whirlpoolAngle":"x","show":[]}
             """,
         )
-        assertFalse(database.tapToFocus)
+        assertFalse(database.camera.tapToFocus)
         assertEquals(getDefaultMic(), database.mic)
-        assertEquals(SettingsVideoStabilizationMode.off, database.videoStabilizationMode)
+        assertEquals(SettingsVideoStabilizationMode.off, database.camera.videoStabilizationMode)
         assertNull(database.remoteSceneId)
         assertEquals(false, (database.watch["viaRemoteControl"] as JsonPrimitive).content.toBoolean())
-        assertTrue(database.networkInterfaceNames.isEmpty())
+        assertTrue(database.display.networkInterfaceNames.isEmpty())
         assertEquals(1, database.gameControllers.size)
         assertEquals((Math.PI / 2).toFloat(), database.whirlpoolAngle)
-        assertTrue(database.show.chat)
+        assertTrue(database.display.show.chat)
         assertNotEquals(0, database.watch.size)
     }
 }

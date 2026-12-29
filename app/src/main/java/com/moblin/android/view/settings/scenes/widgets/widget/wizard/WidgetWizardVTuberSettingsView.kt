@@ -11,7 +11,6 @@ import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.VideoSources
 import com.moblin.android.various.model.cameraIdToSettingsCameraId
 import com.moblin.android.various.model.getCameraId
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetVTuber
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
@@ -22,7 +21,6 @@ import com.moblin.android.view.utils.InlinePickerItem
 @Composable
 fun WidgetWizardVTuberSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
     vTuber: SettingsWidgetVTuber,
     videoSources: VideoSources,
     createWidgetWizard: CreateWidgetWizard,

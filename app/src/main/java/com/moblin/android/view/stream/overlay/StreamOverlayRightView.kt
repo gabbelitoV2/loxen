@@ -1,5 +1,6 @@
 package com.moblin.android.view.stream.overlay
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -683,7 +684,7 @@ private fun StatusesView(
     )
     IngestsStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         ingests = model.ingests,
         rtmpServer = model.database.rtmpServer,
         srtlaServer = model.database.srtlaServer,
@@ -691,7 +692,7 @@ private fun StatusesView(
     )
     MoblinkStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         moblink = model.moblink,
         streamer = model.database.moblink.streamer,
         relay = model.database.moblink.relay,
@@ -699,7 +700,7 @@ private fun StatusesView(
     )
     RemoteControlStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         remoteControlStatus = remoteControlStatus,
         remoteControlOk = remoteControlOk,
         streamer = model.database.remoteControl.streamer,
@@ -708,7 +709,7 @@ private fun StatusesView(
     )
     MoblinCloudStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         moblinCloudStatus = moblinCloudStatus,
         moblinCloudOk = moblinCloudOk,
         moblinCloud = model.database.moblinCloud,
@@ -716,68 +717,68 @@ private fun StatusesView(
     )
     DjiDevicesStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         djiDevicesStatus = djiDevicesStatus,
         textPlacement = textPlacement,
     )
     GameControllersStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         gameControllersTotal = gameControllersTotal,
         textPlacement = textPlacement,
     )
     BitrateStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         bitrate = model.bitrate,
         textPlacement = textPlacement,
     )
     BondingStatusView(
-        show = model.database.show,
+        show = model.database.display.show,
         bonding = model.bonding,
         textPlacement = textPlacement,
     )
     ReplayStatusView(
-        show = model.database.show,
+        show = model.database.display.show,
         replay = stream.replay,
         textPlacement = textPlacement,
     )
     StreamUptimeStatusView(
-        show = model.database.show,
+        show = model.database.display.show,
         streamUptime = model.streamUptime,
         textPlacement = textPlacement,
     )
     LocationStatusView(
-        show = model.database.show,
+        show = model.database.display.show,
         location = model.database.location,
         locationStatus = locationStatus,
         textPlacement = textPlacement,
     )
     RecordingStatusView(
-        show = model.database.show,
+        show = model.database.display.show,
         recording = model.recording,
         textPlacement = textPlacement,
     )
     CatPrinterStatusView(
-        show = model.database.show,
+        show = model.database.display.show,
         catPrinterStatus = catPrinterStatus,
         color = catPrinterColor(),
         textPlacement = textPlacement,
     )
     WorkoutDeviceStatusView(
-        show = model.database.show,
+        show = model.database.display.show,
         workoutDeviceStatus = workoutDeviceStatus,
         color = workoutDeviceColor(),
         textPlacement = textPlacement,
     )
     FixedHorizonStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         fixedHorizonStatus = fixedHorizonStatus,
         textPlacement = textPlacement,
     )
     BlackSharkCoolerDeviceStatusView(
-        show = model.database.show,
+        show = model.database.display.show,
         deviceState = blackSharkCoolerDeviceState,
         phoneTemp = blackSharkCoolerPhoneTemp,
         exhaustTemp = blackSharkCoolerExhaustTemp,
@@ -789,7 +790,7 @@ private fun StatusesView(
     )
     CpuStatusView(
         model = model,
-        show = model.database.show,
+        show = model.database.display.show,
         systemMonitor = model.systemMonitor,
         textPlacement = textPlacement,
     )
@@ -801,11 +802,11 @@ private fun StatusesView(
 @Composable
 private fun AudioView(
     model: Model = LocalModel.current,
-    database: Database,
+    display: SettingsDisplay,
     show: SettingsShow,
 ) {
     if (model.isShowingStatusAudioLevel()) {
-        AudioLevelView(model = model, big = database.bigAudioLevelMeter)
+        AudioLevelView(model = model, big = display.bigAudioLevelMeter)
     }
 }
 
@@ -829,9 +830,9 @@ fun RightOverlayTopView(model: Model = LocalModel.current, database: Database) {
             },
         ) {
             if (verboseStatuses) {
-                AudioView(model = model, database = database, show = database.show)
+                AudioView(model = model, display = database.display, show = database.display.show)
                 StatusesView(
-                    show = database.show,
+                    show = database.display.show,
                     status = model.statusTopRight,
                     textPlacement = beforeIconPlacement,
                 )
@@ -841,7 +842,7 @@ fun RightOverlayTopView(model: Model = LocalModel.current, database: Database) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     StatusesView(
-                        show = database.show,
+                        show = database.display.show,
                         status = model.statusTopRight,
                         textPlacement = hidePlacement,
                     )
@@ -1080,6 +1081,7 @@ private fun RightOverlayBottomHorizontalView(
 fun RightOverlayBottomView(
     model: Model = LocalModel.current,
     database: Database,
+    display: SettingsDisplay,
     show: SettingsShow,
     streamOverlay: StreamOverlay,
     zoom: Zoom,
@@ -1097,7 +1099,7 @@ fun RightOverlayBottomView(
         if (isPortrait) {
             SettingsZoomAndSceneButtonsLayout.stacked
         } else {
-            database.zoomAndSceneButtonsLayout
+            display.zoomAndSceneButtonsLayout
         }
 
     fun verticalScenes(): Boolean = listOf(

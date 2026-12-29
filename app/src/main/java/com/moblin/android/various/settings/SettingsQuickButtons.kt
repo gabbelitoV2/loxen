@@ -237,6 +237,7 @@ class SettingsQuickButton {
     }
 
     fun encode(): JsonObject = encodeContainer {
+        encode("id", id)
         encode("type", type)
         if (isOnStored(type)) {
             encode("isOn", isOn)
@@ -253,6 +254,7 @@ class SettingsQuickButton {
 
         fun decode(container: JsonObject): SettingsQuickButton {
             val button = SettingsQuickButton(type = SettingsQuickButtonType.unknown, imageOn = "")
+            button.id = container.decode("id", UUID.randomUUID())
             button.type = container.decode("type", SettingsQuickButtonType.unknown)
             button.name = button.type.toString()
             button.imageOn = ""

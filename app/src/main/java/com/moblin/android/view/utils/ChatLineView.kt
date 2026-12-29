@@ -156,7 +156,6 @@ private class ChatLineLayout(
     val strokeLayout: StaticLayout?,
     val images: List<ChatLineImage>,
     val imageFrames: List<Rect>,
-    val metrics: List<ImageRunMetrics>,
 )
 
 private fun makeBaseFont(content: ChatLineContent, bold: Boolean = false): Typeface {
@@ -345,7 +344,6 @@ private fun makeLayout(
         strokeLayout = strokeLayout,
         images = images,
         imageFrames = imageFrames,
-        metrics = metrics,
     )
 }
 

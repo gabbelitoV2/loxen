@@ -160,7 +160,7 @@ fun Model.setInputGainIfSupported(inputGain: Float) {
 }
 
 fun Model.setupAudioSession() {
-    val bluetoothOutputOnly = database.debug.bluetoothOutputOnly.value
+    val bluetoothOutputOnly = database.audio.bluetoothOutputOnly.value
     val chatPhone = isChatPhone()
     processorControlQueue.launch {
         val session = AVAudioSession.sharedInstance()

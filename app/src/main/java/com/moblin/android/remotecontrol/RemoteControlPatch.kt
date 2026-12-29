@@ -49,7 +49,7 @@ fun remoteControlMergePatch(
 ): RemoteControlJsonValue? {
     return when {
         value is RemoteControlJsonValue.Object && patch is RemoteControlJsonValue.Object ->
-            mergeObject(value.value, patch.value)
+            if (isEnumCase(value.value) && isEnumCase(patch.value)) patch else mergeObject(value.value, patch.value)
         value is RemoteControlJsonValue.Array && patch is RemoteControlJsonValue.Array ->
             mergeArray(value.value, patch.value)
         value is RemoteControlJsonValue.Null ||
@@ -60,6 +60,10 @@ fun remoteControlMergePatch(
             patch
         else -> null
     }
+}
+
+private fun isEnumCase(members: Map<String, RemoteControlJsonValue>): Boolean {
+    return members.size == 1 && members.values.first() == RemoteControlJsonValue.Object(emptyMap())
 }
 
 private fun mergeObject(

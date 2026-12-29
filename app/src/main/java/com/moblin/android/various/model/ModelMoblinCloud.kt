@@ -1,5 +1,7 @@
 package com.moblin.android.various.model
 
+import com.moblin.android.various.MoblinCloudAuthResult
+import com.moblin.android.various.MoblinCloudAuthPlatform
 import com.moblin.android.common.various.RgbColor
 import com.moblin.android.common.various.noValue
 import com.moblin.android.localized
@@ -37,6 +39,10 @@ import com.moblin.android.various.AudioPlayer
 import com.moblin.android.various.ChatHighlight
 import com.moblin.android.various.MainTimer
 import com.moblin.android.various.makeChatPostTextSegments
+import com.moblin.android.various.settings.SettingsLocation
+import com.moblin.android.various.settings.SettingsDisplay
+import com.moblin.android.various.settings.SettingsCamera
+import com.moblin.android.various.settings.SettingsAudio
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsGimbalMotion
 import com.moblin.android.various.settings.SettingsHttpHeader
@@ -501,8 +507,36 @@ fun Model.reloadMoblinCloud() {
     updateMoblinCloudStatus()
 }
 
+fun Model.moblinCloudLogin(platform: MoblinCloudAuthPlatform) {
+    moblinCloudAuth.login(url = database.moblinCloud.url, platform = platform) { result ->
+        when (result) {
+            is MoblinCloudAuthResult.LoggedIn -> {
+                database.moblinCloud.key = result.key
+                database.moblinCloud.enabled = true
+                reloadMoblinCloud()
+            }
+            MoblinCloudAuthResult.Canceled -> Unit
+            MoblinCloudAuthResult.Banned -> makeErrorToast(
+                title = localized("Login failed"),
+                subTitle = localized("This account is banned from Moblin Cloud."),
+            )
+            MoblinCloudAuthResult.Refused -> makeErrorToast(
+                title = localized("Login failed"),
+                subTitle = localized("This account is not allowed to log in to Moblin Cloud."),
+            )
+            MoblinCloudAuthResult.Failed -> makeErrorToast(title = localized("Login failed"))
+        }
+    }
+}
+
+fun Model.moblinCloudLogout() {
+    database.moblinCloud.key = ""
+    database.moblinCloud.enabled = false
+    reloadMoblinCloud()
+}
+
 fun Model.isShowingStatusMoblinCloud(): Boolean {
-    return database.show.moblinCloud && database.moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud
+    return database.display.show.moblinCloud && database.moblinCloud.enabled && !com.moblin.android.platform.loxen.Loxen.hidesMoblinCloud
 }
 
 fun Model.updateMoblinCloudStatus() {
@@ -1531,6 +1565,58 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
 
     override fun remoteControlStreamerPatchMacro(id: UUID, patch: RemoteControlJsonValue): Boolean {
         return model?.remoteControlPatchMacro(id = id, patch = patch) ?: false
+    }
+
+    override fun remoteControlStreamerGetAudio(): SettingsAudio? {
+        return model?.remoteControlGetAudio()
+    }
+
+    override fun remoteControlStreamerUpdateAudio(audio: SettingsAudio): Boolean {
+        return model?.remoteControlUpdateAudio(audio = audio) ?: false
+    }
+
+    override fun remoteControlStreamerPatchAudio(patch: RemoteControlJsonValue): Boolean {
+        return model?.remoteControlPatchAudio(patch = patch) ?: false
+    }
+
+    override fun remoteControlStreamerGetDisplay(): SettingsDisplay? {
+        return model?.remoteControlGetDisplay()
+    }
+
+    override fun remoteControlStreamerUpdateDisplay(display: SettingsDisplay): Boolean {
+        return model?.remoteControlUpdateDisplay(display = display) ?: false
+    }
+
+    override fun remoteControlStreamerPatchDisplay(patch: RemoteControlJsonValue): Boolean {
+        return model?.remoteControlPatchDisplay(patch = patch) ?: false
+    }
+
+    override fun remoteControlStreamerGetCamera(): SettingsCamera? {
+        return model?.remoteControlGetCamera()
+    }
+
+    override fun remoteControlStreamerUpdateCamera(camera: SettingsCamera): Boolean {
+        return model?.remoteControlUpdateCamera(camera = camera) ?: false
+    }
+
+    override fun remoteControlStreamerPatchCamera(patch: RemoteControlJsonValue): Boolean {
+        return model?.remoteControlPatchCamera(patch = patch) ?: false
+    }
+
+    override fun remoteControlStreamerGetLocation(secrets: Boolean): SettingsLocation? {
+        return model?.remoteControlGetLocation(secrets = secrets)
+    }
+
+    override fun remoteControlStreamerUpdateLocation(location: SettingsLocation, secrets: Boolean): Boolean {
+        return model?.remoteControlUpdateLocation(location = location, secrets = secrets) ?: false
+    }
+
+    override fun remoteControlStreamerPatchLocation(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model?.remoteControlPatchLocation(patch = patch, secrets = secrets) ?: false
+    }
+
+    override fun remoteControlStreamerResetLocationData(split: Boolean) {
+        model?.remoteControlResetLocationData(split = split)
     }
 
     override fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {

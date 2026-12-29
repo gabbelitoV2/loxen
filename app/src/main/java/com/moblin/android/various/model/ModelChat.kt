@@ -372,7 +372,7 @@ private fun Model.newPostIds(posts: List<ChatPost>): ArrayDeque<ChatPost> {
 }
 
 fun Model.isShowingStatusChat(): Boolean {
-    return database.show.chat && isChatConfigured()
+    return database.display.show.chat && isChatConfigured()
 }
 
 fun Model.updateStatusChatText() {

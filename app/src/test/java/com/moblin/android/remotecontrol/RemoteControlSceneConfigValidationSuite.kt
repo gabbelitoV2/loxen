@@ -632,7 +632,7 @@ class RemoteControlSceneConfigValidationSuite {
             },
             WidgetCase("Known LUT", SettingsWidgetType.image) { fixture, widget ->
                 val colorLut = SettingsColorLut(type = SettingsColorLutType.diskCube, name = "Lut")
-                fixture.database.color.diskLutsCube = listOf(colorLut)
+                fixture.database.camera.color.diskLutsCube = listOf(colorLut)
                 val lut = effect(SettingsVideoEffectType.lut)
                 lut.lut.lut = colorLut.id
                 widget.effects = widget.effects + lut

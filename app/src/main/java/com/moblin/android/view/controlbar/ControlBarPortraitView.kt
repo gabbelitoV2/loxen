@@ -459,7 +459,7 @@ fun ControlBarPortraitView(model: Model = LocalModel.current, quickButtons: Sett
         model = model,
         quickButtons = model.quickButtons,
         pages = model.quickButtonsPages,
-        quickButtonsSettings = model.database.quickButtonsGeneral,
+        quickButtonsSettings = model.database.display.quickButtons,
         height = height,
         modifier = Modifier
             .fillMaxWidth()

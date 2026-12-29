@@ -44,6 +44,7 @@ import com.moblin.android.streamingplatforms.openstreamingplatform.*
 import com.moblin.android.streamingplatforms.soop.*
 import com.moblin.android.streamingplatforms.twitch.*
 import com.moblin.android.streamingplatforms.youtube.*
+import com.moblin.android.various.MoblinCloudAuth
 import com.moblin.android.various.*
 import com.moblin.android.various.managers.*
 import com.moblin.android.various.model.chat.*
@@ -780,6 +781,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var remoteControlRelay: RemoteControlRelay? = null
     var remoteControlWeb: RemoteControlWeb? = null
     var moblinCloud: MoblinCloud? = null
+    val moblinCloudAuth = MoblinCloudAuth()
     val moblinCloudTipEffects = MoblinCloudTipEffects()
     val moblinCloudMediaShare = MoblinCloudMediaShare()
     val moblinCloudPlaces = MoblinCloudPlaces()
@@ -921,22 +923,22 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         updateOrientationLock()
     }
 
-    private fun isPortraitUi(): Boolean = stream.value.portrait || database.portrait || isChatPhone()
+    private fun isPortraitUi(): Boolean = stream.value.portrait || database.display.portrait || isChatPhone()
 
     fun updateIsPortrait() {
-        orientation.isPortrait.value = com.moblin.android.platform.uikit.InterfaceOrientation.isPortrait(requested = isPortraitUi() || (database.autoRotateToPortrait && isDevicePortrait))
+        orientation.isPortrait.value = com.moblin.android.platform.uikit.InterfaceOrientation.isPortrait(requested = isPortraitUi() || (database.display.autoRotateToPortrait && isDevicePortrait))
     }
 
     private fun orientationLock(): Int =
         if (isPortraitUi()) {
             com.moblin.android.platform.uikit.InterfaceOrientation.lock(portrait = true)
-        } else if (database.autoRotateToPortrait) {
+        } else if (database.display.autoRotateToPortrait) {
             ActivityInfo.SCREEN_ORIENTATION_USER
         } else {
             com.moblin.android.platform.uikit.InterfaceOrientation.lock(portrait = false)
         }
 
-    fun isLandscapeStreamAndPortraitUi(): Boolean = !stream.value.portrait && database.portrait
+    fun isLandscapeStreamAndPortraitUi(): Boolean = !stream.value.portrait && database.display.portrait
 
     val enabledScenes: List<SettingsScene>
         get() = database.scenes.filter { it.enabled }
@@ -1183,7 +1185,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     }
 
     private fun enabledQuickButtons(page: Int): List<SettingsQuickButton> =
-        database.quickButtons.filter { button ->
+        database.display.buttons.filter { button ->
             button.enabled.value && button.page.value == page &&
                 isQuickButtonAllowed(button.type)
         }
@@ -1214,7 +1216,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     }
 
     fun setAllowHapticsAndSystemSoundsDuringRecording() {
-        val allow = database.vibrate || haptics.isActive
+        val allow = database.display.vibrate || haptics.isActive
         runCatching {
             AVAudioSession.sharedInstance().setAllowHapticsAndSystemSoundsDuringRecording(allow)
         }
@@ -1334,7 +1336,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         setPhotosImageQuality()
         setHighQualityDownsampling()
         setExternalDisplayContent()
-        portraitVideoOffsetFromTop.value = database.portraitVideoOffsetFromTop
+        portraitVideoOffsetFromTop.value = database.display.portraitVideoOffsetFromTop
         loadTextWidgetStopwatches()
         quickButtonChatState.showFirstTimeChatterMessage.value =
             database.chat.showFirstTimeChatterMessage
@@ -1352,7 +1354,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         show.chatPhone.value = isChatPhone()
         showChatLabelsForAWhile()
         updateScreenAutoOff()
-        setDisplayPortrait(portrait = database.portrait)
+        setDisplayPortrait(portrait = database.display.portrait)
         setBitrateDropFix()
         removeSdWebImageCache()
         setupLogging()
@@ -1376,7 +1378,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         }
         updateFrontZoomPresets()
         updateBackZoomPresets()
-        zoom.frontPresetId.value = database.zoom.front[0].id
+        zoom.frontPresetId.value = database.camera.zoom.front[0].id
         streamPreviewView.videoGravity = VideoGravity.resizeAspect
         externalDisplayStreamPreviewView.videoGravity = VideoGravity.resizeAspect
         updateDigitalClock(now = Instant.now())
@@ -1472,7 +1474,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         autoStartBlackSharkCoolerDevices()
         twitchAuth.setOnAccessToken(onAccessToken = { accessToken -> handleTwitchAccessToken(accessToken) })
         MoblinShortcuts.updateAppShortcutParameters()
-        bonding.statisticsFormatter.setNetworkInterfaceNames(database.networkInterfaceNames)
+        bonding.statisticsFormatter.setNetworkInterfaceNames(database.display.networkInterfaceNames)
         reloadTeslaVehicle()
         updateQuickButtonPairs()
         setQuickButton(type = SettingsQuickButtonType.blurFaces, isOn = database.face.blurFaces)
@@ -1708,7 +1710,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     }
 
     fun setExternalDisplayContent() {
-        when (database.externalDisplayContent) {
+        when (database.display.externalDisplayContent) {
             SettingsExternalDisplayContent.stream -> externalDisplay.chatEnabled.value = false
             SettingsExternalDisplayContent.cleanStream -> externalDisplay.chatEnabled.value = false
             SettingsExternalDisplayContent.chat -> externalDisplay.chatEnabled.value = true
@@ -1774,11 +1776,11 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
                     )
                 }
             }
-            if (!database.networkInterfaceNames.any { it.interfaceName == status.name }) {
+            if (!database.display.networkInterfaceNames.any { it.interfaceName == status.name }) {
                 val networkInterface = SettingsNetworkInterfaceName()
                 networkInterface.interfaceName = status.name
                 networkInterface.name = status.name
-                database.networkInterfaceNames.add(networkInterface)
+                database.display.networkInterfaceNames.add(networkInterface)
             }
         }
         moblinkIpStatusesUpdated()
@@ -1975,7 +1977,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         if (externalDisplayWindow == null) {
             return
         }
-        (externalDisplayWindow as? com.moblin.android.platform.uikit.ExternalDisplayWindow)?.isHidden = database.externalDisplayContent == SettingsExternalDisplayContent.mirror
+        (externalDisplayWindow as? com.moblin.android.platform.uikit.ExternalDisplayWindow)?.isHidden = database.display.externalDisplayContent == SettingsExternalDisplayContent.mirror
     }
 
     private fun backgroundRunLevel(): BackgroundRunLevel {
@@ -2111,7 +2113,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         geographyManager.setLocation(location = latestKnownLocation)
         updateBitrateStatus()
         updateAdsRemainingTimer(now = now)
-        if (database.show.systemMonitor) {
+        if (database.display.show.systemMonitor) {
             resourceUsage.update(now = com.moblin.android.platform.core.ContinuousClock.now.nanoseconds / 1_000_000)
             systemMonitor.appCpu.value = resourceUsage.getAppCpuUsage()
             systemMonitor.cpu.value = resourceUsage.getCpuUsage()
@@ -2239,10 +2241,10 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
                     break
                 }
             }
-            if (database.color.diskLutsPng.any { it.id == id }) {
+            if (database.camera.color.diskLutsPng.any { it.id == id }) {
                 used = true
             }
-            if (database.color.diskLutsCube.any { it.id == id }) {
+            if (database.camera.color.diskLutsCube.any { it.id == id }) {
                 used = true
             }
             if (!used) {
@@ -2443,8 +2445,8 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     }
 
     fun networkInterfaceNamesUpdated() {
-        media.setNetworkInterfaceNames(networkInterfaceNames = database.networkInterfaceNames)
-        bonding.statisticsFormatter.setNetworkInterfaceNames(database.networkInterfaceNames)
+        media.setNetworkInterfaceNames(networkInterfaceNames = database.display.networkInterfaceNames)
+        bonding.statisticsFormatter.setNetworkInterfaceNames(database.display.networkInterfaceNames)
     }
 
     fun playAlert(alert: AlertsEffectAlert) {
@@ -2483,7 +2485,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     }
 
     fun getQuickButton(type: SettingsQuickButtonType): SettingsQuickButton? =
-        database.quickButtons.firstOrNull { it.type == type }
+        database.display.buttons.firstOrNull { it.type == type }
 
     fun showQuickButtonSettings(type: SettingsQuickButtonType) {
         quickButtonSettingsButton.value = getQuickButton(type = type)
@@ -2589,7 +2591,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     }
 
     fun setDisplayPortrait(portrait: Boolean) {
-        database.portrait = portrait
+        database.display.portrait = portrait
         updateIsPortrait()
         setQuickButton(type = SettingsQuickButtonType.portrait, isOn = portrait)
         updateOrientationLock()
@@ -2772,7 +2774,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
 
     fun setCleanExternalDisplay() {
         media.setCleanExternalDisplay(
-            enabled = database.externalDisplayContent == SettingsExternalDisplayContent.cleanStream,
+            enabled = database.display.externalDisplayContent == SettingsExternalDisplayContent.cleanStream,
         )
     }
 
@@ -3079,17 +3081,17 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
 
     fun getVideoMirroredOnStream(device: CaptureDevice): Boolean {
         if ((device.device as? com.moblin.android.platform.avfoundation.AVCaptureDevice)?.position == com.moblin.android.platform.avfoundation.AVCaptureDevice.Position.front) {
-            return database.mirrorFrontCamera == SettingsMirrorFrontCamera.streamAndScreen
+            return database.camera.mirrorFrontCamera == SettingsMirrorFrontCamera.streamAndScreen
         }
         return false
     }
 
     fun isFrontCameraMirroredOnScreenOnly(): Boolean =
-        streamOverlay.isFrontCameraSelected.value && database.mirrorFrontCamera == SettingsMirrorFrontCamera.screenOnly
+        streamOverlay.isFrontCameraSelected.value && database.camera.mirrorFrontCamera == SettingsMirrorFrontCamera.screenOnly
 
     private fun getVideoMirroredOnScreen(): Boolean {
         if (cameraPosition == CameraSelector.LENS_FACING_FRONT) {
-            return database.mirrorFrontCamera == SettingsMirrorFrontCamera.screenOnly
+            return database.camera.mirrorFrontCamera == SettingsMirrorFrontCamera.screenOnly
         }
         return false
     }
@@ -3204,7 +3206,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         val isMirrored = getVideoMirroredOnScreen()
         val devices = getBuiltinCameraDevices(scene = scene, sceneDevice = cameraDevice?.device, resolver = resolver)
         val showCameraPreview = updateShowCameraPreview()
-        val attachCameraPreview = shouldShowCameraPreview() || database.alwaysAttachCameraPreview
+        val attachCameraPreview = shouldShowCameraPreview() || database.camera.alwaysAttachCameraPreview
         if (attachCameraPreview) {
             cameraPreviewView.setDevices(
                 ids = getCameraPreviewDeviceIds(
@@ -3230,7 +3232,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             isLandscapeStreamAndPortraitUi = isLandscapeStreamAndPortraitUi(),
             forceSceneTransition = database.forceSceneSwitchTransition,
             macScreenCaptures = sceneMacScreenCaptures(scene = scene, resolver = resolver),
-            attachPhotoShoot = photoShootEnabled.value || database.alwaysAttachPhotoShoot,
+            attachPhotoShoot = photoShootEnabled.value || database.camera.alwaysAttachPhotoShoot,
         )
         media.attachCamera(
             params = params,
@@ -3294,7 +3296,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             isLandscapeStreamAndPortraitUi = isLandscapeStreamAndPortraitUi(),
             forceSceneTransition = database.forceSceneSwitchTransition,
             macScreenCaptures = sceneMacScreenCaptures(scene = scene, resolver = resolver),
-            attachPhotoShoot = photoShootEnabled.value || database.alwaysAttachPhotoShoot,
+            attachPhotoShoot = photoShootEnabled.value || database.camera.alwaysAttachPhotoShoot,
             onSuccess = {
                 activatePhotoShoot()
             },
@@ -3312,7 +3314,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         if (scene.overrideVideoStabilizationMode) {
             getVideoStabilization(mode = scene.videoStabilizationMode)
         } else {
-            getVideoStabilization(mode = database.videoStabilizationMode)
+            getVideoStabilization(mode = database.camera.videoStabilizationMode)
         }
 
     private fun getVideoStabilization(mode: SettingsVideoStabilizationMode): SettingsVideoStabilizationMode =
@@ -3404,16 +3406,16 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         return null
     }
 
-    fun isShowingStatusCamera(): Boolean = database.show.cameras && !isChatPhone()
+    fun isShowingStatusCamera(): Boolean = database.display.show.cameras && !isChatPhone()
 
-    fun isShowingStatusMic(): Boolean = database.show.microphone && !isChatPhone()
+    fun isShowingStatusMic(): Boolean = database.display.show.microphone && !isChatPhone()
 
-    fun isShowingStatusAudioLevel(): Boolean = database.show.audioLevel && !isChatPhone()
+    fun isShowingStatusAudioLevel(): Boolean = database.display.show.audioLevel && !isChatPhone()
 
-    fun isShowingStatusEvents(): Boolean = database.show.events && isEventsConfigured()
+    fun isShowingStatusEvents(): Boolean = database.display.show.events && isEventsConfigured()
 
     fun isShowingStatusViewers(): Boolean =
-        database.show.viewers && statusTopLeft.streamingPlatformStatuses.value.isNotEmpty()
+        database.display.show.viewers && statusTopLeft.streamingPlatformStatuses.value.isNotEmpty()
 
     private fun statusStreamText(): String {
         val proto = stream.value.protocolString()
@@ -3470,7 +3472,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     fun isShowingStatusAdsRemainingTimer(): Boolean =
         statusTopRight.adsRemainingTimerStatus.value != noValue
 
-    fun isShowingStatusIngests(): Boolean = database.show.ingests && isIngestsConfigured()
+    fun isShowingStatusIngests(): Boolean = database.display.show.ingests && isIngestsConfigured()
 
     fun isIngestsConfigured(): Boolean =
         rtmpServerEnabled() ||
@@ -3482,34 +3484,34 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
             ingests.mobcam.isNotEmpty() ||
             ingests.srt.isNotEmpty()
 
-    fun isShowingStatusMoblink(): Boolean = database.show.moblink && isAnyMoblinkConfigured()
+    fun isShowingStatusMoblink(): Boolean = database.display.show.moblink && isAnyMoblinkConfigured()
 
     fun isAnyMoblinkConfigured(): Boolean =
         isMoblinkRelayConfigured() || isMoblinkStreamerConfigured()
 
     fun isShowingStatusDjiDevices(): Boolean =
-        database.show.djiDevices && statusTopRight.djiDevicesStatus.value != noValue
+        database.display.show.djiDevices && statusTopRight.djiDevicesStatus.value != noValue
 
-    fun isShowingStatusBitrate(): Boolean = database.show.speed && isLive.value
+    fun isShowingStatusBitrate(): Boolean = database.display.show.speed && isLive.value
 
-    fun isShowingStatusStreamUptime(): Boolean = database.show.uptime && isLive.value
+    fun isShowingStatusStreamUptime(): Boolean = database.display.show.uptime && isLive.value
 
-    fun isShowingStatusBonding(): Boolean = database.show.bonding && isStatusBondingActive()
+    fun isShowingStatusBonding(): Boolean = database.display.show.bonding && isStatusBondingActive()
 
     fun isStatusBondingActive(): Boolean = stream.value.isBonding() && isLive.value
 
     fun isShowingStatusBondingRtts(): Boolean =
-        database.show.bondingRtts && isStatusBondingRttsActive()
+        database.display.show.bondingRtts && isStatusBondingRttsActive()
 
     fun isStatusBondingRttsActive(): Boolean = stream.value.isBonding() && isLive.value
 
     fun isShowingStatusReplay(): Boolean = stream.value.replay.enabled && !isChatPhone()
 
     fun isShowingStatusCatPrinter(): Boolean =
-        database.show.catPrinter && isAnyCatPrinterConfigured()
+        database.display.show.catPrinter && isAnyCatPrinterConfigured()
 
     fun isShowingStatusWorkoutDevice(): Boolean =
-        database.show.workoutDevice && isAnyWorkoutDeviceConfigured()
+        database.display.show.workoutDevice && isAnyWorkoutDeviceConfigured()
 
     fun isShowingStatusFixedHorizon(): Boolean {
         if (isChatPhone()) {
@@ -3519,7 +3521,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         return if (scene != null) isFixedHorizonEnabled(scene = scene) else false
     }
 
-    fun isShowingStatusCpu(): Boolean = database.show.systemMonitor
+    fun isShowingStatusCpu(): Boolean = database.display.show.systemMonitor
 
     fun setBlurFaces(on: Boolean) {
         database.face.blurFaces = on

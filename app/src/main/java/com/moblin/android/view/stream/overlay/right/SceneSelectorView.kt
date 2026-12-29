@@ -1,5 +1,6 @@
 package com.moblin.android.view.stream.overlay.right
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -48,11 +49,11 @@ private fun <T> OnChange(value: T, action: (T) -> Unit) {
 @Composable
 private fun SceneItemView(
     model: Model = LocalModel.current,
-    database: Database,
+    display: SettingsDisplay,
     scene: SettingsScene,
     width: Float,
 ) {
-    fun height(): Double = if (database.bigButtons) segmentHeightBig else segmentHeight
+    fun height(): Double = if (display.zoomAndSceneBigButtons) segmentHeightBig else segmentHeight
 
     Box {
         PickerLabelText(
@@ -124,7 +125,7 @@ fun StreamOverlayRightSceneSelectorView(
             ) { scene ->
                 SceneItemView(
                     model = model,
-                    database = database,
+                    display = database.display,
                     scene = scene,
                     width = width,
                 )
@@ -174,7 +175,7 @@ fun StreamOverlayRightSceneVSelectorView(
             ) { scene ->
                 SceneItemView(
                     model = model,
-                    database = database,
+                    display = database.display,
                     scene = scene,
                     width = width,
                 )

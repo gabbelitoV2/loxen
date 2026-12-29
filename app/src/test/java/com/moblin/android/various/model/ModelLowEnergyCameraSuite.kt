@@ -76,7 +76,7 @@ class ModelLowEnergyCameraSuite {
         model = Model()
         model.media = Media(delegate = mediaDelegate())
         multiCamera = addCamera(CameraCharacteristics.LENS_FACING_BACK, zoomRatioRange = Range(0.5f, 10f))
-        model.database.zoom.switchToBack.enabled = false
+        model.database.camera.zoom.switchToBack.enabled = false
     }
 
     @Test
@@ -127,7 +127,7 @@ class ModelLowEnergyCameraSuite {
         model.cameraPosition = CameraSelector.LENS_FACING_BACK
         model.cameraDevice = CaptureDevice(device = front, id = UUID.randomUUID(), isVideoMirrored = false)
         val preset = SettingsZoomPreset(id = UUID.randomUUID(), name = "2x", x = 2f)
-        model.database.zoom.back = mutableListOf(preset)
+        model.database.camera.zoom.back = mutableListOf(preset)
         model.setZoomPreset(id = preset.id)
         runMain()
         assertEquals(2f, model.zoom.backX)

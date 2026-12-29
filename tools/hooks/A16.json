@@ -6,8 +6,8 @@
       "file": "various/model/Model.kt",
       "scope": "fun updateIsPortrait",
       "op": "replace",
-      "old": "        orientation.isPortrait.value = isPortraitUi() || (database.autoRotateToPortrait && isDevicePortrait)",
-      "new": "        orientation.isPortrait.value = com.moblin.android.platform.uikit.InterfaceOrientation.isPortrait(requested = isPortraitUi() || (database.autoRotateToPortrait && isDevicePortrait))",
+      "old": "        orientation.isPortrait.value = isPortraitUi() || (database.display.autoRotateToPortrait && isDevicePortrait)",
+      "new": "        orientation.isPortrait.value = com.moblin.android.platform.uikit.InterfaceOrientation.isPortrait(requested = isPortraitUi() || (database.display.autoRotateToPortrait && isDevicePortrait))",
       "note": "Swift locks the interface to the requested orientation (UIRequiresFullScreen, also on iPad), so isPortrait always matches the window. Apps targeting Android 16 cannot lock orientation on displays with smallest width >= 600dp or in multi-window, so the layout follows the window shape the activity really has and falls back to the requested orientation without an activity. InterfaceOrientation calls updateIsPortrait again on every configuration change."
     },
     {

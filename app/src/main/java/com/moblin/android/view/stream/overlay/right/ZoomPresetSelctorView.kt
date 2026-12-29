@@ -1,5 +1,6 @@
 package com.moblin.android.view.stream.overlay.right
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.camera.core.CameraSelector
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,7 +25,6 @@ import com.moblin.android.common.various.color
 import com.moblin.android.various.model.Model
 import com.moblin.android.various.model.Zoom
 import com.moblin.android.various.model.setZoomPreset
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsZoomPreset
 import java.util.UUID
 
@@ -36,15 +36,15 @@ private fun PickerItemView(preset: SettingsZoomPreset, width: Dp, height: Dp) {
 @Composable
 private fun ZoomPresetView(
     model: Model = LocalModel.current,
-    database: Database,
+    display: SettingsDisplay,
     presets: List<SettingsZoomPreset>,
     selectedPresetId: UUID,
     selectedColor: Color,
     width: Float,
 ) {
-    fun segmentWidth(): Double = if (database.bigButtons) zoomSegmentWidthBig else zoomSegmentWidth
+    fun segmentWidth(): Double = if (display.zoomAndSceneBigButtons) zoomSegmentWidthBig else zoomSegmentWidth
 
-    fun height(): Double = if (database.bigButtons) segmentHeightBig else segmentHeight
+    fun height(): Double = if (display.zoomAndSceneBigButtons) segmentHeightBig else segmentHeight
 
     CompositionLocalProvider(LocalContentColor provides Color.White) {
         Box(
@@ -75,15 +75,15 @@ private fun ZoomPresetView(
 @Composable
 private fun ZoomPresetVView(
     model: Model = LocalModel.current,
-    database: Database,
+    display: SettingsDisplay,
     presets: List<SettingsZoomPreset>,
     selectedPresetId: UUID,
     selectedColor: Color,
     width: Float,
 ) {
-    fun segmentWidth(): Double = if (database.bigButtons) zoomSegmentWidthBig else zoomSegmentWidth
+    fun segmentWidth(): Double = if (display.zoomAndSceneBigButtons) zoomSegmentWidthBig else zoomSegmentWidth
 
-    fun height(): Double = if (database.bigButtons) segmentHeightBig else segmentHeight
+    fun height(): Double = if (display.zoomAndSceneBigButtons) segmentHeightBig else segmentHeight
 
     CompositionLocalProvider(LocalContentColor provides Color.White) {
         Box(
@@ -130,10 +130,10 @@ fun StreamOverlayRightZoomPresetSelctorView(model: Model = LocalModel.current, z
     ) {
         ZoomPresetView(
             model = model,
-            database = model.database,
+            display = model.database.display,
             presets = presets(),
             selectedPresetId = selectedPresetId(),
-            selectedColor = model.database.zoom.backgroundColor.color(),
+            selectedColor = model.database.camera.zoom.backgroundColor.color(),
             width = width,
         )
     }
@@ -154,10 +154,10 @@ fun StreamOverlayRightZoomPresetVSelctorView(model: Model = LocalModel.current, 
 
     ZoomPresetVView(
         model = model,
-        database = model.database,
+        display = model.database.display,
         presets = presets(),
         selectedPresetId = selectedPresetId(),
-        selectedColor = model.database.zoom.backgroundColor.color(),
+        selectedColor = model.database.camera.zoom.backgroundColor.color(),
         width = width,
     )
 }

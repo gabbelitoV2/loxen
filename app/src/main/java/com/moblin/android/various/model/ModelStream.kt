@@ -471,7 +471,7 @@ private fun Model.startNetStreamSrt() {
         maximumBandwidthFollowInput = srt.maximumBandwidthFollowInput,
         mpegtsPacketsPerPacket = srt.mpegtsPacketsPerPacket(),
         packetPadding = database.debug.packetPadding.value,
-        networkInterfaceNames = database.networkInterfaceNames,
+        networkInterfaceNames = database.display.networkInterfaceNames,
         connectionPriorities = srt.connectionPriorities,
         dnsLookupStrategy = srt.dnsLookupStrategy,
         srtlaImplementation = srt.srtlaImplementation,
@@ -734,7 +734,7 @@ private fun Model.setStreamCodec() {
             }
         }
         SettingsStreamCodec.h265hevc -> {
-            if (database.color.space == SettingsColorSpace.hlgBt2020) {
+            if (database.camera.color.space == SettingsColorSpace.hlgBt2020) {
                 media.setVideoProfile(profile = com.moblin.android.platform.videotoolbox.kVTProfileLevel_HEVC_Main10_AutoLevel)
             } else {
                 media.setVideoProfile(profile = com.moblin.android.platform.videotoolbox.kVTProfileLevel_HEVC_Main_AutoLevel)
@@ -921,12 +921,12 @@ fun Model.updateSpeed(now: Long) {
 }
 
 private fun Model.updateCameraControls() {
-    media.setCameraControls(enabled = database.cameraControlsEnabled)
+    media.setCameraControls(enabled = database.camera.controlsEnabled)
 }
 
 fun Model.setCameraControlsEnabled() {
-    cameraControlEnabled.value = database.cameraControlsEnabled
-    media.setCameraControls(enabled = database.cameraControlsEnabled)
+    cameraControlEnabled.value = database.camera.controlsEnabled
+    media.setCameraControls(enabled = database.camera.controlsEnabled)
 }
 
 fun Model.updateSrtlaPriorities() {
@@ -934,7 +934,7 @@ fun Model.updateSrtlaPriorities() {
 }
 
 private fun Model.checkLowBitrate(speed: Long, now: Long) {
-    if (!database.lowBitrateWarning || streamState != StreamState.connected) {
+    if (!database.display.lowBitrateWarning || streamState != StreamState.connected) {
         return
     }
     if (speed < 500_000 && now > latestLowBitrateTime.toEpochMilli() + 15_000) {
@@ -1134,7 +1134,7 @@ fun Model.updateAudioGain() {
 }
 
 fun Model.isShowingStatusStream(): Boolean {
-    return database.show.stream && isStreamConfigured() && !isChatPhone()
+    return database.display.show.stream && isStreamConfigured() && !isChatPhone()
 }
 
 fun Model.updateBitrateStatus() {

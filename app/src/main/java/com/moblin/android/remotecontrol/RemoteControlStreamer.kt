@@ -7,6 +7,10 @@ import com.moblin.android.localized
 import com.moblin.android.various.MainTimer
 import com.moblin.android.various.network.WebSocketClient
 import com.moblin.android.various.network.WebSocketClientDelegate
+import com.moblin.android.various.settings.SettingsLocation
+import com.moblin.android.various.settings.SettingsDisplay
+import com.moblin.android.various.settings.SettingsCamera
+import com.moblin.android.various.settings.SettingsAudio
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsChat
 import com.moblin.android.various.settings.SettingsGimbalMotion
@@ -110,6 +114,19 @@ interface RemoteControlStreamerDelegate {
     fun remoteControlStreamerDeleteMacro(id: UUID): Boolean
     fun remoteControlStreamerSetMacrosOrder(ids: List<UUID>): Boolean
     fun remoteControlStreamerPatchMacro(id: UUID, patch: RemoteControlJsonValue): Boolean
+    fun remoteControlStreamerGetAudio(): SettingsAudio?
+    fun remoteControlStreamerUpdateAudio(audio: SettingsAudio): Boolean
+    fun remoteControlStreamerPatchAudio(patch: RemoteControlJsonValue): Boolean
+    fun remoteControlStreamerGetDisplay(): SettingsDisplay?
+    fun remoteControlStreamerUpdateDisplay(display: SettingsDisplay): Boolean
+    fun remoteControlStreamerPatchDisplay(patch: RemoteControlJsonValue): Boolean
+    fun remoteControlStreamerGetCamera(): SettingsCamera?
+    fun remoteControlStreamerUpdateCamera(camera: SettingsCamera): Boolean
+    fun remoteControlStreamerPatchCamera(patch: RemoteControlJsonValue): Boolean
+    fun remoteControlStreamerGetLocation(secrets: Boolean): SettingsLocation?
+    fun remoteControlStreamerUpdateLocation(location: SettingsLocation, secrets: Boolean): Boolean
+    fun remoteControlStreamerPatchLocation(patch: RemoteControlJsonValue, secrets: Boolean): Boolean
+    fun remoteControlStreamerResetLocationData(split: Boolean)
     fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean
     fun remoteControlStreamerUpdateWidget(widget: SettingsWidget, secrets: Boolean): Boolean
     fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean
@@ -884,6 +901,90 @@ class RemoteControlStreamer(
                     id,
                     delegate.remoteControlStreamerPatchMacro(data.id, data.patch),
                 )
+            }
+            is RemoteControlRequest.GetAudio -> {
+                val audio = delegate.remoteControlStreamerGetAudio()
+                if (audio != null) {
+                    send(
+                        RemoteControlMessageToAssistant.Response(
+                            id,
+                            remoteControlResult("ok"),
+                            RemoteControlResponse.GetAudio(audio),
+                        ),
+                    )
+                } else {
+                    sendResultResponse(id, false)
+                }
+            }
+            is RemoteControlRequest.UpdateAudio -> {
+                sendResultResponse(id, delegate.remoteControlStreamerUpdateAudio(data.audio))
+            }
+            is RemoteControlRequest.PatchAudio -> {
+                sendResultResponse(id, delegate.remoteControlStreamerPatchAudio(data.patch))
+            }
+            is RemoteControlRequest.GetDisplay -> {
+                val display = delegate.remoteControlStreamerGetDisplay()
+                if (display != null) {
+                    send(
+                        RemoteControlMessageToAssistant.Response(
+                            id,
+                            remoteControlResult("ok"),
+                            RemoteControlResponse.GetDisplay(display),
+                        ),
+                    )
+                } else {
+                    sendResultResponse(id, false)
+                }
+            }
+            is RemoteControlRequest.UpdateDisplay -> {
+                sendResultResponse(id, delegate.remoteControlStreamerUpdateDisplay(data.display))
+            }
+            is RemoteControlRequest.PatchDisplay -> {
+                sendResultResponse(id, delegate.remoteControlStreamerPatchDisplay(data.patch))
+            }
+            is RemoteControlRequest.GetCamera -> {
+                val camera = delegate.remoteControlStreamerGetCamera()
+                if (camera != null) {
+                    send(
+                        RemoteControlMessageToAssistant.Response(
+                            id,
+                            remoteControlResult("ok"),
+                            RemoteControlResponse.GetCamera(camera),
+                        ),
+                    )
+                } else {
+                    sendResultResponse(id, false)
+                }
+            }
+            is RemoteControlRequest.UpdateCamera -> {
+                sendResultResponse(id, delegate.remoteControlStreamerUpdateCamera(data.camera))
+            }
+            is RemoteControlRequest.PatchCamera -> {
+                sendResultResponse(id, delegate.remoteControlStreamerPatchCamera(data.patch))
+            }
+            is RemoteControlRequest.GetLocation -> {
+                val location = delegate.remoteControlStreamerGetLocation(data.secrets)
+                if (location != null) {
+                    send(
+                        RemoteControlMessageToAssistant.Response(
+                            id,
+                            remoteControlResult("ok"),
+                            RemoteControlResponse.GetLocation(location),
+                        ),
+                    )
+                } else {
+                    sendResultResponse(id, false)
+                }
+            }
+            is RemoteControlRequest.UpdateLocation -> {
+                sendResultResponse(id, delegate.remoteControlStreamerUpdateLocation(data.location, data.secrets))
+            }
+            is RemoteControlRequest.PatchLocation -> {
+                sendResultResponse(id, delegate.remoteControlStreamerPatchLocation(data.patch, data.secrets))
+            }
+            is RemoteControlRequest.ResetLocationData -> {
+                delegate.remoteControlStreamerResetLocationData(data.split)
+                sendResultResponse(id, true)
             }
             is RemoteControlRequest.GetAlertsMediaGallery -> {
                 val gallery = delegate.remoteControlStreamerGetAlertsMediaGallery()

@@ -7,7 +7,7 @@ fun Model.togglePhotoShoot() {
     photoShootEnabled.value = !photoShootEnabled.value
     setQuickButton(type = SettingsQuickButtonType.photoShoot, isOn = photoShootEnabled.value)
     stop()
-    if (database.alwaysAttachPhotoShoot) {
+    if (database.camera.alwaysAttachPhotoShoot) {
         activatePhotoShoot()
     } else {
         attachCamera()

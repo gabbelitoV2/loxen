@@ -506,7 +506,7 @@ private fun isValidEffectUpdate(
             isValidChange(old.anamorphicLens.scale, new.anamorphicLens.scale) { it > 0 && it <= 10 }
         SettingsVideoEffectType.lut ->
             isValidChange(old.lut.lut, new.lut.lut) { lutId ->
-                lutId?.let { id -> database.color.allLuts().any { it.id == id } } ?: true
+                lutId?.let { id -> database.camera.color.allLuts().any { it.id == id } } ?: true
             }
         SettingsVideoEffectType.opacity ->
             isValidChange(old.opacity.opacity, new.opacity.opacity) { it in 0.0..1.0 }

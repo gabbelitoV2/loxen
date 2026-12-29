@@ -7,7 +7,6 @@ import com.moblin.android.platform.swiftui.Picker
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.various.model.CreateWidgetWizard
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.settings.Database
 import com.moblin.android.various.settings.SettingsWidgetScoreboard
 import com.moblin.android.various.settings.SettingsWidgetScoreboardSport
 import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreateButtonView
@@ -17,7 +16,6 @@ import com.moblin.android.view.utils.CloseToolbarButtonView
 @Composable
 fun WidgetWizardScoreboardSettingsView(
     model: Model = LocalModel.current,
-    database: Database,
     scoreboard: SettingsWidgetScoreboard,
     createWidgetWizard: CreateWidgetWizard,
     presentingCreateWizard: Boolean,

@@ -1,5 +1,6 @@
 package com.moblin.android.view.settings.display.networkinterfacenames
 
+import com.moblin.android.various.settings.SettingsDisplay
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.moblin.android.localized
@@ -9,7 +10,6 @@ import com.moblin.android.platform.swiftui.IndexSet
 import com.moblin.android.platform.swiftui.Section
 import com.moblin.android.platform.swiftui.remove
 import com.moblin.android.various.model.Model
-import com.moblin.android.various.settings.Database
 import com.moblin.android.view.utils.ContextMenuDeleteButton
 import com.moblin.android.view.utils.TextEditNavigationView
 import com.moblin.android.LocalModel
@@ -17,23 +17,23 @@ import com.moblin.android.LocalModel
 @Composable
 fun LocalOverlaysNetworkInterfaceNamesSettingsView(
     model: Model = LocalModel.current,
-    database: Database
+    display: SettingsDisplay
 ) {
     Form(title = "Network interface names") {
         Section {
-            if (database.networkInterfaceNames.isEmpty()) {
+            if (display.networkInterfaceNames.isEmpty()) {
                 Text(localized("No known Ethernet network interfaces."))
             } else {
                 ForEach(
-                    database.networkInterfaceNames,
+                    display.networkInterfaceNames,
                     id = { it.id },
-                    onDelete = { deleteNetworkInterface(model, database, it) },
+                    onDelete = { deleteNetworkInterface(model, display, it) },
                 ) { interfaceName ->
                     ContextMenuDeleteButton(action = {
-                        val offset = database.networkInterfaceNames
+                        val offset = display.networkInterfaceNames
                             .indexOfFirst { it.id == interfaceName.id }
                         if (offset != -1) {
-                            deleteNetworkInterface(model, database, setOf(offset))
+                            deleteNetworkInterface(model, display, setOf(offset))
                         }
                     }) {
                         TextEditNavigationView(
@@ -51,9 +51,9 @@ fun LocalOverlaysNetworkInterfaceNamesSettingsView(
 
 private fun deleteNetworkInterface(
     model: Model,
-    database: Database,
+    display: SettingsDisplay,
     offsets: IndexSet
 ) {
-    database.networkInterfaceNames.remove(atOffsets = offsets)
+    display.networkInterfaceNames.remove(atOffsets = offsets)
     model.networkInterfaceNamesUpdated()
 }
