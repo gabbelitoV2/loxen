@@ -22,5 +22,6 @@
   "utils.mjs",
   "vendor.mjs",
   "video.js",
+  "viewport.js",
   "volleyball.png"
 ]

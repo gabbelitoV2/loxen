@@ -3,7 +3,10 @@ package com.moblin.android.various
 import java.net.URI
 import kotlin.test.assertEquals
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
+@RunWith(RobolectricTestRunner::class)
 class MoblinCloudAuthSuite {
     data class LoginUrlCase(
         val testDescription: String,
