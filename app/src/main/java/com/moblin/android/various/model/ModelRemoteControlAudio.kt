@@ -27,28 +27,20 @@ fun Model.remoteControlUpdateAudio(audio: SettingsAudio): Boolean {
     ) {
         return false
     }
-    val gain = ChangeTracker()
-    if (gain.apply({ audio.gainDb.value }, { audio._gainDb.value = it }, new.gainDb.value)) {
+    if (audio.gainDb.value != new.gainDb.value) {
+        audio._gainDb.value = new.gainDb.value
         updateAudioGain()
     }
-    val bluetoothOutputOnly = ChangeTracker()
-    if (bluetoothOutputOnly.apply(
-            { audio.bluetoothOutputOnly.value },
-            { audio._bluetoothOutputOnly.value = it },
-            new.bluetoothOutputOnly.value,
-        )
-    ) {
+    if (audio.bluetoothOutputOnly.value != new.bluetoothOutputOnly.value) {
+        audio._bluetoothOutputOnly.value = new.bluetoothOutputOnly.value
         reloadAudioSession()
     }
-    val preferStereoMic = ChangeTracker()
-    if (preferStereoMic.apply(
-            { audio.preferStereoMic.value },
-            { audio._preferStereoMic.value = it },
-            new.preferStereoMic.value,
-        ) && mic.current.value.isAudioSession()
-    ) {
-        reloadAudioSession()
-        selectMicDefault(mic = mic.current.value)
+    if (audio.preferStereoMic.value != new.preferStereoMic.value) {
+        audio._preferStereoMic.value = new.preferStereoMic.value
+        if (mic.current.value.isAudioSession()) {
+            reloadAudioSession()
+            selectMicDefault(mic = mic.current.value)
+        }
     }
     val channels = ChangeTracker()
     channels.apply(

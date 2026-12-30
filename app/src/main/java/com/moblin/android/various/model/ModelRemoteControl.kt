@@ -7,6 +7,7 @@ import android.media.MediaMetadataRetriever
 import com.moblin.android.platform.log.Log
 import com.moblin.android.localized
 import com.moblin.android.common.various.RgbColor
+import com.moblin.android.common.various.clamped
 import com.moblin.android.common.various.formatAudioLevel
 import com.moblin.android.common.various.formatAudioLevelChannels
 import com.moblin.android.common.various.formatBytes
@@ -18,6 +19,10 @@ import com.moblin.android.remotecontrol.RemoteControlChatMessage
 import com.moblin.android.remotecontrol.RemoteControlEditorOptions
 import com.moblin.android.remotecontrol.RemoteControlFilter
 import com.moblin.android.remotecontrol.RemoteControlGolfScoreboard
+import com.moblin.android.remotecontrol.RemoteControlIngests
+import com.moblin.android.remotecontrol.RemoteControlPlatform
+import com.moblin.android.remotecontrol.RemoteControlPlatformAction
+import com.moblin.android.remotecontrol.RemoteControlPlatformActionResult
 import com.moblin.android.remotecontrol.RemoteControlJsonValue
 import com.moblin.android.remotecontrol.RemoteControlMacro
 import com.moblin.android.remotecontrol.RemoteControlMusicCommand
@@ -706,6 +711,7 @@ fun Model.createRemoteControlStateChanged(): RemoteControlState {
     state.stealthMode = showStealthMode.value
     state.previewStream = isPreviewStreaming.value
     state.torchOn = streamOverlay.isTorchOn.value
+    state.torchLevel = database.torchLevel
     state.batteryCharging = isBatteryCharging()
     state.filters = mutableMapOf()
     for (filter in RemoteControlFilter.entries) {
@@ -1021,14 +1027,17 @@ fun Model.remoteControlStreamerSetStealthMode(on: Boolean) {
     setStealthMode(on = on)
 }
 
-fun Model.remoteControlSetTorch(on: Boolean) {
+fun Model.remoteControlSetTorch(on: Boolean, level: Float?) {
+    if (level != null) {
+        database.torchLevel = level.clamped(to = 0.01f..1f)
+    }
     streamOverlay.isTorchOn.value = on
     updateTorch()
     setQuickButton(type = SettingsQuickButtonType.torch, isOn = on)
 }
 
-fun Model.remoteControlStreamerSetTorch(on: Boolean) {
-    remoteControlSetTorch(on = on)
+fun Model.remoteControlStreamerSetTorch(on: Boolean, level: Float?) {
+    remoteControlSetTorch(on = on, level = level)
 }
 
 fun Model.remoteControlStreamerReloadBrowserWidgets() {
@@ -1481,6 +1490,14 @@ fun Model.remoteControlStreamerPatchChat(patch: RemoteControlJsonValue, secrets:
     return remoteControlPatchChat(patch = patch, secrets = secrets)
 }
 
+fun Model.remoteControlStreamerPlatformAction(
+    platform: RemoteControlPlatform,
+    action: RemoteControlPlatformAction,
+    onCompleted: (RemoteControlPlatformActionResult) -> Unit,
+) {
+    remoteControlPlatformAction(platform = platform, action = action, onCompleted = onCompleted)
+}
+
 fun Model.remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
     return remoteControlGetMacros()
 }
@@ -1555,6 +1572,18 @@ fun Model.remoteControlStreamerPatchLocation(patch: RemoteControlJsonValue, secr
 
 fun Model.remoteControlStreamerResetLocationData(split: Boolean) {
     remoteControlResetLocationData(split = split)
+}
+
+fun Model.remoteControlStreamerGetIngests(secrets: Boolean): RemoteControlIngests? {
+    return remoteControlGetIngests(secrets = secrets)
+}
+
+fun Model.remoteControlStreamerUpdateIngests(ingests: RemoteControlIngests, secrets: Boolean): Boolean {
+    return remoteControlUpdateIngests(ingests = ingests, secrets = secrets)
+}
+
+fun Model.remoteControlStreamerPatchIngests(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+    return remoteControlPatchIngests(patch = patch, secrets = secrets)
 }
 
 fun Model.remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {
@@ -1813,8 +1842,8 @@ fun Model.remoteControlWebSetStealthMode(on: Boolean) {
     remoteControlStreamerSetStealthMode(on = on)
 }
 
-fun Model.remoteControlWebSetTorch(on: Boolean) {
-    remoteControlStreamerSetTorch(on = on)
+fun Model.remoteControlWebSetTorch(on: Boolean, level: Float?) {
+    remoteControlStreamerSetTorch(on = on, level = level)
 }
 
 fun Model.remoteControlWebReloadBrowserWidgets() {
@@ -2049,8 +2078,8 @@ private class RemoteControlStreamerDelegateAdapter(
         model.remoteControlStreamerSetStealthMode(on = on)
     }
 
-    override fun remoteControlStreamerSetTorch(on: Boolean) {
-        model.remoteControlStreamerSetTorch(on = on)
+    override fun remoteControlStreamerSetTorch(on: Boolean, level: Float?) {
+        model.remoteControlStreamerSetTorch(on = on, level = level)
     }
 
     override fun remoteControlStreamerReloadBrowserWidgets() {
@@ -2233,6 +2262,14 @@ private class RemoteControlStreamerDelegateAdapter(
         return model.remoteControlStreamerPatchChat(patch = patch, secrets = secrets)
     }
 
+    override fun remoteControlStreamerPlatformAction(
+        platform: RemoteControlPlatform,
+        action: RemoteControlPlatformAction,
+        onCompleted: (RemoteControlPlatformActionResult) -> Unit,
+    ) {
+        model.remoteControlStreamerPlatformAction(platform = platform, action = action, onCompleted = onCompleted)
+    }
+
     override fun remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
         return model.remoteControlStreamerGetMacros()
     }
@@ -2307,6 +2344,18 @@ private class RemoteControlStreamerDelegateAdapter(
 
     override fun remoteControlStreamerResetLocationData(split: Boolean) {
         model.remoteControlStreamerResetLocationData(split = split)
+    }
+
+    override fun remoteControlStreamerGetIngests(secrets: Boolean): RemoteControlIngests? {
+        return model.remoteControlStreamerGetIngests(secrets = secrets)
+    }
+
+    override fun remoteControlStreamerUpdateIngests(ingests: RemoteControlIngests, secrets: Boolean): Boolean {
+        return model.remoteControlStreamerUpdateIngests(ingests = ingests, secrets = secrets)
+    }
+
+    override fun remoteControlStreamerPatchIngests(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model.remoteControlStreamerPatchIngests(patch = patch, secrets = secrets)
     }
 
     override fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {
@@ -2514,8 +2563,8 @@ private class RemoteControlWebDelegateAdapter(
         model.remoteControlWebSetStealthMode(on = on)
     }
 
-    override fun remoteControlWebSetTorch(on: Boolean) {
-        model.remoteControlWebSetTorch(on = on)
+    override fun remoteControlWebSetTorch(on: Boolean, level: Float?) {
+        model.remoteControlWebSetTorch(on = on, level = level)
     }
 
     override fun remoteControlWebReloadBrowserWidgets() {

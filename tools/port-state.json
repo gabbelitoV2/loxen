@@ -1,12 +1,19 @@
 {
   "Common/Various/Validate.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 31e6bc3d-33f0-4647-863f-d53f24cae710) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "161fef8e9b1fef6574139166ec8c9157f2637a0fb8db5f4b24ff7fb56108642a",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/common/various/Validate.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:11+00:00"
+    "notes": [
+      "Added streamKeyInUseError and isValidNonEmpty at the top of the file.",
+      "Added isValidSrtlaPort using toUShortOrNull() compared to UShort.MAX_VALUE.",
+      "Made isValidSrtUrl, isValidRistUrl, isValidWhipUrl and isValidMobcamUrl private."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Moblink/MoblinkProtocol.swift": {
     "status": "ok",
@@ -2989,13 +2996,21 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: e9adebfa-3e91-4dc1-98d0-0fa3ab30f84b) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "5b9092ee38f05fc13f83fa1fa692890293b67d0b5faa3ee9c8028abfef241bdb",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-30T20:57:29+00:00"
+    "notes": [
+      "The Swift diff only adds the place-related tests (PlaceWithDayCase, PlaceHoldsDayCase, CheckInCase, SamePlaceCase and the check-in/rounding tests) plus `import CoreLocation`; the current Kotlin file already contains all of them, so no lines change.",
+      "CoreLocation's CLLocation and the `coordinate` extension are already imported from com.moblin.android.platform.corelocation and com.moblin.android.platform.mapkit.",
+      "Each @Test(arguments:) case struct stays a nested data class and the parameters are looped over inside a single @Test method.",
+      "MoblinCloudCheckIn sealed subclasses are used directly (Stay/Extend), matching the Swift .stay/.extend cases."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Integrations/Emotes/Bttv.swift": {
     "status": "ok",
@@ -4453,13 +4468,24 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/Various/Model/ModelCamera.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 4c84a644-e96f-4d42-98cc-f5f7ff57c8d4) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "29888db8c99a3c90ba9605d928360ad75f23bb4d15d795077d44a8e9c1ef60b3",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelCamera.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:23+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Added VideoSources.mobcam and VideoSources.screenCapture flows, and included them in all().",
+      "Renamed screenCaptureCameraId to defaultScreenCaptureCameraId and made noneCameraName private, matching Swift.",
+      "cameraIdToSettingsCameraId now uses SettingsCameraId.Mobcam(id) and SettingsCameraId.ScreenCapture(id) with the default-id fallback.",
+      "getCameraId / getCameraPositionName / getVideoSourceId handle Mobcam and the id-carrying ScreenCapture case.",
+      "getExternalCameraName is now private.",
+      "updateVideoSources calls updateMobcamVideoSources() and updateScreenCaptureVideoSources()."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Network/DnsLookup.swift": {
     "status": "ok",
@@ -5496,13 +5522,22 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/RemoteControl/RemoteControlStreamer.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 588a154d-e95f-45d2-b120-7064e24af760) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "7e831e22a100779fead92bb4693335a8f664496acd515d15ecef76b77f304bac",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamer.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:28+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "sendStatus now takes non-null general/topLeft and only sends them when they changed since the last sent value.",
+      "Added lastSentGeneral and lastSentTopLeft fields next to requests.",
+      "StartStatus handling resets lastSentGeneral and lastSentTopLeft before notifying the delegate.",
+      "Delegate method remoteControlStreamerStartStatus now takes only interval."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/RemoteControl/RemoteControlAssistant.swift": {
     "status": "ok",
@@ -5522,13 +5557,21 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/RemoteControl/RemoteControlWeb.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: c5a2b1e1-7d71-455e-b80d-975d1b04eda0) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "8160c7bbbf6786320f6ceb7c90bec86f48647f0bcdd33acb97255b92bb34f6be",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlWeb.kt",
-    "previous_commit": "6ad3761a777898a67c1aa71d746b5baaf52cdfab",
-    "ported_at": "2026-12-30T20:57:20+00:00"
+    "notes": [
+      "Added remoteControlWebShowTally(message, background: RgbColor, foreground: RgbColor) and remoteControlWebHideTally() to RemoteControlWebDelegate, importing RgbColor from com.moblin.android.common.various.",
+      "stateChanged now takes RemoteControlState instead of RemoteControlAssistantStreamerState, so RemoteControlEvent.State carries the new type.",
+      "stopWebsocketServer notifies remoteControlWebDisconnected() for every live connection before cancelling it, like Swift.",
+      "handleRequest gained branches for RemoteControlRequest.ShowTally and RemoteControlRequest.HideTally, placed after SetLive as in Swift, both replying with an empty ok response."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelGameController.swift": {
     "status": "ok",
@@ -8537,13 +8580,25 @@
     "ported_at": "2026-10-22T22:49:39+00:00"
   },
   "Moblin/Various/Model/ModelControlBar.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 8ae0c92d-989b-46db-8b4a-83a804ef9e0e) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "cc76d1602d10e65dbce6a644ffa58af81194b2e1bea341a443c3011cf77b017e",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelControlBar.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:17+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Adds the top-level quickButtonNameMatchesFilter using Kotlin split on Char.isWhitespace with empty parts dropped, matching Swift split(whereSeparator:).",
+      "The new Model filter helpers read and write QuickButtonsFilter, QuickButtons and QuickButtonsPages through MutableStateFlow .value, matching the existing controlBar.backgroundImage flow usage in this file.",
+      "database.quickButtonsGeneral.enableScroll is declared as MutableStateFlow, so the Swift truth check becomes .value.",
+      "SettingsQuickButton.page is a MutableStateFlow<Int>, so pages are assigned from showButton.page.value.",
+      "quickButtons.scrollToButtonId is set to null through its flow value, and takeQuickButtonToScrollTo returns UUID?.",
+      "quickButtons.pairs is treated as a flow of pages of QuickButtonPair lists, preserving Swift's contents-based contains check.",
+      "updateFilteredQuickButtonPairs() is called without an import because it is a Model extension in the same package."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRistServer.swift": {
     "status": "ok",
@@ -10027,13 +10082,25 @@
     "ported_at": "2026-09-29T00:42:50+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardModularSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: d357a5e5-82b1-440b-a090-0604d2d8fb39) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "80a2e97912ec639cb1efbedb232310a0b4995daa8e7b3c5b1b2786f636b2c08a",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/scoreboard/WidgetScoreboardModularSettingsView.kt",
-    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
-    "ported_at": "2026-12-30T20:57:14+00:00"
+    "notes": [
+      "Inline NavigationLink destinations were extracted into separate composables (TeamViewDetail, WidgetScoreboardModularLayoutDetailView) and navigation is exposed through an onNavigate route-string callback, since navigation-compose must not be pulled in here.",
+      "The SettingsWidget* observable objects are treated as plain mutable holders and every onChange(of:) effect was folded into the corresponding mutation callback so nothing fires spuriously on first composition.",
+      "Section header views become a plain Text placed above their items, matching the Form/Section layout.",
+      "RgbColorPickerView and TextEditNavigationView signatures (title/value/color/onChange/onSubmit/valueFormat) were assumed from the glossary types in com.moblin.android.view.utils.",
+      "Compose Slider works in Float while the model keeps Double, so toFloat()/toDouble() conversions are applied to width and rowHeight.",
+      "SettingsWidgetGenericScoreboardClockDirection and SettingsWidgetScoreboardLayout are treated as Kotlin enum classes and iterated with .entries (the Kotlin counterpart of CaseIterable.allCases).",
+      "Navigation titles (navigationTitle) are not rendered in these composables; the hosting Scaffold/TopAppBar is expected to supply them.",
+      "localized(...) is imported from com.moblin.android and replaces String(localized:) per the mapping rules."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRtmpServer.swift": {
     "status": "ok",
@@ -10731,13 +10798,19 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Settings/Camera/Zoom/ZoomPresetSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 22b3cf6a-6d44-4e8f-9d79-30f3dd5df688) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "6f7488d297e1fc48a834c334c38e3db309bd60b85779fa1f70feba1da5e51bb1",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/camera/zoom/ZoomPresetSettingsView.kt",
-    "previous_commit": "c2b8fd91a8136b0e138e1d5ee7d5f71fd59c5e73",
-    "ported_at": "2026-12-30T20:57:36+00:00"
+    "notes": [
+      "The only change is `@EnvironmentObject var model: Model` -> `let model: Model`: the model parameter is now required, so the `LocalModel.current` default and its import are removed.",
+      "Everything else in the Kotlin file, including the hand-written `KeyboardType.Decimal`, stays byte-identical."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelObs.swift": {
     "status": "ok",
@@ -11367,13 +11440,20 @@
     "ported_at": "2026-09-23T19:50:34+00:00"
   },
   "Moblin/VideoEffects/Browser/BrowserEffect.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 6a74e116-ba3b-483d-b335-f9ae9ccf6bb7) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "010aec4883770e0e64f222ccb932998b77f41207e902b786f088e35be953fb76",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffect.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-30T20:57:38+00:00"
+    "notes": [
+      "Constructor parameter `url` made nullable to match the Swift `request: URLRequest?` change; `request` is now built with `url?.let { URLRequest(url = it) }`.",
+      "Android keeps `url: java.net.URI` instead of `URLRequest` as the constructor parameter, as before.",
+      "Everything else is byte-identical to the previous Kotlin port."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/VideoEffects/DrawOnStreamEffect.swift": {
     "status": "ok",
@@ -11783,13 +11863,20 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Settings/Chat/ChatSettingsAppearanceView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 7f81333a-85f2-4e4f-8f78-9f916cd3a5ef) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "87b9260b11061ce0c6015f1b49c3fe28f1eb4b10a22a8b1fb25bba50e6cde750",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatSettingsAppearanceView.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:17+00:00"
+    "notes": [
+      "Removed the database parameter and Database import, matching the Swift change.",
+      "Removed every showAllSettings conditional around the Font, General, and Colors sections, so their content is always shown.",
+      "Kept the existing Compose structure and Android-specific binding/onColorChanged calls intact."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Soop/StreamSoopSettingsView.swift": {
     "status": "ok",
@@ -13909,13 +13996,24 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsChatBotSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 34ac4b2e-f8dc-4e3b-841d-745c0e0c0c8a) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "d78f1f3d171318d323b9cd9feec23bf5748b962ebfbef94325c64371bcd9d84f",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/alerts/WidgetAlertsChatBotSettingsView.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:21+00:00"
+    "notes": [
+      "Added the two private top-level helpers chatBotCommandName and chatBotCommandNameError (isValidNonEmpty) so the name normalisation is shared by the editor and the new create view.",
+      "New CreateChatBotCommandView is presented as a Sheet from CreateButtonView, mirroring the Swift .sheet(isPresented: $presentingCreate).",
+      "@Binding presenting is a MutableState<Boolean>; the caller passes binding({ presentingCreate }) { presentingCreate = it } and CloseToolbar writes through presenting.value.",
+      "The Swift TextField is a BasicTextField inside a FormRow; the placeholder stays the non-localized literal \"myname\" as in Swift's String(\"myname\"), with autocapitalization and autocorrect turned off.",
+      "TextButtonView has no enabled parameter, so the Swift .disabled(chatBotCommandNameError(value: name) != nil) is enforced by guarding the create action instead.",
+      "TextEditNavigationView now receives onChange = { value -> chatBotCommandNameError(value) }, so the field shows the validation error like Swift.",
+      "The existing Android split of ChatBotCommandView and ChatBotCommandDetailView, and all other untouched lines, are kept unchanged."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/AutoSwitchers/AutoSwitchersSettingsView.swift": {
     "status": "ok",
@@ -13989,13 +14087,19 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 3aeccb14-3d2c-48e1-8cb8-25615623ff54) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "dcb6b31e950598d0a48a8711c8d293b68becc22c9bf6a3416e1bf3f455c29bed",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/browser/WidgetBrowserSettingsView.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-30T20:57:23+00:00"
+    "notes": [
+      "submitUrl now accepts an empty URL: only non-empty values are URI-validated before being stored.",
+      "No other part of the file changed."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsTwitchSettingsView.swift": {
     "status": "ok",
@@ -14505,13 +14609,21 @@
     "ported_at": "2026-11-11T00:16:31+00:00"
   },
   "Moblin/Various/Settings/SettingsQuickButtons.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 0bbbe92e-8f61-44cb-88fa-c503339fbe32) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "0db4c6677db0f481d13487e637c6e9dddd0d51b7c4b6b60c6db28390c2d1e592",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsQuickButtons.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:23+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Migration for raw value \"Glasses\" now maps to Reactions in fromRawValue.",
+      "Removed glasses and sparkle entries; added reactions and widgetControls, matching Swift order.",
+      "toString() gains widgetControls and reactions branches, and drops glasses/sparkle."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Camera/Zoom/ZoomSettingsView.swift": {
     "status": "ok",
@@ -14646,13 +14758,19 @@
     "ported_at": "2026-12-26T19:23:37+00:00"
   },
   "Moblin/RemoteControl/RemoteControl.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 1155a54b-f966-4352-be97-cd2089497290) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "e686d65b658999276e99bfe4e9ed4b1dcf53d6ce987c0c879a0378ad8087e3f5",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControl.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:42+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/MediaPlayer/MediaPlayersSettingsView.swift": {
     "status": "ok",
@@ -14717,31 +14835,50 @@
     "reused": true
   },
   "Moblin/Various/Model/ModelRemoteControl.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: ec892aca-6a60-479f-9b5d-27488448c11e) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "73a79cbdc8eae0530e4acf2e54c10dc4efa09ddf514ff956fb5ca2007da444e9",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControl.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:51+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelStream.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 1a97b909-1dbd-42cf-a1b5-b7ff5bde7b9a) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "15a21847d5132e22097372e9aefc9cabd8f2158418899af9af34aa405a9032b7",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelStream.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:46+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Replaced the empty mediaOnRecorderFinished override with mediaOnRecorderFailed, which dispatches handleRecorderFailed() on the main scope.",
+      "All other Kotlin lines are unchanged."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelScene.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: f74f6dfe-8913-4a5b-9c18-9d9f2422b763) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "5f93576226d107437a900b84a9e6c4330108742b6eec4f7f263f3040f41c872d",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelScene.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:57+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/ControlBar/StreamButton.swift": {
     "status": "ok",
@@ -14891,13 +15028,24 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/StreamSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 9ad5d7a7-d039-4b4c-ae74-db729378ee37) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "68882c4b7ba7db78f536b610ebb12cfbbff86e495648f698173096a0b48a223e",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/streams/stream/StreamSettingsView.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:25+00:00"
+    "notes": [
+      "Added DoinkLogoAndNameView and MoblinShopLogoAndNameView composables.",
+      "StreamPlatformsSettingsView now has a Doink navigation link showing the channel name when a token is set.",
+      "Removed the database.showAllSettings guards around protocol links, media rows, notification links and viewer delay as in the new Swift.",
+      "Moved StreamMultiStreamingSettingsView out of the RTMP branch to apply to every protocol except Mobcam.",
+      "StreamAudioSettingsView call still passes only stream: the Kotlin declaration has no bitrate parameter.",
+      "StreamReplaySettingsView call no longer passes database: it matches the Kotlin signature.",
+      "StreamPreviewStreamSettingsView now receives stream, previewStream, debug and audio."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/PngTuber/WidgetPngTuberSettingsView.swift": {
     "status": "ok",
@@ -14964,13 +15112,25 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/Various/Settings/SettingsScene.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 34b384ea-1d02-419f-9315-0f11d9f9a4e6) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "05efaa5ffe5f077f3518ad8fccd0cd81e2ef6f2e66ef219b059b50dd329d490b",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/settings/SettingsScene.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:58+00:00"
+    "notes": [
+      "Removed SettingsWidgetCrop and all references to it; added SettingsWidgetLayoutCrop and widgetLayoutWidthAndHeightRange.",
+      "SettingsVideoEffectShape.cropEnabled is now a plain variable and its crop fields are no longer encoded; added layoutCrop().",
+      "SettingsWidgetBrowser now supports URL or bundled files via SettingsWidgetBrowserSource, id and fileName, with matchSceneSize.",
+      "SettingsWidgetChat replaces height with heightToBeMigrated and adds animatedEmotes, maximumAge and maximumAgeEnabled.",
+      "Pomodoro timer replaces width with widthToBeMigrated, adds layoutMigrated and heightToSideRatio.",
+      "SettingsScene now has faceEffectsEnabled, built-in mic override fields and per-mic modes; micModes is backed by PublishedMap.",
+      "Added SettingsSceneMicMode and isDefaultSceneMicMode; SettingsWidgetType no longer has crop.",
+      "Removed all disableAll helpers and SettingsWidgetAlerts.quickButton."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/ControlBar/QuickButton/QuickButtonLiveView.swift": {
     "status": "ok",
@@ -15034,13 +15194,19 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/Various/Model/Model.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 89e19289-f267-49ad-a27c-fcaa4af62b7f) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "d5f58b92b1b7729932ea11e8fd5e5f6bf2aaac4a6e574558d61424acf6444c0b",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/Model.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:55+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/VTuber/WidgetVTuberSettingsView.swift": {
     "status": "ok",
@@ -15088,13 +15254,23 @@
     "reused": true
   },
   "Moblin/View/Settings/Chat/ChatBotSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 0e5dd4dd-0eb3-4e26-a1fa-7ef2945a055d) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "0939aecbb3f6e9282515601274c1e95e0b986c85319a6ec86d5d5a4eae55cfc7",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/chat/ChatBotSettingsView.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:30+00:00"
+    "notes": [
+      "Inline SwiftUI TextFields in the new create sheets are rendered with BasicTextField styled with formBodyStyle and formPalette.",
+      "The new create sheets use Sheet(isPresented, onDismissRequest) and NavigationStack with Form(title, toolbar = { CloseToolbar(...) }).",
+      "TextButtonView has no enabled parameter, so the disabled Create buttons use the swiftui Button(title, enabled, action) shim.",
+      "chatBotAliasError and chatBotAliasReplacementError are top-level private functions shared by alias editing and the new create sheet.",
+      "CreateChatBotCustomCommandView and CreateChatBotAliasView receive presenting as MutableState<Boolean> created with binding(get, set).",
+      "New custom commands and aliases are still created through the create sheets instead of being appended immediately."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsSoundSettingsView.swift": {
     "status": "ok",
@@ -15292,13 +15468,18 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardBrowserSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 077de340-2a33-486f-b5c6-202f56972a65) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "fa236476b5a42a36a23228f6af24b5af99247bbb106d24050c487a43297a7c1e",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/wizard/WidgetWizardBrowserSettingsView.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-30T20:57:45+00:00"
+    "notes": [
+      "Removed the empty-URL check from isValid(); only isValidHttpUrl(browser.url) == null is tested now, matching the updated Swift."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardTextSettingsView.swift": {
     "status": "ok",
@@ -15341,13 +15522,25 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Scoreboard/WidgetScoreboardGenericSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 3ef4c7b1-c063-471a-a0ac-0ee4fef9bd47) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "6554562f79805eaba1ec58352dd3e3b9b1f4fe2738ae40e08d2d0752ac328a10",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/scenes/widgets/widget/scoreboard/WidgetScoreboardGenericSettingsView.kt",
-    "previous_commit": "c861d40e79a6198cbded1604ce80c3de3707b035",
-    "ported_at": "2026-12-30T20:57:45+00:00"
+    "notes": [
+      "SwiftUI .popover for the clock picker has no Compose counterpart; it is rendered with androidx.compose.ui.window.Dialog (androidx.compose.ui.window).",
+      "Icons.Default.Schedule, Icons.Default.Stop and Icons.Default.Undo live in material-icons-extended; the app module must depend on androidx.compose.material:material-icons-extended.",
+      "@ObservedObject models (Model, SettingsWidget, SettingsWidgetScoreboard, SettingsWidgetGenericScoreboard, SettingsWidgetScoreboardClock) are plain mutable Moblin classes, passed straight through as parameters as in the Swift code; no StateFlow collection is needed because the properties are read/written directly.",
+      "The scoreboard clock action payload is modelled as Model.GenericScoreboardAction(id, action) with a nested Action sealed/enum (SetClock, Undo, Reset, IncrementHome, IncrementAway); verify the exact names against Model in com.moblin.android.various.model.",
+      "TextEditNavigationView is called with named parameters title/value/onChange/onSubmit/valueFormat, matching the Swift labels; its Kotlin signature in com.moblin.android.view.utils must expose those names (or be adapted).",
+      "TimeComponentPickerView(title, range, time, onTimeChange) and TimeButtonView(text, action) signatures are assumed after @Binding -> value + onChange translation; check against the widget.text package.",
+      "Section{}-with-header becomes a plain Column whose header is a Text styled with MaterialTheme.typography.titleSmall, since this view is embedded in a parent scrolling container.",
+      "LaunchedEffect(key) is used for SwiftUI .onChange(of:); unlike onChange it also runs on first composition, so the initial clock.reset()/updated() call may need a first-run guard."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Effects/WidgetEffectsView.swift": {
     "status": "ok",
@@ -15668,13 +15861,22 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/Settings/Camera/CameraSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: ebabb4db-add1-4c86-a6a2-073c9ca39bac) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "26f8fcdd0d2218c4f5ea0be37a723382cdb936067bce1891f0f693e2b47d6415",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/camera/CameraSettingsView.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:36+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Applied the diff: removed showAllSettings gating around the camera settings sections.",
+      "MirrorFrontCameraOnStreamView replaced by MirrorFrontCameraView (import updated).",
+      "LUT cube sheet now uses DocumentPickerView(model, types = listOf(\"item\")) instead of AlertPickerView; import swapped.",
+      "Existing Android-specific deviations (CustomLutDestinationView, PNG picker launcher, no Sheet import change) kept as-is."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Streams/Stream/Wizard/Custom/StreamWizardCustomRistSettingsView.swift": {
     "status": "ok",
@@ -16489,13 +16691,22 @@
     "moblin_commit": "c861d40e79a6198cbded1604ce80c3de3707b035"
   },
   "Moblin/View/MainView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: d6be2b7b-ee49-4120-96ea-1df9fc3f202b) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "98a893c58bfdc7e223e1ae4c8b84a7abedf524de0f57c960ca689e0570abe34b",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/MainView.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:54+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Added ShowingPanel.widgetControls and ShowingPanel.reactions branches to MenuView with the matching quick button views.",
+      "Pinch zoom now tracks the gesture start amount so zoom is computed relative to the initial pinch scale.",
+      "The iOS UITextField appearance clear-button customization has no Android counterpart and was left out as before.",
+      "The Android web view host has density 1 and already renders at snapshot resolution, so the frame and scale stay in pixels."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin Watch/Shared/WatchProtocol.swift": {
     "status": "ok",
@@ -16871,22 +17082,38 @@
     "ported_at": "2026-10-14T22:42:57+00:00"
   },
   "Moblin/View/Settings/MoblinCloud/MoblinCloudSettingsView.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: e9a169b4-60c5-4711-971b-ee0a8eaf0796) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "4b45af91488d94e00081a6b03aa18dc6e5a6eff1524ed79f7c65dcd269d277b2",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/view/settings/moblincloud/MoblinCloudSettingsView.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:42+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Replaced Swift .id(moblinCloud.url) with Compose key(moblinCloud.url) around TextEditNavigationView.",
+      "The Get started section now renders only when moblinCloud.key is empty.",
+      "The guide section moved to the end of the Form, and the URL Reset button appears when the URL differs from moblinCloudApiUrl.",
+      "The three widget pickers are merged into one Section with the new Widgets header and combined footer.",
+      "Added the add-place toggle and conditional MoblinCloudPlaceLocationView in the enabled section."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelMoblinCloud.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 05a6127e-ec90-4236-951e-baefa17bb6a4) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "7d51ba970c7d3c9186c59e2c95cfdcf503ca79482b91595cc2b8437f8ecde5a0",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelMoblinCloud.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:32+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Alerts/WidgetAlertsMoblinCloudSettingsView.swift": {
     "status": "ok",
@@ -17185,40 +17412,66 @@
     "ported_at": "2026-12-29T00:28:27+00:00"
   },
   "Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: dfcd7fc2-ded8-4860-ac38-d6660dc478dc) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "6cfdacf69ccf6f784300dd92c5f7d029ae2953bc1e307f7399ce6f133badafab",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidation.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:39+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Removed the `creating` parameter from isValidBrowserUpdate and the creation-only URL check, matching the Swift change.",
+      "Removed the now-superfluous `url` local in isValidBrowserUpdate.",
+      "isValidHttpUrl import is still needed elsewhere and was kept."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlScenes.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: eeeb90aa-384d-445c-8664-012fdc5b78cb) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "e1bae2c6d052805ca28f971281f66378a73289cf34c484a9c6fce826e8c349e1",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:41+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: ac6aefc4-7460-4e5c-abc4-7f9f276cec51) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "202da33cc465c359efae597a8f07690525f40b3fc410f911ec3cb5cbff360381",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlSettingsUpdate.kt",
-    "previous_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
-    "ported_at": "2026-12-30T20:57:33+00:00"
+    "notes": [
+      "Ported by hand in a repair run because the translation provider refused requests with 402 Insufficient Balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 52392db1-879b-47b9-9347-8f9e558c7849) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "04f7e8ba1a24ec985c3a68f3c45de75384a3386b9aa4e97803c6504757bc2385",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidationSuite.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:47+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Moved the 'Empty browser URL' and 'Blank browser URL' test cases from createIsRejected to createIsAccepted, matching the Swift diff.",
+      "All other Kotlin code stays byte-identical to the previous translation."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelTally.swift": {
     "status": "ok",
@@ -17403,22 +17656,33 @@
     "ported_at": "2026-11-12T01:42:55+00:00"
   },
   "Moblin/RemoteControl/RemoteControlStreamConfigValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 0c95eecb-51bb-4e31-aa1b-2cc047848c37) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "d8640ee531d35cef2342b9c919379d8c7476b855025b78cf67877d809c9792a5",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidation.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:18+00:00"
+    "notes": [
+      "isValidMultiStreamingUpdate now takes the whole new SettingsStream and gates changes on supportsMultiStreaming, destination count and enabled flags.",
+      "isValidSrtUpdate now also validates srtlaImplementation when live."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlStreams.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: f12bea55-1cb3-4f69-b689-5102775b18e3) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "4b1801ef14eb9f80ac82d41c7227fb88d9594189248e1d1fa859afba9c1511fa",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlStreams.kt",
-    "previous_commit": "079e7831716a6b70f8767e81888f9c5947bec123",
-    "ported_at": "2026-12-30T20:57:21+00:00"
+    "notes": [
+      "remoteControlPatchStream now takes a secrets flag and forwards it to remoteControlUpdateStream instead of hard-coding true."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift": {
     "status": "ok",
@@ -17922,31 +18186,60 @@
     "reused": true
   },
   "Moblin/RemoteControl/RemoteControlChatConfigValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 9cab55ee-a425-4d73-a0c4-80bcf2dea2c5) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "25842fa7ec9a3fb059907ce51b8c3574917d1c8ccd4f04e837e992edb961c4de",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlChatConfigValidation.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:15+00:00"
+    "notes": [
+      "isValidChange is a generic file-private function; Kotlin has no Equatable constraint, so it uses structural == equality.",
+      "Range validation uses it.toDouble() inside the lambdas so the checks compile whether the settings fields are Int, Long, Float or Double.",
+      "Swift String.count is grapheme-based, so alias length is computed with java.text.BreakIterator character boundaries.",
+      "Swift split(separator:) drops empty subsequences and splits on Character, so splitting on space is done through a BreakIterator helper that filters empty tokens.",
+      "SettingsChatBotPermissions.all() is not among the listed Kotlin declarations, so the same ordered list of all 23 permission commands is built by a private file helper; pairing old/new with one expression keeps indices aligned.",
+      "SettingsChatBotPermissionsCommand() with default arguments replaces Swift .init() when creating the default permissions for a new custom command.",
+      "The Swift parameter name `new` is kept; it is a valid Kotlin identifier."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlChat.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: c47ca78d-0b30-4570-9186-91b84d53723c) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "fa2c0c658d79a505a5dd995bfe2cb7cbe276f89f74fe53ba25f823b0cc91f363",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlChat.kt",
-    "previous_commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
-    "ported_at": "2026-12-30T20:57:17+00:00"
+    "notes": [
+      "Added setFilterMentionsOnlyAtStart call after setFilterMentions.",
+      "Added textToSpeechSharedChat and textToSpeechFilterMentionsOnlyAtStart field copies in updateChatTextToSpeech."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: f443012a-cb22-4674-b917-8066b1e27d5c) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "de79a2293833c10310f11344c18797926152de24143d249f70e326c5a6ebd506",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlChatConfigValidationSuite.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:19+00:00"
+    "notes": [
+      "Swift private helpers modified/alias/customCommand/encoded/withCommands/commandNames are kept as file-private top-level declarations in the same package.",
+      "The JSONEncoder/JSONDecoder round trip in modified() is replaced by SettingsChat.encode()/decode(), the hand-written container port of the settings class.",
+      "withCommands mutates the encoded botCommandPermissions JsonObject and decodes the chat back, standing in for JSONSerialization on the encoded dictionary.",
+      "encoded() renders a JsonObject (or list of alias objects) to a deterministic sorted-key JSON string to mirror JSONEncoder.outputFormatting = .sortedKeys.",
+      "@Test(arguments:) lists became one @Test that loops over the cases and builds a fresh Fixture for every iteration.",
+      "ChatCase closures are plain (SettingsChat) -> Unit lambdas using the implicit it parameter; Double properties use Double literals (0.0, 0.2, 1.1).",
+      "fixture.chat.aliases[0] === alias maps to assertSame because settings classes are Kotlin classes with reference semantics.",
+      "updateChatBotPermissions and updateChatBotAliases are invoked with the same arguments as the Swift calls."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Wizard/WidgetWizardSceneSettingsView.swift": {
     "status": "ok",
@@ -18008,13 +18301,24 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlMacros.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 9502ad40-0fea-47e9-862f-adfecfc3f534) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "e707e598d9049a0e9dc114ea104072a7152659946190f878fc105b2696337237",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlMacros.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:21+00:00"
+    "notes": [
+      "Model extension methods are translated as top-level Kotlin extension functions on Model.",
+      "updateMacroAction and updateMacro mutate the existing settings objects in place, matching Swift reference semantics.",
+      "remoteControlUpdateMacro validates against a copied macro list, then updates the original macro object in place.",
+      "remoteControlGetMacros returns a snapshot list to match Swift array value semantics.",
+      "remoteControlUpdateMacro names its parameter macro so Swift labeled calls map directly to Kotlin named arguments.",
+      "SettingsMacrosAction and SettingsMacrosMacro properties are assigned directly because they are mutable settings classes.",
+      "remoteControlPatched relies on the reified generic helper from com.moblin.android.remotecontrol."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/VideoEffects/ReactionEffect.swift": {
     "status": "ok",
@@ -18043,13 +18347,22 @@
     "reused": true
   },
   "Moblin/RemoteControl/RemoteControlMacrosValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: edf07ea0-64a6-4620-b8a7-a497074f8aad) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "44a2380d73a278bd263505b3a0c22bea17db6c8c622cec6b6d7edee650f3b305",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlMacrosValidation.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:17+00:00"
+    "notes": [
+      "Private Swift helpers became file-private Kotlin top-level functions.",
+      "Set construction and subset checks use toSet() and all { it in ids }.",
+      "Double range checks use 1.0..60.0 while integer ranges use Int ranges.",
+      "Swift count is translated to Kotlin size.",
+      "SettingsMacrosMacro() fallback and firstOrNull comparisons follow the Swift defaults."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlMacrosValidationSuite.swift": {
     "status": "ok",
@@ -19158,22 +19471,45 @@
     "reused": true
   },
   "Moblin/VideoEffects/Browser/BrowserEffectFiles.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: ee7deaac-fa05-4d7d-a14e-c972452eb279) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "a897df305143937cd25c7a8ebb9d8f6ba210faea07b3a665f27240caec1adf02",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "ui",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/browser/BrowserEffectFiles.kt",
-    "previous_commit": "14ce6a7aa49a18df8965a722546591008a1c5afe",
-    "ported_at": "2026-12-30T20:57:11+00:00"
+    "notes": [
+      "File URLs and FileManager path operations use java.io.File; canonicalFile replaces standardizedFileURL/resolvingSymlinksInPath.",
+      "makeBrowserFilesUrl returns java.net.URI; browserFilesScheme stays a top-level val.",
+      "WKURLSchemeHandler/WKURLSchemeTask are absent from the WebKit shim, so BrowserEffectFilesSchemeHandler keeps the constructor and stubbed webViewStart/webViewStop methods.",
+      "The handler's MIME lookup (UTType) and HTTPURLResponse/URLError response logic are not translated because the whole start body is TODO.",
+      "ZipArchiveReader.withFile/extract in importBrowserWebsite is TODO('port ZipArchive ...').",
+      "MIME type and HTTP response types have no Android shim; no other code in this file uses them."
+    ],
+    "unsupported": [
+      "WKURLSchemeHandler / WKURLSchemeTask (no Android counterpart in platform.webkit; stubbed in BrowserEffectFilesSchemeHandler)",
+      "UTType(filenameExtension:).preferredMIMEType, HTTPURLResponse and URLError (inside the stubbed WKURLSchemeHandler body)",
+      "ZipArchive (ZipArchiveReader.withFile / extract) in importBrowserWebsite"
+    ],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/VideoEffects/BrowserEffectFilesSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 18bedbc9-7acc-4fd4-ac3b-3006eb9d1b56) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "eef346475a1577f8b30879a7a3424590e226f8ba4676aa2a0436b4afdb160b75",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/videoeffects/BrowserEffectFilesSuite.kt",
-    "previous_commit": "14ce6a7aa49a18df8965a722546591008a1c5afe",
-    "ported_at": "2026-12-30T20:57:13+00:00"
+    "notes": [
+      "@Test(arguments:) cases become one @Test that loops over a data-case list; ResolveCase/RootCase are data classes.",
+      "Fixture's deinit becomes AutoCloseable.close() and every test wraps it in use { } so the temporary directory is removed.",
+      "FileManager temporary directory and symlink creation are replaced by java.io.File in java.io.tmpdir and java.nio.file.Files.createSymbolicLink.",
+      "Expected paths are computed with File(base, relative).path, which yields the base path itself for the empty relative string.",
+      "Path equality is compared with File.path strings, so trailing separators and symlink resolution behave the same on both platforms."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Utils/DocumentPickerView.swift": {
     "status": "ok",
@@ -19198,13 +19534,22 @@
     "ported_at": "2026-12-27T00:35:23+00:00"
   },
   "MoblinTests/Moblin/Various/Settings/SettingsWidgetBrowserSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: b7fbd065-0153-41d4-af6a-bc5f3323c855) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "365172d7746d68b08f19e82ebc321853befc18193933984e0959575101deaf50",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsWidgetBrowserSuite.kt",
-    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "ported_at": "2026-12-30T20:57:13+00:00"
+    "notes": [
+      "Settings are decoded/encoded with codableJson and the hand-written SettingsWidgetBrowser.Serializer object (no generated serializer()).",
+      "Swift's #expect(url == expected) compares URL values; the Kotlin port compares the string forms of the request url and the expected URI so the comparison works for URI/String url fields.",
+      "@Test(arguments:) is translated as one @Test that loops over a list of RequestCase values, creating a fresh SettingsWidgetBrowser per iteration.",
+      "makeBrowserFilesUrl(id) returns a java.net.URI, so it is used directly in the expected lambda.",
+      "No locale, time zone or main-thread dependency, so no @Config or runMainTest is needed."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/View/Settings/Scenes/Widgets/Widget/Browser/WidgetBrowserFilesPickerView.swift": {
     "status": "ok",
@@ -19306,13 +19651,19 @@
     "ported_at": "2026-12-27T19:16:34+00:00"
   },
   "Moblin/RemoteControl/RemoteControlPatch.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: e5a88237-45ea-419e-96ee-f100ff8c698d) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "2bdf12185b85824d814d3fadee8178e05fc3a048778c2fe970809beda2c74668",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlPatch.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:11+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Only change: the merge-patch condition now also treats a null patch as a replacement, so `patch is RemoteControlJsonValue.Null` was added to the fallback-replacement branch."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/Various/Network/PortsSuite.swift": {
     "status": "ok",
@@ -19359,13 +19710,23 @@
     "reused": true
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlPatchSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 2515cc48-884a-4010-a967-e6a37b8a42e6) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "2e6b1b7182ce93c94c03d026a40b6c7a6cc33f4dc47eb33b166046baa54a4327",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlPatchSuite.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:25+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance.",
+      "Added the three new merge cases (null clearing number, object and array element member) to patchIsMerged.",
+      "Removed the two now-valid null-for-number and null-for-object rejection cases.",
+      "Replaced the single null widget rejection case with four typed null rejection cases.",
+      "PatchWidget, PatchStream and PatchChat decode tests now assert the new secrets flag; added kotlin.test.assertTrue import.",
+      "Added macroActionOptionalMemberIsCleared and chatOptionalMemberIsCleared tests before patchMacroRequestDecodes."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/Media/Srtla/SrtlaServerSuite.swift": {
     "status": "ok",
@@ -19516,40 +19877,60 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/RemoteControl/RemoteControlCameraConfigValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 6111c4a0-2e9b-4f99-b508-63d27f20ee5b) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "8e218398f4a906a619acc7ce851d59c4eb2a7f0ae445cd3de15cc83d32a5f954",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlCameraConfigValidation.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:11+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/RemoteControl/RemoteControlAudioConfigValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 514f67fb-48b7-4597-8b2f-676a36e28beb) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "58bac4cde8e0d5a1e2be86cbadb524a009d7015c7562d1f01f9450db6adad335",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAudioConfigValidation.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:13+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlLocation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 9e6c129f-1faa-4b93-87b1-ccdf5fb46733) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "5fe2feb1000e94879f0f2499936524dc8ab10985cfb3a6110d01469ffdb065b4",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlLocation.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:13+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/Various/MoblinCloudAuthSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: afb48503-1231-41b7-8603-16ece3e41b54) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "15eda851f8ba7356cade8a4be25e1953841a8a293158009747d93b3acb4f924e",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/MoblinCloudAuthSuite.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:11+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlCameraConfigValidationSuite.swift": {
     "status": "ok",
@@ -19597,13 +19978,20 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/Various/MoblinCloudAuth.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 57219d2d-636e-4aa2-a8ad-9000a4d70fcf) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "8070fbe33c6bbdfe5569723e2f332e020383132b87d3b1dd1ad984a9b383c1b9",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "platform",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/MoblinCloudAuth.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:12+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [
+      "ASWebAuthenticationSession has no Android shim, so logging in to Moblin Cloud (hidden in Loxen) completes as failed"
+    ],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Settings/SettingsDisplay.swift": {
     "status": "ok",
@@ -19621,22 +20009,32 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "MoblinTests/Moblin/Various/Settings/SettingsDisplaySuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 964d204b-4306-430f-97d8-c49bb6ac2d2a) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "7a1e250ce5ea364e165a82079877a906d31d46a9d283f86d829d86ac4ac5928b",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/settings/SettingsDisplaySuite.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:16+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/RemoteControl/RemoteControlDisplayConfigValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 1b9d9c61-632e-47fb-a2ee-54af12d338e6) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "8ffe5645407ba6e4fb855e5dd24bb15ab247af8ab42ee61eb249d8fdc38a47ca",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlDisplayConfigValidation.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:15+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/Various/Settings/SettingsCameraSuite.swift": {
     "status": "ok",
@@ -19654,22 +20052,32 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlAudio.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: ec46fd49-13fe-42d8-9501-9de2eb7fd22c) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "9df297d8ad437617d1b37fb37256b478794468673bd58491e90657f0c0de28d1",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlAudio.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:19+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlCamera.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 4bc6c09a-8021-412c-849c-7bf10f433d1c) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "0db529108d10be1a9ee8b084872e0d58b64b5a051a700613ac0035c50187b9c7",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlCamera.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:20+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlAudioConfigValidationSuite.swift": {
     "status": "ok",
@@ -19687,13 +20095,18 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlDisplayConfigValidationSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: dd938d29-a119-4544-8aa8-66b98caed0d5) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "b8cbfbf56bc91be4ec89cbdcc0c3166daf5c2a450a550f58d15b4dc7f397c625",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "incremental",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlDisplayConfigValidationSuite.kt",
-    "previous_commit": "294e20a45fce46640adce6503ed5689916019d39",
-    "ported_at": "2026-12-30T20:57:24+00:00"
+    "notes": [
+      "Ported by hand from the Swift change because the translation provider had no balance."
+    ],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlDisplay.swift": {
     "status": "ok",
@@ -19711,59 +20124,87 @@
     "ported_at": "2026-12-29T22:11:22+00:00"
   },
   "MoblinTests/Moblin/Various/Model/PendingSceneUpdateSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: fcca3e68-e35a-461a-a0eb-952a80b87b83) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "a7fa2f3fe1cd4e1dc5ea0d948253346a81fff782cb18f270e0af05be6af95d66",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "full",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/various/model/PendingSceneUpdateSuite.kt",
-    "ported_at": "2026-12-30T20:57:11+00:00"
+    "notes": [],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/RemoteControl/RemoteControlValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: bd489c81-cfb9-4bb0-82b5-f41aa08cf2f7) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "e117166d2ea30ad9e59496e626343436ff0787e0f0064e4723b834e713355350",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "full",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlValidation.kt",
-    "ported_at": "2026-12-30T20:57:12+00:00"
+    "notes": [],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/RemoteControl/RemoteControlIngestsConfigValidation.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 05a3f118-e307-46e8-855c-87e6b0e801e9) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "a09ffb45c470b1071952bd54247aa8de978d6d008aff11d22b4b520d3fe24a5d",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "full",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlIngestsConfigValidation.kt",
-    "ported_at": "2026-12-30T20:57:12+00:00"
+    "notes": [],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlPlatformActions.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: d49faef0-c68d-48dc-bb77-e926a70469e7) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "e9e5508738b787f7971508073d60eaff96a31147feb0211a2acca0afbeef8f28",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "full",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlPlatformActions.kt",
-    "ported_at": "2026-12-30T20:57:13+00:00"
+    "notes": [],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/RemoteControl/RemoteControlIngests.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: c6166af3-268d-42b1-8baf-94091aac4fe9) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "9c79758bdf4a37e3780eb1ca490a08b05f35cacb698605d425bb52f4ca6383d6",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "full",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/remotecontrol/RemoteControlIngests.kt",
-    "ported_at": "2026-12-30T20:57:13+00:00"
+    "notes": [],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "Moblin/Various/Model/ModelRemoteControlIngests.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: 3e4086ed-2117-4a03-83d6-53b063d0ed1d) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "acf33fc7e98474bb1715d35d359e905696f386e0a1a0bc0a91053e40e11d11dd",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "full",
     "tier": "logic",
     "kotlin_path": "app/src/main/java/com/moblin/android/various/model/ModelRemoteControlIngests.kt",
-    "ported_at": "2026-12-30T20:57:13+00:00"
+    "notes": [],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   },
   "MoblinTests/Moblin/RemoteControl/RemoteControlIngestsSuite.swift": {
-    "status": "error",
-    "error": "402 Insufficient Balance (request_id: b16d444e-d3d0-48e3-9d37-17fa3d18362e) (path: /anthropic/v1/messages, type: billing_error)",
+    "status": "ok",
     "sha256": "9134a5779d171cab24c442e247512f2fa02c48e1226cc05edd834dae0d33538d",
+    "moblin_commit": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+    "mode": "full",
     "tier": "test",
     "kotlin_path": "app/src/test/java/com/moblin/android/remotecontrol/RemoteControlIngestsSuite.kt",
-    "ported_at": "2026-12-30T20:57:14+00:00"
+    "notes": [],
+    "unsupported": [],
+    "model": "manual",
+    "ported_at": "2026-12-30T21:35:18+00:00"
   }
 }

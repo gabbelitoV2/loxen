@@ -158,7 +158,7 @@ class WebKitSuite {
         File(directory, "index.html").writeText("<html></html>")
         val configuration = WKWebViewConfiguration()
         configuration.setURLSchemeHandler(
-            BrowserEffectFilesSchemeHandler(directory),
+            BrowserEffectFilesSchemeHandler(directory, html = null),
             forURLScheme = browserFilesScheme,
         )
         val webView = WKWebView(frame = CGRect(0.0, 0.0, 200.0, 100.0), configuration = configuration)

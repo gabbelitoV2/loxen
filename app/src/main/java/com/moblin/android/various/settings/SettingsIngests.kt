@@ -22,11 +22,12 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
+import com.moblin.android.various.utils.Identifiable
 
 private const val defaultRtmpLatency: Int = 2000
 
 @Serializable(with = SettingsRtmpServerStream.Serializer::class)
-class SettingsRtmpServerStream : Named {
+class SettingsRtmpServerStream : Identifiable<UUID>, Named {
     companion object {
         val baseName: String = localized("My stream")
 
@@ -40,7 +41,7 @@ class SettingsRtmpServerStream : Named {
         }
     }
 
-    var id: UUID = UUID.randomUUID()
+    override var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var streamKey: String by Published("")
     var latency: Int by Published(defaultRtmpLatency)
@@ -120,7 +121,7 @@ class SettingsRtmpServer {
 }
 
 @Serializable(with = SettingsSrtlaServerStream.Serializer::class)
-class SettingsSrtlaServerStream : Named {
+class SettingsSrtlaServerStream : Identifiable<UUID>, Named {
     companion object {
         val baseName: String = localized("My stream")
 
@@ -134,7 +135,7 @@ class SettingsSrtlaServerStream : Named {
         }
     }
 
-    var id: UUID = UUID.randomUUID()
+    override var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var streamId: String by Published("")
     var srtPort: Int? by Published(null)
@@ -218,7 +219,7 @@ class SettingsSrtlaServer {
 }
 
 @Serializable(with = SettingsSrtClientStream.Serializer::class)
-class SettingsSrtClientStream : Named {
+class SettingsSrtClientStream : Identifiable<UUID>, Named {
     companion object {
         val baseName: String = localized("My stream")
 
@@ -232,7 +233,7 @@ class SettingsSrtClientStream : Named {
         }
     }
 
-    var id: UUID = UUID.randomUUID()
+    override var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var url: String by Published("")
     var enabled: Boolean by Published(false)
@@ -283,7 +284,7 @@ class SettingsSrtClient {
 }
 
 @Serializable(with = SettingsRistServerStream.Serializer::class)
-class SettingsRistServerStream : Named {
+class SettingsRistServerStream : Identifiable<UUID>, Named {
     companion object {
         val baseName: String = localized("My stream")
 
@@ -297,7 +298,7 @@ class SettingsRistServerStream : Named {
         }
     }
 
-    var id: UUID = UUID.randomUUID()
+    override var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var virtualDestinationPort: Int by Published(2)
     var latency: Int by Published(2000)
@@ -395,7 +396,7 @@ enum class SettingsRtspTransport(val rawValue: String) {
 }
 
 @Serializable(with = SettingsRtspClientStream.Serializer::class)
-class SettingsRtspClientStream : Named {
+class SettingsRtspClientStream : Identifiable<UUID>, Named {
     companion object {
         val baseName: String = localized("My stream")
 
@@ -411,7 +412,7 @@ class SettingsRtspClientStream : Named {
         }
     }
 
-    var id: UUID = UUID.randomUUID()
+    override var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var url: String by Published("")
     var enabled: Boolean by Published(false)
@@ -470,7 +471,7 @@ class SettingsRtspClient {
 }
 
 @Serializable(with = SettingsWhipServerStream.Serializer::class)
-class SettingsWhipServerStream : Named {
+class SettingsWhipServerStream : Identifiable<UUID>, Named {
     companion object {
         val baseName: String = localized("My stream")
 
@@ -485,7 +486,7 @@ class SettingsWhipServerStream : Named {
         }
     }
 
-    var id: UUID = UUID.randomUUID()
+    override var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var streamKey: String by Published("")
     var latency: Int by Published(100)
@@ -568,7 +569,7 @@ class SettingsWhipServer {
 }
 
 @Serializable(with = SettingsWhepClientStream.Serializer::class)
-class SettingsWhepClientStream : Named {
+class SettingsWhepClientStream : Identifiable<UUID>, Named {
     companion object {
         val baseName: String = localized("My stream")
 
@@ -584,7 +585,7 @@ class SettingsWhepClientStream : Named {
         }
     }
 
-    var id: UUID = UUID.randomUUID()
+    override var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var url: String by Published("")
     var enabled: Boolean by Published(false)
@@ -643,7 +644,7 @@ class SettingsWhepClient {
 }
 
 @Serializable(with = SettingsMobcamClientStream.Serializer::class)
-class SettingsMobcamClientStream : Named {
+class SettingsMobcamClientStream : Identifiable<UUID>, Named {
     companion object {
         val baseName: String = localized("My stream")
 
@@ -659,7 +660,7 @@ class SettingsMobcamClientStream : Named {
         }
     }
 
-    var id: UUID = UUID.randomUUID()
+    override var id: UUID = UUID.randomUUID()
     override var name: String by Published(baseName)
     var serial: String by Published("")
     var port: Int by Published(DefaultTcpPorts.mobcamStream.toInt())

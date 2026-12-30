@@ -28,6 +28,17 @@ fun isValidIngestLatency(value: String): String? {
     return null
 }
 
+fun isValidScoreboardClockMaximum(value: String): String? {
+    val maximum = value.toIntOrNull() ?: return localized("Not a number")
+    if (maximum <= 0) {
+        return localized("Too small")
+    }
+    if (maximum > 180) {
+        return localized("Too big")
+    }
+    return null
+}
+
 fun isValidRistVirtualPort(value: String): String? {
     isValidPort(value = value)?.let { error ->
         return error

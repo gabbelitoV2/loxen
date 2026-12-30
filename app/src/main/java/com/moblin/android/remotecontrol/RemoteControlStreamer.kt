@@ -59,7 +59,7 @@ interface RemoteControlStreamerDelegate {
     fun remoteControlStreamerSetZoomPreset(id: UUID)
     fun remoteControlStreamerSetMute(on: Boolean)
     fun remoteControlStreamerSetStealthMode(on: Boolean)
-    fun remoteControlStreamerSetTorch(on: Boolean)
+    fun remoteControlStreamerSetTorch(on: Boolean, level: Float?)
     fun remoteControlStreamerReloadBrowserWidgets()
     fun remoteControlStreamerSetSrtConnectionPriority(id: UUID, priority: Int, enabled: Boolean)
     fun remoteControlStreamerSetSrtConnectionPrioritiesEnabled(enabled: Boolean)
@@ -127,6 +127,9 @@ interface RemoteControlStreamerDelegate {
     fun remoteControlStreamerUpdateLocation(location: SettingsLocation, secrets: Boolean): Boolean
     fun remoteControlStreamerPatchLocation(patch: RemoteControlJsonValue, secrets: Boolean): Boolean
     fun remoteControlStreamerResetLocationData(split: Boolean)
+    fun remoteControlStreamerGetIngests(secrets: Boolean): RemoteControlIngests?
+    fun remoteControlStreamerUpdateIngests(ingests: RemoteControlIngests, secrets: Boolean): Boolean
+    fun remoteControlStreamerPatchIngests(patch: RemoteControlJsonValue, secrets: Boolean): Boolean
     fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean
     fun remoteControlStreamerUpdateWidget(widget: SettingsWidget, secrets: Boolean): Boolean
     fun remoteControlStreamerPatchWidget(id: UUID, patch: RemoteControlJsonValue, secrets: Boolean): Boolean
@@ -145,6 +148,11 @@ interface RemoteControlStreamerDelegate {
     fun remoteControlStreamerStartMacro(id: UUID): Boolean
     fun remoteControlStreamerStopMacro(id: UUID): Boolean
     fun remoteControlStreamerSendMessage(name: String?, text: String)
+    fun remoteControlStreamerPlatformAction(
+        platform: RemoteControlPlatform,
+        action: RemoteControlPlatformAction,
+        onCompleted: (RemoteControlPlatformActionResult) -> Unit,
+    )
     fun remoteControlStreamerMusic(
         command: RemoteControlMusicCommand,
         onCompleted: (RemoteControlResult, RemoteControlResponse?) -> Unit,
@@ -549,7 +557,7 @@ class RemoteControlStreamer(
                 sendEmptyOkResponse(id)
             }
             is RemoteControlRequest.SetTorch -> {
-                delegate.remoteControlStreamerSetTorch(data.on)
+                delegate.remoteControlStreamerSetTorch(data.on, data.level)
                 sendEmptyOkResponse(id)
             }
             is RemoteControlRequest.ReloadBrowserWidgets -> {
@@ -985,6 +993,37 @@ class RemoteControlStreamer(
             is RemoteControlRequest.ResetLocationData -> {
                 delegate.remoteControlStreamerResetLocationData(data.split)
                 sendResultResponse(id, true)
+            }
+            is RemoteControlRequest.GetIngests -> {
+                val ingests = delegate.remoteControlStreamerGetIngests(data.secrets)
+                if (ingests != null) {
+                    send(
+                        RemoteControlMessageToAssistant.Response(
+                            id,
+                            remoteControlResult("ok"),
+                            RemoteControlResponse.GetIngests(ingests),
+                        ),
+                    )
+                } else {
+                    sendResultResponse(id, false)
+                }
+            }
+            is RemoteControlRequest.UpdateIngests -> {
+                sendResultResponse(id, delegate.remoteControlStreamerUpdateIngests(data.ingests, data.secrets))
+            }
+            is RemoteControlRequest.PatchIngests -> {
+                sendResultResponse(id, delegate.remoteControlStreamerPatchIngests(data.patch, data.secrets))
+            }
+            is RemoteControlRequest.PlatformAction -> {
+                delegate.remoteControlStreamerPlatformAction(data.platform, data.action) {
+                    send(
+                        RemoteControlMessageToAssistant.Response(
+                            id,
+                            remoteControlResult("ok"),
+                            RemoteControlResponse.PlatformAction(it),
+                        ),
+                    )
+                }
             }
             is RemoteControlRequest.GetAlertsMediaGallery -> {
                 val gallery = delegate.remoteControlStreamerGetAlertsMediaGallery()

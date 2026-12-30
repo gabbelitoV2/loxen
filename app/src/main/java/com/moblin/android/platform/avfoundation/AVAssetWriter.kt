@@ -78,6 +78,7 @@ object UTType {
         val mimeType = when (extension) {
             "js", "mjs" -> "text/javascript"
             "json" -> "application/json"
+            "css" -> "text/css"
             "wasm" -> "application/wasm"
             else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension)
         }

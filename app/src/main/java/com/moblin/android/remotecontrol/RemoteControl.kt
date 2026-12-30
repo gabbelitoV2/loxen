@@ -12,6 +12,7 @@ import com.moblin.android.various.ChatHighlightKind
 import com.moblin.android.various.ChatPostSegment
 import com.moblin.android.various.Variables
 import com.moblin.android.various.managers.GForce
+import com.moblin.android.various.network.NetworkResponse
 import com.moblin.android.various.settings.SettingsAlertsMediaGallery
 import com.moblin.android.various.settings.SettingsAudio
 import com.moblin.android.various.settings.SettingsCamera
@@ -75,9 +76,11 @@ import kotlinx.serialization.json.double
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.float
 import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 import com.moblin.android.platform.codable.swiftCase
 
@@ -166,9 +169,14 @@ sealed class RemoteControlRequest {
         }
     }
 
-    data class SetTorch(val on: Boolean) : RemoteControlRequest() {
+    data class SetTorch(val on: Boolean, val level: Float?) : RemoteControlRequest() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
-            putJsonObject("setTorch") { put("on", on) }
+            putJsonObject("setTorch") {
+                put("on", on)
+                if (level != null) {
+                    put("level", level)
+                }
+            }
         }
     }
 
@@ -812,6 +820,30 @@ sealed class RemoteControlRequest {
         }
     }
 
+    data class GetIngests(val secrets: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getIngests") { put("secrets", secrets) }
+        }
+    }
+
+    data class UpdateIngests(val ingests: RemoteControlIngests, val secrets: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("updateIngests") {
+                put("ingests", remoteControlJson.encodeToJsonElement(ingests))
+                put("secrets", secrets)
+            }
+        }
+    }
+
+    data class PatchIngests(val patch: RemoteControlJsonValue, val secrets: Boolean) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("patchIngests") {
+                put("patch", remoteControlJson.encodeToJsonElement(RemoteControlJsonValue.Serializer, patch))
+                put("secrets", secrets)
+            }
+        }
+    }
+
     data object GetAlertsMediaGallery : RemoteControlRequest() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("getAlertsMediaGallery") {}
@@ -920,6 +952,18 @@ sealed class RemoteControlRequest {
         }
     }
 
+    data class PlatformAction(
+        val platform: RemoteControlPlatform,
+        val action: RemoteControlPlatformAction,
+    ) : RemoteControlRequest() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("platformAction") {
+                put("action", action.toJsonElement())
+                put("platform", platform.rawValue)
+            }
+        }
+    }
+
     companion object {
         fun fromJson(data: String): RemoteControlRequest =
             fromJsonElement(remoteControlJson.parseToJsonElement(data))
@@ -937,7 +981,12 @@ sealed class RemoteControlRequest {
                 "setZoomPreset" -> SetZoomPreset(id = UUID.fromString(params.getValue("id").jsonPrimitive.content))
                 "setMute" -> SetMute(on = params.getValue("on").jsonPrimitive.boolean)
                 "setStealthMode" -> SetStealthMode(on = params.getValue("on").jsonPrimitive.boolean)
-                "setTorch" -> SetTorch(on = params.getValue("on").jsonPrimitive.boolean)
+                "setTorch" -> SetTorch(
+                    on = params.getValue("on").jsonPrimitive.boolean,
+                    level = params["level"]?.let {
+                        if (it is JsonNull) null else it.jsonPrimitive.float
+                    },
+                )
                 "setDebugLogging" -> SetDebugLogging(on = params.getValue("on").jsonPrimitive.boolean)
                 "setStream" -> SetStream(id = UUID.fromString(params.getValue("id").jsonPrimitive.content))
                 "setScene" -> SetScene(id = UUID.fromString(params.getValue("id").jsonPrimitive.content))
@@ -1214,6 +1263,20 @@ sealed class RemoteControlRequest {
                 "resetLocationData" -> ResetLocationData(
                     split = params.getValue("split").jsonPrimitive.boolean,
                 )
+                "getIngests" -> GetIngests(
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
+                "updateIngests" -> UpdateIngests(
+                    ingests = remoteControlJson.decodeFromJsonElement(params.getValue("ingests")),
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
+                "patchIngests" -> PatchIngests(
+                    patch = remoteControlJson.decodeFromJsonElement(
+                        RemoteControlJsonValue.Serializer,
+                        params.getValue("patch"),
+                    ),
+                    secrets = params.getValue("secrets").jsonPrimitive.boolean,
+                )
                 "getAlertsMediaGallery" -> GetAlertsMediaGallery
                 "getVideoSources" -> GetVideoSources
                 "getEditorOptions" -> GetEditorOptions
@@ -1255,7 +1318,261 @@ sealed class RemoteControlRequest {
                     foreground = remoteControlJson.decodeFromJsonElement(params.getValue("foreground")),
                 )
                 "hideTally" -> HideTally
+                "platformAction" -> PlatformAction(
+                    platform = RemoteControlPlatform.fromRawValue(params.getValue("platform").jsonPrimitive.content)
+                        ?: throw SerializationException("Unknown platform"),
+                    action = RemoteControlPlatformAction.fromJsonElement(params.getValue("action")),
+                )
                 else -> throw SerializationException("Unknown request ${entry.key}")
+            }
+        }
+    }
+}
+
+enum class RemoteControlPlatform(val rawValue: String) {
+    twitch("twitch"),
+    kick("kick");
+
+    companion object {
+        fun fromRawValue(value: String): RemoteControlPlatform? = entries.firstOrNull { it.rawValue == value }
+    }
+}
+
+sealed class RemoteControlPlatformAction {
+    abstract fun toJsonElement(): JsonObject
+
+    data class CreatePoll(val title: String, val options: List<String>, val duration: Int) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("createPoll") {
+                put("duration", duration)
+                putJsonArray("options") { options.forEach { add(it) } }
+                put("title", title)
+            }
+        }
+    }
+
+    data class CreatePrediction(val title: String, val options: List<String>, val duration: Int) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("createPrediction") {
+                put("duration", duration)
+                putJsonArray("options") { options.forEach { add(it) } }
+                put("title", title)
+            }
+        }
+    }
+
+    data class Raid(val channel: String) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("raid") {
+                put("channel", channel)
+            }
+        }
+    }
+
+    data class RunCommercial(val duration: Int) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("runCommercial") {
+                put("duration", duration)
+            }
+        }
+    }
+
+    data class SendAnnouncement(val message: String, val color: String) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("sendAnnouncement") {
+                put("color", color)
+                put("message", message)
+            }
+        }
+    }
+
+    data class SetSlowMode(val duration: Int?) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("setSlowMode") {
+                if (duration != null) {
+                    put("duration", duration)
+                }
+            }
+        }
+    }
+
+    data class SetFollowersOnly(val duration: Int?) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("setFollowersOnly") {
+                if (duration != null) {
+                    put("duration", duration)
+                }
+            }
+        }
+    }
+
+    data class SetSubscribersOnly(val on: Boolean) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("setSubscribersOnly") {
+                put("on", on)
+            }
+        }
+    }
+
+    data class SetEmotesOnly(val on: Boolean) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("setEmotesOnly") {
+                put("on", on)
+            }
+        }
+    }
+
+    data class SetShowViewCount(val on: Boolean) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("setShowViewCount") {
+                put("on", on)
+            }
+        }
+    }
+
+    data class Ban(val user: String, val reason: String?) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("ban") {
+                if (reason != null) {
+                    put("reason", reason)
+                }
+                put("user", user)
+            }
+        }
+    }
+
+    data class Timeout(val user: String, val duration: Int) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("timeout") {
+                put("duration", duration)
+                put("user", user)
+            }
+        }
+    }
+
+    data class Unban(val user: String) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("unban") {
+                put("user", user)
+            }
+        }
+    }
+
+    data class Mod(val user: String) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("mod") {
+                put("user", user)
+            }
+        }
+    }
+
+    data class Unmod(val user: String) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("unmod") {
+                put("user", user)
+            }
+        }
+    }
+
+    data class Vip(val user: String) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("vip") {
+                put("user", user)
+            }
+        }
+    }
+
+    data class Unvip(val user: String) : RemoteControlPlatformAction() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("unvip") {
+                put("user", user)
+            }
+        }
+    }
+
+    companion object {
+        fun fromJsonElement(element: JsonElement): RemoteControlPlatformAction {
+            val entry = element.jsonObject.entries.first()
+            val params = entry.value.jsonObject
+            return when (entry.key) {
+                "createPoll" -> CreatePoll(
+                    title = params.getValue("title").jsonPrimitive.content,
+                    options = params.getValue("options").jsonArray.map { it.jsonPrimitive.content },
+                    duration = params.getValue("duration").jsonPrimitive.int,
+                )
+                "createPrediction" -> CreatePrediction(
+                    title = params.getValue("title").jsonPrimitive.content,
+                    options = params.getValue("options").jsonArray.map { it.jsonPrimitive.content },
+                    duration = params.getValue("duration").jsonPrimitive.int,
+                )
+                "raid" -> Raid(
+                    channel = params.getValue("channel").jsonPrimitive.content,
+                )
+                "runCommercial" -> RunCommercial(
+                    duration = params.getValue("duration").jsonPrimitive.int,
+                )
+                "sendAnnouncement" -> SendAnnouncement(
+                    message = params.getValue("message").jsonPrimitive.content,
+                    color = params.getValue("color").jsonPrimitive.content,
+                )
+                "setSlowMode" -> SetSlowMode(
+                    duration = params["duration"]?.let { if (it is JsonNull) null else it.jsonPrimitive.int },
+                )
+                "setFollowersOnly" -> SetFollowersOnly(
+                    duration = params["duration"]?.let { if (it is JsonNull) null else it.jsonPrimitive.int },
+                )
+                "setSubscribersOnly" -> SetSubscribersOnly(
+                    on = params.getValue("on").jsonPrimitive.boolean,
+                )
+                "setEmotesOnly" -> SetEmotesOnly(
+                    on = params.getValue("on").jsonPrimitive.boolean,
+                )
+                "setShowViewCount" -> SetShowViewCount(
+                    on = params.getValue("on").jsonPrimitive.boolean,
+                )
+                "ban" -> Ban(
+                    user = params.getValue("user").jsonPrimitive.content,
+                    reason = params["reason"]?.let { if (it is JsonNull) null else it.jsonPrimitive.content },
+                )
+                "timeout" -> Timeout(
+                    user = params.getValue("user").jsonPrimitive.content,
+                    duration = params.getValue("duration").jsonPrimitive.int,
+                )
+                "unban" -> Unban(
+                    user = params.getValue("user").jsonPrimitive.content,
+                )
+                "mod" -> Mod(
+                    user = params.getValue("user").jsonPrimitive.content,
+                )
+                "unmod" -> Unmod(
+                    user = params.getValue("user").jsonPrimitive.content,
+                )
+                "vip" -> Vip(
+                    user = params.getValue("user").jsonPrimitive.content,
+                )
+                "unvip" -> Unvip(
+                    user = params.getValue("user").jsonPrimitive.content,
+                )
+                else -> throw SerializationException("Unknown platform action ${entry.key}")
+            }
+        }
+    }
+}
+
+enum class RemoteControlPlatformActionResult(val rawValue: String) {
+    ok("ok"),
+    notLoggedIn("notLoggedIn"),
+    refused("refused");
+
+    companion object {
+        fun fromRawValue(value: String): RemoteControlPlatformActionResult? =
+            entries.firstOrNull { it.rawValue == value }
+
+        operator fun invoke(response: NetworkResponse<*>): RemoteControlPlatformActionResult {
+            return when (response) {
+                is NetworkResponse.Success -> ok
+                is NetworkResponse.AuthError -> notLoggedIn
+                is NetworkResponse.Error -> refused
             }
         }
     }
@@ -1509,6 +1826,12 @@ sealed class RemoteControlResponse {
         }
     }
 
+    data class GetIngests(val ingests: RemoteControlIngests) : RemoteControlResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("getIngests") { put("ingests", remoteControlJson.encodeToJsonElement(ingests)) }
+        }
+    }
+
     data class GetAlertsMediaGallery(val gallery: SettingsAlertsMediaGallery) : RemoteControlResponse() {
         override fun toJsonElement(): JsonObject = buildJsonObject {
             putJsonObject("getAlertsMediaGallery") {
@@ -1549,6 +1872,12 @@ sealed class RemoteControlResponse {
         }
 
         override fun hashCode(): Int = image.contentHashCode()
+    }
+
+    data class PlatformAction(val result: RemoteControlPlatformActionResult) : RemoteControlResponse() {
+        override fun toJsonElement(): JsonObject = buildJsonObject {
+            putJsonObject("platformAction") { put("result", result.rawValue) }
+        }
     }
 
     companion object {
@@ -1617,6 +1946,9 @@ sealed class RemoteControlResponse {
                 "getLocation" -> GetLocation(
                     location = remoteControlJson.decodeFromJsonElement(params.getValue("location")),
                 )
+                "getIngests" -> GetIngests(
+                    ingests = remoteControlJson.decodeFromJsonElement(params.getValue("ingests")),
+                )
                 "getAlertsMediaGallery" -> GetAlertsMediaGallery(
                     gallery = remoteControlJson.decodeFromJsonElement(params.getValue("gallery")),
                 )
@@ -1631,6 +1963,11 @@ sealed class RemoteControlResponse {
                         if (it is JsonNull) null
                         else Base64.decode(it.jsonPrimitive.content, Base64.NO_WRAP)
                     },
+                )
+                "platformAction" -> PlatformAction(
+                    result = RemoteControlPlatformActionResult.fromRawValue(
+                        params.getValue("result").jsonPrimitive.content,
+                    ) ?: throw SerializationException("Unknown platform action result"),
                 )
                 else -> throw SerializationException("Unknown response ${entry.key}")
             }
@@ -3442,6 +3779,7 @@ data class RemoteControlState(
     var muted: Boolean? = null,
     var stealthMode: Boolean? = null,
     var torchOn: Boolean? = null,
+    var torchLevel: Float? = null,
     var batteryCharging: Boolean? = null,
     var filters: @Serializable(with = RemoteControlFiltersSerializer::class) Map<RemoteControlFilter, Boolean>? = null,
     var gimbalTracking: Boolean? = null,
@@ -3574,6 +3912,15 @@ data class RemoteControlState(
                 changes.torchOn = null
             } else {
                 this.torchOn = torchOn
+                changed = true
+            }
+        }
+        val torchLevel = state.torchLevel
+        if (torchLevel != null) {
+            if (torchLevel == this.torchLevel) {
+                changes.torchLevel = null
+            } else {
+                this.torchLevel = torchLevel
                 changed = true
             }
         }

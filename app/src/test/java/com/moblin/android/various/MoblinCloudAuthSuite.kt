@@ -31,6 +31,12 @@ class MoblinCloudAuthSuite {
                 "https://cloud-api.moblin.app/auth/kick/login?app=moblin&challenge=c",
             ),
             LoginUrlCase(
+                "google",
+                "https://cloud-api.moblin.app",
+                MoblinCloudAuthPlatform.google,
+                "https://cloud-api.moblin.app/auth/google/login?app=moblin&challenge=c",
+            ),
+            LoginUrlCase(
                 "http with port and path",
                 "http://192.168.1.2:8080/api",
                 MoblinCloudAuthPlatform.twitch,

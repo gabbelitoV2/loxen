@@ -7,16 +7,6 @@ import com.moblin.android.various.settings.SettingsQuickButtonType
 import com.moblin.android.various.settings.minZoomX
 import java.util.UUID
 
-private fun <T> isValidChange(old: T, new: T, isValid: (T) -> Boolean): Boolean {
-    return old == new || isValid(new)
-}
-
-private fun isValidReference(old: UUID?, new: UUID?, ids: Set<UUID>): Boolean {
-    return isValidChange(old, new) { value ->
-        value?.let { ids.contains(it) } ?: true
-    }
-}
-
 private fun <T> isValidReferences(old: Set<T>, new: Set<T>, ids: Set<T>): Boolean {
     return (new - old).all { it in ids }
 }

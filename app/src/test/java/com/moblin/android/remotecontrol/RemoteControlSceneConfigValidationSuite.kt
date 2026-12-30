@@ -1,5 +1,6 @@
 package com.moblin.android.remotecontrol
 
+import com.moblin.android.various.settings.SettingsWidgetAlertsSpeechToTextString
 import com.moblin.android.common.various.RgbColor
 import com.moblin.android.common.various.rtmpCamera
 import com.moblin.android.platform.codable.codableJson
@@ -66,9 +67,6 @@ private fun emptyScene(scene: SettingsScene): SettingsScene {
     return newScene
 }
 
-private fun replacing(scenes: List<SettingsScene>, scene: SettingsScene): List<SettingsScene> =
-    scenes.map { if (it.id == scene.id) scene else it }
-
 private fun sceneWidget(
     widgetId: UUID,
     x: Double = 0.0,
@@ -84,6 +82,18 @@ private fun timer(delta: Int): SettingsWidgetTextTimer {
     val timer = SettingsWidgetTextTimer()
     timer.delta = delta
     return timer
+}
+
+private fun chatBotCommand(name: String): SettingsWidgetAlertsChatBotCommand {
+    val command = SettingsWidgetAlertsChatBotCommand()
+    command.name = name
+    return command
+}
+
+private fun speechToTextString(text: String): SettingsWidgetAlertsSpeechToTextString {
+    val string = SettingsWidgetAlertsSpeechToTextString()
+    string.string = text
+    return string
 }
 
 private fun effect(type: SettingsVideoEffectType): SettingsVideoEffect {
@@ -181,7 +191,6 @@ class RemoteControlSceneConfigValidationSuite {
 
     class WidgetScenesCase(
         val testDescription: String,
-        val type: SettingsWidgetType,
         val scenes: List<String>,
         val valid: Boolean,
     )
@@ -451,6 +460,18 @@ class RemoteControlSceneConfigValidationSuite {
             WidgetCase("Alert sound", SettingsWidgetType.alerts) { _, widget ->
                 widget.alerts.twitch.follows.soundId = UUID.randomUUID()
             },
+            WidgetCase("Chat bot command without name", SettingsWidgetType.alerts) { _, widget ->
+                widget.alerts.chatBot.commands = widget.alerts.chatBot.commands + chatBotCommand("")
+            },
+            WidgetCase("Chat bot command with blank name", SettingsWidgetType.alerts) { _, widget ->
+                widget.alerts.chatBot.commands = widget.alerts.chatBot.commands + chatBotCommand(" ")
+            },
+            WidgetCase("Empty speech to text string", SettingsWidgetType.alerts) { _, widget ->
+                widget.alerts.speechToText.strings = widget.alerts.speechToText.strings + speechToTextString("")
+            },
+            WidgetCase("Blank speech to text string", SettingsWidgetType.alerts) { _, widget ->
+                widget.alerts.speechToText.strings = widget.alerts.speechToText.strings + speechToTextString(" ")
+            },
             WidgetCase("AI without configuration", SettingsWidgetType.alerts) { _, widget ->
                 widget.alerts.aiEnabled = true
             },
@@ -600,6 +621,9 @@ class RemoteControlSceneConfigValidationSuite {
                 widget.alerts.ai.apiKey = "key"
                 widget.alerts.aiEnabled = true
             },
+            WidgetCase("Speech to text string", SettingsWidgetType.alerts) { _, widget ->
+                widget.alerts.speechToText.strings = widget.alerts.speechToText.strings + speechToTextString("hello")
+            },
             WidgetCase("Chat bot command", SettingsWidgetType.alerts) { _, widget ->
                 widget.alerts.chatBot.commands = widget.alerts.chatBot.commands + SettingsWidgetAlertsChatBotCommand()
             },
@@ -724,7 +748,6 @@ class RemoteControlSceneConfigValidationSuite {
             assertTrue(
                 isValidRemoteControlScene(
                     scene = echo,
-                    scenes = replacing(fixture.database.scenes, echo),
                     database = fixture.database,
                 ),
             )
@@ -749,7 +772,6 @@ class RemoteControlSceneConfigValidationSuite {
         assertTrue(
             isValidRemoteControlScene(
                 scene = clone,
-                scenes = fixture.database.scenes + listOf(clone),
                 database = fixture.database,
             ),
         )
@@ -770,7 +792,6 @@ class RemoteControlSceneConfigValidationSuite {
         assertFalse(
             isValidRemoteControlScene(
                 scene = new,
-                scenes = fixture.database.scenes + listOf(new),
                 database = fixture.database,
             ),
         )
@@ -790,7 +811,6 @@ class RemoteControlSceneConfigValidationSuite {
                 isValid,
                 isValidRemoteControlScene(
                     scene = renamed,
-                    scenes = replacing(fixture.database.scenes, renamed),
                     database = fixture.database,
                 ),
             )
@@ -1144,7 +1164,6 @@ class RemoteControlSceneConfigValidationSuite {
             assertFalse(
                 isValidRemoteControlScene(
                     scene = new,
-                    scenes = replacing(fixture.database.scenes, new),
                     database = fixture.database,
                 ),
             )
@@ -1176,7 +1195,6 @@ class RemoteControlSceneConfigValidationSuite {
             assertTrue(
                 isValidRemoteControlScene(
                     scene = new,
-                    scenes = replacing(fixture.database.scenes, new),
                     database = fixture.database,
                 ),
             )
@@ -1192,7 +1210,6 @@ class RemoteControlSceneConfigValidationSuite {
         assertFalse(
             isValidRemoteControlScene(
                 scene = new,
-                scenes = replacing(fixture.database.scenes, new),
                 database = fixture.database,
             ),
         )
@@ -1209,7 +1226,6 @@ class RemoteControlSceneConfigValidationSuite {
         assertFalse(
             isValidRemoteControlScene(
                 scene = new,
-                scenes = fixture.database.scenes + listOf(new),
                 database = fixture.database,
             ),
         )
@@ -1258,35 +1274,17 @@ class RemoteControlSceneConfigValidationSuite {
     @Test
     fun createWidgetInScenes() {
         val testCases = listOf(
-            WidgetScenesCase("No scenes", SettingsWidgetType.text, listOf(), true),
-            WidgetScenesCase("One scene", SettingsWidgetType.text, listOf("Main"), true),
-            WidgetScenesCase("Nested scene only", SettingsWidgetType.browser, listOf("Target"), true),
-            WidgetScenesCase(
-                "Scene and its nested scene",
-                SettingsWidgetType.text,
-                listOf("Main", "Target"),
-                true,
-            ),
-            WidgetScenesCase("Same scene twice", SettingsWidgetType.text, listOf("Target", "Target"), false),
-            WidgetScenesCase(
-                "Scene widget into scene already nesting it",
-                SettingsWidgetType.scene,
-                listOf("Main"),
-                true,
-            ),
-            WidgetScenesCase(
-                "Scene widget into its own scene",
-                SettingsWidgetType.scene,
-                listOf("Target"),
-                true,
-            ),
+            WidgetScenesCase("No scenes", listOf(), true),
+            WidgetScenesCase("One scene", listOf("Main"), true),
+            WidgetScenesCase("Nested scene only", listOf("Target"), true),
+            WidgetScenesCase("Scene and its nested scene", listOf("Main", "Target"), true),
+            WidgetScenesCase("Same scene twice", listOf("Target", "Target"), false),
         )
         for (widgetScenesCase in testCases) {
             val fixture = Fixture()
             assertEquals(
                 widgetScenesCase.valid,
                 isValidRemoteControlWidgetScenes(
-                    widget = fixture.makeWidget(widgetScenesCase.type),
                     sceneIds = widgetScenesCase.scenes.map { fixture.scene(it).id },
                     database = fixture.database,
                 ),
@@ -1299,7 +1297,6 @@ class RemoteControlSceneConfigValidationSuite {
         val fixture = Fixture()
         assertFalse(
             isValidRemoteControlWidgetScenes(
-                widget = fixture.makeWidget(SettingsWidgetType.text),
                 sceneIds = listOf(UUID.randomUUID()),
                 database = fixture.database,
             ),

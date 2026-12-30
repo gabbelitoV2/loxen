@@ -59,6 +59,7 @@ import com.moblin.android.videoeffects.dewarp360.Dewarp360EffectSettings
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
+import com.moblin.android.various.utils.removeAllWhitespaces
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
@@ -1180,11 +1181,13 @@ enum class SettingsWidgetBrowserMode {
 @Serializable
 enum class SettingsWidgetBrowserSource(val rawValue: String) {
     @SerialName("URL") url("URL"),
-    @SerialName("Files") files("Files");
+    @SerialName("Files") files("Files"),
+    @SerialName("HTML") html("HTML");
 
     override fun toString(): String = when (this) {
         url -> localized("URL")
         files -> localized("Files")
+        html -> "HTML"
     }
 
     companion object {
@@ -1199,6 +1202,7 @@ class SettingsWidgetBrowser(
     source: SettingsWidgetBrowserSource = SettingsWidgetBrowserSource.url,
     url: String = "",
     fileName: String = "",
+    html: String = "",
     width: Int = 500,
     height: Int = 500,
     matchSceneSize: Boolean = false,
@@ -1212,6 +1216,7 @@ class SettingsWidgetBrowser(
     var source: SettingsWidgetBrowserSource by Published(source)
     var url: String by Published(url)
     var fileName: String by Published(fileName)
+    var html: String by Published(html)
     var width: Int by Published(width)
     var height: Int by Published(height)
     var matchSceneSize: Boolean by Published(matchSceneSize)
@@ -1227,6 +1232,7 @@ class SettingsWidgetBrowser(
         encode("source", source)
         encode("url", url)
         encode("fileName", fileName)
+        encode("html", html)
         encode("width", width)
         encode("height", height)
         encode("matchSceneSize", matchSceneSize)
@@ -1245,6 +1251,7 @@ class SettingsWidgetBrowser(
             browser.source = container.decode("source", SettingsWidgetBrowserSource.url)
             browser.url = container.decode("url", "")
             browser.fileName = container.decode("fileName", "")
+            browser.html = container.decode("html", "")
             browser.width = container.decode("width", 500)
             browser.height = container.decode("height", 500)
             browser.matchSceneSize = container.decode("matchSceneSize", false)
@@ -1283,7 +1290,18 @@ class SettingsWidgetBrowser(
                 }
                 URLRequest(url = makeBrowserFilesUrl(id = id))
             }
+            SettingsWidgetBrowserSource.html -> {
+                if (html.isEmpty()) {
+                    return null
+                }
+                URLRequest(url = makeBrowserFilesUrl(id = id))
+            }
         }
+    }
+
+    @JvmName("htmlOrNull")
+    fun getHtml(): String? {
+        return if (source == SettingsWidgetBrowserSource.html) html else null
     }
 
     object Serializer : KSerializer<SettingsWidgetBrowser> by JsonObjectSerializer(
@@ -1889,6 +1907,10 @@ class SettingsWidgetAlertsChatBotCommand(
     }
 
     companion object {
+        fun cleanName(name: String): String {
+            return name.lowercase().removeAllWhitespaces()
+        }
+
         fun decode(container: JsonObject): SettingsWidgetAlertsChatBotCommand {
             val command = SettingsWidgetAlertsChatBotCommand()
             command.id = container.decode("id", UUID.randomUUID())

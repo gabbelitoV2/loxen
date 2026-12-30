@@ -48,6 +48,7 @@ import com.moblin.android.various.settings.SettingsWidgetScoreboardClock
 import com.moblin.android.view.settings.scenes.widgets.widget.text.TimeButtonView
 import com.moblin.android.view.settings.scenes.widgets.widget.text.TimeComponentPickerView
 import com.moblin.android.view.utils.TextEditNavigationView
+import com.moblin.android.common.various.isValidScoreboardClockMaximum
 
 @Composable
 private fun OnChange(value: Any?, onChange: () -> Unit) {
@@ -286,17 +287,6 @@ fun WidgetScoreboardGenericSettingsView(
     clock: SettingsWidgetScoreboardClock,
     updated: () -> Unit
 ) {
-    fun isValidClockMaximum(value: String): String? {
-        val maximum = value.toIntOrNull() ?: return localized("Not a number")
-        if (maximum <= 0) {
-            return localized("Too small")
-        }
-        if (maximum > 180) {
-            return localized("Too big")
-        }
-        return null
-    }
-
     fun submitClockMaximum(value: String) {
         val maximum = value.toIntOrNull() ?: return
         clock.maximum = maximum
@@ -331,7 +321,7 @@ fun WidgetScoreboardGenericSettingsView(
         TextEditNavigationView(
             title = localized("Maximum"),
             value = clock.maximum.toString(),
-            onChange = { value -> isValidClockMaximum(value) },
+            onChange = { value -> isValidScoreboardClockMaximum(value) },
             onSubmit = { value -> submitClockMaximum(value) },
             valueFormat = { value -> formatMaximum(value) }
         )

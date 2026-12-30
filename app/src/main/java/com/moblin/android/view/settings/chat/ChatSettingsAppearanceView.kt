@@ -43,7 +43,7 @@ fun ChatSettingsAppearanceView(
                                 model.reloadChatMessages()
                             },
                             modifier = Modifier.weight(1f),
-                            valueRange = 10f..30f,
+                            valueRange = 10f..50f,
                             onValueChangeFinished = { model.reloadChatMessages() },
                         )
                         Box(

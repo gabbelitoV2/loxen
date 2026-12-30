@@ -46,6 +46,11 @@ private fun submitUrl(model: Model, browser: SettingsWidgetBrowser, value: Strin
     model.resetSelectedScene(false)
 }
 
+private fun submitHtml(model: Model, browser: SettingsWidgetBrowser, value: String) {
+    browser.html = value.trim()
+    model.resetSelectedScene(false)
+}
+
 private fun submitStyleSheet(model: Model, browser: SettingsWidgetBrowser, value: String) {
     browser.styleSheet = value.trim()
     model.resetSelectedScene(false)
@@ -113,6 +118,24 @@ fun WidgetBrowserSettingsView(
                 value = browser.url,
                 onChange = { isValidHttpUrl(it) },
                 onSubmit = { submitUrl(model, browser, it) },
+            )
+        }
+        if (browser.source == SettingsWidgetBrowserSource.html) {
+            MultiLineTextFieldNavigationView(
+                title = "HTML",
+                placeholder = "<html></html>",
+                value = browser.html,
+                onSubmit = { submitHtml(model, browser, it) },
+                onValueChange = { browser.html = it },
+                footers = listOf(
+                    localized("For example:"),
+                    "",
+                    "<html>",
+                    "  <body>",
+                    "    <h1>Hello!</h1>",
+                    "  </body>",
+                    "</html>",
+                ),
             )
         }
     }

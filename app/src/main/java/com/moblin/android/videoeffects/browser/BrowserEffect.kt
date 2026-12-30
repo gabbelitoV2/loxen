@@ -89,15 +89,8 @@ fun browserMatchSceneSizeLayout(
     )
 }
 
-private fun viewportScript(width: String): String {
-    return """
-        (() => {
-            const meta = document.createElement('meta');
-            meta.name = 'viewport';
-            meta.content = 'width=$width, initial-scale=1';
-            (document.head ?? document.documentElement).appendChild(meta);
-        })();
-        """.trimIndent()
+private fun viewportScript(scale: Double): String {
+    return "${loadStringResource(name = "viewport", ext = "js")}\nmoblinSetupViewport($scale);"
 }
 
 private fun videoScript(): String = loadStringResource(name = "video", ext = "js")
@@ -142,7 +135,7 @@ class BrowserEffect(
     private val snapshotTimer = MainTimer()
     private var snapshotInProgress = false
     private var nextSnapshotTime: ContinuousClock.Instant = ContinuousClock.now
-    private val scale: Double
+    val scale: Double
     private var sceneWidget: SettingsSceneWidget? = null
     private val server: BrowserEffectServer
     private val speechToText: Boolean
@@ -173,12 +166,13 @@ class BrowserEffect(
         matchSceneSize = widget.matchSceneSize
         snapshotConfiguration = WKSnapshotConfiguration()
         snapshotConfiguration.snapshotWidth = width / scale
+        snapshotConfiguration.afterScreenUpdates = false
         val configuration = WKWebViewConfiguration()
         configuration.allowsInlineMediaPlayback = true
         configuration.allowsPictureInPictureMediaPlayback = false
         configuration.mediaTypesRequiringUserActionForPlayback = emptySet()
         configuration.setURLSchemeHandler(
-            BrowserEffectFilesSchemeHandler(directory = filesDirectory),
+            BrowserEffectFilesSchemeHandler(directory = filesDirectory, html = widget.getHtml()),
             forURLScheme = browserFilesScheme,
         )
         val source = createStyleSheetSource(styleSheet)
@@ -187,7 +181,7 @@ class BrowserEffect(
         }
         configuration.userContentController.addUserScript(
             WKUserScript(
-                source = viewportScript(if (widget.matchSceneSize) "device-width" else widget.width.toString()),
+                source = viewportScript(scale = 1.0),
                 injectionTime = WKUserScriptInjectionTime.atDocumentStart,
                 forMainFrameOnly = true,
             )

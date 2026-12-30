@@ -83,11 +83,14 @@ private fun mergeArray(
     elements: List<RemoteControlJsonValue>,
     patchElements: List<RemoteControlJsonValue>,
 ): RemoteControlJsonValue? {
-    val ids = elements.mapNotNull { elementId(it) }
-    if (elements.isEmpty() || ids.size != elements.size) {
+    val key = listOf("id", "type").firstOrNull { key ->
+        elements.all { elementId(it, key) != null }
+    }
+    if (elements.isEmpty() || key == null) {
         return RemoteControlJsonValue.Array(patchElements)
     }
-    val patchIds = patchElements.mapNotNull { elementId(it) }
+    val ids = elements.mapNotNull { elementId(it, key) }
+    val patchIds = patchElements.mapNotNull { elementId(it, key) }
     if (patchIds.size != patchElements.size || patchIds.toSet().size != patchIds.size) {
         return null
     }
@@ -104,9 +107,9 @@ private fun mergeArray(
     return RemoteControlJsonValue.Array(mergedElements)
 }
 
-private fun elementId(element: RemoteControlJsonValue): String? {
+private fun elementId(element: RemoteControlJsonValue, key: String): String? {
     val members = (element as? RemoteControlJsonValue.Object)?.value ?: return null
-    val id = (members["id"] as? RemoteControlJsonValue.String)?.value ?: return null
+    val id = (members[key] as? RemoteControlJsonValue.String)?.value ?: return null
     return id
 }
 

@@ -8,7 +8,6 @@ import com.moblin.android.various.settings.SettingsVideoStabilizationMode
 import com.moblin.android.various.settings.SettingsZoom
 import com.moblin.android.various.settings.SettingsZoomPreset
 import com.moblin.android.various.settings.minZoomX
-import java.util.UUID
 
 data class RemoteControlCameraLimits(
     var backZoomX: ClosedFloatingPointRange<Float> = 1f..1f,
@@ -17,14 +16,6 @@ data class RemoteControlCameraLimits(
     var videoStabilizationModes: List<SettingsVideoStabilizationMode> = SettingsVideoStabilizationMode.entries,
     var isColorSpaceLocked: Boolean = false,
 )
-
-private fun <T> isValidChange(old: T, new: T, isValid: (T) -> Boolean): Boolean {
-    return old == new || isValid(new)
-}
-
-private fun hasUniqueIds(ids: List<UUID>): Boolean {
-    return ids.toSet().size == ids.size
-}
 
 fun isValidRemoteControlCameraUpdate(
     camera: SettingsCamera,
@@ -52,7 +43,7 @@ private fun isValidPresets(
     zoomX: ClosedFloatingPointRange<Float>,
 ): Boolean {
     return new.isNotEmpty() &&
-        hasUniqueIds(new.map { it.id }) &&
+        hasUniqueRemoteControlIds(new) &&
         new.all { newPreset ->
             val preset = presets.firstOrNull { it.id == newPreset.id }
             preset?.x == newPreset.x || newPreset.x in minZoomX..zoomX.endInclusive
@@ -71,6 +62,6 @@ private fun isValidColor(color: SettingsColor, new: SettingsColor, limits: Remot
 }
 
 private fun isValidDiskLuts(luts: List<SettingsColorLut>, new: List<SettingsColorLut>): Boolean {
-    return hasUniqueIds(new.map { it.id }) &&
+    return hasUniqueRemoteControlIds(new) &&
         new.all { newLut -> luts.any { it.id == newLut.id } }
 }

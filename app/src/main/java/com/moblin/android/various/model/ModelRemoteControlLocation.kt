@@ -4,10 +4,11 @@ import com.moblin.android.remotecontrol.RemoteControlJsonValue
 import com.moblin.android.remotecontrol.remoteControlPatched
 import com.moblin.android.various.settings.SettingsLocation
 import com.moblin.android.various.settings.SettingsPrivacyRegion
+import com.moblin.android.remotecontrol.hasUniqueRemoteControlIds
 
 fun isValidRemoteControlPrivacyRegions(regions: List<SettingsPrivacyRegion>): Boolean {
     return regions.size <= 50 &&
-        regions.map { it.id }.toSet().size == regions.size &&
+        hasUniqueRemoteControlIds(regions) &&
         regions.all {
             it.latitude in -90.0..90.0 &&
                 it.longitude in -180.0..180.0 &&

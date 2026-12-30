@@ -18,7 +18,6 @@ import com.moblin.android.various.settings.SettingsStreamSrtConnectionPriorities
 import com.moblin.android.various.settings.SettingsStreamWhip
 import com.moblin.android.various.settings.SettingsTwitchAlerts
 import com.moblin.android.various.settings.defaultRtmpStreamUrl
-import com.moblin.android.various.settings.fpss
 import com.moblin.android.view.settings.streams.stream.srt.maximumSrtConnectionPriority
 import com.moblin.android.view.settings.streams.stream.srt.minimumSrtConnectionPriority
 
@@ -30,16 +29,9 @@ data class RemoteControlStreamState(
 private data class StreamLocks(
     val live: Boolean,
     val recording: Boolean,
-    val liveOrRecording: Boolean,
-)
-
-private fun <T : Any> isValidChange(
-    old: T,
-    new: T,
-    disabled: Boolean = false,
-    isValid: (T) -> Boolean = { true },
-): Boolean {
-    return old == new || (!disabled && isValid(new))
+) {
+    val liveOrRecording: Boolean
+        get() = live || recording
 }
 
 fun isValidRemoteControlStreamUpdate(
@@ -52,9 +44,8 @@ fun isValidRemoteControlStreamUpdate(
     val locks = StreamLocks(
         live = stream.enabled && state.isLive,
         recording = stream.enabled && state.isRecording,
-        liveOrRecording = stream.enabled && (state.isLive || state.isRecording),
     )
-    return isValidStreamName(stream, new, streams, creating) &&
+    return isValidRemoteControlName(new, streams, streams) &&
         isValidChange(
             stream.url,
             cleanUrl(new.url),
@@ -102,18 +93,6 @@ fun isValidRemoteControlStreamUpdate(
         isValidReplayUpdate(stream.replay, new.replay)
 }
 
-private fun isValidStreamName(
-    stream: SettingsStream,
-    new: SettingsStream,
-    streams: List<SettingsStream>,
-    creating: Boolean,
-): Boolean {
-    if (!creating && stream.name == new.name) {
-        return true
-    }
-    return new.name.isNotEmpty() && !streams.any { it.id != new.id && it.name == new.name }
-}
-
 private fun isValidTwitchAlertsUpdate(
     alerts: SettingsTwitchAlerts,
     newAlerts: SettingsTwitchAlerts,
@@ -129,7 +108,7 @@ private fun isValidVideoUpdate(
     locks: StreamLocks,
 ): Boolean {
     return isValidChange(stream.resolution, new.resolution, disabled = locks.liveOrRecording) &&
-        isValidChange(stream.fps, new.fps, disabled = locks.liveOrRecording) { fpss.contains(it) } &&
+        isValidChange(stream.fps, new.fps, disabled = locks.liveOrRecording) { SettingsStream.isValidFps(fps = it) } &&
         isValidChange(stream.codec, new.codec, disabled = locks.live) &&
         isValidChange(stream.h264Profile, new.h264Profile, disabled = locks.live) &&
         isValidChange(stream.rateControl, new.rateControl, disabled = locks.live) &&

@@ -152,6 +152,17 @@ class RemoteControlSuite {
     }
 
     @Test
+    fun stateChangesContainTorchLevelOnlyWhenChanged() {
+        val sent = RemoteControlState(torchOn = true, torchLevel = 1f)
+        assertEquals(
+            RemoteControlState(torchLevel = 0.5f),
+            sent.applyChanges(state = RemoteControlState(torchOn = true, torchLevel = 0.5f)),
+        )
+        assertNull(sent.applyChanges(state = RemoteControlState(torchLevel = 0.5f)))
+        assertEquals(RemoteControlState(torchOn = true, torchLevel = 0.5f), sent)
+    }
+
+    @Test
     fun stateChangesAreNilWhenNothingChanged() {
         var sent = RemoteControlState(
             zoomPreset = UUID.fromString("7E3854FA-A449-4C72-B2BF-C2246541CCE8"),
@@ -494,6 +505,41 @@ class RemoteControlSuite {
         val message = request as? RemoteControlRequest.SendMessage ?: fail("not a message")
         assertNull(message.name)
         assertEquals("Hello", message.text)
+    }
+
+    @Test
+    fun platformActionRequests() {
+        val actions = listOf(
+            """{"createPoll":{"duration":60,"options":["Yes","No"],"title":"Pizza?"}}""",
+            """{"createPrediction":{"duration":300,"options":["Yes","No"],"title":"Win?"}}""",
+            """{"raid":{"channel":"erik"}}""",
+            """{"runCommercial":{"duration":30}}""",
+            """{"sendAnnouncement":{"color":"primary","message":"Hi"}}""",
+            """{"setSlowMode":{"duration":30}}""",
+            """{"setSlowMode":{}}""",
+            """{"setFollowersOnly":{"duration":600}}""",
+            """{"setSubscribersOnly":{"on":true}}""",
+            """{"setEmotesOnly":{"on":false}}""",
+            """{"setShowViewCount":{"on":true}}""",
+            """{"ban":{"reason":"Spam","user":"troll"}}""",
+            """{"ban":{"user":"troll"}}""",
+            """{"timeout":{"duration":60,"user":"troll"}}""",
+            """{"unban":{"user":"troll"}}""",
+            """{"mod":{"user":"friend"}}""",
+            """{"unmod":{"user":"friend"}}""",
+            """{"vip":{"user":"friend"}}""",
+            """{"unvip":{"user":"friend"}}""",
+        )
+        for (action in actions) {
+            val json = """{"platformAction":{"action":$action,"platform":"twitch"}}"""
+            assertEquals(json, encode(decode(json)))
+        }
+    }
+
+    @Test
+    fun platformActionResponse() {
+        val response = RemoteControlResponse.PlatformAction(RemoteControlPlatformActionResult.notLoggedIn)
+        assertEquals("""{"platformAction":{"result":"notLoggedIn"}}""", response.toJson())
     }
 
     @Test

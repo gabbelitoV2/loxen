@@ -595,7 +595,7 @@ private fun ChatBotCommandsSettingsView(model: Model = LocalModel.current) {
     }
 }
 
-private fun chatBotAliasError(value: String): String? {
+fun chatBotAliasError(value: String): String? {
     if (value.isEmpty()) {
         return localized("The alias must not be empty.")
     }
@@ -614,7 +614,7 @@ private fun chatBotAliasError(value: String): String? {
     return null
 }
 
-private fun chatBotAliasReplacementError(value: String): String? {
+fun chatBotAliasReplacementError(value: String): String? {
     if (value.isEmpty()) {
         return localized("The replacement must not be empty.")
     }

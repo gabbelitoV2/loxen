@@ -70,23 +70,38 @@ fun importBrowserWebsite(from: File, to: File): File? {
     return findBrowserWebsiteRoot(to)
 }
 
-class BrowserEffectFilesSchemeHandler(private val directory: File) : WKURLSchemeHandler {
+class BrowserFile(val data: ByteArray, val mimeType: String)
+
+fun loadBrowserFile(directory: File, html: String?, path: String): BrowserFile? {
+    if (html != null) {
+        if (path != "/" && path != "/index.html") {
+            return null
+        }
+        return BrowserFile(html.toByteArray(), "text/html; charset=utf-8")
+    }
+    val file = resolveBrowserFile(directory = directory, path = path) ?: return null
+    val data = runCatching { file.readBytes() }.getOrNull() ?: return null
+    val mimeType = UTType(filenameExtension = file.extension).preferredMIMEType ?: "application/octet-stream"
+    return BrowserFile(data, mimeType)
+}
+
+class BrowserEffectFilesSchemeHandler(private val directory: File, private val html: String?) : WKURLSchemeHandler {
     override fun webViewStart(webView: WKWebView, task: WKURLSchemeTask) {
         val url = runCatching { URI(task.request.url) }.getOrNull()
         if (url == null) {
             task.didFailWithError(IOException("Bad URL"))
             return
         }
-        val file = resolveBrowserFile(directory = directory, path = url.path.orEmpty())
-        val data = file?.let { runCatching { it.readBytes() }.getOrNull() }
-        if (file == null || data == null) {
+        val file = loadBrowserFile(directory = directory, html = html, path = url.path.orEmpty())
+        if (file == null) {
             task.didReceive(
                 HTTPURLResponse(url = url, statusCode = 404, httpVersion = "HTTP/1.1", headerFields = null)
             )
             task.didFinish()
             return
         }
-        val mimeType = UTType(filenameExtension = file.extension).preferredMIMEType ?: "application/octet-stream"
+        val data = file.data
+        val mimeType = file.mimeType
         task.didReceive(
             HTTPURLResponse(
                 url = url,

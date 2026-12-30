@@ -72,6 +72,7 @@ import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import com.moblin.android.platform.Cameras
+import com.moblin.android.various.utils.Identifiable
 
 val defaultStreamUrl = "srt://my_public_ip:4000"
 val defaultRtmpStreamUrl = "rtmp://my_public_ip:1935/live/foobar"
@@ -117,11 +118,11 @@ enum class SettingsColorLutType(val rawValue: String) {
 
 @Serializable(with = SettingsColorLut.Serializer::class)
 class SettingsColorLut(
-    var id: UUID = UUID.randomUUID(),
+    override var id: UUID = UUID.randomUUID(),
     type: SettingsColorLutType = SettingsColorLutType.bundled,
     name: String = "",
     enabled: Boolean = false,
-) {
+) : Identifiable<UUID> {
     var type: SettingsColorLutType by Published(type)
     var name: String by Published(name)
     var enabled: Boolean by Published(enabled)
@@ -377,10 +378,10 @@ class SettingsShow(
 
 @Serializable(with = SettingsZoomPreset.Serializer::class)
 class SettingsZoomPreset(
-    var id: UUID = UUID.randomUUID(),
+    override var id: UUID = UUID.randomUUID(),
     name: String = "",
     x: Float = 1.0f,
-) {
+) : Identifiable<UUID> {
     var name: String by Published(name)
     var x: Float by Published(x)
 
@@ -1071,10 +1072,10 @@ class SettingsBlackSharkCoolerDevices(
 
 @Serializable(with = SettingsNetworkInterfaceName.Serializer::class)
 class SettingsNetworkInterfaceName(
-    var id: UUID = UUID.randomUUID(),
+    override var id: UUID = UUID.randomUUID(),
     var interfaceName: String = "",
     var name: String = "",
-) {
+) : Identifiable<UUID> {
     fun encode(): JsonObject = encodeContainer {
         encode("id", id)
         encode("interfaceName", interfaceName)

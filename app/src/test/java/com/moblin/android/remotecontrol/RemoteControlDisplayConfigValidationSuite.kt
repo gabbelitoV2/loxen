@@ -2,7 +2,6 @@ package com.moblin.android.remotecontrol
 
 import com.moblin.android.common.various.RgbColor
 import com.moblin.android.platform.codable.codableJson
-import com.moblin.android.platform.core.uuidString
 import com.moblin.android.various.settings.SettingsDisplay
 import com.moblin.android.various.settings.SettingsExternalDisplayContent
 import com.moblin.android.various.settings.SettingsNetworkInterfaceName
@@ -13,6 +12,7 @@ import com.moblin.android.view.controlbar.controlBarPages
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -85,7 +85,6 @@ class RemoteControlDisplayConfigValidationSuite {
         assertTrue(isValid { it.buttons.reverse() })
         assertFalse(isValid { it.buttons.removeAt(it.buttons.lastIndex) })
         assertFalse(isValid { it.buttons.add(makeButton(SettingsQuickButtonType.record)) })
-        assertFalse(isValid { it.buttons[1] = makeButton(SettingsQuickButtonType.mute) })
         assertFalse(isValid { it.buttons[1] = it.buttons[0] })
         assertFalse(isValid { it.buttons[1].type = SettingsQuickButtonType.record })
     }
@@ -122,8 +121,7 @@ class RemoteControlDisplayConfigValidationSuite {
     fun patchKeepsTheRest() {
         val display = makeDisplay()
         display.vibrate = true
-        val ids = display.buttons.map { it.id.uuidString }
-        val patch = json("""{"show":{"chat":false},"buttons":[{"id":"${ids[1]}","page":3},{"id":"${ids[0]}"}]}""")
+        val patch = json("""{"show":{"chat":false},"buttons":[{"type":"Mute","page":3},{"type":"Torch"}]}""")
         val patched = assertNotNull(remoteControlPatched(display, patch))
         assertTrue(patched.vibrate)
         assertFalse(patched.show.chat)
@@ -139,9 +137,15 @@ class RemoteControlDisplayConfigValidationSuite {
     @Test
     fun patchWithoutEveryButtonIsInvalid() {
         val display = makeDisplay()
-        val patch = json("""{"buttons":[{"id":"${display.buttons[1].id.uuidString}","page":3}]}""")
+        val patch = json("""{"buttons":[{"type":"Mute","page":3}]}""")
         val patched = assertNotNull(remoteControlPatched(display, patch))
         assertFalse(isValidRemoteControlDisplayUpdate(display = display, new = patched))
+    }
+
+    @Test
+    fun patchWithUnknownButtonTypeIsRejected() {
+        val patch = json("""{"buttons":[{"type":"Torch"},{"type":"Mutte"}]}""")
+        assertNull(remoteControlPatched(makeDisplay(), patch))
     }
 
     @Test

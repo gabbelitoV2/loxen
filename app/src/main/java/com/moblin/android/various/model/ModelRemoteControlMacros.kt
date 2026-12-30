@@ -44,14 +44,8 @@ fun updateMacro(macro: SettingsMacrosMacro, new: SettingsMacrosMacro) {
     macro.repeatCount = new.repeatCount
     macro.closePanelOnRun = new.closePanelOnRun
     macro.runAtAppStart = new.runAtAppStart
-    macro.actions = new.actions.map { newAction ->
-        val action = macro.actions.firstOrNull { it.id == newAction.id }
-        if (action == null) {
-            newAction
-        } else {
-            updateMacroAction(action, newAction)
-            action
-        }
+    macro.actions = updatedItems(macro.actions, new.actions) { action, newAction ->
+        updateMacroAction(action, newAction)
     }.toMutableList()
 }
 

@@ -62,6 +62,7 @@ import com.moblin.android.view.utils.HCenter
 import com.moblin.android.view.utils.NameEditView
 import com.moblin.android.view.utils.ShortcutSectionView
 import com.moblin.android.view.utils.TextButtonView
+import com.moblin.android.various.model.supportedColorSpaces
 
 @Composable
 fun CustomLutView(
@@ -313,14 +314,7 @@ private fun PhotoShootSettingsView(
 }
 
 private fun colorSpaces(model: Model): List<SettingsColorSpace> {
-    return SettingsColorSpace.entries.filter {
-        when (it) {
-            SettingsColorSpace.hlgBt2020 -> model.supportsHlg
-            SettingsColorSpace.appleLog -> model.supportsAppleLog
-            SettingsColorSpace.appleLog2 -> model.supportsAppleLog2
-            else -> true
-        }
-    }
+    return model.supportedColorSpaces()
 }
 
 @Composable

@@ -33,6 +33,13 @@ private fun alias(alias: String, replacement: String): SettingsChatBotAlias {
     return botAlias
 }
 
+private fun nickname(user: String, name: String): SettingsChatNickname {
+    val nickname = SettingsChatNickname()
+    nickname.user = user
+    nickname.nickname = name
+    return nickname
+}
+
 private fun customCommand(name: String): SettingsChatBotCustomCommand {
     val command = SettingsChatBotCustomCommand()
     command.name = name
@@ -142,7 +149,7 @@ class RemoteControlChatConfigValidationSuite {
     fun invalidChangeIsRefused() {
         val cases = listOf(
             ChatCase("Font size too small") { it.fontSize = 9f },
-            ChatCase("Font size too big") { it.fontSize = 31f },
+            ChatCase("Font size too big") { it.fontSize = 51f },
             ChatCase("Big GIF scale too small") { it.bigGifScale = 0f },
             ChatCase("Big GIF scale too big") { it.bigGifScale = 11f },
             ChatCase("Height too small") { it.height = 0.1 },
@@ -159,6 +166,10 @@ class RemoteControlChatConfigValidationSuite {
             ChatCase("Two nicknames with the same id") {
                 it.nicknames.nicknames[1].id = it.nicknames.nicknames[0].id
             },
+            ChatCase("New nickname without user") { it.nicknames.nicknames.add(nickname("", "Name")) },
+            ChatCase("New nickname without nickname") { it.nicknames.nicknames.add(nickname("user", "")) },
+            ChatCase("New nickname with blank user") { it.nicknames.nicknames.add(nickname(" ", "Name")) },
+            ChatCase("Nickname changed to blank") { it.nicknames.nicknames[0].nickname = " " },
             ChatCase("Two custom commands with the same id") {
                 it.customCommands[1].id = it.customCommands[0].id
             },
@@ -201,7 +212,7 @@ class RemoteControlChatConfigValidationSuite {
     @Test
     fun validChangeIsAccepted() {
         val cases = listOf(
-            ChatCase("Font size at the limits") { it.fontSize = 30f },
+            ChatCase("Font size at the limits") { it.fontSize = 50f },
             ChatCase("Height at the lower limit") { it.height = 0.2 },
             ChatCase("Bottom at the upper limit") { it.bottomPoints = 200.0 },
             ChatCase("Rate at the upper limit") { it.textToSpeechRate = 0.6f },
@@ -223,6 +234,10 @@ class RemoteControlChatConfigValidationSuite {
             ChatCase("Removed alias") { it.aliases.removeAt(0) },
             ChatCase("Reordered aliases") { it.aliases.reverse() },
             ChatCase("Removed filter") { it.filters.removeAt(it.filters.size - 1) },
+            ChatCase("New nickname") { it.nicknames.nicknames.add(nickname("user", "Name")) },
+            ChatCase("User of a nickname with an old empty nickname") {
+                it.nicknames.nicknames[0].user = "user"
+            },
             ChatCase("Reordered nicknames") { it.nicknames.nicknames.reverse() },
         )
         for (testCase in cases) {

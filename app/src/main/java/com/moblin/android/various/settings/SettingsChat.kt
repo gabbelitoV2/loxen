@@ -26,14 +26,15 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonObject
+import com.moblin.android.various.utils.Identifiable
 
 private fun isSameUsername(first: String?, second: String): Boolean {
     return first?.equals(second, ignoreCase = true) == true
 }
 
 @Serializable(with = SettingsChatFilter.Serializer::class)
-class SettingsChatFilter {
-    var id: UUID = UUID.randomUUID()
+class SettingsChatFilter : Identifiable<UUID> {
+    override var id: UUID = UUID.randomUUID()
     var enabled: Boolean by Published(false)
     var user: String by Published("")
     var messageStartWords: MutableList<String> = mutableListOf()
@@ -304,8 +305,8 @@ class SettingsChatBotPermissions {
 }
 
 @Serializable(with = SettingsChatBotAlias.Serializer::class)
-class SettingsChatBotAlias {
-    var id: UUID = UUID.randomUUID()
+class SettingsChatBotAlias : Identifiable<UUID> {
+    override var id: UUID = UUID.randomUUID()
     var alias: String by Published("!myalias")
     var replacement: String by Published("!moblin")
 
@@ -333,8 +334,8 @@ class SettingsChatBotAlias {
 }
 
 @Serializable(with = SettingsChatBotCustomCommand.Serializer::class)
-class SettingsChatBotCustomCommand {
-    var id: UUID = UUID.randomUUID()
+class SettingsChatBotCustomCommand : Identifiable<UUID> {
+    override var id: UUID = UUID.randomUUID()
     var name: String by Published("myCommand")
     var formatString: String by Published("")
     var permissions: SettingsChatBotPermissionsCommand = SettingsChatBotPermissionsCommand()
@@ -603,8 +604,8 @@ class SettingsChatPredefinedMessagesFilter {
 }
 
 @Serializable(with = SettingsChatNickname.Serializer::class)
-class SettingsChatNickname {
-    var id: UUID = UUID.randomUUID()
+class SettingsChatNickname : Identifiable<UUID> {
+    override var id: UUID = UUID.randomUUID()
     var user: String by Published("")
     var nickname: String by Published("")
 

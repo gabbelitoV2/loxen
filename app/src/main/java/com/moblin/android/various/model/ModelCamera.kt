@@ -204,6 +204,17 @@ private val backWideDualLowEnergyCamera = Camera(
     name = localized("Back $backWideDualLowEnergyCameraBaseName"),
 )
 
+fun Model.supportedColorSpaces(): List<SettingsColorSpace> {
+    return SettingsColorSpace.entries.filter {
+        when (it) {
+            SettingsColorSpace.hlgBt2020 -> supportsHlg
+            SettingsColorSpace.appleLog -> supportsAppleLog
+            SettingsColorSpace.appleLog2 -> supportsAppleLog2
+            else -> true
+        }
+    }
+}
+
 fun Model.setFocusPointOfInterest(focusPoint: PointF) {
     val device = cameraDevice
     if (device == null || !device.device.isFocusPointOfInterestSupported) {

@@ -467,7 +467,7 @@ class GoProState {
 class QuickButtons {
     val pairs = MutableStateFlow<List<List<QuickButtonPair>>>(List(controlBarPages) { emptyList() })
     val selectedButtonType = MutableStateFlow<SettingsQuickButtonType?>(null)
-    val scrollToButtonId = MutableStateFlow<UUID?>(null)
+    val scrollToButtonId = MutableStateFlow<SettingsQuickButtonType?>(null)
 }
 
 class QuickButtonsFilter {
@@ -860,6 +860,7 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
     var remoteSceneWidgets: MutableList<SettingsWidget> = mutableListOf()
     var remoteSceneData = RemoteControlRemoteSceneData(textStats = null, location = null)
     var remoteSceneSettingsUpdateRequested = false
+    var pendingSceneUpdate: PendingSceneUpdate? = null
     var remoteSceneSettingsUpdating = false
     var builtinCameraIds: MutableMap<String, UUID> = mutableMapOf()
     var isAppActive = true
@@ -3341,12 +3342,16 @@ class Model : FaxReceiverDelegate, AlertsEffectDelegate {
         media.setTorchLevel(level = database.torchLevel)
         media.setTorch(on = streamOverlay.isTorchOn.value)
         remoteControlStateChanged(
-            state = RemoteControlState(torchOn = streamOverlay.isTorchOn.value),
+            state = RemoteControlState(
+                torchOn = streamOverlay.isTorchOn.value,
+                torchLevel = database.torchLevel,
+            ),
         )
     }
 
     fun setTorchLevel(level: Float) {
         media.setTorchLevel(level = level)
+        remoteControlStateChanged(state = RemoteControlState(torchLevel = level))
     }
 
     fun toggleMute() {

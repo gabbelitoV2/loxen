@@ -21,6 +21,7 @@ private const val callbackHost = "sign-in"
 enum class MoblinCloudAuthPlatform(val rawValue: String) {
     twitch("twitch"),
     kick("kick"),
+    google("google"),
 }
 
 sealed class MoblinCloudAuthCallback {

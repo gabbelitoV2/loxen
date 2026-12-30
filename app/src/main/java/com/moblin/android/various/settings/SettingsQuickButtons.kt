@@ -7,7 +7,6 @@ import com.moblin.android.platform.codable.JsonObjectSerializer
 import com.moblin.android.platform.codable.decode
 import com.moblin.android.platform.codable.encodeContainer
 import com.moblin.android.view.controlbar.controlBarPages
-import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -17,6 +16,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonObject
+import com.moblin.android.various.utils.Identifiable
 
 @Serializable(with = SettingsQuickButtonType.Serializer::class)
 enum class SettingsQuickButtonType(val rawValue: String) {
@@ -209,8 +209,7 @@ enum class SettingsQuickButtonType(val rawValue: String) {
 }
 
 @Serializable(with = SettingsQuickButton.Serializer::class)
-class SettingsQuickButton {
-    var id: UUID = UUID.randomUUID()
+class SettingsQuickButton : Identifiable<SettingsQuickButtonType> {
     var name: String
     var type: SettingsQuickButtonType
     var imageOn: String
@@ -220,6 +219,9 @@ class SettingsQuickButton {
     var backgroundColor: RgbColor = defaultQuickButtonColor
     val color = MutableStateFlow(defaultQuickButtonColor.color())
     val page = MutableStateFlow(1)
+
+    override val id: SettingsQuickButtonType
+        get() = type
 
     constructor(
         type: SettingsQuickButtonType,
@@ -237,7 +239,6 @@ class SettingsQuickButton {
     }
 
     fun encode(): JsonObject = encodeContainer {
-        encode("id", id)
         encode("type", type)
         if (isOnStored(type)) {
             encode("isOn", isOn)
@@ -254,7 +255,6 @@ class SettingsQuickButton {
 
         fun decode(container: JsonObject): SettingsQuickButton {
             val button = SettingsQuickButton(type = SettingsQuickButtonType.unknown, imageOn = "")
-            button.id = container.decode("id", UUID.randomUUID())
             button.type = container.decode("type", SettingsQuickButtonType.unknown)
             button.name = button.type.toString()
             button.imageOn = ""

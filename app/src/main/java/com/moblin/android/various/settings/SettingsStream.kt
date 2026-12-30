@@ -41,6 +41,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonObject
+import com.moblin.android.various.utils.Identifiable
 
 private fun <T> settingsStreamRawValueSerializer(
     serialName: String,
@@ -1668,7 +1669,7 @@ class SettingsKickAlerts(
 @Serializable(with = SettingsStream.Serializer::class)
 class SettingsStream(
     name: String = "My stream",
-    var id: UUID = UUID.randomUUID(),
+    override var id: UUID = UUID.randomUUID(),
     var enabled: Boolean = false,
     url: String = defaultStreamUrl,
     twitchChannelName: String = "",
@@ -1760,7 +1761,7 @@ class SettingsStream(
     multiStreaming: SettingsStreamMultiStreaming = SettingsStreamMultiStreaming(),
     var previewStream: SettingsStreamPreviewStream = SettingsStreamPreviewStream(),
     autoGoLive: Boolean = false,
-) : Named {
+) : Identifiable<UUID>, Named {
     override var name: String by Published(name)
     var url: String by Published(url)
     var twitchChannelName: String by Published(twitchChannelName)

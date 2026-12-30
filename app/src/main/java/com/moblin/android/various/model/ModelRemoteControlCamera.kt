@@ -12,7 +12,6 @@ import com.moblin.android.platform.avfoundation.AVCaptureDevice
 import com.moblin.android.various.settings.SettingsCamera
 import com.moblin.android.various.settings.SettingsColor
 import com.moblin.android.various.settings.SettingsColorLut
-import com.moblin.android.various.settings.SettingsColorSpace
 import com.moblin.android.various.settings.SettingsZoom
 import com.moblin.android.various.settings.SettingsZoomPreset
 import com.moblin.android.various.settings.SettingsZoomSwitchTo
@@ -25,7 +24,7 @@ private fun RgbColor.color(): Color =
         blue = blue.toFloat() / 255f,
     )
 
-private fun zoomPresetName(x: Float): String {
+fun zoomPresetName(x: Float): String {
     return "${formatOneDecimal(x)}x".replace(".0", "")
 }
 
@@ -108,14 +107,7 @@ private fun Model.remoteControlCameraLimits(): RemoteControlCameraLimits {
     return RemoteControlCameraLimits(
         backZoomX = backMinX..maxOf(backMinX, backMaxX),
         frontZoomX = frontMinX..maxOf(frontMinX, frontMaxX),
-        colorSpaces = SettingsColorSpace.entries.filter {
-            when (it) {
-                SettingsColorSpace.hlgBt2020 -> supportsHlg
-                SettingsColorSpace.appleLog -> supportsAppleLog
-                SettingsColorSpace.appleLog2 -> supportsAppleLog2
-                else -> true
-            }
-        },
+        colorSpaces = supportedColorSpaces(),
         videoStabilizationModes = videoStabilizationModes,
         isColorSpaceLocked = isLive.value || isRecording.value,
     )

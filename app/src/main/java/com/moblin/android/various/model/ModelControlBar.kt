@@ -7,9 +7,9 @@ import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
 import com.moblin.android.various.settings.SettingsQuickButton
+import com.moblin.android.various.settings.SettingsQuickButtonType
 import java.io.File
 import java.io.FileOutputStream
-import java.util.UUID
 import com.moblin.android.platform.uikit.size
 
 val appContext: Context get() = com.moblin.android.AppDelegate.context
@@ -146,7 +146,7 @@ fun Model.stopFilteringQuickButtons(showButton: SettingsQuickButton) {
     }
 }
 
-fun Model.takeQuickButtonToScrollTo(pairs: List<QuickButtonPair>): UUID? {
+fun Model.takeQuickButtonToScrollTo(pairs: List<QuickButtonPair>): SettingsQuickButtonType? {
     val buttonId = quickButtons.scrollToButtonId.value ?: return null
     if (!quickButtons.pairs.value.contains(pairs)) {
         return null

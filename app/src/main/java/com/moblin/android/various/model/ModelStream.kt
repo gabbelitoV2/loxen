@@ -638,6 +638,14 @@ fun Model.reloadAudio() {
     updateMacScreenCaptureMics()
 }
 
+fun Model.streamPortraitChanged(stream: SettingsStream) {
+    setCurrentStream(stream = stream)
+    reloadStream()
+    resetSelectedScene(changeScene = false)
+    updateOrientation()
+    updateOrientationLock()
+}
+
 fun Model.reloadStreamIfEnabled(stream: SettingsStream) {
     if (stream.enabled) {
         reloadStream()

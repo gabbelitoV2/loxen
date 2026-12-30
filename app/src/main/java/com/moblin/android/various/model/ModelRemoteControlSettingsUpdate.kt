@@ -11,14 +11,15 @@ import com.moblin.android.various.settings.SettingsVideoEffect
 import com.moblin.android.various.settings.SettingsVideoEffectType
 import com.moblin.android.various.settings.SettingsVideoSource
 import com.moblin.android.various.settings.SettingsWidget
+import com.moblin.android.various.settings.SettingsWidgetAlertsChatBotCommand
 import com.moblin.android.various.settings.SettingsWidgetAlertsChatBotCommandImageType
 import com.moblin.android.various.settings.SettingsWidgetGolfScoreboardPlayer
 import com.moblin.android.various.settings.SettingsWidgetModularScoreboardTeam
 import com.moblin.android.various.settings.SettingsWidgetScoreboardClock
 import com.moblin.android.various.settings.SettingsWidgetType
 import com.moblin.android.various.settings.isDefaultSceneMicMode
+import com.moblin.android.various.utils.Identifiable
 import com.moblin.android.various.utils.makeUniqueName
-import com.moblin.android.various.utils.removeAllWhitespaces
 import com.moblin.android.videoeffects.text.TextFormatPart
 import com.moblin.android.videoeffects.text.loadTextFormat
 import java.util.UUID
@@ -41,6 +42,14 @@ class ChangeTracker {
         if (items.map(id) != newItems.map(id)) {
             changed = true
         }
+    }
+}
+
+fun <T : Identifiable<*>> updatedItems(items: List<T>, newItems: List<T>, update: (T, T) -> Unit): List<T> {
+    return newItems.map { newItem ->
+        val item = items.firstOrNull { it.id == newItem.id } ?: return@map newItem
+        update(item, newItem)
+        item
     }
 }
 
@@ -73,12 +82,14 @@ fun Model.remoteControlApplyWidgetUpdate(
     ) {
         return false
     }
-    applyWidgetTypeUpdate(widget = widget, new = new, creating = creating)
-    widget.name = new.name
-    if (widget.enabled != new.enabled) {
-        widget.enabled = new.enabled
-        if (!creating) {
-            widgetEnabledChanged(widget = widget)
+    withSingleSceneUpdate {
+        applyWidgetTypeUpdate(widget = widget, new = new, creating = creating)
+        widget.name = new.name
+        if (widget.enabled != new.enabled) {
+            widget.enabled = new.enabled
+            if (!creating) {
+                widgetEnabledChanged(widget = widget)
+            }
         }
     }
     return true
@@ -205,6 +216,7 @@ private fun Model.updateBrowserWidget(widget: SettingsWidget, new: SettingsWidge
     applyEffectsUpdate(widget = widget, new = new, changes = changes)
     changes.apply({ browser.source }, { browser.source = it }, newBrowser.source)
     changes.apply({ browser.url }, { browser.url = it }, newBrowser.url.trim())
+    changes.apply({ browser.html }, { browser.html = it }, newBrowser.html.trim())
     changes.apply({ browser.styleSheet }, { browser.styleSheet = it }, newBrowser.styleSheet.trim())
     changes.apply({ browser.width }, { browser.width = it }, newBrowser.width)
     changes.apply({ browser.height }, { browser.height = it }, newBrowser.height)
@@ -438,7 +450,8 @@ private fun Model.updateVideoSourceWidget(widget: SettingsWidget, new: SettingsW
     }
     if (effects.changed) {
         resetSelectedScene(changeScene = false)
-    } else if (cameraChanged) {
+    }
+    if (cameraChanged) {
         videoSourceWidgetSetCamera(widget = widget, settingsCameraId = settingsCameraId)
     }
     if (settings.changed) {
@@ -610,7 +623,7 @@ private fun Model.updateAlertsWidget(widget: SettingsWidget, new: SettingsWidget
         }
     }
     for (command in newAlerts.chatBot.commands) {
-        command.name = command.name.lowercase().removeAllWhitespaces()
+        command.name = SettingsWidgetAlertsChatBotCommand.cleanName(name = command.name)
         command.imageType = alerts.chatBot.commands.firstOrNull { it.id == command.id }?.imageType
             ?: SettingsWidgetAlertsChatBotCommandImageType.file
     }
@@ -626,12 +639,14 @@ private fun Model.updateAlertsWidget(widget: SettingsWidget, new: SettingsWidget
 
 fun Model.remoteControlApplySceneUpdate(scene: SettingsScene, new: SettingsScene, creating: Boolean) {
     scene.name = new.name
-    applySceneEnabledUpdate(scene, new, creating)
-    applySceneVideoSourceUpdate(scene, new, creating)
-    applySceneQuickSwitchGroupUpdate(scene, new, creating)
-    applySceneMicUpdate(scene, new, creating)
-    applySceneBackgroundColorUpdate(scene, new, creating)
-    applySceneWidgetsUpdate(scene, new)
+    withSingleSceneUpdate {
+        applySceneEnabledUpdate(scene, new, creating)
+        applySceneVideoSourceUpdate(scene, new, creating)
+        applySceneQuickSwitchGroupUpdate(scene, new, creating)
+        applySceneMicUpdate(scene, new, creating)
+        applySceneBackgroundColorUpdate(scene, new, creating)
+        applySceneWidgetsUpdate(scene, new)
+    }
 }
 
 private fun Model.applySceneEnabledUpdate(scene: SettingsScene, new: SettingsScene, creating: Boolean) {
@@ -647,21 +662,21 @@ private fun Model.applySceneVideoSourceUpdate(scene: SettingsScene, new: Setting
     if (cameraChanged) {
         scene.updateCameraId(settingsCameraId = settingsCameraId)
     }
-    val changes = ChangeTracker()
-    changes.apply({ scene.mirror }, { scene.mirror = it }, new.mirror)
-    changes.apply(
+    val settings = ChangeTracker()
+    settings.apply({ scene.mirror }, { scene.mirror = it }, new.mirror)
+    settings.apply(
         { scene.overrideVideoStabilizationMode },
         { scene.overrideVideoStabilizationMode = it },
         new.overrideVideoStabilizationMode,
     )
-    changes.apply(
+    settings.apply(
         { scene.videoStabilizationMode },
         { scene.videoStabilizationMode = it },
         new.videoStabilizationMode,
     )
-    changes.apply({ scene.fillFrame }, { scene.fillFrame = it }, new.fillFrame)
-    val settingsChanged = changes.changed
-    val rotationChanged = changes.apply(
+    settings.apply({ scene.fillFrame }, { scene.fillFrame = it }, new.fillFrame)
+    val rotation = ChangeTracker()
+    rotation.apply(
         { scene.videoSourceRotation },
         { scene.videoSourceRotation = it },
         new.videoSourceRotation,
@@ -677,9 +692,11 @@ private fun Model.applySceneVideoSourceUpdate(scene: SettingsScene, new: Setting
     }
     if (cameraChanged) {
         sceneSetCamera(scene = scene, settingsCameraId = settingsCameraId)
-    } else if (settingsChanged) {
+    }
+    if (settings.changed) {
         sceneVideoSourceSettingsChanged()
-    } else if (rotationChanged) {
+    }
+    if (rotation.changed) {
         sceneVideoSourceRotationChanged()
     }
     if (faceEffects.changed) {

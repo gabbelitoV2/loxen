@@ -96,6 +96,21 @@ class CreateSceneWizard {
     }
 }
 
+class PendingSceneUpdate {
+    var needed = false
+        private set
+    var attachCamera = false
+        private set
+    var updateRemoteScene = false
+        private set
+
+    fun add(attachCamera: Boolean, updateRemoteScene: Boolean) {
+        needed = true
+        this.attachCamera = this.attachCamera || attachCamera
+        this.updateRemoteScene = this.updateRemoteScene || updateRemoteScene
+    }
+}
+
 val defaultScoreboardSize = 18.52
 
 fun Model.widgetWizardCreate(
@@ -375,7 +390,21 @@ private fun Model.throttledSceneUpdate() {
     }
 }
 
+fun Model.withSingleSceneUpdate(update: () -> Unit) {
+    pendingSceneUpdate = PendingSceneUpdate()
+    update()
+    val pending = pendingSceneUpdate
+    pendingSceneUpdate = null
+    if (pending != null && pending.needed) {
+        sceneUpdated(attachCamera = pending.attachCamera, updateRemoteScene = pending.updateRemoteScene)
+    }
+}
+
 fun Model.sceneUpdated(attachCamera: Boolean = false, updateRemoteScene: Boolean = true) {
+    if (pendingSceneUpdate != null) {
+        pendingSceneUpdate?.add(attachCamera = attachCamera, updateRemoteScene = updateRemoteScene)
+        return
+    }
     val scene = getSelectedScene()
     if (scene == null) {
         sceneUpdatedOff()

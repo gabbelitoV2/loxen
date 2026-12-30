@@ -17,6 +17,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.JsonObject
+import com.moblin.android.various.utils.Identifiable
 
 private fun <T> JsonObject.decodeRequired(key: String, serializer: KSerializer<T>): T {
     val element = this[key] ?: throw SerializationException("Missing key '$key'")
@@ -41,12 +42,12 @@ private fun <T> caseNameSerializer(serialName: String, cases: List<T>, caseName:
 
 @Serializable(with = SettingsPrivacyRegion.Serializer::class)
 class SettingsPrivacyRegion(
-    var id: UUID = UUID.randomUUID(),
+    override var id: UUID = UUID.randomUUID(),
     var latitude: Double = 0.0,
     var longitude: Double = 0.0,
     var latitudeDelta: Double = 30.0,
     var longitudeDelta: Double = 30.0,
-) {
+) : Identifiable<UUID> {
     fun encode(): JsonObject = encodeContainer {
         encode("id", id)
         encode("latitude", latitude)

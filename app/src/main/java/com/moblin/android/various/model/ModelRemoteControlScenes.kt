@@ -74,7 +74,7 @@ fun Model.remoteControlCreateScene(scene: SettingsScene): Boolean {
     val newScene = SettingsScene(name = scene.name)
     newScene.id = scene.id
     val cameras = remoteControlCameras()
-    if (!isValidRemoteControlScene(scene = scene, scenes = database.scenes + scene, database = database) ||
+    if (!isValidRemoteControlScene(scene = scene, database = database) ||
         !isValidRemoteControlSceneUpdate(scene = newScene, new = scene, database = database, cameras = cameras)
     ) {
         return false
@@ -85,18 +85,12 @@ fun Model.remoteControlCreateScene(scene: SettingsScene): Boolean {
 }
 
 fun Model.remoteControlUpdateScene(scene: SettingsScene): Boolean {
-    val index = database.scenes.indexOfFirst { it.id == scene.id }
-    if (index == -1) {
-        return false
-    }
-    val oldScene = database.scenes[index]
+    val oldScene = database.findScene(scene.id) ?: return false
     if (!scene.enabled && isLastEnabledScene(scene = oldScene)) {
         return false
     }
-    val scenes = database.scenes.toMutableList()
-    scenes[index] = scene
     val cameras = remoteControlCameras()
-    if (!isValidRemoteControlScene(scene = scene, scenes = scenes, database = database) ||
+    if (!isValidRemoteControlScene(scene = scene, database = database) ||
         !isValidRemoteControlSceneUpdate(scene = oldScene, new = scene, database = database, cameras = cameras)
     ) {
         return false
@@ -131,17 +125,19 @@ fun Model.remoteControlCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>
         return false
     }
     val newWidget = remoteControlMakeWidget(widget = widget) ?: return false
-    if (!isValidRemoteControlName(newWidget, database.widgets + newWidget, database.widgets) ||
-        !isValidRemoteControlWidgetScenes(newWidget, sceneIds, database = database)
+    if (!isValidRemoteControlName(newWidget, database.widgets, database.widgets) ||
+        !isValidRemoteControlWidgetScenes(sceneIds, database = database)
     ) {
         return false
     }
-    widgetWizardCreate(
-        type = newWidget.type,
-        name = newWidget.name,
-        widget = newWidget,
-        scenes = database.scenes.filter { sceneIds.contains(it.id) },
-    )
+    withSingleSceneUpdate {
+        widgetWizardCreate(
+            type = newWidget.type,
+            name = newWidget.name,
+            widget = newWidget,
+            scenes = database.scenes.filter { sceneIds.contains(it.id) },
+        )
+    }
     return true
 }
 

@@ -18,6 +18,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonObject
+import com.moblin.android.various.utils.Identifiable
 
 private fun <T> rawValueSerializer(
     serialName: String,
@@ -415,8 +416,8 @@ enum class SettingsMacrosActionIfComparison(val rawValue: String) {
 }
 
 @Serializable(with = SettingsMacrosAction.Serializer::class)
-class SettingsMacrosAction {
-    var id: UUID = UUID.randomUUID()
+class SettingsMacrosAction : Identifiable<UUID> {
+    override var id: UUID = UUID.randomUUID()
 
     var function: SettingsMacrosActionFunction? by Published(null)
     var sceneId: UUID? by Published(null)

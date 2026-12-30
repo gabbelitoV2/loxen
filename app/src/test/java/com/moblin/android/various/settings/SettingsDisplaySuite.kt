@@ -76,6 +76,12 @@ class SettingsDisplaySuite {
     }
 
     @Test
+    fun quickButtonIdIsNotEncoded() {
+        val button = decoded(olderVersion).buttons[0]
+        assertFalse(keys(codableJson.encodeToString(SettingsQuickButton.serializer(), button)).contains("id"))
+    }
+
+    @Test
     fun migratedOnce() {
         val display = decoded("""{"display": {}, "displayMigrated": true, "vibrate": true, "bigButtons": true}""")
         assertFalse(display.vibrate)

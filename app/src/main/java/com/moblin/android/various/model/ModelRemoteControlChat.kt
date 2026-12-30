@@ -37,15 +37,9 @@ private fun updatePermissions(
 }
 
 fun updateChatBotAliases(chat: SettingsChat, new: List<SettingsChatBotAlias>) {
-    chat.aliases = new.map { newAlias ->
-        val alias = chat.aliases.firstOrNull { it.id == newAlias.id }
-        if (alias == null) {
-            newAlias
-        } else {
-            alias.alias = newAlias.alias
-            alias.replacement = newAlias.replacement
-            alias
-        }
+    chat.aliases = updatedItems(chat.aliases, new) { alias, newAlias ->
+        alias.alias = newAlias.alias
+        alias.replacement = newAlias.replacement
     }.toMutableList()
 }
 
@@ -231,20 +225,14 @@ private fun Model.updateChatBot(
     chat.botCommandSnapshot.webRemoteControlMode = new.botCommandSnapshot.webRemoteControlMode
     chat.botCommandSnapshot.webRemoteControlUrl = cleanUrl(new.botCommandSnapshot.webRemoteControlUrl)
     updateChatBotAliases(chat, new.aliases)
-    val customCommands = new.customCommands.map { newCustomCommand ->
-        val customCommand = chat.customCommands.firstOrNull { it.id == newCustomCommand.id }
-        if (customCommand == null) {
-            newCustomCommand
-        } else {
-            customCommand.name = newCustomCommand.name
-            effects.customCommands.apply(
-                { customCommand.formatString },
-                { customCommand.formatString = it },
-                newCustomCommand.formatString,
-            )
-            updatePermissions(customCommand.permissions, newCustomCommand.permissions)
-            customCommand
-        }
+    val customCommands = updatedItems(chat.customCommands, new.customCommands) { customCommand, newCustomCommand ->
+        customCommand.name = newCustomCommand.name
+        effects.customCommands.apply(
+            { customCommand.formatString },
+            { customCommand.formatString = it },
+            newCustomCommand.formatString,
+        )
+        updatePermissions(customCommand.permissions, newCustomCommand.permissions)
     }
     effects.customCommands.applyItems(chat.customCommands, customCommands) { it.id }
     chat.customCommands = customCommands.toMutableList()

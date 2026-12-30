@@ -54,7 +54,7 @@ interface RemoteControlWebDelegate {
     fun remoteControlWebSetDebugLogging(on: Boolean)
     fun remoteControlWebSetMute(on: Boolean)
     fun remoteControlWebSetStealthMode(on: Boolean)
-    fun remoteControlWebSetTorch(on: Boolean)
+    fun remoteControlWebSetTorch(on: Boolean, level: Float?)
     fun remoteControlWebReloadBrowserWidgets()
     fun remoteControlWebSetSrtConnectionPrioritiesEnabled(enabled: Boolean)
     fun remoteControlWebSetSrtConnectionPriority(id: UUID, priority: Int, enabled: Boolean)
@@ -568,7 +568,7 @@ class RemoteControlWeb(delegate: RemoteControlWebDelegate) {
                 sendEmptyOkResponse(connection = connection, id = id)
             }
             is RemoteControlRequest.SetTorch -> {
-                delegate.remoteControlWebSetTorch(on = data.on)
+                delegate.remoteControlWebSetTorch(on = data.on, level = data.level)
                 sendEmptyOkResponse(connection = connection, id = id)
             }
             is RemoteControlRequest.SetDebugLogging -> {

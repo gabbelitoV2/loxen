@@ -28,6 +28,7 @@ import com.moblin.android.various.settings.SettingsWidgetScoreboardClock
 import com.moblin.android.various.settings.SettingsWidgetScoreboardLayout
 import com.moblin.android.view.utils.RgbColorPickerView
 import com.moblin.android.view.utils.TextEditNavigationView
+import com.moblin.android.common.various.isValidScoreboardClockMaximum
 
 @Composable
 private fun TeamView(
@@ -87,17 +88,6 @@ fun TeamViewDetail(
     }
 }
 
-private fun isValidClockMaximum(value: String): String? {
-    val maximum = value.toIntOrNull() ?: return localized("Not a number")
-    if (maximum <= 0) {
-        return localized("Too small")
-    }
-    if (maximum > 180) {
-        return localized("Too big")
-    }
-    return null
-}
-
 private fun submitClockMaximum(clock: SettingsWidgetScoreboardClock, value: String) {
     val maximum = value.toIntOrNull() ?: return
     clock.maximum = maximum
@@ -133,7 +123,7 @@ fun WidgetScoreboardModularSettingsView(
         TextEditNavigationView(
             title = localized("Maximum"),
             value = clock.maximum.toString(),
-            onChange = { isValidClockMaximum(it) },
+            onChange = { isValidScoreboardClockMaximum(it) },
             onSubmit = {
                 submitClockMaximum(clock, it)
                 clock.reset()

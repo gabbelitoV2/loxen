@@ -28,6 +28,8 @@ import com.moblin.android.view.settings.scenes.widgets.widget.WidgetWizardCreate
 import com.moblin.android.view.settings.scenes.widgets.widget.basicWidgetSettingsTitle
 import com.moblin.android.view.settings.scenes.widgets.widget.browser.WidgetBrowserFilesPickerView
 import com.moblin.android.view.utils.CloseToolbar
+import com.moblin.android.common.various.trim
+import com.moblin.android.view.utils.MultiLineTextFieldView
 
 @Composable
 fun WidgetWizardBrowserSettingsView(
@@ -45,6 +47,7 @@ fun WidgetWizardBrowserSettingsView(
             SettingsWidgetBrowserSource.url ->
                 isValidHttpUrl(browser.url) == null
             SettingsWidgetBrowserSource.files -> browser.fileName.isNotEmpty()
+            SettingsWidgetBrowserSource.html -> browser.html.trim().isNotEmpty()
         }
     }
     Form(
@@ -115,6 +118,15 @@ fun WidgetWizardBrowserSettingsView(
                     model = model,
                     browser = browser
                 )
+            }
+            SettingsWidgetBrowserSource.html -> {
+                Section(header = "HTML") {
+                    MultiLineTextFieldView(
+                        value = browser.html,
+                        placeholder = "<html></html>",
+                        onValueChange = { browser.html = it }
+                    )
+                }
             }
         }
         WidgetWizardCreateButtonView(

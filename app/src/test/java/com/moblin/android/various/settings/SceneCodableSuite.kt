@@ -105,7 +105,7 @@ private val swiftEncodedKeys: Map<String, List<String>> = mapOf(
         "widthEnabled", "width", "cornerRadius",
     ),
     "SettingsWidgetBrowser" to listOf(
-        "id", "source", "url", "fileName", "width", "height", "matchSceneSize", "mode", "fps", "styleSheet",
+        "id", "source", "url", "fileName", "html", "width", "height", "matchSceneSize", "mode", "fps", "styleSheet",
         "moblinAccess", "speechToText", "localOnly",
     ),
     "SettingsWidgetMap" to listOf("northUp", "delay", "scale"),
@@ -612,7 +612,7 @@ class SceneCodableSuite {
         assertSwiftJson(
             SettingsWidgetBrowser.serializer(),
             SettingsWidgetBrowser(id = uuid(id1)),
-            """{"id":"$id1","source":"URL","url":"","fileName":"","width":500,"height":500,
+            """{"id":"$id1","source":"URL","url":"","fileName":"","html":"","width":500,"height":500,
                "matchSceneSize":false,"mode":"periodicAudioAndVideo","fps":5,"styleSheet":"",
                "moblinAccess":false,"speechToText":false,"localOnly":false}""",
         )

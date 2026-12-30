@@ -46,11 +46,8 @@ import com.moblin.android.view.utils.SwipeLeftToDeleteHelpView
 import com.moblin.android.view.utils.TextButtonView
 import com.moblin.android.view.utils.TextEditNavigationView
 
-private fun chatBotCommandName(value: String): String =
-    value.lowercase().filterNot { it.isWhitespace() }
-
 private fun chatBotCommandNameError(value: String): String? =
-    isValidNonEmpty(chatBotCommandName(value))
+    isValidNonEmpty(SettingsWidgetAlertsChatBotCommand.cleanName(name = value))
 
 @Composable
 private fun ChatBotCommandView(
@@ -89,7 +86,7 @@ fun ChatBotCommandDetailView(
                 value = name,
                 onChange = { value -> chatBotCommandNameError(value) },
                 onSubmit = { value ->
-                    command.name = chatBotCommandName(value)
+                    command.name = SettingsWidgetAlertsChatBotCommand.cleanName(name = value)
                     name = command.name
                     model.updateAlertsSettings()
                 },
@@ -126,9 +123,13 @@ private fun CreateChatBotCommandView(
     val palette = formPalette()
     var name by remember { mutableStateOf("") }
 
+    fun cleanName(): String {
+        return SettingsWidgetAlertsChatBotCommand.cleanName(name = name)
+    }
+
     fun create() {
         val command = SettingsWidgetAlertsChatBotCommand()
-        command.name = chatBotCommandName(name)
+        command.name = cleanName()
         chatBot.commands = chatBot.commands + command
         model.fixAlertMedias()
         model.updateAlertsSettings()
@@ -146,7 +147,7 @@ private fun CreateChatBotCommandView(
     ) {
         Section(
             header = localized("Name"),
-            footer = localized("Trigger with chat message '!moblin alert ${chatBotCommandName(name)}'"),
+            footer = localized("Trigger with chat message '!moblin alert ${cleanName()}'"),
         ) {
             FormRow {
                 BasicTextField(

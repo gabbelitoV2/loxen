@@ -95,6 +95,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import android.location.Address
 import android.location.Geocoder
 import com.moblin.android.AppDelegate
+import com.moblin.android.remotecontrol.RemoteControlIngests
+import com.moblin.android.remotecontrol.RemoteControlPlatform
+import com.moblin.android.remotecontrol.RemoteControlPlatformAction
+import com.moblin.android.remotecontrol.RemoteControlPlatformActionResult
 
 private const val TAG = "MoblinCloud"
 
@@ -1313,8 +1317,8 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         model?.setStealthMode(on = on)
     }
 
-    override fun remoteControlStreamerSetTorch(on: Boolean) {
-        model?.remoteControlSetTorch(on = on)
+    override fun remoteControlStreamerSetTorch(on: Boolean, level: Float?) {
+        model?.remoteControlSetTorch(on = on, level = level)
     }
 
     override fun remoteControlStreamerReloadBrowserWidgets() {
@@ -1543,6 +1547,19 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
         return model?.remoteControlPatchChat(patch = patch, secrets = secrets) ?: false
     }
 
+    override fun remoteControlStreamerPlatformAction(
+        platform: RemoteControlPlatform,
+        action: RemoteControlPlatformAction,
+        onCompleted: (RemoteControlPlatformActionResult) -> Unit,
+    ) {
+        val model = model
+        if (model == null) {
+            onCompleted(RemoteControlPlatformActionResult.refused)
+            return
+        }
+        model.remoteControlPlatformAction(platform = platform, action = action, onCompleted = onCompleted)
+    }
+
     override fun remoteControlStreamerGetMacros(): List<SettingsMacrosMacro>? {
         return model?.remoteControlGetMacros()
     }
@@ -1617,6 +1634,18 @@ open class MoblinCloud(model: Model, url: String, streamerId: String) : RemoteCo
 
     override fun remoteControlStreamerResetLocationData(split: Boolean) {
         model?.remoteControlResetLocationData(split = split)
+    }
+
+    override fun remoteControlStreamerGetIngests(secrets: Boolean): RemoteControlIngests? {
+        return model?.remoteControlGetIngests(secrets = secrets)
+    }
+
+    override fun remoteControlStreamerUpdateIngests(ingests: RemoteControlIngests, secrets: Boolean): Boolean {
+        return model?.remoteControlUpdateIngests(ingests = ingests, secrets = secrets) ?: false
+    }
+
+    override fun remoteControlStreamerPatchIngests(patch: RemoteControlJsonValue, secrets: Boolean): Boolean {
+        return model?.remoteControlPatchIngests(patch = patch, secrets = secrets) ?: false
     }
 
     override fun remoteControlStreamerCreateWidget(widget: SettingsWidget, sceneIds: List<UUID>, secrets: Boolean): Boolean {

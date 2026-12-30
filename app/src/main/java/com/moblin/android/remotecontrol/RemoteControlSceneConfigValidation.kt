@@ -1,6 +1,9 @@
 package com.moblin.android.remotecontrol
 
 import com.moblin.android.common.various.isValidHttpUrl
+import com.moblin.android.common.various.isValidScoreboardClockMaximum
+import com.moblin.android.common.various.trim
+import com.moblin.android.various.model.updatedItems
 import com.moblin.android.various.model.*
 import com.moblin.android.various.settings.*
 import com.moblin.android.various.utils.*
@@ -13,10 +16,6 @@ data class RemoteControlCameras(
     var ids: Set<CameraId> = emptySet(),
     var cameraId: (SettingsVideoSource) -> CameraId = { "" },
 )
-
-private fun <T> isValidChange(old: T, new: T, isValid: (T) -> Boolean): Boolean {
-    return old == new || isValid(new)
-}
 
 private fun isValidLayoutCrop(crop: SettingsWidgetLayoutCrop, widget: SettingsWidget?): Boolean {
     if (crop.isFull()) {
@@ -60,19 +59,6 @@ fun remoteControlAllAlerts(alerts: SettingsWidgetAlerts): List<SettingsWidgetAle
     all += alerts.chatBot.commands.map { it.alert }
     all += alerts.speechToText.strings.map { it.alert }
     return all
-}
-
-fun <T> isValidRemoteControlName(item: T, items: List<T>, oldItems: List<T>): Boolean
-    where T : Named, T : Identifiable<UUID>
-{
-    if (oldItems.firstOrNull { it.id == item.id }?.name == item.name) {
-        return true
-    }
-    return item.name.isNotEmpty() && !items.any { it.id != item.id && it.name == item.name }
-}
-
-fun <T> hasUniqueRemoteControlIds(items: List<T>): Boolean where T : Identifiable<UUID> {
-    return items.map { it.id }.toSet().size == items.size
 }
 
 fun isValidRemoteControlWidgetUpdate(
@@ -178,8 +164,8 @@ fun isValidRemoteControlSceneUpdate(
         }
 }
 
-fun isValidRemoteControlScene(scene: SettingsScene, scenes: List<SettingsScene>, database: Database): Boolean {
-    return isValidRemoteControlName(scene, scenes, database.scenes) &&
+fun isValidRemoteControlScene(scene: SettingsScene, database: Database): Boolean {
+    return isValidRemoteControlName(scene, database.scenes, database.scenes) &&
         hasUniqueRemoteControlIds(scene.widgets) &&
         !addsSameWidgetTwice(scene, database) &&
         !addsSceneWidgetShowingItsScene(scene, database)
@@ -207,7 +193,7 @@ private fun addsSceneWidgetShowingItsScene(scene: SettingsScene, database: Datab
     }
 }
 
-fun isValidRemoteControlWidgetScenes(widget: SettingsWidget, sceneIds: List<UUID>, database: Database): Boolean {
+fun isValidRemoteControlWidgetScenes(sceneIds: List<UUID>, database: Database): Boolean {
     return sceneIds.toSet().size == sceneIds.size && sceneIds.all { database.findScene(it) != null }
 }
 
@@ -215,11 +201,8 @@ fun remoteControlMergeSceneWidgets(
     sceneWidgets: List<SettingsSceneWidget>,
     newSceneWidgets: List<SettingsSceneWidget>,
 ): List<SettingsSceneWidget> {
-    return newSceneWidgets.map { sceneWidget ->
-        val oldSceneWidget = sceneWidgets.firstOrNull { it.id == sceneWidget.id }
-            ?: return@map sceneWidget
-        oldSceneWidget.layout = sceneWidget.layout
-        oldSceneWidget
+    return updatedItems(sceneWidgets, newSceneWidgets) { sceneWidget, newSceneWidget ->
+        sceneWidget.layout = newSceneWidget.layout
     }
 }
 
@@ -352,26 +335,22 @@ private fun isValidPomodoroTimerUpdate(
     newPomodoroTimer: SettingsWidgetPomodoroTimer,
     database: Database,
 ): Boolean {
-    val isValidSoundId: (UUID?) -> Boolean = { soundId ->
-        soundId?.let { id ->
-            database.alertsMediaGallery.allSounds().any { it.id == id }
-        } ?: true
-    }
+    val soundIds = database.alertsMediaGallery.allSounds().map { it.id }.toSet()
     return isValidChange(pomodoroTimer.focusDuration, newPomodoroTimer.focusDuration) {
         it in listOf(1, 2, 3, 5, 10, 15, 20, 25, 30, 45, 60, 90, 120)
     } &&
         isValidChange(pomodoroTimer.breakDuration, newPomodoroTimer.breakDuration) {
             it in listOf(1, 2, 3, 5, 7, 10, 15, 20, 25, 30)
         } &&
-        isValidChange(
+        isValidReference(
             pomodoroTimer.focusToBreakSoundId,
             newPomodoroTimer.focusToBreakSoundId,
-            isValidSoundId,
+            soundIds,
         ) &&
-        isValidChange(
+        isValidReference(
             pomodoroTimer.breakToFocusSoundId,
             newPomodoroTimer.breakToFocusSoundId,
-            isValidSoundId,
+            soundIds,
         )
 }
 
@@ -390,17 +369,19 @@ private fun isValidScoreboardUpdate(
     val newGolf = newScoreboard.golf
     val modular = scoreboard.modular
     val newModular = newScoreboard.modular
-    return isValidChange(padel.homePlayer1, newPadel.homePlayer1, isValidPlayerId) &&
-        isValidChange(padel.homePlayer2, newPadel.homePlayer2, isValidPlayerId) &&
-        isValidChange(padel.awayPlayer1, newPadel.awayPlayer1, isValidPlayerId) &&
-        isValidChange(padel.awayPlayer2, newPadel.awayPlayer2, isValidPlayerId) &&
+    return isValidChange(padel.homePlayer1, newPadel.homePlayer1, isValid = isValidPlayerId) &&
+        isValidChange(padel.homePlayer2, newPadel.homePlayer2, isValid = isValidPlayerId) &&
+        isValidChange(padel.awayPlayer1, newPadel.awayPlayer1, isValid = isValidPlayerId) &&
+        isValidChange(padel.awayPlayer2, newPadel.awayPlayer2, isValid = isValidPlayerId) &&
         isValidChange(scoreboard.generic.clock.maximum, newScoreboard.generic.clock.maximum) {
-            it in 1..180
+            isValidScoreboardClockMaximum(value = it.toString()) == null
         } &&
         isValidChange(golf.numberOfHoles, newGolf.numberOfHoles) { it in listOf(9, 18) } &&
         isValidChange(golf.pars, newGolf.pars) { it.all { par -> par in 1..9 } } &&
         isValidChange(golf.players.size, newGolf.players.size) { it <= 4 } &&
-        isValidChange(modular.clock.maximum, newModular.clock.maximum) { it in 1..180 } &&
+        isValidChange(modular.clock.maximum, newModular.clock.maximum) {
+            isValidScoreboardClockMaximum(value = it.toString()) == null
+        } &&
         isValidChange(modular.width, newModular.width) { it in 100.0..1000.0 } &&
         isValidChange(modular.rowHeight, newModular.rowHeight) { it in 10.0..150.0 }
 }
@@ -418,6 +399,15 @@ private fun isValidAlertsUpdate(
         }
         isValidAlertUpdate(oldAlert, alert, database)
     } &&
+        newAlerts.chatBot.commands.all { command ->
+            val oldCommand = alerts.chatBot.commands.firstOrNull { it.id == command.id }
+            oldCommand?.name == command.name ||
+                SettingsWidgetAlertsChatBotCommand.cleanName(name = command.name).isNotEmpty()
+        } &&
+        newAlerts.speechToText.strings.all { string ->
+            val oldString = alerts.speechToText.strings.firstOrNull { it.id == string.id }
+            oldString?.string == string.string || string.string.trim().isNotEmpty()
+        } &&
         isValidChange(alerts.aiEnabled, newAlerts.aiEnabled) { !it || newAlerts.ai.isConfigured() } &&
         isValidChange(alerts.ai.baseUrl, newAlerts.ai.baseUrl) { isValidHttpUrl(it) == null }
 }
@@ -432,14 +422,11 @@ private fun isValidAlertUpdate(
                 old.imageId,
                 new.imageId,
             ) { imageId -> mediaDatabase.alertsMediaGallery.allImages().any { it.id == imageId } } ||
-            !isValidChange(
+            !isValidReference(
                 old.soundId,
                 new.soundId,
-            ) { soundId ->
-                soundId?.let { id ->
-                    mediaDatabase.alertsMediaGallery.allSounds().any { it.id == id }
-                } ?: true
-            }
+                mediaDatabase.alertsMediaGallery.allSounds().map { it.id }.toSet(),
+            )
         ) {
             return false
         }
@@ -505,9 +492,7 @@ private fun isValidEffectUpdate(
         SettingsVideoEffectType.anamorphicLens ->
             isValidChange(old.anamorphicLens.scale, new.anamorphicLens.scale) { it > 0 && it <= 10 }
         SettingsVideoEffectType.lut ->
-            isValidChange(old.lut.lut, new.lut.lut) { lutId ->
-                lutId?.let { id -> database.camera.color.allLuts().any { it.id == id } } ?: true
-            }
+            isValidReference(old.lut.lut, new.lut.lut, database.camera.color.allLuts().map { it.id }.toSet())
         SettingsVideoEffectType.opacity ->
             isValidChange(old.opacity.opacity, new.opacity.opacity) { it in 0.0..1.0 }
         SettingsVideoEffectType.mask -> {

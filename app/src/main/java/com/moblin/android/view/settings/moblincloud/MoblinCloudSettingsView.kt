@@ -105,6 +105,11 @@ fun MoblinCloudSettingsView(model: Model = LocalModel.current, database: Databas
             }
         }
         Section(
+            header = if (moblinCloud.key.isEmpty()) {
+                localized("Login")
+            } else {
+                null
+            },
             footer = if (moblinCloud.key.isEmpty()) {
                 localized("Login with the account you use at [cloud.moblin.app](https://cloud.moblin.app).")
             } else {
@@ -112,11 +117,14 @@ fun MoblinCloudSettingsView(model: Model = LocalModel.current, database: Databas
             }
         ) {
             if (moblinCloud.key.isEmpty()) {
-                LoginButtonView(logo = "TwitchLogo", title = "Login with Twitch") {
+                LoginButtonView(logo = "TwitchLogo", title = "Twitch") {
                     model.moblinCloudLogin(platform = MoblinCloudAuthPlatform.twitch)
                 }
-                LoginButtonView(logo = "KickLogo", title = "Login with Kick") {
+                LoginButtonView(logo = "KickLogo", title = "Kick") {
                     model.moblinCloudLogin(platform = MoblinCloudAuthPlatform.kick)
+                }
+                LoginButtonView(logo = "GoogleLogo", title = "Google") {
+                    model.moblinCloudLogin(platform = MoblinCloudAuthPlatform.google)
                 }
             } else {
                 TextButtonView(title = "Logout") {

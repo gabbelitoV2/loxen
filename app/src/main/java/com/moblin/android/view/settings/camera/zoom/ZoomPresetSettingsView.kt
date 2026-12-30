@@ -17,6 +17,7 @@ import com.moblin.android.view.utils.TextItemView
 import com.moblin.android.various.model.backZoomPresetSettingsUpdated
 import com.moblin.android.various.model.frontZoomPresetSettingUpdated
 import com.moblin.android.LocalModel
+import com.moblin.android.various.model.zoomPresetName
 
 @Composable
 fun ZoomPresetSettingsView(
@@ -32,7 +33,7 @@ fun ZoomPresetSettingsView(
             return
         }
         preset.x = x
-        preset.name = "${formatOneDecimal(x)}x".replace(".0", "")
+        preset.name = zoomPresetName(x = x)
         model.frontZoomPresetSettingUpdated()
         model.backZoomPresetSettingsUpdated()
     }

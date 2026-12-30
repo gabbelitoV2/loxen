@@ -63,11 +63,9 @@ import com.moblin.android.view.utils.TextItemLocalizedView
 import kotlin.time.Duration
 import com.moblin.android.various.model.obsWebSocketEnabledUpdated
 import com.moblin.android.various.model.reloadLocation
-import com.moblin.android.various.model.reloadStream
-import com.moblin.android.various.model.resetSelectedScene
-import com.moblin.android.various.model.setCurrentStream
 import com.moblin.android.various.model.updatePictureInPicture
 import com.moblin.android.platform.swiftui.AssetImage
+import com.moblin.android.various.model.streamPortraitChanged
 
 @Composable
 private fun PlatformLogoAndNameView(
@@ -394,11 +392,7 @@ fun StreamSettingsView(
                     onChange = { value ->
                         stream.portrait = value
                         if (stream.enabled) {
-                            model.setCurrentStream(stream = stream)
-                            model.reloadStream()
-                            model.resetSelectedScene(changeScene = false)
-                            model.updateOrientation()
-                            model.updateOrientationLock()
+                            model.streamPortraitChanged(stream = stream)
                         }
                     },
                     enabled = !(stream.enabled && (isLive || isRecording)),

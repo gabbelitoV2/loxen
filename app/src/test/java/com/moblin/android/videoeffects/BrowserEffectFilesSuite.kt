@@ -2,6 +2,7 @@ package com.moblin.android.videoeffects
 
 import com.moblin.android.videoeffects.browser.findBrowserWebsiteRoot
 import com.moblin.android.videoeffects.browser.importBrowserWebsite
+import com.moblin.android.videoeffects.browser.loadBrowserFile
 import com.moblin.android.videoeffects.browser.resolveBrowserFile
 import org.junit.Test
 import java.io.File
@@ -109,6 +110,34 @@ class BrowserEffectFilesSuite {
             page.writeText("<html></html>")
             val directory = File(fixture.directory, "extracted")
             assertEquals(directory, importBrowserWebsite(from = page, to = directory))
+        }
+    }
+
+    data class LoadHtmlCase(
+        val testDescription: String,
+        val path: String,
+        val expected: String?,
+    )
+
+    @Test
+    fun loadHtml() {
+        val cases = listOf(
+            LoadHtmlCase("Root", "/", "<h1>Hello</h1>"),
+            LoadHtmlCase("Index", "/index.html", "<h1>Hello</h1>"),
+            LoadHtmlCase("File in files directory", "/style.css", null),
+        )
+        for (testCase in cases) {
+            Fixture().use { fixture ->
+                val file = loadBrowserFile(fixture.website, html = "<h1>Hello</h1>", path = testCase.path)
+                assertEquals(testCase.expected, file?.data?.toString(Charsets.UTF_8))
+            }
+        }
+    }
+
+    @Test
+    fun loadFileWithoutHtml() {
+        Fixture().use { fixture ->
+            assertEquals("text/css", loadBrowserFile(fixture.website, html = null, path = "/style.css")?.mimeType)
         }
     }
 }
