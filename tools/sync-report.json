@@ -1,10 +1,16 @@
 {
-  "upstream": "4d99662e0479fc69fa2d6b391d363d5fa70f942d",
+  "upstream": "66162ede0ae341e3bb7ac66f94c354b5de565cb7",
   "sync_error": null,
   "build": [],
   "pbswift": null,
   "held_back": [],
-  "port_failures": [],
+  "port_failures": [
+    {
+      "swift": "Moblin/VideoEffects/EffectUtils.swift",
+      "kotlin": "app/src/main/java/com/moblin/android/videoeffects/EffectUtils.kt",
+      "error": "402 Insufficient Balance (request_id: 365af1ff-18ae-496e-98ab-3518c2a8a0c1) (path: /anthropic/v1/messages, type: billing_error)"
+    }
+  ],
   "hooks": [],
   "hand_ported": [],
   "effects": [],

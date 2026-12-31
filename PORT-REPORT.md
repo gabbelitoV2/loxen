@@ -1,6 +1,6 @@
 # Port report
 
-Generated 2026-12-30T21:35:18+00:00
+Generated 2026-12-31T21:07:35+00:00
 
 ## Summary
 
@@ -9,7 +9,7 @@ Generated 2026-12-30T21:35:18+00:00
 | logic | 182 | 0 | 0 | 0 | 0 |
 | platform | 60 | 0 | 0 | 0 | 0 |
 | test | 123 | 0 | 0 | 0 | 0 |
-| media | 168 | 0 | 0 | 0 | 0 |
+| media | 167 | 1 | 0 | 0 | 0 |
 | ui | 402 | 0 | 0 | 0 | 0 |
 | apple_only | 1 | 0 | 0 | 0 | 0 |
 | skip | 0 | 0 | 0 | 0 | 22 |
@@ -105,6 +105,10 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 
 - Moblin/Various/Model/ModelStore.swift
   - StoreKit: Product.products(for:), Transaction.updates, VerificationResult, AppStore.sync(), Product.purchase(), Transaction.currentEntitlements, Transaction.finish() (needs Google Play Billing and the icon products in the Play Console)
+
+## Errors
+
+- Moblin/VideoEffects/EffectUtils.swift: 402 Insufficient Balance (request_id: 365af1ff-18ae-496e-98ab-3518c2a8a0c1) (path: /anthropic/v1/messages, type: billing_error)
 
 ## Ported files
 
@@ -530,7 +534,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/VideoEffects/Dewarp360/Dewarp360Effect.swift | app/src/main/java/com/moblin/android/videoeffects/dewarp360/Dewarp360Effect.kt | deepseek-flash | 19.1 |
 | Moblin/VideoEffects/Dewarp360/Dewarp360Filter.swift | app/src/main/java/com/moblin/android/videoeffects/dewarp360/Dewarp360Filter.kt | deepseek-flash | 5.5 |
 | Moblin/VideoEffects/DrawOnStreamEffect.swift | app/src/main/java/com/moblin/android/videoeffects/DrawOnStreamEffect.kt | deepseek-flash | 51.6 |
-| Moblin/VideoEffects/EffectUtils.swift | app/src/main/java/com/moblin/android/videoeffects/EffectUtils.kt | deepseek-flash | 0.2 |
 | Moblin/VideoEffects/FaceEffect.swift | app/src/main/java/com/moblin/android/videoeffects/FaceEffect.kt | deepseek-flash | 0.3 |
 | Moblin/VideoEffects/FixedHorizonEffect.swift | app/src/main/java/com/moblin/android/videoeffects/FixedHorizonEffect.kt | deepseek-flash | 37.6 |
 | Moblin/VideoEffects/FourThreeEffect.swift | app/src/main/java/com/moblin/android/videoeffects/FourThreeEffect.kt | deepseek-flash | 9.6 |

@@ -1,6 +1,6 @@
 {
   "root": "/home/runner/work/loxen/loxen/.upstream",
-  "generated": "2026-12-30T21:11:53+00:00",
+  "generated": "2026-12-31T21:07:30+00:00",
   "files": [
     {
       "path": "Moblin Live Activity/MoblinLiveActivityApp.swift",
@@ -10557,7 +10557,7 @@
     {
       "path": "Moblin/VideoEffects/EffectUtils.swift",
       "lines": 290,
-      "sha256": "f2cf82862aadf63353b7625681a0f93f36a4ec80cdd974e0284d69a03517c191",
+      "sha256": "86e94bdf8f3b35294d72d1b4f932df9ce65df19542a95f98c4b0f4a095e899e4",
       "imports": [
         "CoreImage",
         "MetalPetal",

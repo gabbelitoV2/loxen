@@ -9231,30 +9231,13 @@
     "ported_at": "2026-09-25T09:17:26+00:00"
   },
   "Moblin/VideoEffects/EffectUtils.swift": {
-    "status": "ok",
-    "sha256": "f2cf82862aadf63353b7625681a0f93f36a4ec80cdd974e0284d69a03517c191",
-    "moblin_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
-    "mode": "incremental",
+    "status": "error",
+    "error": "402 Insufficient Balance (request_id: 365af1ff-18ae-496e-98ab-3518c2a8a0c1) (path: /anthropic/v1/messages, type: billing_error)",
+    "sha256": "86e94bdf8f3b35294d72d1b4f932df9ce65df19542a95f98c4b0f4a095e899e4",
     "tier": "media",
     "kotlin_path": "app/src/main/java/com/moblin/android/videoeffects/EffectUtils.kt",
-    "notes": [
-      "EffectImage: Sendable has no Kotlin counterpart, interface is unchanged.",
-      "EffectImageCgImage gained a `size` computed property built from the Bitmap width/height.",
-      "Added snapToPixels and layoutRect; snapToPixels uses a private swiftRounded helper to reproduce Swift Double.rounded() (ties away from zero) since kotlin.math.round/rint differ.",
-      "MTIImage.moveComposited lost its contentRegion parameter and now uses this image's extent.",
-      "MTIImage.composited now passes shape.visibleContentRegion(placement) and shape.contentCornerRadiusPixels(placement), which come from the ShapeEffect.kt changes made alongside this diff.",
-      "CIImage.resizeMirror was replaced by resized, cropped(SettingsWidgetLayoutCrop, mirror), placed, resizeMirrorMove and a rewritten move; all use the new WidgetShapePlacement.rect.",
-      "The Swift label `in` of CIImage.placed is kept as a backticked Kotlin parameter name so call sites read placed(`in` = ...).",
-      "CIImage.cropped(crop, mirror) relies on WidgetShape.crop and SettingsWidgetLayoutCrop.isFull() as declared in the updated settings/ShapeEffect files."
-    ],
-    "unsupported": [],
-    "model": "deepseek-flash",
-    "backend": "api",
-    "tokens_in": 59487,
-    "tokens_out": 9105,
-    "seconds": 0.2,
-    "ported_at": "2026-12-26T23:48:42+00:00",
-    "reused": true
+    "previous_commit": "d4de9abcd740ae455d5124f87ca017b7013d6fb1",
+    "ported_at": "2026-12-31T21:07:35+00:00"
   },
   "Moblin/View/Settings/DeepLinkCreator/DeepLinkCreatorStreamsSettingsView.swift": {
     "status": "ok",
