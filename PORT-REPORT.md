@@ -1,16 +1,16 @@
 # Port report
 
-Generated 2026-12-31T21:07:35+00:00
+Generated 2027-01-01T21:31:29+00:00
 
 ## Summary
 
 | tier | done | error | stale | pending | skipped |
 |---|---|---|---|---|---|
-| logic | 182 | 0 | 0 | 0 | 0 |
-| platform | 60 | 0 | 0 | 0 | 0 |
-| test | 123 | 0 | 0 | 0 | 0 |
-| media | 167 | 1 | 0 | 0 | 0 |
-| ui | 402 | 0 | 0 | 0 | 0 |
+| logic | 163 | 19 | 0 | 0 | 0 |
+| platform | 58 | 2 | 0 | 0 | 0 |
+| test | 116 | 7 | 0 | 0 | 0 |
+| media | 158 | 10 | 0 | 0 | 0 |
+| ui | 394 | 8 | 0 | 0 | 0 |
 | apple_only | 1 | 0 | 0 | 0 | 0 |
 | skip | 0 | 0 | 0 | 0 | 22 |
 
@@ -54,8 +54,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 
 ### Apple only
 
-- Common/Various/CommonUtils.swift
-  - HealthKit HKQuantityType (heartRateType, distanceCyclingType, distanceWalkingRunningType, stepCountType, activeEnergyBurnedType, runningPowerType, cyclingPowerType, cyclingCadenceType)
 - Moblin Watch/Shared/WatchProtocol.swift
   - HealthKit (HKStatistics, HKUnit, heart rate / energy / distance / step / power / cadence quantity types)
 - Moblin/Media/HaishinKit/Media/MacScreenCapture.swift
@@ -108,7 +106,52 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 
 ## Errors
 
-- Moblin/VideoEffects/EffectUtils.swift: 402 Insufficient Balance (request_id: 365af1ff-18ae-496e-98ab-3518c2a8a0c1) (path: /anthropic/v1/messages, type: billing_error)
+- Common/Various/CommonUtils.swift: 402 Insufficient Balance (request_id: e92cd93e-cb5c-4e8b-9072-ce6459da3e82) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/RemoteControl/RemoteControl.swift: 402 Insufficient Balance (request_id: b2d1f5d9-062d-4792-8660-5376ee016b46) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/RemoteControl/RemoteControlIngests.swift: 402 Insufficient Balance (request_id: d656fc36-4db1-47bc-b160-71905d2f954d) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/RemoteControl/RemoteControlPatch.swift: 402 Insufficient Balance (request_id: e7dcd852-0976-4648-a302-a293c3e0c58d) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/RemoteControl/RemoteControlStreamer.swift: 402 Insufficient Balance (request_id: bce76d4f-d302-4e7f-a262-13072494a0a4) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Model/ModelMoblinCloud.swift: 402 Insufficient Balance (request_id: 961fb062-ab2c-4076-b3b1-6927e3eb3173) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Model/ModelRemoteControl.swift: 402 Insufficient Balance (request_id: 7e7f7cca-77dd-4342-a88d-dd349b06daf9) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Model/ModelReplay.swift: 402 Insufficient Balance (request_id: 6ca8637a-4b11-4c92-a737-e541526bc64e) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Model/ModelZoom.swift: 402 Insufficient Balance (request_id: f292c3d8-93e2-4302-9480-3396246f80e9) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/Settings.swift: 402 Insufficient Balance (request_id: 9ff517b8-cd24-44b9-88bb-26c33b495a96) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsAudio.swift: 402 Insufficient Balance (request_id: 306db035-bdb9-4839-887c-dc2e27d854f7) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsCamera.swift: 402 Insufficient Balance (request_id: 17ca9ea3-6a82-4801-9dc4-8409cf507ed7) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsCatPrinter.swift: 402 Insufficient Balance (request_id: 5298318e-1a93-4e17-931f-3146bc24b2e1) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsChat.swift: 402 Insufficient Balance (request_id: 57b285b1-393d-4bc7-bd08-f52d70d6c6d1) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsDebug.swift: 402 Insufficient Balance (request_id: cf52a095-eb36-4d55-a25e-d035aceeec5c) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsDeepLinkCreator.swift: 402 Insufficient Balance (request_id: d834b59e-ed08-493e-8ca7-05ae3146fb6d) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsDisplay.swift: 402 Insufficient Balance (request_id: c6e675c2-b7c3-4e5e-b96a-0152a75348a2) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsDjiDevice.swift: 402 Insufficient Balance (request_id: 52b3343c-1a4d-45d9-ad87-2be4a47fbbb0) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsGameController.swift: 402 Insufficient Balance (request_id: 06942db7-0e65-478f-b4f0-03321598bd5d) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsGimbal.swift: 402 Insufficient Balance (request_id: 03398a4a-9523-460c-8b76-164e45ef299f) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsGoPro.swift: 402 Insufficient Balance (request_id: d55b166b-91e3-405d-95a7-7740672de057) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsHttpProxy.swift: 402 Insufficient Balance (request_id: 11acb468-e816-44ac-9a46-21d6fa2788b9) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsIngests.swift: 402 Insufficient Balance (request_id: d9c02ff9-e81d-49e8-87bb-4aa3a83cf908) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsKeyboard.swift: 402 Insufficient Balance (request_id: edbc39e6-fd54-4792-9a45-d25075dad239) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsLocation.swift: 402 Insufficient Balance (request_id: 47ca5ab9-a94b-4eb8-a48c-3b9dc94f61a2) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsMacros.swift: 402 Insufficient Balance (request_id: 2b53b0ed-353e-4485-8933-f829fb61530b) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsMoblink.swift: 402 Insufficient Balance (request_id: 55e7fd39-f7f2-4a3e-9a58-c68ce00665ca) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsNavigation.swift: 402 Insufficient Balance (request_id: 214494a1-92e6-4305-8b8f-0e757370a8d2) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsQuickButtons.swift: 402 Insufficient Balance (request_id: 288c6663-3789-42d4-959d-788648369f51) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsRemoteControl.swift: 402 Insufficient Balance (request_id: fbf6a00f-9471-4d74-9c9f-20a2b47df044) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsScene.swift: 402 Insufficient Balance (request_id: d8c48ec0-cb13-4320-83b0-3f5736b71e2d) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsScreenCapture.swift: 402 Insufficient Balance (request_id: 1417c40b-a440-4f6b-b937-a2563e6f40ac) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsSelfieStick.swift: 402 Insufficient Balance (request_id: 11a75d71-acdd-4d0a-8a5f-5456a56979f3) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsStream.swift: 402 Insufficient Balance (request_id: f7013691-9c98-45e1-a241-d33fad3019e6) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsStreamDeck.swift: 402 Insufficient Balance (request_id: bbf38a62-b5cd-40b9-824f-872ca2c31365) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/Various/Settings/SettingsTalkback.swift: 402 Insufficient Balance (request_id: f5dc2056-cd55-45cf-a173-bf16e884d6e4) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/VideoEffects/EffectUtils.swift: 402 Insufficient Balance (request_id: 4b1d346e-c9cc-4c65-8c64-a666abc1fcc4) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/View/ControlBar/QuickButton/QuickButtonSoundBoardView.swift: 402 Insufficient Balance (request_id: af14714e-f4a4-4f99-b17a-833579effc18) (path: /anthropic/v1/messages, type: billing_error)
+- Moblin/View/Settings/About/AboutAttributionsSettingsView.swift: 402 Insufficient Balance (request_id: 47312176-946b-489f-bc6a-27eb98a93248) (path: /anthropic/v1/messages, type: billing_error)
+- MoblinTests/Moblin/RemoteControl/RemoteControlAudioConfigValidationSuite.swift: 402 Insufficient Balance (request_id: 2c5c2721-7c9d-4d33-a820-fd53787ea31e) (path: /anthropic/v1/messages, type: billing_error)
+- MoblinTests/Moblin/RemoteControl/RemoteControlCameraConfigValidationSuite.swift: 402 Insufficient Balance (request_id: fac016aa-934a-4ff6-8cfe-1c34f52e7cd1) (path: /anthropic/v1/messages, type: billing_error)
+- MoblinTests/Moblin/RemoteControl/RemoteControlDisplayConfigValidationSuite.swift: 402 Insufficient Balance (request_id: ac72f29f-9a3a-403d-932d-5baf864e24d9) (path: /anthropic/v1/messages, type: billing_error)
+- MoblinTests/Moblin/RemoteControl/RemoteControlIngestsSuite.swift: 402 Insufficient Balance (request_id: 7e319da8-0de7-4b71-8d45-f6d9e39a62eb) (path: /anthropic/v1/messages, type: billing_error)
+- MoblinTests/Moblin/RemoteControl/RemoteControlLocationSuite.swift: 402 Insufficient Balance (request_id: 5af12fbb-088e-4541-a2cc-fcdcd0baa619) (path: /anthropic/v1/messages, type: billing_error)
+- MoblinTests/Moblin/RemoteControl/RemoteControlPatchSuite.swift: 402 Insufficient Balance (request_id: d2f8affe-de17-4090-b24d-46c298ae079f) (path: /anthropic/v1/messages, type: billing_error)
+- MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift: 402 Insufficient Balance (request_id: 65580b36-a979-4a29-b04f-69de9803f708) (path: /anthropic/v1/messages, type: billing_error)
 
 ## Ported files
 
@@ -119,7 +162,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Common/Various/CMBlockBuffer+Extension.swift | app/src/main/java/com/moblin/android/common/various/CMBlockBuffer+Extension.kt | deepseek-flash | 3.8 |
 | Common/Various/CMFormatDescription+Extension.swift | app/src/main/java/com/moblin/android/common/various/CMFormatDescription+Extension.kt | deepseek-flash | 10.2 |
 | Common/Various/CMSampleBuffer+Extension.swift | app/src/main/java/com/moblin/android/common/various/CMSampleBuffer+Extension.kt | deepseek-flash | 7.7 |
-| Common/Various/CommonUtils.swift | app/src/main/java/com/moblin/android/common/various/CommonUtils.kt | deepseek-flash | 0.2 |
 | Common/Various/Validate.swift | app/src/main/java/com/moblin/android/common/various/Validate.kt | manual |  |
 | Common/View/StreamOverlayIconAndTextView.swift | app/src/main/java/com/moblin/android/common/view/StreamOverlayIconAndTextView.kt | deepseek-flash | 23.0 |
 | Common/View/StreamOverlayTextView.swift | app/src/main/java/com/moblin/android/common/view/StreamOverlayTextView.kt | deepseek-flash | 2.3 |
@@ -298,20 +340,16 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Moblink/MoblinkScanner.swift | app/src/main/java/com/moblin/android/moblink/MoblinkScanner.kt | deepseek-flash | 8.0 |
 | Moblin/Moblink/MoblinkStreamer.swift | app/src/main/java/com/moblin/android/moblink/MoblinkStreamer.kt | deepseek-flash | 11.0 |
 | Moblin/Obs/ObsWebSocket.swift | app/src/main/java/com/moblin/android/obs/ObsWebSocket.kt | deepseek-flash | 18.1 |
-| Moblin/RemoteControl/RemoteControl.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControl.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlAssistant.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAssistant.kt | claude-sonnet-5-6 |  |
 | Moblin/RemoteControl/RemoteControlAudioConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlAudioConfigValidation.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlCameraConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlCameraConfigValidation.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlChatConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlChatConfigValidation.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlDisplayConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlDisplayConfigValidation.kt | manual |  |
-| Moblin/RemoteControl/RemoteControlIngests.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlIngests.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlIngestsConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlIngestsConfigValidation.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlMacrosValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlMacrosValidation.kt | manual |  |
-| Moblin/RemoteControl/RemoteControlPatch.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlPatch.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlRelay.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlRelay.kt | deepseek-flash | 40.2 |
 | Moblin/RemoteControl/RemoteControlSceneConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidation.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlStreamConfigValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidation.kt | manual |  |
-| Moblin/RemoteControl/RemoteControlStreamer.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlStreamer.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlValidation.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlValidation.kt | manual |  |
 | Moblin/RemoteControl/RemoteControlWeb.swift | app/src/main/java/com/moblin/android/remotecontrol/RemoteControlWeb.kt | manual |  |
 | Moblin/StreamingPlatforms/Doink/DoinkApi.swift | app/src/main/java/com/moblin/android/streamingplatforms/doink/DoinkApi.kt | deepseek-flash | 0.3 |
@@ -392,7 +430,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Various/Model/ModelMacros.swift | app/src/main/java/com/moblin/android/various/model/ModelMacros.kt | claude-sonnet-5-6 |  |
 | Moblin/Various/Model/ModelMediaPlayer.swift | app/src/main/java/com/moblin/android/various/model/ModelMediaPlayer.kt | deepseek-flash | 0.2 |
 | Moblin/Various/Model/ModelMobcamClient.swift | app/src/main/java/com/moblin/android/various/model/ModelMobcamClient.kt | deepseek-flash | 0.2 |
-| Moblin/Various/Model/ModelMoblinCloud.swift | app/src/main/java/com/moblin/android/various/model/ModelMoblinCloud.kt | manual |  |
 | Moblin/Various/Model/ModelMoblink.swift | app/src/main/java/com/moblin/android/various/model/ModelMoblink.kt | deepseek-flash | 0.3 |
 | Moblin/Various/Model/ModelMusic.swift | app/src/main/java/com/moblin/android/various/model/ModelMusic.kt | deepseek-flash | 16.7 |
 | Moblin/Various/Model/ModelNavigation.swift | app/src/main/java/com/moblin/android/various/model/ModelNavigation.kt | deepseek-flash | 4.6 |
@@ -400,7 +437,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Various/Model/ModelPhotoShoot.swift | app/src/main/java/com/moblin/android/various/model/ModelPhotoShoot.kt | claude-sonnet-5-6 |  |
 | Moblin/Various/Model/ModelPictureInPicture.swift | app/src/main/java/com/moblin/android/various/model/ModelPictureInPicture.kt | deepseek-flash | 36.4 |
 | Moblin/Various/Model/ModelRecording.swift | app/src/main/java/com/moblin/android/various/model/ModelRecording.kt | claude-sonnet-5-6 |  |
-| Moblin/Various/Model/ModelRemoteControl.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControl.kt | manual |  |
 | Moblin/Various/Model/ModelRemoteControlAudio.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControlAudio.kt | manual |  |
 | Moblin/Various/Model/ModelRemoteControlCamera.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControlCamera.kt | manual |  |
 | Moblin/Various/Model/ModelRemoteControlChat.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControlChat.kt | manual |  |
@@ -412,7 +448,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Various/Model/ModelRemoteControlScenes.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControlScenes.kt | manual |  |
 | Moblin/Various/Model/ModelRemoteControlSettingsUpdate.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControlSettingsUpdate.kt | manual |  |
 | Moblin/Various/Model/ModelRemoteControlStreams.swift | app/src/main/java/com/moblin/android/various/model/ModelRemoteControlStreams.kt | manual |  |
-| Moblin/Various/Model/ModelReplay.swift | app/src/main/java/com/moblin/android/various/model/ModelReplay.kt | deepseek-flash | 8.1 |
 | Moblin/Various/Model/ModelResolvedScene.swift | app/src/main/java/com/moblin/android/various/model/ModelResolvedScene.kt | deepseek-flash | 0.5 |
 | Moblin/Various/Model/ModelRistServer.swift | app/src/main/java/com/moblin/android/various/model/ModelRistServer.kt | deepseek-flash | 10.7 |
 | Moblin/Various/Model/ModelRtmpServer.swift | app/src/main/java/com/moblin/android/various/model/ModelRtmpServer.kt | deepseek-flash | 0.4 |
@@ -448,7 +483,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Various/Model/ModelWorkout.swift | app/src/main/java/com/moblin/android/various/model/ModelWorkout.kt | deepseek-flash | 8.7 |
 | Moblin/Various/Model/ModelWorkoutDevice.swift | app/src/main/java/com/moblin/android/various/model/ModelWorkoutDevice.kt | deepseek-flash | 0.3 |
 | Moblin/Various/Model/ModelYouTube.swift | app/src/main/java/com/moblin/android/various/model/ModelYouTube.kt | deepseek-flash | 15.4 |
-| Moblin/Various/Model/ModelZoom.swift | app/src/main/java/com/moblin/android/various/model/ModelZoom.kt | claude-sonnet-5-6 |  |
 | Moblin/Various/Network/DnsLookup.swift | app/src/main/java/com/moblin/android/various/network/DnsLookup.kt | deepseek-flash | 6.9 |
 | Moblin/Various/Network/HttpClient.swift | app/src/main/java/com/moblin/android/various/network/HttpClient.kt | deepseek-flash | 41.9 |
 | Moblin/Various/Network/HttpProxyServer.swift | app/src/main/java/com/moblin/android/various/network/HttpProxyServer.kt | deepseek-flash | 80.7 |
@@ -460,33 +494,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/Various/Network/Ports.swift | app/src/main/java/com/moblin/android/various/network/Ports.kt | deepseek-flash | 0.3 |
 | Moblin/Various/Network/WebSocketClient.swift | app/src/main/java/com/moblin/android/various/network/WebSocketClient.kt | deepseek-flash | 27.6 |
 | Moblin/Various/ReplayFrameExtractor.swift | app/src/main/java/com/moblin/android/various/ReplayFrameExtractor.kt | deepseek-flash | 8.9 |
-| Moblin/Various/Settings/Settings.swift | app/src/main/java/com/moblin/android/various/settings/Settings.kt | claude-sonnet-5-6 |  |
-| Moblin/Various/Settings/SettingsAudio.swift | app/src/main/java/com/moblin/android/various/settings/SettingsAudio.kt | claude-sonnet-5-6 |  |
-| Moblin/Various/Settings/SettingsCamera.swift | app/src/main/java/com/moblin/android/various/settings/SettingsCamera.kt | claude-sonnet-5-6 |  |
-| Moblin/Various/Settings/SettingsCatPrinter.swift | app/src/main/java/com/moblin/android/various/settings/SettingsCatPrinter.kt | deepseek-flash | 111.6 |
-| Moblin/Various/Settings/SettingsChat.swift | app/src/main/java/com/moblin/android/various/settings/SettingsChat.kt | deepseek-flash | 0.0 |
-| Moblin/Various/Settings/SettingsDebug.swift | app/src/main/java/com/moblin/android/various/settings/SettingsDebug.kt | claude-sonnet-5-6 |  |
-| Moblin/Various/Settings/SettingsDeepLinkCreator.swift | app/src/main/java/com/moblin/android/various/settings/SettingsDeepLinkCreator.kt | deepseek-flash | 10.4 |
-| Moblin/Various/Settings/SettingsDisplay.swift | app/src/main/java/com/moblin/android/various/settings/SettingsDisplay.kt | claude-sonnet-5-6 |  |
-| Moblin/Various/Settings/SettingsDjiDevice.swift | app/src/main/java/com/moblin/android/various/settings/SettingsDjiDevice.kt | deepseek-flash | 39.5 |
-| Moblin/Various/Settings/SettingsGameController.swift | app/src/main/java/com/moblin/android/various/settings/SettingsGameController.kt | deepseek-flash | 18.4 |
-| Moblin/Various/Settings/SettingsGimbal.swift | app/src/main/java/com/moblin/android/various/settings/SettingsGimbal.kt | deepseek-flash | 0.3 |
-| Moblin/Various/Settings/SettingsGoPro.swift | app/src/main/java/com/moblin/android/various/settings/SettingsGoPro.kt | deepseek-flash | 97.8 |
-| Moblin/Various/Settings/SettingsHttpProxy.swift | app/src/main/java/com/moblin/android/various/settings/SettingsHttpProxy.kt | deepseek-flash | 61.3 |
-| Moblin/Various/Settings/SettingsIngests.swift | app/src/main/java/com/moblin/android/various/settings/SettingsIngests.kt | deepseek-flash | 0.5 |
-| Moblin/Various/Settings/SettingsKeyboard.swift | app/src/main/java/com/moblin/android/various/settings/SettingsKeyboard.kt | deepseek-flash | 0.1 |
-| Moblin/Various/Settings/SettingsLocation.swift | app/src/main/java/com/moblin/android/various/settings/SettingsLocation.kt | claude-sonnet-5-6 |  |
-| Moblin/Various/Settings/SettingsMacros.swift | app/src/main/java/com/moblin/android/various/settings/SettingsMacros.kt | deepseek-flash | 0.3 |
-| Moblin/Various/Settings/SettingsMoblink.swift | app/src/main/java/com/moblin/android/various/settings/SettingsMoblink.kt | deepseek-flash | 57.5 |
-| Moblin/Various/Settings/SettingsNavigation.swift | app/src/main/java/com/moblin/android/various/settings/SettingsNavigation.kt | deepseek-flash | 22.4 |
-| Moblin/Various/Settings/SettingsQuickButtons.swift | app/src/main/java/com/moblin/android/various/settings/SettingsQuickButtons.kt | manual |  |
-| Moblin/Various/Settings/SettingsRemoteControl.swift | app/src/main/java/com/moblin/android/various/settings/SettingsRemoteControl.kt | deepseek-flash | 0.3 |
-| Moblin/Various/Settings/SettingsScene.swift | app/src/main/java/com/moblin/android/various/settings/SettingsScene.kt | manual |  |
-| Moblin/Various/Settings/SettingsScreenCapture.swift | app/src/main/java/com/moblin/android/various/settings/SettingsScreenCapture.kt | deepseek-flash | 0.3 |
-| Moblin/Various/Settings/SettingsSelfieStick.swift | app/src/main/java/com/moblin/android/various/settings/SettingsSelfieStick.kt | deepseek-flash | 8.1 |
-| Moblin/Various/Settings/SettingsStream.swift | app/src/main/java/com/moblin/android/various/settings/SettingsStream.kt | deepseek-flash | 0.3 |
-| Moblin/Various/Settings/SettingsStreamDeck.swift | app/src/main/java/com/moblin/android/various/settings/SettingsStreamDeck.kt | deepseek-flash | 8.3 |
-| Moblin/Various/Settings/SettingsTalkback.swift | app/src/main/java/com/moblin/android/various/settings/SettingsTalkback.kt | deepseek-flash | 29.2 |
 | Moblin/Various/ShowTaps.swift | app/src/main/java/com/moblin/android/various/ShowTaps.kt | deepseek-flash | 229.9 |
 | Moblin/Various/SimpleTimer.swift | app/src/main/java/com/moblin/android/various/SimpleTimer.kt | deepseek-flash | 4.5 |
 | Moblin/Various/SpeechSynthesizer.swift | app/src/main/java/com/moblin/android/various/SpeechSynthesizer.kt | deepseek-flash | 0.2 |
@@ -603,7 +610,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/View/ControlBar/QuickButton/QuickButtonObsView.swift | app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonObsView.kt | deepseek-flash | 16.6 |
 | Moblin/View/ControlBar/QuickButton/QuickButtonReactionsView.swift | app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonReactionsView.kt | claude-sonnet-5-6 |  |
 | Moblin/View/ControlBar/QuickButton/QuickButtonSceneWidgetsView.swift | app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonSceneWidgetsView.kt | deepseek-flash | 0.1 |
-| Moblin/View/ControlBar/QuickButton/QuickButtonSoundBoardView.swift | app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonSoundBoardView.kt | claude-sonnet-5-6 |  |
 | Moblin/View/ControlBar/QuickButton/QuickButtonStreamSwitcherView.swift | app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonStreamSwitcherView.kt | deepseek-flash | 21.0 |
 | Moblin/View/ControlBar/QuickButton/QuickButtonWidgetControlsView.swift | app/src/main/java/com/moblin/android/view/controlbar/quickbutton/QuickButtonWidgetControlsView.kt | deepseek-flash | 0.2 |
 | Moblin/View/ControlBar/QuickButton/SceneEditor/SceneEditorGeometry.swift | app/src/main/java/com/moblin/android/view/controlbar/quickbutton/sceneeditor/SceneEditorGeometry.kt | deepseek-flash | 0.2 |
@@ -619,7 +625,6 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | Moblin/View/Main/SnapshotCountdownView.swift | app/src/main/java/com/moblin/android/view/main/SnapshotCountdownView.kt | deepseek-flash | 3.8 |
 | Moblin/View/Main/StealthModeView.swift | app/src/main/java/com/moblin/android/view/main/StealthModeView.kt | deepseek-flash | 79.5 |
 | Moblin/View/MainView.swift | app/src/main/java/com/moblin/android/view/MainView.kt | manual |  |
-| Moblin/View/Settings/About/AboutAttributionsSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/about/AboutAttributionsSettingsView.kt | deepseek-flash | 20.8 |
 | Moblin/View/Settings/About/AboutSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/about/AboutSettingsView.kt | deepseek-flash | 0.1 |
 | Moblin/View/Settings/About/AboutVersionHistorySettingsView.swift | app/src/main/java/com/moblin/android/view/settings/about/AboutVersionHistorySettingsView.kt | deepseek-flash | 44.3 |
 | Moblin/View/Settings/AppleMusic/AppleMusicSettingsView.swift | app/src/main/java/com/moblin/android/view/settings/applemusic/AppleMusicSettingsView.kt | deepseek-flash | 0.1 |
@@ -979,17 +984,10 @@ Not port work: the Swift uses an Apple-only service, or the Android counterpart 
 | MoblinTests/Moblin/Moblink/MoblinkSuite.swift | app/src/test/java/com/moblin/android/moblink/MoblinkSuite.kt | deepseek-flash | 25.3 |
 | MoblinTests/Moblin/Obs/ObsWebSocketServerMock.swift | app/src/test/java/com/moblin/android/obs/ObsWebSocketServerMock.kt | deepseek-flash | 93.1 |
 | MoblinTests/Moblin/Obs/ObsWebSocketSuite.swift | app/src/test/java/com/moblin/android/obs/ObsWebSocketSuite.kt | deepseek-flash | 140.0 |
-| MoblinTests/Moblin/RemoteControl/RemoteControlAudioConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlAudioConfigValidationSuite.kt | claude-sonnet-5-6 |  |
-| MoblinTests/Moblin/RemoteControl/RemoteControlCameraConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlCameraConfigValidationSuite.kt | claude-sonnet-5-6 |  |
 | MoblinTests/Moblin/RemoteControl/RemoteControlChatConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlChatConfigValidationSuite.kt | manual |  |
-| MoblinTests/Moblin/RemoteControl/RemoteControlDisplayConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlDisplayConfigValidationSuite.kt | manual |  |
-| MoblinTests/Moblin/RemoteControl/RemoteControlIngestsSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlIngestsSuite.kt | manual |  |
-| MoblinTests/Moblin/RemoteControl/RemoteControlLocationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlLocationSuite.kt | claude-sonnet-5-6 |  |
 | MoblinTests/Moblin/RemoteControl/RemoteControlMacrosValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlMacrosValidationSuite.kt | deepseek-flash | 0.4 |
-| MoblinTests/Moblin/RemoteControl/RemoteControlPatchSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlPatchSuite.kt | manual |  |
 | MoblinTests/Moblin/RemoteControl/RemoteControlSceneConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSceneConfigValidationSuite.kt | manual |  |
 | MoblinTests/Moblin/RemoteControl/RemoteControlStreamConfigValidationSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlStreamConfigValidationSuite.kt | deepseek-flash | 0.4 |
-| MoblinTests/Moblin/RemoteControl/RemoteControlSuite.swift | app/src/test/java/com/moblin/android/remotecontrol/RemoteControlSuite.kt | manual |  |
 | MoblinTests/Moblin/StreamingPlatforms/Kick/KickChatSegmentsSuite.swift | app/src/test/java/com/moblin/android/streamingplatforms/kick/KickChatSegmentsSuite.kt | deepseek-flash | 5.5 |
 | MoblinTests/Moblin/StreamingPlatforms/Twitch/CheermotesSuite.swift | app/src/test/java/com/moblin/android/streamingplatforms/twitch/CheermotesSuite.kt | deepseek-flash | 17.3 |
 | MoblinTests/Moblin/StreamingPlatforms/Twitch/TwitchChatSegmentsSuite.swift | app/src/test/java/com/moblin/android/streamingplatforms/twitch/TwitchChatSegmentsSuite.kt | deepseek-flash | 10.3 |
